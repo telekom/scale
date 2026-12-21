@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AppFooter > should match snapshot 1`] = `
+<scale-app-footer>
+  <template shadowrootmode="open">
+    <div class="footer--variant-standard footer-container">
+      <div class="footer-mask"></div>
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-branding">
+            <scale-logo size="24" transparent="" variant="white"></scale-logo>
+          </div>
+          <div class="footer-copyright">
+            © Deutsche Telekom AG
+          </div>
+          <nav aria-label="bottom" class="footer-navigation">
+            <ul></ul>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </template>
+</scale-app-footer>
+`;

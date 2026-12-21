@@ -1,9 +1,10 @@
+import { describe, it, expect, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { Combobox } from './combobox';
 
-jest.mock('@floating-ui/dom', () => ({
-  computePosition: jest.fn().mockResolvedValue({ x: 0, y: 0 }),
-  flip: jest.fn(),
+vi.mock('@floating-ui/dom', () => ({
+  computePosition: vi.fn().mockResolvedValue({ x: 0, y: 0 }),
+  flip: vi.fn(),
 }));
 
 describe('Combobox', () => {
@@ -175,7 +176,7 @@ describe('Combobox', () => {
         components: [Combobox],
         html: `<scale-combobox></scale-combobox>`,
       });
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
 
       page.root.options = ['React', 'Vue'];
@@ -204,7 +205,7 @@ describe('Combobox', () => {
         components: [Combobox],
         html: `<scale-combobox allow-custom="true"></scale-combobox>`,
       });
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
 
       const input = page.root.shadowRoot.querySelector(
@@ -229,7 +230,7 @@ describe('Combobox', () => {
         components: [Combobox],
         html: `<scale-combobox></scale-combobox>`,
       });
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
 
       page.root.options = ['React', 'Vue'];

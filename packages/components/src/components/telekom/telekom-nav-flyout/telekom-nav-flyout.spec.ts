@@ -1,3 +1,4 @@
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { TelekomNavItem } from './telekom-nav-flyout';
 
@@ -9,6 +10,11 @@ const keyboardEvent = (key: string) =>
   });
 
 describe('scale-telekom-nav-flyout', () => {
+  // let pending requestAnimationFrame callbacks of show()/hide() finish
+  afterEach(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  });
+
   it('opens a collapsed hover flyout on Enter', async () => {
     const page = await newSpecPage({
       components: [TelekomNavItem],
@@ -106,7 +112,7 @@ describe('scale-telekom-nav-flyout', () => {
     });
     const trigger = page.doc.querySelector('#trigger') as HTMLAnchorElement;
     const flyout = page.rootInstance as TelekomNavItem;
-    const showSpy = jest.spyOn(flyout, 'show');
+    const showSpy = vi.spyOn(flyout, 'show');
 
     const keydown = keyboardEvent('Enter');
     trigger.dispatchEvent(keydown);

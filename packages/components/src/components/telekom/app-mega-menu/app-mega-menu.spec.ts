@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { MenuItem } from '../app-interfaces';
 import { MegaMenu } from './app-mega-menu';
@@ -82,7 +83,7 @@ describe('MegaMenu', () => {
     });
     it('should trigger hide() on keydown', async () => {
       page.root.navigation = [nav];
-      page.root.hide = jest.fn();
+      page.root.hide = vi.fn();
       await page.waitForChanges();
       const anchor = page.root.querySelector('.mega-menu__row-item');
       anchor.dispatchEvent(
@@ -100,8 +101,8 @@ describe('MegaMenu', () => {
 
     it('should trigger hide() on click', async () => {
       page.root.navigation = [nav];
-      page.root.hide = jest.fn();
-      nav.children[0].onClick = jest.fn();
+      page.root.hide = vi.fn();
+      nav.children[0].onClick = vi.fn();
       await page.waitForChanges();
       const anchor = page.root.querySelector('.mega-menu__row-item');
       anchor.dispatchEvent(new Event('click'));

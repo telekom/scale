@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Tag > should have a link 1`] = `
+<scale-tag href="#">
+  <template shadowrootmode="open">
+    <a class="tag tag--color-standard tag--link tag--type-standard" href="#" part="base type-standard color-standard link" target="_self">
+      <slot></slot>
+    </a>
+  </template>
+  Label
+</scale-tag>
+`;
+
+exports[`Tag > should match snapshot 1`] = `
+<scale-tag aria-label="Label">
+  <template shadowrootmode="open">
+    <span class="tag tag--color-standard tag--type-standard" part="base type-standard color-standard">
+      <slot></slot>
+    </span>
+  </template>
+  Label
+</scale-tag>
+`;

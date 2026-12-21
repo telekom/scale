@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { Toast } from './toast';
 
@@ -16,8 +17,8 @@ describe('Toast', () => {
   let element;
   beforeEach(async () => {
     element = new Toast();
-    jest.useFakeTimers();
-    jest.mock('date-fns');
+    vi.useFakeTimers();
+    vi.mock('date-fns');
   });
 
   const components = [Toast];

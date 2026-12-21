@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { NavSegment } from './nav-segment';
 
@@ -36,7 +37,7 @@ describe('NavSegment', async () => {
   });
 
   it('should react on focus', async () => {
-    const mock = jest.fn();
+    const mock = vi.fn();
     const anchor = page.root.querySelector(
       '.segment-navigation__item-link'
     ) as HTMLAnchorElement;

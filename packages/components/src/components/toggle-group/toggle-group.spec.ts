@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect } from 'vitest';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { ToggleGroup } from './toggle-group';
 

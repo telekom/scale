@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { Checkbox } from './checkbox';
 
@@ -72,7 +73,7 @@ describe('Checkbox', () => {
   });
 
   it('should emit on change', async () => {
-    const changeSpy = jest.fn();
+    const changeSpy = vi.fn();
     const element = page.root.querySelector('input');
     page.doc.addEventListener('scale-change', changeSpy);
     element.dispatchEvent(new Event('change'));

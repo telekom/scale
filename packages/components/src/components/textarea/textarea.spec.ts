@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { Textarea } from './textarea';
 describe('Textarea', () => {
@@ -163,7 +164,7 @@ describe('Textarea', () => {
     });
 
     it('onKeyDown', async () => {
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-keydown', mock);
       const target = page.root.querySelector('.textarea__control');
       await page.waitForChanges();
@@ -173,7 +174,7 @@ describe('Textarea', () => {
     });
 
     it('onBlur', async () => {
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-blur', mock);
       const target = page.root.querySelector('.textarea__control');
       await page.waitForChanges();
@@ -183,7 +184,7 @@ describe('Textarea', () => {
     });
 
     it('onFocus', async () => {
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-focus', mock);
       const target = page.root.querySelector('.textarea__control');
       await page.waitForChanges();
@@ -193,7 +194,7 @@ describe('Textarea', () => {
     });
 
     it('onInput', async () => {
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-input', mock);
       const target = page.root.querySelector('.textarea__control');
       await page.waitForChanges();
@@ -203,8 +204,8 @@ describe('Textarea', () => {
     });
 
     it('onChange', async () => {
-      const mock = jest.fn();
-      page.root.emitChange = jest.fn();
+      const mock = vi.fn();
+      page.root.emitChange = vi.fn();
       page.root.addEventListener('scale-change', mock);
       const target = page.root.querySelector('.textarea__control');
       await page.waitForChanges();
@@ -223,7 +224,7 @@ describe('Textarea', () => {
       });
     });
     it('...', async () => {
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
       page.root.value = null;
       await page.waitForChanges();

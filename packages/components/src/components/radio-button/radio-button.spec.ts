@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { RadioButton } from './radio-button';
 
@@ -35,7 +36,7 @@ describe('RadioButton', () => {
       components: [RadioButton],
       html: `<scale-radio-button></scale-radio-button>`,
     });
-    const changeSpy = jest.fn();
+    const changeSpy = vi.fn();
     page.rootInstance.checked = true;
     page.doc.addEventListener('scale-change', changeSpy);
     const element = page.root.querySelector('input');

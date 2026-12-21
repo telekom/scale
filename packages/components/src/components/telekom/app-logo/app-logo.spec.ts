@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { Logo } from './app-logo';
 
@@ -51,9 +52,9 @@ describe('AppLogo', () => {
   it('should emit on focus', async () => {
     expect(claimTruePage.root).toMatchSnapshot();
     const element = claimTruePage.doc.querySelector('a');
-    window.scrollTo = jest.fn();
+    window.scrollTo = vi.fn();
     await element.dispatchEvent(new Event('focus'));
     await claimTruePage.waitForChanges();
-    expect(window.scrollTo).toBeCalled();
+    expect(window.scrollTo).toHaveBeenCalled();
   });
 });

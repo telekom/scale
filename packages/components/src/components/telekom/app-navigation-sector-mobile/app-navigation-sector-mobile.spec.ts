@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { NavigationSectorMobile } from './app-navigation-sector-mobile';
 import { MenuItem } from '../app-interfaces';
@@ -58,7 +59,7 @@ describe('NavigationSectorMobile', () => {
   });
   it('should handle on keydown esc', async () => {
     page.root.navigation = [nav];
-    page.root.hide = jest.fn();
+    page.root.hide = vi.fn();
     await page.waitForChanges();
     const anchor = page.root.querySelector('a');
     anchor.dispatchEvent(

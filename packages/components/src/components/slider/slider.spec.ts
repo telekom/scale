@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, vi } from 'vitest';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { Slider } from './slider';
 
@@ -122,7 +123,7 @@ describe('Slider', () => {
       components: [Slider],
       html: `<scale-slider></scale-slider>`,
     });
-    const inputSpy = jest.fn();
+    const inputSpy = vi.fn();
     page.doc.addEventListener('scale-input', inputSpy);
     const element = page.root.shadowRoot.querySelector('[part="thumb"]');
     element.dispatchEvent(new Event('keydown'));

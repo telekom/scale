@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { TextField } from './text-field';
 
@@ -101,7 +102,7 @@ describe('TextField', () => {
   });
 
   it('should emit on input', async () => {
-    const inputSpy = jest.fn();
+    const inputSpy = vi.fn();
     page.doc.addEventListener('scale-input', inputSpy);
     const inputField = page.doc.querySelector('input');
     inputField.value = TEST_VALUE;
@@ -110,7 +111,7 @@ describe('TextField', () => {
     expect(inputSpy).toHaveBeenCalled();
   });
   it('should react on change event', async () => {
-    // const changeSpy = jest.fn();
+    // const changeSpy = vi.fn();
     // page.doc.addEventListener('scale-change', changeSpy);
     const inputField = page.doc.querySelector('input');
     inputField.value = TEST_VALUE;
@@ -124,14 +125,14 @@ describe('TextField', () => {
     // expect(changeSpy).toHaveBeenCalled();
   });
   it('should emit on change', async () => {
-    const emitSpy = jest.fn();
+    const emitSpy = vi.fn();
     page.doc.addEventListener('scale-change', emitSpy);
     page.rootInstance.emitChange();
     await page.waitForChanges();
     expect(emitSpy).toHaveBeenCalled();
   });
   it('should emit on focus', async () => {
-    const focusSpy = jest.fn();
+    const focusSpy = vi.fn();
     page.doc.addEventListener('scale-focus', focusSpy);
     const inputField = page.doc.querySelector('input');
     inputField.value = TEST_VALUE;
@@ -140,7 +141,7 @@ describe('TextField', () => {
     expect(focusSpy).toHaveBeenCalled();
   });
   it('should emit on blur', async () => {
-    const blurSpy = jest.fn();
+    const blurSpy = vi.fn();
     page.doc.addEventListener('scale-blur', blurSpy);
     const inputField = page.doc.querySelector('input');
     inputField.value = TEST_VALUE;
@@ -149,7 +150,7 @@ describe('TextField', () => {
     expect(blurSpy).toHaveBeenCalled();
   });
   it('should emit on keydown', async () => {
-    const keyDownSpy = jest.fn();
+    const keyDownSpy = vi.fn();
     page.doc.addEventListener('scale-keydown', keyDownSpy);
     const inputField = page.doc.querySelector('input');
     inputField.value = TEST_VALUE;
@@ -196,7 +197,7 @@ describe('TextField', () => {
       components: [TextField],
       html: `<scale-text-field controlled></scale-text-field>`,
     });
-    const inputSpy = jest.fn();
+    const inputSpy = vi.fn();
     controlledInputPage.doc.addEventListener('scale-change', inputSpy);
 
     const inputField = controlledInputPage.doc.querySelector('input');

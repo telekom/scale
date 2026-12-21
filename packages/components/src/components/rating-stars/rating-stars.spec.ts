@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach } from 'vitest';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { RatingStars } from './rating-stars';
 
@@ -98,6 +99,9 @@ describe('RatingStars', () => {
         html: `<scale-rating-stars></scale-rating-stars>`,
       });
     });
+
+    // Vitest does not accept an empty suite.
+    it.todo('should change rating mouseUp (mock-doc has no ev.composedPath)');
 
     /* Error Message: TypeError: ev.composedPath is not a function
 

@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Carousel > should match snapshot 1`] = `
+<scale-carousel>
+  <template shadowrootmode="open">
+    <div class="carousel">
+      <div class="carousel__container">
+        <div class="carousel__arrow carousel__arrow--left">
+          <slot name="arrow-left"></slot>
+        </div>
+        <div class="carousel__arrow carousel__arrow--right">
+          <slot name="arrow-right"></slot>
+        </div>
+      </div>
+      <ul class="carousel__indicators"></ul>
+    </div>
+  </template>
+  Label
+</scale-carousel>
+`;

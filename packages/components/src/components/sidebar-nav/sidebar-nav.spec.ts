@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { SidebarNav } from './sidebar-nav';
 
@@ -17,11 +18,11 @@ describe('SidebarNav', () => {
   beforeAll(() => {
     Object.defineProperty(window, 'matchMedia', {
       writable: true,
-      value: jest.fn().mockImplementation((query) => ({
+      value: vi.fn().mockImplementation((query) => ({
         matches: true,
         media: query,
         onchange: null,
-        addListener: jest.fn(),
+        addListener: vi.fn(),
       })),
     });
   });

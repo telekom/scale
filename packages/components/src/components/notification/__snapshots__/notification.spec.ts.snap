@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Notification  > should match snapshot 1`] = `<scale-notification-toast opened></scale-notification-toast>`;
+
+exports[`Notification  > should match snapshot, type=banner 1`] = `<scale-notification-toast opened type="banner"></scale-notification-toast>`;
+
+exports[`Notification  > should match snapshot, type=toast 1`] = `<scale-notification-toast opened type="toast"></scale-notification-toast>`;

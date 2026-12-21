@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { Pagination } from './pagination';
 describe('pagination', () => {
@@ -42,7 +43,7 @@ describe('pagination', () => {
     expect(specPage.rootInstance.styles).toBe('style');
   });
   it('should emit when clicked goFirstPage()', async () => {
-    const clickSpy = jest.fn();
+    const clickSpy = vi.fn();
     page.doc.addEventListener('scale-pagination', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector(
       '.pagination__first-prompt'
@@ -56,7 +57,7 @@ describe('pagination', () => {
     );
   });
   it('should emit when clicked goPreviousPage()', async () => {
-    const clickSpy = jest.fn();
+    const clickSpy = vi.fn();
     page.doc.addEventListener('scale-pagination', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector(
       '.pagination__prev-prompt'
@@ -70,7 +71,7 @@ describe('pagination', () => {
     );
   });
   it('should emit when clicked goNextPage()', async () => {
-    const clickSpy = jest.fn();
+    const clickSpy = vi.fn();
     page.doc.addEventListener('scale-pagination', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector(
       '.pagination__next-prompt'
@@ -84,7 +85,7 @@ describe('pagination', () => {
     );
   });
   it('should emit when clicked goLastPage()', async () => {
-    const clickSpy = jest.fn();
+    const clickSpy = vi.fn();
     page.doc.addEventListener('scale-pagination', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector(
       '.pagination__last-prompt'

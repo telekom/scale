@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { TabPanel } from './tab-panel';
 

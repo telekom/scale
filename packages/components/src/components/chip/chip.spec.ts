@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { Chip } from './chip';
 

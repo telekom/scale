@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { CheckboxGroup } from './checkbox-group';
 

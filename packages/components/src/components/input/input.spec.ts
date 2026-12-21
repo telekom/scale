@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { Input } from './input';
 
@@ -246,7 +247,7 @@ describe('Input', () => {
     });
 
     it('onFocus type="select"', async () => {
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.type = 'select';
       page.root.addEventListener('scale-focus', mock);
       await page.waitForChanges();
@@ -258,7 +259,7 @@ describe('Input', () => {
     });
 
     it('onBlur type="select"', async () => {
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.type = 'select';
       page.root.addEventListener('scale-blur', mock);
       await page.waitForChanges();
@@ -270,7 +271,7 @@ describe('Input', () => {
     });
 
     it('onKeyDown type="select"', async () => {
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.type = 'select';
       page.root.addEventListener('scale-keydown', mock);
       await page.waitForChanges();
@@ -296,7 +297,7 @@ describe('Input', () => {
     it('onInput type="textarea"', async () => {
       page.root.type = 'textarea';
       page.root.value = 'value';
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
       await page.waitForChanges();
       const select = await page.root.querySelector('textarea.input__textarea');
@@ -309,7 +310,7 @@ describe('Input', () => {
     it('onChange type="textarea"', async () => {
       page.root.type = 'textarea';
       page.root.value = 'value';
-      const mock = jest.fn();
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
       await page.waitForChanges();
       const select = await page.root.querySelector('textarea.input__textarea');

@@ -9,15 +9,18 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { Alert } from './alert';
 
 describe('Alert', () => {
   let element;
+  let setTimeoutSpy;
 
   beforeEach(async () => {
     element = new Alert();
-    jest.useFakeTimers();
+    vi.useFakeTimers();
+    setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout');
   });
 
   const components = [Alert];
@@ -76,8 +79,8 @@ describe('Alert', () => {
     element.timeout = true;
     element.onCloseAlertWithTimeout();
 
-    expect(setTimeout).toHaveBeenCalledTimes(1);
-    expect(setTimeout).toHaveBeenLastCalledWith(
+    expect(setTimeoutSpy).toHaveBeenCalledTimes(1);
+    expect(setTimeoutSpy).toHaveBeenLastCalledWith(
       expect.any(Function),
       element.defaultTimeout
     );
@@ -87,8 +90,8 @@ describe('Alert', () => {
     element.timeout = 500;
     element.onCloseAlertWithTimeout();
 
-    expect(setTimeout).toHaveBeenCalledTimes(1);
-    expect(setTimeout).toHaveBeenLastCalledWith(expect.any(Function), 500);
+    expect(setTimeoutSpy).toHaveBeenCalledTimes(1);
+    expect(setTimeoutSpy).toHaveBeenLastCalledWith(expect.any(Function), 500);
   });
 
   it('should handle css classes', () => {

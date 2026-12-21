@@ -9,6 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { NavIcon } from './nav-icon';
 describe('nav-icon', () => {
@@ -48,7 +49,7 @@ describe('nav-icon', () => {
     expect(specPage.rootInstance.refMobileMenuToggle).toBe('');
   });
   it('should trigger onClick()', async () => {
-    page.root.clickLink = jest.fn();
+    page.root.clickLink = vi.fn();
     const anchor = page.root.querySelector(
       '.meta-navigation__item-link'
     ) as HTMLElement;
@@ -58,7 +59,7 @@ describe('nav-icon', () => {
     expect(page.root.clickLink).toHaveBeenCalled();
   });
   it('should trigger onKeyDown', async () => {
-    page.root.clickLink = jest.fn();
+    page.root.clickLink = vi.fn();
     page.root.refMobileMenuToggle = () => {};
     const anchor = page.root.querySelector(
       '.meta-navigation__item-link'
@@ -76,7 +77,7 @@ describe('nav-icon', () => {
     expect(page.root.clickLink).toHaveBeenCalled();
   });
   it('should trigger onClick()', async () => {
-    page.root.clickLink = jest.fn();
+    page.root.clickLink = vi.fn();
     const anchor = page.root.querySelector(
       '.meta-navigation__item-link'
     ) as HTMLElement;

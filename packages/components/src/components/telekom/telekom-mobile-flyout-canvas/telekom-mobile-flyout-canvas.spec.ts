@@ -9,12 +9,13 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { describe, it, expect, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { TelekomMobileFlyoutCanvas } from './telekom-mobile-flyout-canvas';
 
 describe('scale-telekom-mobile-flyout-canvas', () => {
   it('renders the app name as a link when appNameLink is set', async () => {
-    const handleClick = jest.fn();
+    const handleClick = vi.fn();
     const page = await newSpecPage({
       components: [TelekomMobileFlyoutCanvas],
       html: `<scale-telekom-mobile-flyout-canvas app-name="Application Name" app-name-link="/foo"></scale-telekom-mobile-flyout-canvas>`,
@@ -50,7 +51,7 @@ describe('scale-telekom-mobile-flyout-canvas', () => {
   });
 
   it('renders the app name as an action link when only appNameClick is set', async () => {
-    const handleClick = jest.fn();
+    const handleClick = vi.fn();
     const page = await newSpecPage({
       components: [TelekomMobileFlyoutCanvas],
       html: `<scale-telekom-mobile-flyout-canvas app-name="Application Name"></scale-telekom-mobile-flyout-canvas>`,

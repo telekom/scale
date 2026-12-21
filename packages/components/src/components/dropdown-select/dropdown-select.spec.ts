@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { DropdownSelect } from './dropdown-select';
 
@@ -109,7 +110,7 @@ describe('DropdownSelect', function () {
         </scale-dropdown-select>`,
     });
 
-    const changeSpy = jest.fn();
+    const changeSpy = vi.fn();
 
     const selectEl = page.doc.querySelector('scale-dropdown-select');
     selectEl.addEventListener('scale-change', changeSpy);
@@ -148,8 +149,8 @@ describe('DropdownSelect', function () {
         </scale-dropdown-select>`,
       });
 
-      const clickSpy = jest.fn();
-      const changeSpy = jest.fn();
+      const clickSpy = vi.fn();
+      const changeSpy = vi.fn();
 
       const selectEl = page.doc.querySelector('scale-dropdown-select');
       selectEl.addEventListener('scale-change', changeSpy);
@@ -168,8 +169,8 @@ describe('DropdownSelect', function () {
 
       expect(comboboxEl.textContent).not.toBe('Cem');
       expect(selectEl.value).not.toBe('cem');
-      expect(clickSpy).toBeCalledTimes(1);
-      expect(changeSpy).not.toBeCalled();
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(changeSpy).not.toHaveBeenCalled();
     });
   });
 
@@ -183,7 +184,7 @@ describe('DropdownSelect', function () {
 
     async function setup() {
       const page = await newSpecPage({ components: [DropdownSelect], html });
-      const changeSpy = jest.fn();
+      const changeSpy = vi.fn();
       const selectEl = page.doc.querySelector('scale-dropdown-select');
       selectEl.addEventListener('scale-change', changeSpy);
       const comboboxEl: HTMLElement =
@@ -213,7 +214,7 @@ describe('DropdownSelect', function () {
       await page.waitForChanges();
 
       expect(selectEl.value).toBe('caspar');
-      expect(changeSpy).not.toBeCalled();
+      expect(changeSpy).not.toHaveBeenCalled();
     });
 
     it('should still close on blur when readonly is set while open', async () => {
@@ -253,7 +254,7 @@ describe('DropdownSelect', function () {
       }
 
       expect(selectEl.value).toBe('caspar');
-      expect(changeSpy).not.toBeCalled();
+      expect(changeSpy).not.toHaveBeenCalled();
     });
   });
 });
