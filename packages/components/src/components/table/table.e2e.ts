@@ -9,11 +9,11 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-table', () => {
-  it('should match snapshot', async () => {
-    const page = await newE2EPage();
+test.describe('scale-table', () => {
+  test('should match snapshot', async ({ page }) => {
     await page.setContent(`
       <scale-table>
         <div>Table header</div>
@@ -44,7 +44,7 @@ describe('scale-table', () => {
         </table>
       </scale-table>
     `);
-    const element = await page.find('scale-table');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-table');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 });

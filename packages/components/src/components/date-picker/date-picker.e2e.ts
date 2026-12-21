@@ -9,46 +9,39 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-date-picker', () => {
-  it('keeps a visually hidden label as the accessible name', async () => {
-    const page = await newE2EPage();
+test.describe('scale-date-picker', () => {
+  test('keeps a visually hidden label as the accessible name', async ({
+    page,
+  }) => {
     await page.setContent(
       '<scale-date-picker label="Start date" hide-label-visually></scale-date-picker>'
     );
-    await page.waitForSelector('scale-date-picker .duet-date__input');
-    const input = await page.$('scale-date-picker .duet-date__input');
-    expect(await page.accessibility.snapshot({ root: input })).toMatchObject({
-      name: 'Start date',
+    const input = page.locator('scale-date-picker .duet-date__input');
+    await expect(input).toBeAttached();
+    await expect(input).toHaveAccessibleName('Start date');
+
+    const label = page.locator('scale-date-picker .date-picker__label');
+    const size = await label.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
     });
-    const size = await page.$eval(
-      'scale-date-picker .date-picker__label',
-      (label) => {
-        const rect = label.getBoundingClientRect();
-        return { width: rect.width, height: rect.height };
-      }
-    );
     expect(size.width).toBeLessThanOrEqual(1);
     expect(size.height).toBeLessThanOrEqual(1);
 
     await input.focus();
     await page.waitForChanges();
-    expect(await page.accessibility.snapshot({ root: input })).toMatchObject({
-      name: 'Start date',
-    });
+    await expect(input).toHaveAccessibleName('Start date');
 
-    const element = await page.find('scale-date-picker');
-    element.setProperty('hideLabelVisually', false);
+    await page
+      .locator('scale-date-picker')
+      .evaluate((el: any) => (el.hideLabelVisually = false));
     await page.waitForChanges();
-    expect(await page.accessibility.snapshot({ root: input })).toMatchObject({
-      name: 'Start date',
-    });
+    await expect(input).toHaveAccessibleName('Start date');
     expect(
-      await page.$eval(
-        'scale-date-picker .date-picker__label',
-        (label) => label.getBoundingClientRect().height
-      )
+      await label.evaluate((el) => el.getBoundingClientRect().height)
     ).toBeGreaterThan(1);
   });
 });

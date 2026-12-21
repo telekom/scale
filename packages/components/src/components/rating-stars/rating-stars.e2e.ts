@@ -9,68 +9,64 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { E2EElement, E2EPage, newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('rating-stars', () => {
-  let page: E2EPage;
-  let component: E2EElement;
-
-  beforeEach(async () => {
-    page = await newE2EPage();
+test.describe('rating-stars', () => {
+  test.beforeEach(async ({ page }) => {
     await page.setContent(
       `<scale-rating-stars rating="3"></scale-rating-stars>`
     );
-    component = await page.find('scale-rating-stars');
   });
 
-  test('renders', async () => {
-    expect(component).not.toBeNull();
+  test('renders', async ({ page }) => {
+    await expect(page.locator('scale-rating-stars')).toHaveCount(1);
   });
 
-  test('find div with class rating, which is not null', async () => {
-    const container = await page.find(
-      'scale-rating-stars >>> [part="wrapper"]'
-    );
-    expect(container).not.toBeNull();
+  test('find div with class rating, which is not null', async ({ page }) => {
+    const container = page.locator('scale-rating-stars [part="wrapper"]');
+    await expect(container).toHaveCount(1);
   });
 
-  test('click star 3 will return a rating of 5', async () => {
-    const star = await page.find('scale-rating-stars >>> [data-value="5"]');
-    expect(await component.getProperty('rating')).toEqual(3);
+  test('click star 3 will return a rating of 5', async ({ page }) => {
+    const component = page.locator('scale-rating-stars');
+    const star = page.locator('scale-rating-stars [data-value="5"]');
+    await expect(component).toHaveJSProperty('rating', 3);
     await star.click();
-    expect(await component.getProperty('rating')).toEqual(5);
+    await expect(component).toHaveJSProperty('rating', 5);
   });
 
-  test('gets rating of 5 when navigating two to the right with ArrowRight', async () => {
-    const container = await page.find(
-      'scale-rating-stars >>> [part="range-slider"]'
-    );
+  test('gets rating of 5 when navigating two to the right with ArrowRight', async ({
+    page,
+  }) => {
+    const component = page.locator('scale-rating-stars');
+    const container = page.locator('scale-rating-stars [part="range-slider"]');
     await container.press('Tab');
-    expect(await component.getProperty('rating')).toEqual(3);
+    await expect(component).toHaveJSProperty('rating', 3);
     await container.press('ArrowRight');
-    expect(await component.getProperty('rating')).toEqual(4);
+    await expect(component).toHaveJSProperty('rating', 4);
     await container.press('ArrowRight');
-    expect(await component.getProperty('rating')).toEqual(5);
+    await expect(component).toHaveJSProperty('rating', 5);
   });
 
-  test('clearing stars with two clicks', async () => {
-    const star = await page.find('scale-rating-stars >>> [data-value="1"]');
-    expect(await component.getProperty('rating')).toEqual(3);
+  test('clearing stars with two clicks', async ({ page }) => {
+    const component = page.locator('scale-rating-stars');
+    const star = page.locator('scale-rating-stars [data-value="1"]');
+    await expect(component).toHaveJSProperty('rating', 3);
     await star.click();
-    expect(await component.getProperty('rating')).toEqual(1);
+    await expect(component).toHaveJSProperty('rating', 1);
     await star.click();
-    expect(await component.getProperty('rating')).toEqual(0);
+    await expect(component).toHaveJSProperty('rating', 0);
   });
 
-  test('gets rating of max when pressing End', async () => {
-    const container = await page.find(
-      'scale-rating-stars >>> [part="range-slider"]'
-    );
-    expect(await component.getProperty('rating')).toEqual(3);
+  test('gets rating of max when pressing End', async ({ page }) => {
+    const component = page.locator('scale-rating-stars');
+    const container = page.locator('scale-rating-stars [part="range-slider"]');
+    await expect(component).toHaveJSProperty('rating', 3);
     await container.press('Tab');
     await container.press('End');
-    expect(await component.getProperty('rating')).toEqual(5);
+    await expect(component).toHaveJSProperty('rating', 5);
     await container.press('Home');
-    expect(await component.getProperty('rating')).toEqual(0);
+    await expect(component).toHaveJSProperty('rating', 0);
   });
 });

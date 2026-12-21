@@ -9,67 +9,63 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-textarea', () => {
-  it('keeps a visually hidden label as the accessible name', async () => {
-    const page = await newE2EPage();
+test.describe('scale-textarea', () => {
+  test('keeps a visually hidden label as the accessible name', async ({
+    page,
+  }) => {
     await page.setContent(
       '<scale-textarea label="Description" hide-label-visually></scale-textarea>'
     );
-    const input = await page.$('scale-textarea textarea');
-    expect(await page.accessibility.snapshot({ root: input })).toMatchObject({
-      name: 'Description',
-    });
-    const size = await page.$eval('scale-textarea label', (label) => {
-      const rect = label.getBoundingClientRect();
+    const input = page.locator('scale-textarea textarea');
+    await expect(input).toHaveAccessibleName('Description');
+    const label = page.locator('scale-textarea label');
+    const size = await label.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
       return { width: rect.width, height: rect.height };
     });
     expect(size.width).toBeLessThanOrEqual(1);
     expect(size.height).toBeLessThanOrEqual(1);
 
     await input.focus();
-    await input.type('A note');
+    await input.pressSequentially('A note');
     await page.waitForChanges();
-    expect(await page.accessibility.snapshot({ root: input })).toMatchObject({
-      name: 'Description',
-    });
+    await expect(input).toHaveAccessibleName('Description');
 
-    const element = await page.find('scale-textarea');
-    element.setProperty('hideLabelVisually', false);
+    await page
+      .locator('scale-textarea')
+      .evaluate((el: any) => (el.hideLabelVisually = false));
     await page.waitForChanges();
-    expect(await page.accessibility.snapshot({ root: input })).toMatchObject({
-      name: 'Description',
-    });
+    await expect(input).toHaveAccessibleName('Description');
     expect(
-      await page.$eval(
-        'scale-textarea label',
-        (label) => label.getBoundingClientRect().height
-      )
+      await label.evaluate((el) => el.getBoundingClientRect().height)
     ).toBeGreaterThan(1);
   });
 
-  it('renders', async () => {
-    const page = await newE2EPage();
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-textarea/>');
-    const element = await page.find('scale-textarea');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-textarea');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 
-  it('should have textarea--hide-label class when hide-label-visually is set', async () => {
-    const page = await newE2EPage();
+  test('should have textarea--hide-label class when hide-label-visually is set', async ({
+    page,
+  }) => {
     await page.setContent(
       '<scale-textarea label="My Label" hide-label-visually></scale-textarea>'
     );
-    const wrapper = await page.find('scale-textarea .textarea');
-    expect(wrapper).toHaveClass('textarea--hide-label');
+    const wrapper = page.locator('scale-textarea .textarea');
+    await expect(wrapper).toHaveClass(/(^|\s)textarea--hide-label(\s|$)/);
   });
 
   // optional
-  it('should NOT have textarea--hide-label class when hide-label-visually is not set', async () => {
-    const page = await newE2EPage();
+  test('should NOT have textarea--hide-label class when hide-label-visually is not set', async ({
+    page,
+  }) => {
     await page.setContent('<scale-textarea label="My Label"></scale-textarea>');
-    const wrapper = await page.find('scale-textarea .textarea');
-    expect(wrapper).not.toHaveClass('textarea--hide-label');
+    const wrapper = page.locator('scale-textarea .textarea');
+    await expect(wrapper).not.toHaveClass(/(^|\s)textarea--hide-label(\s|$)/);
   });
 });

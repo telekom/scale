@@ -9,13 +9,13 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-alert', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-alert', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-alert>Notification</scale-alert>');
-    const element = await page.find('scale-alert');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-alert');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 });

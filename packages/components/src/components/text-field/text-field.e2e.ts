@@ -9,13 +9,13 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-text-field', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-text-field', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-text-field/>');
-    const element = await page.find('scale-text-field');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-text-field');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 });

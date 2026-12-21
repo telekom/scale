@@ -33,3 +33,7 @@ __diff_output__/
 src/components/icons/
 custom-elements.json
 components.d.ts
+
+# Playwright
+test-results/
+playwright-report/

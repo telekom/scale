@@ -9,22 +9,21 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-link', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-link', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-link>default</scale-link>');
-    const element = await page.find('scale-link');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-link');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 
-  it('should set tabindex on its inner element', async () => {
-    const page = await newE2EPage();
+  test('should set tabindex on its inner element', async ({ page }) => {
     await page.setContent(
       '<scale-link inner-tabindex="5">default</scale-link>'
     );
-    const element = await page.find('scale-link >>> a');
-    expect(element.getAttribute('tabindex')).toBe('5');
+    const element = page.locator('scale-link a');
+    await expect(element).toHaveAttribute('tabindex', '5');
   });
 });
