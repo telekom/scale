@@ -16,12 +16,17 @@ describe('DropdownSelect', function () {
       'scale-dropdown-select >>> [part="combobox"]'
     );
 
-    await page.keyboard.down('Tab');
-    await page.keyboard.down('Enter');
-    await page.keyboard.down('ArrowDown');
-    await page.keyboard.down('ArrowDown');
-    await page.keyboard.down('ArrowDown');
-    await page.keyboard.down('Enter');
+    await page.keyboard.press('Tab');
+    await page.waitForChanges();
+    await page.keyboard.press('Enter');
+    await page.waitForChanges();
+    await page.keyboard.press('ArrowDown');
+    await page.waitForChanges();
+    await page.keyboard.press('ArrowDown');
+    await page.waitForChanges();
+    await page.keyboard.press('ArrowDown');
+    await page.waitForChanges();
+    await page.keyboard.press('Enter');
     await page.waitForChanges();
 
     expect(comboboxEl).toEqualText('Cem');
@@ -42,15 +47,23 @@ describe('DropdownSelect', function () {
       'scale-dropdown-select >>> [part="combobox"]'
     );
 
-    await page.keyboard.down('Tab');
-    await page.keyboard.down('Enter');
-    await page.keyboard.down('c');
-    await page.keyboard.down('e');
-    await page.keyboard.down('d');
-    await page.keyboard.down('r');
-    await page.keyboard.down('i');
-    await page.keyboard.down('c');
-    await page.keyboard.down('Enter');
+    await page.keyboard.press('Tab');
+    await page.waitForChanges();
+    await page.keyboard.press('Enter');
+    await page.waitForChanges();
+    await page.keyboard.press('c');
+    await page.waitForChanges();
+    await page.keyboard.press('e');
+    await page.waitForChanges();
+    await page.keyboard.press('d');
+    await page.waitForChanges();
+    await page.keyboard.press('r');
+    await page.waitForChanges();
+    await page.keyboard.press('i');
+    await page.waitForChanges();
+    await page.keyboard.press('c');
+    await page.waitForChanges();
+    await page.keyboard.press('Enter');
     await page.waitForChanges();
 
     expect(comboboxEl).toEqualText('Cedric');
@@ -83,11 +96,15 @@ describe('DropdownSelect', function () {
     });
 
     it('should skip disabled options when navigating with keyboard', async () => {
-      await page.keyboard.down('Tab');
-      await page.keyboard.down('Enter');
-      await page.keyboard.down('ArrowDown');
-      await page.keyboard.down('ArrowDown');
-      await page.keyboard.down('Enter');
+      await page.keyboard.press('Tab');
+      await page.waitForChanges();
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      await page.keyboard.press('ArrowDown');
+      await page.waitForChanges();
+      await page.keyboard.press('ArrowDown');
+      await page.waitForChanges();
+      await page.keyboard.press('Enter');
       await page.waitForChanges();
 
       // should skip Cedrik and Cedric
@@ -96,11 +113,15 @@ describe('DropdownSelect', function () {
     });
 
     it('should skip disabled options when typing', async () => {
-      await page.keyboard.down('Tab');
-      await page.keyboard.down('Enter');
-      await page.keyboard.down('c');
-      await page.keyboard.down('e');
-      await page.keyboard.down('Enter');
+      await page.keyboard.press('Tab');
+      await page.waitForChanges();
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      await page.keyboard.press('c');
+      await page.waitForChanges();
+      await page.keyboard.press('e');
+      await page.waitForChanges();
+      await page.keyboard.press('Enter');
       await page.waitForChanges();
 
       expect(comboboxEl).toEqualText('Cem');
@@ -134,15 +155,23 @@ describe('DropdownSelect', function () {
     });
 
     it('should not be able to select any option', async () => {
-      await page.keyboard.down('Tab');
-      await page.keyboard.down('Enter');
-      await page.keyboard.down('ArrowDown');
-      await page.keyboard.down('ArrowDown');
-      await page.keyboard.down('ArrowDown');
-      await page.keyboard.down('ArrowUp');
-      await page.keyboard.down('ArrowUp');
-      await page.keyboard.down('ArrowDown');
-      await page.keyboard.down('Enter');
+      await page.keyboard.press('Tab');
+      await page.waitForChanges();
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      await page.keyboard.press('ArrowDown');
+      await page.waitForChanges();
+      await page.keyboard.press('ArrowDown');
+      await page.waitForChanges();
+      await page.keyboard.press('ArrowDown');
+      await page.waitForChanges();
+      await page.keyboard.press('ArrowUp');
+      await page.waitForChanges();
+      await page.keyboard.press('ArrowUp');
+      await page.waitForChanges();
+      await page.keyboard.press('ArrowDown');
+      await page.waitForChanges();
+      await page.keyboard.press('Enter');
       await page.waitForChanges();
 
       expect(comboboxEl).toEqualText('');
@@ -150,12 +179,17 @@ describe('DropdownSelect', function () {
     });
 
     it('should not be able to select any option by typing', async () => {
-      await page.keyboard.down('Tab');
-      await page.keyboard.down('Enter');
-      await page.keyboard.down('c');
-      await page.keyboard.down('e');
-      await page.keyboard.down('d');
-      await page.keyboard.down('Enter');
+      await page.keyboard.press('Tab');
+      await page.waitForChanges();
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      await page.keyboard.press('c');
+      await page.waitForChanges();
+      await page.keyboard.press('e');
+      await page.waitForChanges();
+      await page.keyboard.press('d');
+      await page.waitForChanges();
+      await page.keyboard.press('Enter');
       await page.waitForChanges();
 
       expect(comboboxEl).toEqualText('');
