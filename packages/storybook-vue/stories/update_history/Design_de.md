@@ -208,7 +208,7 @@ Alle Komponenten
 11.11.2021
 
 - Die Rundungen der Elemente wurden angepasst. Dadurch verbessern wir den visuellen Zusammenhalt der Elemente  
-   <br>
+  <br>
   Betroffene Inhalte: <br>
   [Brand Header](./?path=/docs/components-brand-header-navigation--standard)  
   [Card](./?path=/docs/components-card--standard)  
@@ -230,6 +230,6 @@ Alle Komponenten
 
 - Die Standardfarbe für Links ist jetzt „blue-60“. Dadurch stellen wir bessere Kontrastverhältnisse sicher und verbessern die Barrierefreiheit
 - Die Option „Link ohne Unterstreichung“ wurde hinzugefügt.  
-   <br>
+  <br>
   Betroffene Inhalte: <br>
   [Link](./?path=/docs/components-link--standard)

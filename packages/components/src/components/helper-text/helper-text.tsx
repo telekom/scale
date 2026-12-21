@@ -31,11 +31,8 @@ export class HelperText {
   @Prop() styles?: string;
   /** (optional) Injected CSS styles */
   @Prop() variant?:
-    | 'neutral'
-    | 'informational'
-    | 'warning'
-    | 'danger'
-    | 'success' = 'informational';
+    'neutral' | 'informational' | 'warning' | 'danger' | 'success' =
+    'informational';
 
   renderHelperIcon() {
     const variant = this.variant;

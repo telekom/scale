@@ -48,9 +48,7 @@ export class Segment {
   @Prop() styles?: string;
   // /** (optional)  */
   @Prop({ reflect: true, mutable: true }) adjacentSiblings?:
-    | 'left'
-    | 'right'
-    | 'leftright';
+    'left' | 'right' | 'leftright';
   /** (optional) translation of 'selected */
   @Prop() ariaLangSelected? = 'selected';
   /** (optional) translation of 'deselected */

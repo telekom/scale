@@ -39,10 +39,7 @@ export class NotificationToast {
   @Prop() animated?: boolean = true;
   /** (optional) Alignment choose for top and bottom */
   @Prop() alignment?:
-    | 'bottom-right'
-    | 'bottom-left'
-    | 'top-right'
-    | 'top-left' = 'top-right';
+    'bottom-right' | 'bottom-left' | 'top-right' | 'top-left' = 'top-right';
   /** (optional) Toast position at the top */
   @Prop() positionVertical?: number = 12;
   /** (optional) Toast position right */
