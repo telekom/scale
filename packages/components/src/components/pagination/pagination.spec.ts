@@ -110,8 +110,9 @@ describe('pagination', () => {
                 styles="style">
               </scale-pagination>`,
     });
-    const paginationInfoElement =
-      specPage.root.shadowRoot.querySelector('.pagination__info');
+    const paginationInfoElement = specPage.root.shadowRoot.querySelector(
+      '.pagination__info'
+    );
     const buttonPrev = specPage.root.shadowRoot.querySelector(
       '.pagination__prev-prompt'
     );

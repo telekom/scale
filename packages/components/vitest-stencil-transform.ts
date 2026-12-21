@@ -1,5 +1,5 @@
 import { transpileSync } from '@stencil/core/compiler';
-import type { Plugin } from 'vite';
+import { Plugin } from 'vite';
 
 /**
  * Vite plugin that compiles Stencil component files (`.tsx`) for `newSpecPage`.

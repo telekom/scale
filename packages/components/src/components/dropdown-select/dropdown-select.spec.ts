@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { newSpecPage } from '@stencil/core/testing';
 import { DropdownSelect } from './dropdown-select';
 
-describe('DropdownSelect', function () {
+describe('DropdownSelect', function() {
   it('should take options via slots', async () => {
     const page = await newSpecPage({
       components: [DropdownSelect],
@@ -117,8 +117,8 @@ describe('DropdownSelect', function () {
     const comboboxEl = selectEl.shadowRoot.querySelector(
       '[part="combobox"]'
     ) as HTMLElement;
-    comboboxEl.scrollIntoView = function () {};
-    comboboxEl.focus = function () {};
+    comboboxEl.scrollIntoView = function() {};
+    comboboxEl.focus = function() {};
     const optionsEls = selectEl.shadowRoot.querySelectorAll(
       '[role="option"]'
     ) as NodeListOf<HTMLElement>;
@@ -154,12 +154,14 @@ describe('DropdownSelect', function () {
 
       const selectEl = page.doc.querySelector('scale-dropdown-select');
       selectEl.addEventListener('scale-change', changeSpy);
-      const comboboxEl: HTMLElement =
-        selectEl.shadowRoot.querySelector('[part="combobox"]');
-      comboboxEl.scrollIntoView = function () {};
-      comboboxEl.focus = function () {};
-      const optionsEls: NodeListOf<HTMLElement> =
-        selectEl.shadowRoot.querySelectorAll('[role="option"]');
+      const comboboxEl: HTMLElement = selectEl.shadowRoot.querySelector(
+        '[part="combobox"]'
+      );
+      comboboxEl.scrollIntoView = function() {};
+      comboboxEl.focus = function() {};
+      const optionsEls: NodeListOf<HTMLElement> = selectEl.shadowRoot.querySelectorAll(
+        '[role="option"]'
+      );
       optionsEls[1].addEventListener('click', clickSpy);
 
       comboboxEl.click();
@@ -187,10 +189,11 @@ describe('DropdownSelect', function () {
       const changeSpy = vi.fn();
       const selectEl = page.doc.querySelector('scale-dropdown-select');
       selectEl.addEventListener('scale-change', changeSpy);
-      const comboboxEl: HTMLElement =
-        selectEl.shadowRoot.querySelector('[part="combobox"]');
-      comboboxEl.scrollIntoView = function () {};
-      comboboxEl.focus = function () {};
+      const comboboxEl: HTMLElement = selectEl.shadowRoot.querySelector(
+        '[part="combobox"]'
+      );
+      comboboxEl.scrollIntoView = function() {};
+      comboboxEl.focus = function() {};
       return { page, changeSpy, selectEl, comboboxEl };
     }
 
@@ -203,8 +206,9 @@ describe('DropdownSelect', function () {
 
     it('should neither open nor change it`s value on click', async () => {
       const { page, changeSpy, selectEl, comboboxEl } = await setup();
-      const optionsEls: NodeListOf<HTMLElement> =
-        selectEl.shadowRoot.querySelectorAll('[role="option"]');
+      const optionsEls: NodeListOf<HTMLElement> = selectEl.shadowRoot.querySelectorAll(
+        '[role="option"]'
+      );
 
       comboboxEl.click();
       await page.waitForChanges();
@@ -227,10 +231,11 @@ describe('DropdownSelect', function () {
         </scale-dropdown-select>`,
       });
       const selectEl = page.doc.querySelector('scale-dropdown-select');
-      const comboboxEl: HTMLElement =
-        selectEl.shadowRoot.querySelector('[part="combobox"]');
-      comboboxEl.scrollIntoView = function () {};
-      comboboxEl.focus = function () {};
+      const comboboxEl: HTMLElement = selectEl.shadowRoot.querySelector(
+        '[part="combobox"]'
+      );
+      comboboxEl.scrollIntoView = function() {};
+      comboboxEl.focus = function() {};
 
       comboboxEl.click();
       await page.waitForChanges();
