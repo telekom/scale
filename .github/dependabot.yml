@@ -12,3 +12,12 @@ updates:
     versioning-strategy: "auto"
     allow:
       - dependency-type: "development"
+    ignore:
+      # Storybook 6.4 supports React 17 only. Keep these three packages on the
+      # same major version. Remove this block when Storybook is upgraded.
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-is"
+        update-types: ["version-update:semver-major"]
