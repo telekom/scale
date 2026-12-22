@@ -110,6 +110,11 @@ export class Modal {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
     }
+    this.hostElement.removeEventListener('keydown', this.handleKeypress);
+    if (this.isOpen && this.allowInjectingStyleToBody) {
+      // do not leave the page locked when an opened modal is removed
+      document.body.style.setProperty('overflow', this.bodyOverflowValue);
+    }
   }
 
   /**
