@@ -45,7 +45,7 @@ export class TelekomNavItem {
     | 'functions' = 'main-nav';
   /**
    * ARIA role of the item. Defaults to `listitem` inside a list with `role="list"`,
-   * and to `none` otherwise.
+   * and to `none` otherwise. The default is set on the first render.
    */
   @Prop() role?: string | null;
   @Prop({ reflect: true }) hideOnMobile?: boolean = false;
@@ -81,6 +81,25 @@ export class TelekomNavItem {
     }
     if (child && parentRole === 'menu') {
       child.setAttribute('role', 'menuitem');
+    }
+    this.setWrapperRole();
+  }
+
+  /**
+   * A wrapper around this item in a nav list with `role="list"`, such as
+   * `scale-menu-flyout` for a dropdown, is the list item. The nav list sets this
+   * role when it loads; setting it here also covers a wrapper added later, e.g.
+   * when the navigation is rendered from data fetched after the page loaded.
+   */
+  setWrapperRole() {
+    const wrapper = this.hostElement.parentElement;
+    const list = wrapper?.parentElement;
+    if (
+      list?.tagName.toLowerCase() === 'scale-telekom-nav-list' &&
+      list.getAttribute('role') === 'list' &&
+      !wrapper.hasAttribute('role')
+    ) {
+      wrapper.setAttribute('role', 'listitem');
     }
   }
 
