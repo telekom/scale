@@ -13,6 +13,79 @@ import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 test.describe('scale-tooltip', () => {
+  test('does not measure the trigger while closed', async ({ page }) => {
+    await page.setContent('');
+    const reads = await page.evaluateHandle(() => {
+      const host = document.createElement('scale-tooltip');
+      const trigger = document.createElement('scale-button');
+      const measure = trigger.getBoundingClientRect.bind(trigger);
+      let count = 0;
+      trigger.getBoundingClientRect = () => {
+        count++;
+        return measure();
+      };
+      host.append(trigger);
+      document.body.append(host);
+      return () => count;
+    });
+    const readCount = () => reads.evaluate((count) => count());
+    const tooltip = page.locator('scale-tooltip');
+    await page.waitForChanges();
+    expect(await readCount()).toBe(0);
+
+    await tooltip.evaluate((el) => el.setAttribute('content', 'Updated'));
+    await page.waitForChanges();
+    expect(await readCount()).toBe(0);
+
+    await tooltip.evaluate((el: HTMLScaleTooltipElement) => el.showTooltip());
+    await page.waitForChanges();
+    const openReads = await readCount();
+    expect(openReads).toBeGreaterThan(0);
+
+    await tooltip.evaluate((el) => el.setAttribute('distance', '20'));
+    await page.waitForChanges();
+    const updatedReads = await readCount();
+    expect(updatedReads).toBeGreaterThan(openReads);
+
+    await tooltip.evaluate((el: HTMLScaleTooltipElement) => el.hideTooltip());
+    await page.waitForChanges();
+    expect(await readCount()).toBe(updatedReads);
+  });
+
+  for (const action of ['hover', 'focus', 'showTooltip', 'opened']) {
+    test(`positions on first ${action}`, async ({ page }) => {
+      await page.setContent(`
+        <scale-tooltip placement="bottom" content="Details">
+          <button style="margin: 100px">More</button>
+        </scale-tooltip>
+      `);
+      await page.waitForChanges();
+      const trigger = page.locator('button');
+      const tooltip = page.locator('scale-tooltip');
+      if (action === 'hover') {
+        await trigger.hover();
+      } else if (action === 'focus') {
+        await page.keyboard.press('Tab');
+      } else if (action === 'showTooltip') {
+        await tooltip.evaluate((el: HTMLScaleTooltipElement) =>
+          el.showTooltip()
+        );
+      } else {
+        await tooltip.evaluate((el: HTMLScaleTooltipElement) => {
+          el.opened = true;
+        });
+      }
+      await page.waitForChanges();
+      const popup = page.getByRole('tooltip');
+      const button = await trigger.boundingBox();
+      const box = await popup.boundingBox();
+      expect(box.y - button.y - button.height).toBeCloseTo(10);
+      expect(
+        Math.abs(box.x + box.width / 2 - button.x - button.width / 2)
+      ).toBeLessThanOrEqual(1);
+    });
+  }
+
   test('keeps a bottom tooltip horizontally centered on an icon trigger near the viewport edge', async ({
     page,
   }) => {
