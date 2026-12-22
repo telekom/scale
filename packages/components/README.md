@@ -203,6 +203,8 @@ Spec tests (`*.spec.ts`) run with [Vitest](https://vitest.dev) and `@stencil/vit
 
 > Arguments after `test:spec` go to `vitest run`, and arguments after `test:e2e` go to `playwright test`. `yarn test` takes no arguments.
 
+Stop any dev server on port `3333` before running E2E tests. Playwright starts its own server so it tests the current checkout.
+
 ### Format & lint
 
 | Command       | Description                          |

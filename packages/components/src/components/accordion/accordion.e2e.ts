@@ -12,10 +12,11 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
-test.describe('scale-alert', () => {
+test.describe('scale-accordion', () => {
   test('renders', async ({ page }) => {
-    await page.setContent('<scale-alert>Notification</scale-alert>');
-    const element = page.locator('scale-alert');
-    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
+    await page.setContent('<scale-accordion></scale-accordion>');
+    const accordion = page.locator('scale-accordion');
+    await expect(accordion).toHaveClass(/(^|\s)hydrated(\s|$)/);
+    await expect(accordion.locator('[part="base"] > slot')).toBeAttached();
   });
 });

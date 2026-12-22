@@ -18,6 +18,7 @@ export default createConfig({
   outputDir: 'test-results',
   webServer: {
     url: `${baseURL}/ping`,
+    reuseExistingServer: false,
     // The first Stencil dev build takes a while.
     timeout: 300000,
   },
