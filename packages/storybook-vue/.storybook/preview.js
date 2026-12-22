@@ -118,6 +118,7 @@ export const parameters = {
   },
   options: {
     storySort: {
+      method: 'alphabetical',
       order: [
         'Scale Design System',
         'About Scale',
