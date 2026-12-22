@@ -111,4 +111,4 @@ Hier werden Fehler und Hinweise angezeigt.
 
 ## Verwandte Komponenten
 
-<a href="?path=/usage/components-text-field--standard">Text-Field</a>
+<a href="?path=/docs/components-text-field--docs">Text-Field</a>

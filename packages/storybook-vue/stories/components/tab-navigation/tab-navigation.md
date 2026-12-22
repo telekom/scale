@@ -69,5 +69,5 @@ The label clearly describes the content which a particular tab represents. Since
 
 ## Related components
 
-[Accordion, ](?path=/usage/components-accordion--standard)
-[Sidebar Navigation](?path=/usage/components-sidebar-navigation--standard)
+[Accordion, ](?path=/docs/components-accordion--docs)
+[Sidebar Navigation](?path=/docs/components-sidebar-navigation--docs)

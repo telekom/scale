@@ -69,6 +69,6 @@ Dabei ergibt sich der deaktivierte Zustand der gesamten Gruppe automatisch, wenn
 
 ## Verwandte Komponenten
 
-[Checkbox, ](?path=/usage/components-checkbox)
-[Radio Button, ](?path=/usage/components-radio-button)
-[Radio Button Group](?path=/usage/components-radio-button-group)
+[Checkbox, ](?path=/docs/components-checkbox--docs)
+[Radio Button, ](?path=/docs/components-radio-button-group--docs)
+[Radio Button Group](?path=/docs/components-radio-button-group--docs)

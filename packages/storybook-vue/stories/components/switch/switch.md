@@ -62,6 +62,6 @@ Clearly label the switch and keep it short. For some use cases, a single noun pr
 
 ## Related components
 
-[Checkbox, ](?path=/usage/components-checkbox--standard)
-[Dropdown Select, ](?path=/usage/components-dropdown-select--standard)
-[Radio Button](?path=/usage/components-radio-button--standard)
+[Checkbox, ](?path=/docs/components-checkbox--docs)
+[Dropdown Select, ](?path=/docs/components-dropdown-select--docs)
+[Radio Button](?path=/docs/components-radio-button-group--docs)

@@ -41,5 +41,5 @@ Du kannst sowohl einen einfachen Fließtext als auch Überschriften einfügen, T
 
 ## Verwandte Komponenten
 
-[Tab-Navigation, ](?path=/usage/components-tab-navigation--text-icon)
-[Sidebar-Navigation ](?path=/usage/components-sidebar-navigation--standard)
+[Tab-Navigation, ](?path=/docs/components-tab-navigation--docs)
+[Sidebar-Navigation ](?path=/docs/components-sidebar-navigation--docs)

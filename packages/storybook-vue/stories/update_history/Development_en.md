@@ -183,7 +183,7 @@ Read more about <a href="https://github.com/telekom/scale/blob/main/docs/dark-mo
 ### Affected content
 
 All components
-[Release Notes](./?path=/docs/new-release-release-notes--page)
+[Release Notes](https://github.com/telekom/scale/releases)
 [Sketch Library Update](./?path=/docs/new-release-sketch-library-update--docs)
 [Design Tokens](./?path=/docs/guidelines-design-tokens--docs)
 [Typography](./?path=/docs/guidelines-typography--docs)

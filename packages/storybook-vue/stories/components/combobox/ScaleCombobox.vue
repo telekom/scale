@@ -9,7 +9,7 @@
     :helper-text="helperText"
     :value="value"
     :options.prop="options"
-    :filter-function.prop="filterFunction"
+    :filterFunction.prop="filterFunction"
     @scaleChange="handleChange"
   >
   </scale-combobox>

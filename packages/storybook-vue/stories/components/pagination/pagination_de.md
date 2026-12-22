@@ -55,5 +55,5 @@ Dieser Button führt immer auf die letzte Seite.
 
 ## Verwandte Komponenten
 
-[Tabelle, ](?path=/usage/components-table--standard)
-[Data Grid](?path=/usage/components-data-grid--standard)
+[Tabelle, ](?path=/docs/components-table--docs)
+[Data Grid](?path=/docs/components-data-grid--docs)

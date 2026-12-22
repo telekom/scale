@@ -165,28 +165,39 @@ export default {
 // compiler removes <script> elements. legacyHtmlStory renders the markup
 // without them and appends each script to the story root again after mount,
 // so it runs at the same time and the DOM stays the same.
-const SCRIPT = /<script([^>]*)>([\s\S]*?)<\/script>/g;
-const legacyHtmlStory = (html) => {
-  const scripts = [...html.matchAll(SCRIPT)].map(([, attrs, code]) => ({
-    attrs: [...attrs.matchAll(/([\w-]+)="([^"]*)"/g)],
-    code,
-  }));
-  const template = html.replace(SCRIPT, '');
-  return {
-    render: () => ({
+// The browser parses the markup (no regex), so all <script> elements are
+// found, whatever their case or attributes.
+const splitScripts = (html) => {
+  const holder = document.createElement('template');
+  holder.innerHTML = html;
+  const scripts = [...holder.content.querySelectorAll('script')].map(
+    (element) => {
+      element.remove();
+      return {
+        attrs: [...element.attributes].map(({ name, value }) => [name, value]),
+        code: element.text,
+      };
+    }
+  );
+  return { template: holder.innerHTML, scripts };
+};
+const legacyHtmlStory = (html) => ({
+  render: () => {
+    const { template, scripts } = splitScripts(html);
+    return {
       template,
       mounted() {
         for (const { attrs, code } of scripts) {
           const script = document.createElement('script');
-          attrs.forEach(([, name, value]) => script.setAttribute(name, value));
+          attrs.forEach(([name, value]) => script.setAttribute(name, value));
           script.text = code;
           this.$el.appendChild(script);
         }
       },
-    }),
-    parameters: { docs: { source: { code: html, language: 'html' } } },
-  };
-};
+    };
+  },
+  parameters: { docs: { source: { code: html, language: 'html' } } },
+});
 
 const Template = (args, { argTypes }) => ({
   components: { ScaleDataGrid },
@@ -957,7 +968,7 @@ export const SelectionExport = {
   name: 'Selection Export',
   ...legacyHtmlStory(
     `<content>
-    <div aria-live="polite" id="aria-live" style="margin-top:8px; text-align:center;"></div>
+    <div aria-live="polite" id="selection-export-live" style="margin-top:8px; text-align:center;"></div>
     <scale-data-grid
         id="selection-export-example"
         heading="Selection Example"
@@ -1006,7 +1017,7 @@ export const SelectionExport = {
             ['Randall Copeland', false],
         ];
         document.getElementById("export-btn").addEventListener('click', () => {
-            document.querySelector('#aria-live').innerText=document.querySelector('#selection-export-example').selection.length + ' rows selected for export'
+            document.querySelector('#selection-export-live').innerText=document.querySelector('#selection-export-example').selection.length + ' rows selected for export'
         });
     }
     </script>
@@ -1066,7 +1077,7 @@ export const ShowMore = {
         style="display: block; width: 128px; margin: 20px auto;"
         variant="secondary"
     >Show More<scale-icon-navigation-collapse-down size="16"></scale-icon-navigation-collapse-down></scale-button>
-      <div aria-live="polite" id="aria-live" style="position: absolute; left: -10000px; overflow: hidden;"></div>
+      <div aria-live="polite" id="show-more-live" style="position: absolute; left: -10000px; overflow: hidden;"></div>
     <script type="application/javascript">
     {
         const data = [
@@ -1141,7 +1152,7 @@ export const ShowMore = {
         showMorePrompt.addEventListener('click', () => {
             showCount = Math.min(showCount + 5, data.length);
             dataGrid.rows = data.slice(0, showCount);
-            document.querySelector('#aria-live').innerText="5 more rows added, total " + String(dataGrid.rows.length)
+            document.querySelector('#show-more-live').innerText="5 more rows added, total " + String(dataGrid.rows.length)
         });
     }
     </script>

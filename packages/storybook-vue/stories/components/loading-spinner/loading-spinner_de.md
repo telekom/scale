@@ -50,4 +50,4 @@ Bei wenig Raum, bspw. wenn du den Spinner innerhalb einer Komponente einsetzt, w
 
 ## Verwandte Komponenten
 
-[Progress Bar](?path=/usage/components-progress-bar--determinate)
+[Progress Bar](?path=/docs/components-progress-bar--docs)

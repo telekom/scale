@@ -69,7 +69,7 @@ When checking a box is required, use an asterisk (\*) in the text label.
 
 ## Related components
 
-[Checkbox Group, ](?path=/usage/components-checkbox-group--standard)
-[Dropdown Select, ](?path=/usage/components-dropdown-select--standard)
-[Switch, ](?path=/usage/components-switch--standard)
-[Radio Button](?path=/usage/components-radio-button--standard)
+[Checkbox Group, ](?path=/docs/components-checkbox-group--docs)
+[Dropdown Select, ](?path=/docs/components-dropdown-select--docs)
+[Switch, ](?path=/docs/components-switch--docs)
+[Radio Button](?path=/docs/components-radio-button-group--docs)

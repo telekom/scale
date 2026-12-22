@@ -16,6 +16,16 @@ import lightTokens from '@telekom/design-tokens/dist/telekom/docs-json/telekom-d
 import darkTokens from '@telekom/design-tokens/dist/telekom/docs-json/telekom-design-tokens.dark.json';
 import { useDocsGlobals, useLocale } from '../../.storybook/blocks';
 
+// A native button (keyboard and screen reader support) that looks like a link.
+const LINK_BUTTON_STYLE = {
+  background: 'none',
+  border: 0,
+  padding: 0,
+  font: 'inherit',
+  color: '#029cfd', // link color of the Storybook docs theme
+  cursor: 'pointer',
+};
+
 // Event name of `UPDATE_GLOBALS` in storybook/internal/core-events.
 const UPDATE_GLOBALS = 'updateGlobals';
 
@@ -990,10 +1000,10 @@ export const ColorsPage = () => {
           ? 'Color design is one of the decisive factors for our overall visual appearance and brand recognition. With our brand color, Magenta, Deutsche Telekom is one of the few companies that can be recognized internationally by its color alone. This is why Magenta is always the dominant color in our visual appearance. To create a lively and interesting visual appearance, we can add more colors – as long as they harmonize with Magenta.'
           : 'Die Farbgestaltung ist einer der entscheidenden Faktoren für die visuelle Gesamterscheinung und Wiedererkennung unserer Marke. Mit unserer Markenfarbe Magenta ist die Deutsche Telekom eines der wenigen Unternehmen, das man international allein über seine Farbe erkennt. Deswegen ist Magenta in unserem Auftritt immer die dominante Farbe. Um einen lebendigen und interessanten Auftritt zu schaffen, können wir weitere Farben hinzufügen – solange sie mit Magenta harmonieren.'}
       </p>
-      <a
-        role="button"
+      <button
+        type="button"
         style={{
-          cursor: 'pointer',
+          ...LINK_BUTTON_STYLE,
           paddingLeft: 'var(--telekom-spacing-unit-x2)',
         }}
         onClick={() => {
@@ -1001,7 +1011,7 @@ export const ColorsPage = () => {
         }}
       >
         {generateColorModeLinkText()}
-      </a>
+      </button>
       <br />
       <div style={{ paddingLeft: 'var(--telekom-spacing-unit-x2)' }}>
         {locale === 'en' ? (

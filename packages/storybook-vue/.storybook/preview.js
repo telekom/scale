@@ -51,12 +51,13 @@ const withScaleActions = (storyFn, context) => {
         const source = event.target && event.target.localName;
         log(event.detail !== undefined ? event.detail : null, { source });
       };
-      canvasElement.addEventListener(name, handler);
+      // Capture phase: components that stop propagation still log the event.
+      canvasElement.addEventListener(name, handler, true);
       return [name, handler];
     });
     return () =>
       handlers.forEach(([name, handler]) =>
-        canvasElement.removeEventListener(name, handler)
+        canvasElement.removeEventListener(name, handler, true)
       );
   }, [canvasElement]);
   return storyFn();

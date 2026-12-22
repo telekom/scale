@@ -73,6 +73,6 @@ The disabled state of the entire group occurs automatically when all individual 
 
 ## Related components
 
-[Checkbox, ](?path=/usage/components-checkbox)
-[Radio Button, ](?path=/usage/components-radio-button)
-[Radio Button Group](?path=/usage/components-radio-button-group)
+[Checkbox, ](?path=/docs/components-checkbox--docs)
+[Radio Button, ](?path=/docs/components-radio-button-group--docs)
+[Radio Button Group](?path=/docs/components-radio-button-group--docs)

@@ -129,7 +129,7 @@ Depending on how many levels of hierarchy there are, the user navigates through 
 
 ## Related components
 
-[Breadcrumb, ](?path=/usage/components-breadcrumb--standard)
-[Sidebar Navigation, ](?path=/usage/components-sidebar-navigation--standard)
-[Tab Navigation, ](?path=/usage/components-tab-navigation--text-icon)
-[Accordion](?path=/usage/components-accordion--standard)
+[Breadcrumb, ](?path=/docs/components-breadcrumb--docs)
+[Sidebar Navigation, ](?path=/docs/components-sidebar-navigation--docs)
+[Tab Navigation, ](?path=/docs/components-tab-navigation--docs)
+[Accordion](?path=/docs/components-accordion--docs)

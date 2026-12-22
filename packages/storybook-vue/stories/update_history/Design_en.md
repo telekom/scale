@@ -195,7 +195,7 @@ All components
 
 <p><a href="sketch://add-library?url=https%3A%2F%2Fwww.brand-design.telekom.com%2Fsketch-light.rss" rel="nofollow" class="matomo_download">Telekom Scale Components (Light)</a><br /><a href="sketch://add-library?url=https%3A%2F%2Fwww.brand-design.telekom.com%2Fsketch-dark.rss" rel="nofollow" class="matomo_download">Telekom Scale Components (Dark)</a></p>
 
-[Release Notes](./?path=/docs/new-release-release-notes--page)<br>
+[Release Notes](https://github.com/telekom/scale/releases)<br>
 [Sketch Library Update](./?path=/docs/new-release-sketch-library-update--docs)<br>
 [Design Tokens](./?path=/docs/guidelines-design-tokens--docs)<br>
 [Typography](./?path=/docs/guidelines-typography--docs)<br>

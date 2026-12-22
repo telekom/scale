@@ -57,5 +57,5 @@ This button always takes users to the last page.
 
 ## Related components
 
-[Table, ](?path=/usage/components-table--standard)
-[Data Grid](?path=/usage/components-data-grid--standard)
+[Table, ](?path=/docs/components-table--docs)
+[Data Grid](?path=/docs/components-data-grid--docs)

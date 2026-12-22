@@ -115,4 +115,4 @@ Display error or informational messages here.
 
 ## Related components
 
-<a href="?path=/usage/components-text-field--standard">Text Field</a>
+<a href="?path=/docs/components-text-field--docs">Text Field</a>

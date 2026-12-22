@@ -50,7 +50,7 @@ const Template = () => ({
           :required="required"
           :allow-custom="allowCustom"
           :options.prop="Array.isArray(options) ? options : []"
-          :filter-function.prop="filterFunction || null"
+          :filterFunction.prop="filterFunction || null"
         ></scale-combobox>
       </div>
     `,

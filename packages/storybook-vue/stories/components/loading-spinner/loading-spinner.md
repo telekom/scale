@@ -52,4 +52,4 @@ If there isn't much space (e.g., if you use the spinner within a component), cho
 
 ## Related components
 
-[Progress Bar](?path=/usage/components-progress-bar--determinate)
+[Progress Bar](?path=/docs/components-progress-bar--docs)

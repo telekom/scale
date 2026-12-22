@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const VIRTUAL_ID = 'virtual:scale-api';
 const RESOLVED_ID = '\0' + VIRTUAL_ID;
 // All icons share one API; one representative is enough for the docs.
-const ICON_REPRESENTATIVE = 'scale-icon-content-heart';
+const ICON_REPRESENTATIVE = 'scale-icon-action-favorite';
 
 const docsJsonPath = () =>
   path.join(

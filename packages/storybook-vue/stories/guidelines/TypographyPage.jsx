@@ -15,6 +15,16 @@ import { AnchorMdx, Markdown } from '@storybook/blocks';
 import lightTokens from '@telekom/design-tokens/dist/telekom/docs-json/telekom-design-tokens.light.json';
 import darkTokens from '@telekom/design-tokens/dist/telekom/docs-json/telekom-design-tokens.dark.json';
 import { useDocsGlobals, useLocale } from '../../.storybook/blocks';
+
+// A native button (keyboard and screen reader support) that looks like a link.
+const LINK_BUTTON_STYLE = {
+  background: 'none',
+  border: 0,
+  padding: 0,
+  font: 'inherit',
+  color: '#029cfd', // link color of the Storybook docs theme
+  cursor: 'pointer',
+};
 import text_first_de from './Typography_1_de.md?raw';
 import text_second_de from './Typography_2_de.md?raw';
 import text_first_en from './Typography_1_en.md?raw';
@@ -623,17 +633,17 @@ export const TypographyPage = () => {
       {locale && (
         <div>
           <Markdown>{locale === 'en' ? text_first_en : text_first_de}</Markdown>
-          <a
-            role="button"
+          <button
+            type="button"
             style={{
-              cursor: 'pointer',
+              ...LINK_BUTTON_STYLE,
             }}
             onClick={() => {
               changeModeLink();
             }}
           >
             {generateColorModeLinkText()}
-          </a>
+          </button>
           <div>
             <table
               style={{

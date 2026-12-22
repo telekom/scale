@@ -40,4 +40,4 @@ The items of an unordered list have equal status. The list will not convey a spe
 
 ## Related components
 
-[Table](?path=/usage/components-table--standard)
+[Table](?path=/docs/components-table--docs)

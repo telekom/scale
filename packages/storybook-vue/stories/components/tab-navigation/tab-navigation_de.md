@@ -66,5 +66,5 @@ Das Label beschreibt verständlich den Inhalt eines Tabs. Am besten funktioniere
 
 ## Verwandte Komponenten
 
-[Accordion, ](?path=/usage/components-accordion--standard)
-[Sidebar-Navigation](?path=/usage/components-sidebar-navigation--standard)
+[Accordion, ](?path=/docs/components-accordion--docs)
+[Sidebar-Navigation](?path=/docs/components-sidebar-navigation--docs)

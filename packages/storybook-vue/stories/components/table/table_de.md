@@ -59,5 +59,5 @@ Die Tabellenstruktur und -darstellung auf mobilen Geräten entspricht der Darste
 
 ## Verwandte Komponenten
 
-[Accordion, ](?path=/usage/components-accordion--standard)
-[List](?path=/usage/components-list--ordered)
+[Accordion, ](?path=/docs/components-accordion--docs)
+[List](?path=/docs/components-list--docs)

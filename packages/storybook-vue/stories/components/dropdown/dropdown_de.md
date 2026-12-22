@@ -73,6 +73,6 @@ Der Darstellungsfehler liegt auf Seiten des Browsers.
 
 ## Verwandte Komponenten
 
-[Checkbox, ](?path=/usage/components-checkbox--standard)
-[Switch, ](?path=/usage/components-switch--standard)
-[Radio Button](?path=/usage/components-radio-button--standard)
+[Checkbox, ](?path=/docs/components-checkbox--docs)
+[Switch, ](?path=/docs/components-switch--docs)
+[Radio Button](?path=/docs/components-radio-button-group--docs)

@@ -54,5 +54,5 @@ Interactive text with one icon on the left and one on the right.
 
 ## Related components
 
-[Brand Header & Navigation](?path=/usage/components-telekom-brand-header-navigation--standard-header)
-[Data Grid](?path=/usage/components-data-grid--standard)
+[Brand Header & Navigation](?path=/docs/components-telekom-brand-header-navigation--docs)
+[Data Grid](?path=/docs/components-data-grid--docs)

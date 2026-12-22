@@ -108,5 +108,5 @@ Icons make it easier to grasp information when positioned in the right place. Fo
 
 ## Related components
 
-[Link, ](?path=/usage/components-link--standard)
-[Icon](?path=/usage/components-icon--standard)
+[Link, ](?path=/docs/components-link--docs)
+[Icon](?path=/docs/components-icon--docs)

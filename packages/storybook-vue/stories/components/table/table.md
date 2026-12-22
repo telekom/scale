@@ -65,5 +65,5 @@ Always align the content of the first column to the left. Depending on the conte
 
 ## Related components
 
-[Accordion, ](?path=/usage/components-accordion--standard)
-[List](?path=/usage/components-list--ordered)
+[Accordion, ](?path=/docs/components-accordion--docs)
+[List](?path=/docs/components-list--docs)

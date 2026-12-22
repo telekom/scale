@@ -67,4 +67,4 @@ Read-Only-Text-Areas zeigen einen vorausgefüllten Text an, den Nutzer\*innen ni
 
 ## Verwandte Komponenten
 
-[Text Field](?path=/usage/components-text-field--standard)
+[Text Field](?path=/docs/components-text-field--docs)

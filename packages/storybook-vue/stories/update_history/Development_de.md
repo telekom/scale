@@ -184,7 +184,7 @@ Mehr zu den Änderungen findest du <a href="https://github.com/telekom/scale/blo
 ### Betroffene Inhalte:
 
 Alle Komponenten
-[Hinweise zum Release](./?path=/docs/new-release-release-notes--page)
+[Hinweise zum Release](https://github.com/telekom/scale/releases)
 [Sketch Library Update](./?path=/docs/new-release-sketch-library-update--docs)
 [Design Tokens](./?path=/docs/guidelines-design-tokens--docs)
 [Typografie](./?path=/docs/guidelines-typography--docs)

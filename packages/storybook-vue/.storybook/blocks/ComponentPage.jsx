@@ -57,7 +57,13 @@ export const ComponentHeader = ({
                 const target = document.getElementById(section);
                 if (!target) return;
                 event.preventDefault();
+                // Move focus too, so keyboard and screen reader users
+                // continue from the section they picked.
+                if (!target.hasAttribute('tabindex')) {
+                  target.setAttribute('tabindex', '-1');
+                }
                 target.scrollIntoView();
+                target.focus({ preventScroll: true });
               }}
             >
               {NAV[locale][section]}

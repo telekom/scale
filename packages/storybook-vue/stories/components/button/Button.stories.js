@@ -69,6 +69,7 @@ const Template = (args, { argTypes }) => ({
       :icon-position="icon === 'after' ? 'after' : 'before'"
       :icon-only="iconOnly"
       :inner-tabindex="innerTabindex"
+      :inner-aria-label="innerAriaLabel"
       :styles="styles"
       @click="action('clicked')"
     >

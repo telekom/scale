@@ -60,6 +60,6 @@ Das Label des Switch sollte kurz und verständlich sein. Für einige Fälle eign
 
 ## Verwandte Komponenten
 
-[Checkbox, ](?path=/usage/components-checkbox--standard)
-[Dropdown Select, ](?path=/usage/components-dropdown-select--standard)
-[Radio Button](?path=/usage/components-radio-button--standard)
+[Checkbox, ](?path=/docs/components-checkbox--docs)
+[Dropdown Select, ](?path=/docs/components-dropdown-select--docs)
+[Radio Button](?path=/docs/components-radio-button-group--docs)

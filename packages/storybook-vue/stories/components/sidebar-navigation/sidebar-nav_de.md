@@ -58,6 +58,6 @@ Da es auf mobilen Geräten kein Mouseover gibt, bleibt der Pfeil eines Submenüs
 
 ## Verwandte Komponenten
 
-[Brand Header & Navigation](?path=/usage/components-telekom-brand-header-navigation--standard-header)
-[Tab-Navigation, ](?path=/usage/components-tab-navigation--text-icon)
-[Accordion ](?path=/usage/components-accordion--standard)
+[Brand Header & Navigation](?path=/docs/components-telekom-brand-header-navigation--docs)
+[Tab-Navigation, ](?path=/docs/components-tab-navigation--docs)
+[Accordion ](?path=/docs/components-accordion--docs)

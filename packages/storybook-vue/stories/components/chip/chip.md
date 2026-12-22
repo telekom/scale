@@ -95,7 +95,7 @@ Add an icon if it makes it easier for users to understand the function of the ch
 
 ## Related components
 
-[Tag](?path=/usage/components-tag--standard),
-[Button](?path=/usage/components-button--standard),
-[Segmented Button](?path=/usage/components-segmented-button--standard),
-[Checkbox Group](?path=/usage/components-checkbox-group--standard)
+[Tag](?path=/docs/components-tag--docs),
+[Button](?path=/docs/components-button--docs),
+[Segmented Button](?path=/docs/components-segmented-button--docs),
+[Checkbox Group](?path=/docs/components-checkbox-group--docs)

@@ -128,6 +128,6 @@ Die Combobox-Komponente implementiert vollständige ARIA-Unterstützung:
 
 ## Zugehörige Komponenten
 
-[Textfeld](?path=/usage/components-text-field--standard)
-[Dropdown-Auswahl](?path=/usage/components-dropdown-select--standard)
-[Menü-Flyout](?path=/usage/components-menu-flyout--standard)
+[Textfeld](?path=/docs/components-text-field--docs)
+[Dropdown-Auswahl](?path=/docs/components-dropdown-select--docs)
+[Menü-Flyout](?path=/docs/components-flyout-menu--docs)

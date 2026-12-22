@@ -11,7 +11,7 @@
 
 import React from 'react';
 import { DocsContainer } from '@storybook/blocks';
-import { useDocsGlobals } from './globals.jsx';
+import { useDocsGlobals, useLocale } from './globals.jsx';
 
 // Docs pages without stories do not run story decorators, so the docs
 // container applies the color mode picked in the toolbar.
@@ -25,9 +25,14 @@ const ColorMode = () => {
   return null;
 };
 
+// Screen readers use the language of the content picked in the toolbar.
+const LocaleWrapper = ({ children }) => {
+  return <div lang={useLocale()}>{children}</div>;
+};
+
 export const ScaleDocsContainer = ({ children, context, ...props }) => (
   <DocsContainer context={context} {...props}>
     <ColorMode />
-    {children}
+    <LocaleWrapper>{children}</LocaleWrapper>
   </DocsContainer>
 );

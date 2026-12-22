@@ -43,7 +43,7 @@ const Template = (args, { argTypes }) => ({
       :close-button-title="closeButtonTitle"
     >
       {{ heading }} 
-      <p v-if="text">{{ text }}</p>
+      <p v-if="text" slot="text">{{ text }}</p>
     </scale-notification-message>
   `,
 });

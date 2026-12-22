@@ -3,8 +3,18 @@
 Documentation of the Scale components, built with Storybook 8
 (`@storybook/vue3-vite`, Vue 3, MDX 3).
 
+On a fresh clone, install the dependencies and generate the icon components
+first (the component build needs them):
+
 ```sh
-yarn workspace @telekom/scale-components build   # loader, CSS and docs-json
+yarn bootstrap                                     # install dependencies
+yarn workspace @telekom/scale-components generate  # icon components
+```
+
+Then build the components and start Storybook:
+
+```sh
+yarn workspace @telekom/scale-components build     # loader, CSS and docs-json
 yarn workspace @telekom/scale-storybook-vue start  # dev server on port 6006
 yarn workspace @telekom/scale-storybook-vue build  # static build in storybook-static/
 ```
