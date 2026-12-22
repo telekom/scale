@@ -55,6 +55,7 @@
 | `"label-wrapper"` |             |
 | `"meta"`          |             |
 | `"step-mark"`     |             |
+| `"step-mark-gap"` |             |
 | `"step-marks"`    |             |
 | `"thumb-wrapper"` |             |
 | `"to"`            |             |
