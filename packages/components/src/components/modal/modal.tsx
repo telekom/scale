@@ -110,6 +110,11 @@ export class Modal {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
     }
+    this.hostElement.removeEventListener('keydown', this.handleKeypress);
+    if (this.isOpen && this.allowInjectingStyleToBody) {
+      // do not leave the page locked when an opened modal is removed
+      document.body.style.setProperty('overflow', this.bodyOverflowValue);
+    }
   }
 
   /**
@@ -152,6 +157,12 @@ export class Modal {
       this.resizeObserver.observe(this.modalBody as Element);
     }
     this.setHasScroll();
+    // `@Watch('opened')` does not fire for the initial value, so a modal
+    // that is already `opened` when it loads runs the open logic here
+    // (focus, Escape key handler, body overflow style, `scale-open`).
+    if (this.opened) {
+      this.openedChanged(true);
+    }
   }
 
   setHasScroll() {
