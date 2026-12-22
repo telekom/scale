@@ -214,9 +214,16 @@ export class Slider {
     const position: number =
       ((currentX - offsetLeft) / this.sliderTrack.offsetWidth) * 100;
     const nextValue = (position * (this.max - this.min)) / 100 + this.min;
-    // Snap to the nearest step, counting steps from `min`
+    // Snap to the nearest step, counting steps from `min`. When the range is
+    // not a multiple of `step`, `max` is still reachable as the last value.
     const stepsFromMin = Math.round((nextValue - this.min) / this.step);
-    this.setValue(this.min + stepsFromMin * this.step, valueKey);
+    const snapped = this.min + stepsFromMin * this.step;
+    this.setValue(
+      Math.abs(this.max - nextValue) < Math.abs(snapped - nextValue)
+        ? this.max
+        : snapped,
+      valueKey
+    );
   };
 
   onDragEnd = () => {
@@ -237,8 +244,9 @@ export class Slider {
     nextValue: number,
     valueKey: string | 'value' | 'valueFrom' | 'valueTo' = 'value'
   ) => {
-    // Drop floating point noise, e.g. 0.30000000000000004 -> 0.3
-    this[valueKey] = this.clamp(parseFloat(nextValue.toFixed(10)));
+    // Drop floating point noise, e.g. 0.30000000000000004 -> 0.3, while
+    // keeping the significant digits of very small steps
+    this[valueKey] = this.clamp(parseFloat(nextValue.toPrecision(12)));
     emitEvent(
       this,
       'scale-input',
@@ -300,6 +308,25 @@ export class Slider {
       parseFloat(((this.max - this.min) / this.step).toFixed(10))
     );
     return [...Array(Math.max(steps, 0) + 1).keys()];
+  };
+
+  renderStepMarks = () => {
+    const steps = this.getNumberOfSteps();
+    const marks = steps.map(() => <span part="step-mark"></span>);
+    // Part of a step left between the last mark and `max`
+    const rest = (this.max - this.min) / this.step - (steps.length - 1);
+    if (steps.length < 2 || rest < 1e-9) {
+      return marks;
+    }
+    // Spread the marks by value instead of evenly: equal gaps between the
+    // marks, followed by a shorter gap up to `max`
+    const gap = (grow: number) => (
+      <span part="step-mark-gap" style={{ flexGrow: `${grow}` }}></span>
+    );
+    return marks
+      .reduce((all, mark) => [...all, mark, gap(1)], [])
+      .slice(0, -1)
+      .concat(gap(rest));
   };
 
   clamp = (val: number) => {
@@ -379,11 +406,7 @@ export class Slider {
                 }}
               ></div>
               {this.showStepMarks && (
-                <div part="step-marks">
-                  {this.getNumberOfSteps().map(() => (
-                    <span part="step-mark"></span>
-                  ))}
-                </div>
+                <div part="step-marks">{this.renderStepMarks()}</div>
               )}
               <div part="inner-track">
                 {/* Two thumbs or one */}

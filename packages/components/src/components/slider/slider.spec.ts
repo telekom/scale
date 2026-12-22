@@ -173,6 +173,51 @@ describe('Slider', () => {
     expect(slider.value).toBe(0.3);
   });
 
+  it('places step marks by value when the range is not a multiple of step', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: `<scale-slider min="0" max="10" step="3" show-step-marks></scale-slider>`,
+    });
+    const gaps = Array.from(
+      page.root.shadowRoot.querySelectorAll('[part="step-mark-gap"]')
+    ).map((gap: HTMLElement) => parseFloat(gap.style.flexGrow));
+    expect(gaps.slice(0, 3)).toEqual([1, 1, 1]);
+    expect(gaps[3]).toBeCloseTo(1 / 3);
+
+    page.root.max = 9;
+    await page.waitForChanges();
+    expect(
+      page.root.shadowRoot.querySelectorAll('[part="step-mark-gap"]').length
+    ).toBe(0);
+  });
+
+  it('can drag to max when the range is not a multiple of step', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: `<scale-slider min="0" max="10" step="3"></scale-slider>`,
+    });
+    const slider = page.rootInstance;
+    slider.sliderTrack = {
+      offsetWidth: 100,
+      getBoundingClientRect: () => ({ left: 0 }),
+    };
+    slider.onDragStart();
+    slider.onDragging({ type: 'mousemove', clientX: 94 });
+    expect(slider.value).toBe(9);
+    slider.onDragging({ type: 'mousemove', clientX: 96 });
+    expect(slider.value).toBe(10);
+  });
+
+  it('keeps the precision of very small steps', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: `<scale-slider min="0" max="1e-9" step="1e-11"></scale-slider>`,
+    });
+    const slider = page.rootInstance;
+    slider.setValue(slider.value + slider.step);
+    expect(slider.value).toBe(1e-11);
+  });
+
   it('mousedown [part="thumb-wrapper"]', async () => {
     const page = await render<any>(`<scale-slider></scale-slider>`);
     // The Jest version set `dragging` on the host element here, which was a
