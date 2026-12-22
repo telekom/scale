@@ -152,6 +152,12 @@ export class Modal {
       this.resizeObserver.observe(this.modalBody as Element);
     }
     this.setHasScroll();
+    // `@Watch('opened')` does not fire for the initial value, so a modal
+    // that is already `opened` when it loads runs the open logic here
+    // (focus, Escape key handler, body overflow style, `scale-open`).
+    if (this.opened) {
+      this.openedChanged(true);
+    }
   }
 
   setHasScroll() {
