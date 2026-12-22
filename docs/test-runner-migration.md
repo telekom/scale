@@ -1,6 +1,6 @@
 # Test runner migration: Jest to Vitest and Playwright
 
-Status: Migration done on branch `feature/vitest-playwright-migration`. All spec and e2e tests are ported and pass. See "Results" at the end.
+Status: Migration done on branch `feature/vitest-playwright-migration`. All spec tests use `@stencil/vitest` `render()`, all e2e tests use `@stencil/playwright`, and nothing uses `@stencil/core/testing` (removed in Stencil v5). All tests pass locally. See "Results" at the end.
 
 ## Why
 
@@ -148,8 +148,21 @@ Total: about 2 working weeks for one person.
 
 ### How the spec tests work now
 
-- The tests still use `newSpecPage` from `@stencil/core/testing`. We did not rewrite them to `render()`. `render()` uses a pre-built `dist`, so tests could not reach `rootInstance` or construct component classes (`new Button()`) as they do today.
-- `vitest-stencil-transform.ts` is a small Vite plugin. It compiles `.tsx` components with the same Stencil options as the old Jest preprocessor (`compilerstatic` metadata). The `stencilVitestPlugin` of `@stencil/vitest` does not fit: it creates `runtimestatic` output, which `newSpecPage` cannot read.
+- No test uses `@stencil/core/testing` any more. Stencil v5 removes that module. All 63 spec files use `render()` from `@stencil/vitest`.
+- `vitest.config.mts` uses `stencilVitestPlugin` of `@stencil/vitest`. The plugin compiles each component source file on the fly (custom-elements output). A test file imports the component file (`import './button';`), and the import registers the custom element. No `dist` build is needed for spec tests. `vi.mock()` of component imports works (combobox, toast).
+- The config file is `.mts`, because `@stencil/vitest/plugin` is ESM only and the package has no `"type": "module"`.
+- API mapping from `newSpecPage` to `render()`:
+
+  | Jest (`newSpecPage`) | Vitest (`render`) |
+  | --- | --- |
+  | `newSpecPage({ components: [X], html })` | `render<any>(html)`, plus `import './x';` |
+  | `page.root` | `page.root` (first element of `html`) |
+  | `page.rootInstance` | `page.instance`. In the custom-elements build, the element is the instance. |
+  | `page.doc`, `page.body`, `page.win` | `document`, `document.body`, `window` |
+  | `page.waitForChanges()` | `page.waitForChanges()` |
+  | `new Button()` (class without element) | `document.createElement('scale-button')`. The component class is not exported by the custom-elements build. The element has the same props and methods. |
+
+  `render<any>` keeps the old typing (`SpecPage.root` was `any`). Stencil type-checks spec files in the build, so this is necessary.
 - `test-setup.ts` has these changes:
   - `jest.fn` became `vi.fn` for the `MutationObserver` mock.
   - The old Stencil HTML snapshot serializer is registered again (see below).
@@ -160,18 +173,37 @@ Total: about 2 working weeks for one person.
   - `alert.spec.ts`: Jest legacy fake timers made `setTimeout` a spy. Now a `vi.spyOn(globalThis, 'setTimeout')` is used.
   - `rating-stars.spec.ts`: Vitest rejects an empty `describe`. The test inside was already commented out. It is now an `it.todo`.
   - `telekom-nav-flyout.spec.ts`: a pending `requestAnimationFrame` callback threw after the test ended. Jest hid this. An `afterEach` now lets it finish.
+- Fixes for differences between `newSpecPage` and `render()`:
+  - Host and instance are one object now. Two tests set a value on the host element and expected the instance not to see it (`slider.spec.ts` `dragging`, `textarea.spec.ts` `emitChange` mock). In the Jest version these lines had no effect on the component. They are removed, with a comment. The real checks of these tests stay.
+  - `newSpecPage` used the first *registered component* as `page.root`. `render()` uses the first element. Where the HTML starts with another element, the tests now query the component (`telekom-nav-flyout.spec.ts`, `logo-svg.spec.ts`, `breadcrumb.spec.ts`).
+  - `render()` waits for animation frames. `alert.spec.ts` and `toast.spec.ts` turn on fake timers in `beforeEach`, so the render tests call `vi.useRealTimers()` first.
+  - The `waitForChanges()` of `render()` also waits for `componentOnReady()` of nested elements. One `data-grid.spec.ts` test keeps that promise pending on purpose, so it waits for two animation frames until the cell is hydrated.
+  - `notification.spec.ts` renders `<scale-notification-toast>`, which is not a component (the tag is `scale-notification`). `render()` would wait for the tag to be defined, so these calls use `waitForReady: false`. Kept as in the Jest version.
+
+### Component fixes found by the custom-elements build
+
+The React wrapper uses the custom-elements build (`dist/components`). The spec tests now run against the same kind of output, and found two bugs in `scale-telekom-nav-flyout`:
+
+- The private field `parentElement` hides `HTMLElement.parentElement`. In the custom-elements build, `connectedCallback` throws `Cannot set property parentElement ... which has only a getter`. The field is now `hostParentElement`.
+- `@State() isExpanded = this.expanded` runs before the `expanded` attribute is applied. A flyout with `expanded` set in HTML started closed. `componentWillLoad()` now syncs the state.
+
+Other components were not checked for these two patterns.
 
 ### Snapshots
 
-- All 168 snapshots were deleted and written again by Vitest. Then every new snapshot was compared with the old snapshot of the same name (script in the notes folder).
-- Result: 168 of 168 have the same content. Only the key format (`Name > test 1` instead of `Name test 1`) and the file header changed. Three keys differ only because of a double space in a `describe` name.
-- To get this, the old Stencil serializer is used. The serializer of `@stencil/vitest` writes `<mock:shadow-root>`, drops `<style>` tags, does not sort attributes and prints `decorative` instead of `decorative=""`. With it, 151 snapshots would differ and style checks would be lost.
+- All 168 snapshots were deleted and written again by Vitest `render()`. Then every new snapshot was compared with the old snapshot of the same name (`hydrated` class removed before the compare).
+- Result: 166 of 168 have the same content. The custom-elements runtime adds `class="hydrated"` to each component, which `newSpecPage` did not do.
+- The 2 other snapshots differ because the old test had a bug:
+  - `AppLogo > should match snapshot`: the old `beforeEach` called `newSpecPage` twice. The second call replaced the document, so the old snapshot of `page` showed the `claim=true` logo. The new snapshot shows the default logo, which is what the test name says.
+  - `Breadcrumb > should match snapshot`: the old snapshot showed the breadcrumb before its first render (empty shadow root). The new snapshot shows the rendered breadcrumb.
+- The old Stencil serializer is still used. The serializer of `@stencil/vitest` writes `<mock:shadow-root>`, drops `<style>` tags, does not sort attributes and prints `decorative` instead of `decorative=""`. With it, 151 snapshots would differ.
 
 ### E2E notes
 
 - `page.find(sel)` became `page.locator(sel)`. `>>>` is removed (Playwright pierces open shadow roots). `toHaveClass('hydrated')` became a web-first `toHaveClass(/hydrated/)`.
 - `page.accessibility.snapshot` does not exist in Playwright. `toHaveAccessibleName` is used.
 - Checkbox test: the native input is covered by its label, so the click uses `force: true`.
+- A review compared every ported e2e test with the Jest version. Fixed after the review: `breadcrumb.e2e.ts` (custom separator) used `scale-breadcrumb span`, which matched the light-DOM slot content first, so the check could not fail. It now uses `.breadcrumb__separator`. `tag.e2e.ts` (tab order) now waits for both tags to be hydrated, like the other tag tests.
 - `createConfig()` of `@stencil/playwright` makes the dev server URL from the Stencil `devServer.address`, which is `0.0.0.0`. Windows cannot connect to it, and the run waits until the timeout. `playwright.config.ts` sets `http://localhost:3333` explicitly.
 - The Playwright web server runs `stencil build --dev --watch --serve` with `stencil.config.ts`. It builds the React output target and hydrate app too, which e2e tests do not need. A smaller Stencil config for e2e (only `www`) could save about 40 seconds. Not done.
 - Stencil type-checks `*.e2e.ts` during the build. A type error in an e2e file stops the web server build and shows as a web server timeout.
@@ -179,14 +211,14 @@ Total: about 2 working weeks for one person.
 ### Not ported / open points
 
 - No test was deleted or skipped. One already-commented-out test in `rating-stars.spec.ts` stays commented; the `it.todo` marks it.
-- `combobox.e2e.ts` > `respects allow-custom prop set to false` spies on `scaleChange`, which is not the event name (`scale-change`). Its negative check can never fail. It was ported as it was.
+- Fixed: `combobox.e2e.ts` > `respects allow-custom prop set to false` spied on `scaleChange` in the Jest version, which is not the event name (`scale-change`), so its negative check could never fail. It now spies on `scale-change`, checks that the typed value is in the input, and checks that the value stays empty after Enter. The value check also waits for a page round trip, because `@stencil/playwright` records events asynchronously. Checked: with `allow-custom="true"` the test fails (value check and event check).
 - Coverage (`collectCoverageFrom`) was not ported. Nothing in the repo used it.
-- CI was not run. Only the commands were checked locally.
+- GitHub Actions was not run. On Windows, these CI steps were run locally and pass: `test:spec`, `test:e2e`, `lint`, `format` (no content change), `build`, and `tsc --noEmit`. The spec tests also pass without the generated icons, like the `unit-tests` job (no `generate` step).
 
 ### CI changes (`.github/workflows/build-pr.yml`)
 
 - `unit-tests`: `test --spec --max-workers=8` became `test:spec`.
-- `e2e-tests`: Puppeteer browser install became `playwright install --with-deps chromium`. `test --e2e --max-workers=8 --debug` became `test:e2e`.
+- `e2e-tests`: Puppeteer browser install became `yarn workspace @telekom/scale-components playwright install --with-deps chromium`. (`yarn workspace ... exec playwright` does not work: Yarn 1 `exec` does not find the hoisted binary.) `test --e2e --max-workers=8 --debug` became `test:e2e`.
 - `visual-storybook`: removed `PUPPETEER_SKIP_DOWNLOAD` (Puppeteer is gone).
 - `packages/visual-tests/README.md` and the Contributing pages in `packages/storybook-vue` were updated.
 
@@ -203,6 +235,8 @@ Machine: Windows 11 laptop, Node 24, 4 workers for every run. Wall time of the f
 | Tests run | 369 spec + 80 e2e | 369 spec (+1 todo) + 80 e2e |
 
 (*) The Stencil build cache was already warm in this work tree. The old first run had an empty cache. Compare the repeat runs.
+
+The spec numbers were measured before the rewrite to `render()`. After the rewrite, `vitest run` reports about 23 s on a cold start and 4 to 23 s on repeat runs (Vitest "Duration", not wall time).
 
 Notes:
 
