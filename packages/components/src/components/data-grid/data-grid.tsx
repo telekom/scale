@@ -253,6 +253,19 @@ export class DataGrid {
     }
   }
 
+  @Watch('pageSize')
+  pageSizeHandler() {
+    // Stay on the page that contains the first row shown so far
+    this.paginationStart =
+      this.pageSize > 0 && Number.isFinite(this.pageSize)
+        ? Math.floor(this.paginationStart / this.pageSize) * this.pageSize
+        : 0;
+    // Show or hide the pagination for the new page size
+    if (Array.isArray(this.rows)) {
+      this.isPagination = this.pageSize <= this.rows.length - 1;
+    }
+  }
+
   /* 8. Public Methods */
 
   /* 9. Local Methods */
