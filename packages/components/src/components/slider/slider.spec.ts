@@ -123,10 +123,9 @@ describe('Slider', () => {
   });
 
   it('renders step marks when the range is not an exact multiple of step', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider min="0" max="0.7" step="0.1" show-step-marks></scale-slider>`,
-    });
+    const page = await render<any>(
+      `<scale-slider min="0" max="0.7" step="0.1" show-step-marks></scale-slider>`
+    );
     expect(
       page.root.shadowRoot.querySelectorAll('[part="step-mark"]').length
     ).toBe(8);
@@ -140,11 +139,10 @@ describe('Slider', () => {
   });
 
   it('snaps dragged values to the nearest step counted from min', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider min="5" max="105" step="10"></scale-slider>`,
-    });
-    const slider = page.rootInstance;
+    const page = await render<any>(
+      `<scale-slider min="5" max="105" step="10"></scale-slider>`
+    );
+    const slider = page.instance;
     slider.sliderTrack = {
       offsetWidth: 100,
       getBoundingClientRect: () => ({ left: 0 }),
@@ -159,11 +157,10 @@ describe('Slider', () => {
   });
 
   it('does not add floating point noise to dragged values', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider min="0" max="1" step="0.1"></scale-slider>`,
-    });
-    const slider = page.rootInstance;
+    const page = await render<any>(
+      `<scale-slider min="0" max="1" step="0.1"></scale-slider>`
+    );
+    const slider = page.instance;
     slider.sliderTrack = {
       offsetWidth: 100,
       getBoundingClientRect: () => ({ left: 0 }),
@@ -174,10 +171,9 @@ describe('Slider', () => {
   });
 
   it('places step marks by value when the range is not a multiple of step', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider min="0" max="10" step="3" show-step-marks></scale-slider>`,
-    });
+    const page = await render<any>(
+      `<scale-slider min="0" max="10" step="3" show-step-marks></scale-slider>`
+    );
     const gaps = Array.from(
       page.root.shadowRoot.querySelectorAll('[part="step-mark-gap"]')
     ).map((gap: HTMLElement) => parseFloat(gap.style.flexGrow));
@@ -192,11 +188,10 @@ describe('Slider', () => {
   });
 
   it('can drag to max when the range is not a multiple of step', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider min="0" max="10" step="3"></scale-slider>`,
-    });
-    const slider = page.rootInstance;
+    const page = await render<any>(
+      `<scale-slider min="0" max="10" step="3"></scale-slider>`
+    );
+    const slider = page.instance;
     slider.sliderTrack = {
       offsetWidth: 100,
       getBoundingClientRect: () => ({ left: 0 }),
@@ -209,11 +204,10 @@ describe('Slider', () => {
   });
 
   it('keeps the precision of very small steps', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider min="0" max="1e-9" step="1e-11"></scale-slider>`,
-    });
-    const slider = page.rootInstance;
+    const page = await render<any>(
+      `<scale-slider min="0" max="1e-9" step="1e-11"></scale-slider>`
+    );
+    const slider = page.instance;
     slider.setValue(slider.value + slider.step);
     expect(slider.value).toBe(1e-11);
   });
