@@ -14,7 +14,7 @@
 export default {
   props: {
     label: { type: String },
-    type: { type: 'icon' | 'text', default: 'icon' },
+    type: { type: String, default: 'icon' },
     maxCharacters: { type: Number},
     clickHandler: { type: Function }
   },

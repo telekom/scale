@@ -1,0 +1,116 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Callout.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './callout.md?raw';
+import usage_de from './callout_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Callout" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-callout variant="primary">
+  <span class="scl-callout-text-small">Starting at</span>
+  <span class="scl-callout-text-large">9.95 &#8364;</span>
+  <span class="scl-callout-text-small">for 4 weeks</span>
+</scale-callout>
+```
+
+#### Scoped CSS variables
+
+```css
+ :host {
+  --position: absolute;
+  --background: var(--telekom-color-ui-extra-strong);
+  --color: var(--telekom-color-text-and-icon-inverted-standard);
+  --spacing: var(--telekom-spacing-composition-space-10);
+  --min-width: 6rem;
+  --aspect-ratio: 1 / 1;
+  --rotation: 0deg;
+  --font-small: var(--telekom-text-style-body-bold);
+  --font-medium: var(--telekom-text-style-body-bold);
+  --font-large: var(--telekom-text-style-heading-1);
+}
+```
+
+### Variants
+
+#### Primary
+
+<Canvas of={Stories.Primary} />
+
+```html
+<scale-callout variant="primary">
+  <span class="scl-callout-text-large">9.95 &#8364;</span>
+</scale-callout>
+```
+
+#### Black
+
+<Canvas of={Stories.Black} />
+
+```html
+<scale-callout variant="black">
+  <span class="scl-callout-text-large">9.95 &#8364;</span>
+</scale-callout>
+```
+
+#### White
+
+<Canvas of={Stories.White} />
+
+```html
+<scale-callout variant="white">
+  <span class="scl-callout-text-large">9.95 &#8364;</span>
+</scale-callout>
+```
+
+#### Blue
+
+<Canvas of={Stories.Blue} />
+
+```html
+<scale-callout variant="blue">
+  <span class="scl-callout-text-large">9.95 &#8364;</span>
+</scale-callout>
+```
+
+### Font Sizes
+
+#### Medium
+
+<Canvas of={Stories.Medium} />
+
+```html
+<scale-callout variant="black">
+  <span>Up to 200 &#8364;</span>
+  <span>Exchange premium +</span>
+  <span>receive old appliance</span>
+  <span>value *</span>
+</scale-callout>
+```
+
+#### Large and Small
+
+For convenience, two scoped CSS classes are provided for large and small text: `scl-callout-text-large` and `scl-callout-text-small`. But any size can be set using CSS.
+
+<Canvas of={Stories.LargeAndSmall} />
+
+```html
+<scale-callout variant="primary">
+  <span class="scl-callout-text-large">9.95 &#8364;</span>
+  <span class="scl-callout-text-small">for 4 weeks</span>
+</scale-callout>
+```
+
+<ComponentApi tag="scale-callout" />
+
+<Usage en={usage_en} de={usage_de} />

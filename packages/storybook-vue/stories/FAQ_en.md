@@ -8,7 +8,7 @@ Here is a list of common questions about Scale, along with practical answers.
 
 All Scale components meet the Telekom accessibility requirements as well as the [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/TR/WCAG21/) version 2.1, level AA criteria.
 
-[Learn more about accessibility](./?path=/docs/setup-info-accessibility--page) in Scale and how we test our components.
+[Learn more about accessibility](./?path=/docs/setup-info-accessibility--docs) in Scale and how we test our components.
 
 ## Can I integrate Scale into an ongoing project?
 
@@ -26,11 +26,11 @@ For any other case, please get in touch so we can advise on the best setup.
 
 Here are the best ways to get started:
 
-[General documentation](./?path=/story/scale-design-system--page)
+[General documentation](./?path=/docs/scale-design-system--docs)
 
-[For designers](./?path=/docs/setup-info-getting-started-for-designers--page)
+[For designers](./?path=/docs/setup-info-getting-started-for-designers--docs)
 
-[For developers](./?path=/docs/setup-info-getting-started-for-developers--page)
+[For developers](./?path=/docs/setup-info-getting-started-for-developers--docs)
 
 Also have Sketch ready to work with Scale.
 
@@ -38,7 +38,7 @@ Also have Sketch ready to work with Scale.
 
 Scale is currently an open beta. It is growing and evolving every day. And the contributions of our users are what make it a truly invaluable asset.
 
-[Learn how you can contribute](./?path=/story/contact-contributing-to-scale--page).
+[Learn how you can contribute](./?path=/docs/contact-contributing-to-scale--docs).
 
 ## Is Scale open source?
 
@@ -57,8 +57,8 @@ Here are some ideas:
 
 If you need a component with specific requirements that Scale doesn't offer:
 
-- Develop the component locally that fits your specific needs. Also, if everyone will benefit, we’d love to [include it in the Scale library](./?path=/story/contact-contributing-to-scale--page).
-- Fork an existing component and improve upon it. If your requirements will benefit everyone, we’d love for you to [contribute to Scale](./?path=/story/contact-contributing-to-scale--page).
+- Develop the component locally that fits your specific needs. Also, if everyone will benefit, we’d love to [include it in the Scale library](./?path=/docs/contact-contributing-to-scale--docs).
+- Fork an existing component and improve upon it. If your requirements will benefit everyone, we’d love for you to [contribute to Scale](./?path=/docs/contact-contributing-to-scale--docs).
 - Contact us with your exact specifications and implementation ideas. We might be able to develop it.
 
 **A friendly design reminder**
@@ -85,7 +85,7 @@ Scale is the single source of truth for both designers and developers. Design an
 We aim at making inclusive products and experiences that serve everyone.
 Scale components meet the Telekom accessibility requirements as well as the Web Content Accessibility Guidelines (WCAG) version 2.1, level AA criteria.
 
-[Have a look at our standards](./?path=/docs/setup-info-accessibility--page)
+[Have a look at our standards](./?path=/docs/setup-info-accessibility--docs)
 
 **How to achieve full compliance**
 
@@ -101,7 +101,7 @@ Our goal is to make Scale as accessible as possible. If you have any comments or
 **We love evergreens!**
 All our components are tested to support the most important (evergreen) browsers.
 
-[Our complete list of browsers](./?path=/docs/setup-info-browser-support--page)
+[Our complete list of browsers](./?path=/docs/setup-info-browser-support--docs)
 
 ## Who is behind Scale?
 

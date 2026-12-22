@@ -1,0 +1,227 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './TabNav.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './tab-navigation.md?raw';
+import usage_de from './tab-navigation_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Tab Navigation" badge="aa" />
+
+<ExamplesHeading />
+
+### Text & Icon
+
+<Canvas of={Stories.TextIcon} />
+
+<Controls of={Stories.TextIcon} />
+
+```html
+<scale-tab-nav>
+  <scale-tab-header slot="tab">
+    <scale-icon-home-home></scale-icon-home-home> General
+  </scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Freegan kinfolk farm-to-table humblebrag cred…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">
+    <scale-icon-user-file-analytics></scale-icon-user-file-analytics> Usage
+  </scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Bespoke austin pork belly yuccie pop-up. Before they sold out…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">
+    <scale-icon-content-heart></scale-icon-content-heart> Style
+  </scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Biodiesel chia af hoodie tumeric bespoke letterpress…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">
+    <scale-icon-action-random></scale-icon-action-random> Code
+  </scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Asymmetrical tattooed chia, banh mi blog microdosing…
+  </scale-tab-panel>
+</scale-tab-nav>
+```
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --tab-height: 3rem;
+  --tab-spacing-horizontal: var(--telekom-spacing-composition-space-05);
+  --tab-spacing-vertical: var(--telekom-spacing-composition-space-06);
+  --tab-radius: var(--telekom-radius-small);
+  --tab-border-size: var(--telekom-line-weight-standard);
+  --tab-border-size-selected: var(--telekom-line-weight-highlight);
+  --tab-border-size-selected: 3px;
+
+  --tab-border-color: var(--telekom-color-ui-subtle);
+
+  --tab-height-large: 3.25rem;
+
+  --tab-spacing-horizontal-large: var(--telekom-spacing-composition-space-06);
+  --tab-spacing-vertical-large: 0.875rem;
+}
+
+/* tab-header */
+:host {
+  --font: var(--telekom-text-style-ui-bold);
+  --color: var(--telekom-color-text-and-icon-standard);
+  --color-hover: var(--telekom-color-text-and-icon-primary-hovered);
+  --color-active: var(--telekom-color-text-and-icon-primary-pressed);
+  --color-selected: var(--telekom-color-text-and-icon-primary-standard);
+  --focus-outline: var(--telekom-line-weight-highlight) solid var(
+      --telekom-color-functional-focus-standard
+    );
+  --spacing-right-slotted: var(--telekom-spacing-composition-space-04);
+  --color-disabled: var(--telekom-color-text-and-icon-disabled);
+  --radius: var(--telekom-radius-standard);
+  --font-size-large: var(--telekom-typography-font-size-callout);
+}
+
+/* tab-panel */
+:host {
+  --spacing-top: var(--telekom-spacing-composition-space-08);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+### Text Only
+
+<Canvas of={Stories.TextOnly} />
+
+```html
+<scale-tab-nav>
+  <scale-tab-header slot="tab">General</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Freegan kinfolk farm-to-table humblebrag cred…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Usage</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Bespoke austin pork belly yuccie pop-up. Before they sold out…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Style</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Biodiesel chia af hoodie tumeric bespoke letterpress…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Code</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Asymmetrical tattooed chia, banh mi blog microdosing…
+  </scale-tab-panel>
+</scale-tab-nav>
+```
+
+### Disabled Tabs
+
+<Canvas of={Stories.DisabledTabs} />
+
+```html
+<scale-tab-nav>
+  <scale-tab-header disabled slot="tab">General</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Freegan kinfolk farm-to-table humblebrag cred…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Usage</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Bespoke austin pork belly yuccie pop-up. Before they sold out…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Style</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Biodiesel chia af hoodie tumeric bespoke letterpress…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Code</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Asymmetrical tattooed chia, banh mi blog microdosing…
+  </scale-tab-panel>
+</scale-tab-nav>
+```
+
+### Preselected Tab
+
+<Canvas of={Stories.PreselectedTab} />
+
+```html
+<scale-tab-nav>
+  <scale-tab-header slot="tab">General</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Freegan kinfolk farm-to-table humblebrag cred…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Usage</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Bespoke austin pork belly yuccie pop-up. Before they sold out…
+  </scale-tab-panel>
+  <scale-tab-header selected slot="tab">Style</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Biodiesel chia af hoodie tumeric bespoke letterpress…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Code</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Asymmetrical tattooed chia, banh mi blog microdosing…
+  </scale-tab-panel>
+</scale-tab-nav>
+```
+
+### Large, Text & Icon
+
+<Canvas of={Stories.LargeTextIcon} />
+
+```html
+<scale-tab-nav size="large">
+  <scale-tab-header slot="tab">
+    <scale-icon-home-home></scale-icon-home-home> General
+  </scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Freegan kinfolk farm-to-table humblebrag cred…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">
+    <scale-icon-user-file-analytics></scale-icon-user-file-analytics> Usage
+  </scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Bespoke austin pork belly yuccie pop-up. Before they sold out…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">
+    <scale-icon-content-heart></scale-icon-content-heart> Style
+  </scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Biodiesel chia af hoodie tumeric bespoke letterpress…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">
+    <scale-icon-action-random></scale-icon-action-random> Code
+  </scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Asymmetrical tattooed chia, banh mi blog microdosing…
+  </scale-tab-panel>
+</scale-tab-nav>
+```
+
+### Large, Text Only
+
+<Canvas of={Stories.LargeTextOnly} />
+
+```html
+<scale-tab-nav size="large">
+  <scale-tab-header slot="tab">General</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Freegan kinfolk farm-to-table humblebrag cred…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Usage</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Bespoke austin pork belly yuccie pop-up. Before they sold out…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Style</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Biodiesel chia af hoodie tumeric bespoke letterpress…
+  </scale-tab-panel>
+  <scale-tab-header slot="tab">Code</scale-tab-header>
+  <scale-tab-panel slot="panel">
+    Asymmetrical tattooed chia, banh mi blog microdosing…
+  </scale-tab-panel>
+</scale-tab-nav>
+```
+
+<ComponentApi tags={['scale-tab-nav', 'scale-tab-header', 'scale-tab-panel']} />
+
+<Usage en={usage_en} de={usage_de} />

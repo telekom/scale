@@ -20,9 +20,8 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
+  emits: ['scale-change'],
   props: {
     name: { type: String },
     label: { type: String },
@@ -42,7 +41,6 @@ export default {
   },
   methods: {
     scaleChange($event) {
-      action('scale-change')($event.detail);
       this.$emit('scale-change', $event);
     },
   },

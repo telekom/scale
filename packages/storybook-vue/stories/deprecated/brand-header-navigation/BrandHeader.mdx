@@ -1,0 +1,331 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './BrandHeader.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './brand-header.md?raw';
+import usage_de from './brand-header_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Brand Header & Navigation" badge="deprecated" />
+
+<div className="Notification">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="currentColor"><g><path fillRule="evenodd" d="M12 1c6.1 0 11 4.9 11 11s-4.9 11-11 11S1 18.1 1 12 5.9 1 12 1zm0 1.5c-5.25 0-9.5 4.25-9.5 9.5s4.25 9.5 9.5 9.5 9.5-4.25 9.5-9.5-4.25-9.5-9.5-9.5zm1 8V17h-2v-6.5h2zm-1-4A1.25 1.25 0 1112 9a1.25 1.25 0 010-2.5z"></path></g></g></svg>
+  <span>There is a newer version of the Brand Header available: [Telekom Brand Header & Navigation](?path=/docs/components-telekom-brand-header-navigation--docs)</span>
+</div>
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-app-shell claim-lang="de" logo-title="App Name" logo-href="/">
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll to test header behavior
+  </div>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll more to test header behavior
+  </div>
+</scale-app-shell>
+```
+
+### Using scale-app-shell over scale-header
+
+Using scale-app-shell provides the page with the common region `content`, which helps you fulfill accessibility requirements. The scale-app-shell component includes both the Header and optionally the [Footer](?path=/docs/deprecated-components-footer--docs) component. However, there is a story [demonstrating the standalone mode of the Header](#standalone-header) for special cases.
+
+### Dropdown Navigation Beta
+
+You can find code examples where the Flyout Menu Beta component is implemented in the [Primary navigation](?path=/docs/components-flyout-menu--docs) and the [User menu](?path=/docs/components-flyout-menu--docs).
+
+### Custom Main Navigation
+
+<Canvas of={Stories.CustomMainNavigation} />
+
+```html
+<body>
+  <scale-app-shell>
+    <scale-app-header slot="header" id="header">
+      <div slot="menu-main">
+        <scale-nav-main name="Custom Item #1"></scale-nav-main>
+        <scale-nav-main name="Custom Item #2" id="nav-main-with-mega-menu">
+          <app-mega-menu>
+            <div slot="custom-body"><pre>custom-body</pre></div>
+          </app-mega-menu>
+        </scale-nav-main>
+        <!--
+          Deprecated:
+          <scale-nav-main is-active name="Custom Item #3"></scale-nav-main>
+        -->
+        <scale-nav-main active name="Custom Item #3"></scale-nav-main>
+        <scale-nav-main name="Custom Item #4"></scale-nav-main>
+      </div>
+    </scale-app-header>
+    <div style="height: 800px; padding: 48px 0;">
+      Scroll to test header behavior
+    </div>
+    <div style="height: 800px; padding: 48px 0;">
+      Scroll more to test header behavior
+    </div>
+  </scale-app-shell>
+  <script>
+    const header = document.getElementById('header');
+    header.mainNavigation = [
+      /* ... */
+    ];
+    header.iconNavigation = [
+      /* ... */
+    ];
+    header.addonNavigation = [
+      /* ... */
+    ];
+    header.sectionNavigation = [
+      /* ... */
+    ];
+    const navMainWithMegaMenu = document.getElementById(
+      'nav-main-with-mega-menu'
+    );
+    header.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        // Deprecated
+        navMainWithMegaMenu.isMegaMenuVisible = false;
+        // Deprecated
+        header.isMegaMenuVisible = false;
+        navMainWithMegaMenu.megaMenuVisible = false;
+        header.megaMenuVisible = false;
+      }
+    });
+    navMainWithMegaMenu.addEventListener('mouseenter', function () {
+      // Deprecated
+      navMainWithMegaMenu.isMegaMenuVisible = true;
+      // Deprecated
+      header.isMegaMenuVisible = true;
+      navMainWithMegaMenu.megaMenuVisible = true;
+      header.megaMenuVisible = true;
+    });
+    navMainWithMegaMenu.addEventListener('mouseleave', function () {
+      // Deprecated
+      navMainWithMegaMenu.isMegaMenuVisible = false;
+      // Deprecated
+      header.isMegaMenuVisible = false;
+      navMainWithMegaMenu.megaMenuVisible = false;
+      header.megaMenuVisible = false;
+    });
+    navMainWithMegaMenu.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        // Deprecated
+        navMainWithMegaMenu.isMegaMenuVisible = true;
+        // Deprecated
+        header.isMegaMenuVisible = true;
+        navMainWithMegaMenu.megaMenuVisible = true;
+        header.megaMenuVisible = true;
+      }
+    });
+  </script>
+</body>
+```
+
+### Custom Icon Navigation
+
+<Canvas of={Stories.CustomIconNavigation} />
+
+```html
+<scale-app-shell>
+  <scale-app-header slot="header" id="header">
+    <div slot="menu-icon">
+      <scale-nav-icon icon="action-mute"> Mute </scale-nav-icon>
+      <scale-nav-icon icon="action-play"> Play </scale-nav-icon>
+      <scale-nav-icon icon="action-pause"> Pause </scale-nav-icon>
+      <scale-nav-icon icon="action-fast-forward"> Forward </scale-nav-icon>
+      <scale-nav-icon icon="action-favorite"> Favorite </scale-nav-icon>
+    </div>
+  </scale-app-header>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll to test header behavior
+  </div>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll more to test header behavior
+  </div>
+</scale-app-shell>
+```
+
+### Custom Sector Navigation
+
+<Canvas of={Stories.CustomSectorNavigation} />
+
+```html
+<scale-app-shell>
+  <scale-app-header slot="header" id="header">
+    <div slot="menu-sector">
+      <!--
+        Deprecated:
+        <scale-nav-segment
+        is-active="true"
+        ...
+      >
+      -->
+      <scale-nav-segment
+        active="true"
+        href="#custom-sector-1"
+        onclick="handleClick()"
+      >
+        Custom Sector #1
+      </scale-nav-segment>
+      <scale-nav-segment href="#custom-sector-2" onclick="handleClick()">
+        Custom Sector #2
+      </scale-nav-segment>
+    </div>
+  </scale-app-header>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll to test header behavior
+  </div>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll more to test header behavior
+  </div>
+</scale-app-shell>
+
+<script>
+  function handleClick() {
+    /* ... */
+  }
+</script>
+```
+
+### Custom Addon Navigation
+
+<Canvas of={Stories.CustomAddonNavigation} />
+
+```html
+<scale-app-shell>
+  <scale-app-header slot="header" id="header">
+    <div slot="menu-addon">
+      <!--
+        Deprecated:
+        <scale-nav-segment
+        is-active="true"
+        ...
+      >
+      -->
+      <scale-nav-segment
+        active="true"
+        href="#custom-addon-1"
+        onclick="handleClick()"
+      >
+        Custom Addon #1
+      </scale-nav-segment>
+      <scale-nav-segment href="#custom-addon-2" onclick="handleClick()">
+        Custom Addon #2
+      </scale-nav-segment>
+    </div>
+  </scale-app-header>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll to test header behavior
+  </div>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll more to test header behavior
+  </div>
+</scale-app-shell>
+
+<script>
+  function handleClick() {
+    /* ... */
+  }
+</script>
+```
+
+### Custom Logo
+
+<Canvas of={Stories.CustomLogo} />
+
+```html
+<scale-app-shell>
+  <scale-app-header slot="header" id="header">
+    <div slot="logo">
+      <scale-logo
+        transparent
+        variant="white"
+        language="en"
+        href="#custom"
+        logo-title="Custom"
+        styles=":host { --logo-size: 36px;} @media (max-width: 1039px) { :host {--logo-size: 26px;} }"
+      ></scale-logo>
+    </div>
+    <div slot="logo-inverse">
+      <scale-logo
+        transparent
+        language=""
+        href="#custom"
+        logo-title="Custom"
+        styles=":host { --logo-size: 36px;} @media (max-width: 1039px) { :host {--logo-size: 26px;} }"
+      ></scale-logo>
+    </div>
+  </scale-app-header>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll to test header behavior
+  </div>
+  <div style="height: 800px; padding: 48px 0;">
+    Scroll more to test header behavior
+  </div>
+</scale-app-shell>
+
+<script>
+  function handleClick() {
+    /* ... */
+  }
+</script>
+```
+
+### Custom Mobile Menu
+
+<Canvas of={Stories.CustomMobileMenu} />
+
+```html
+<body>
+  <scale-app-shell>
+    <scale-app-header slot="header" id="header">
+      <div slot="menu-mobile"><pre>menu-mobile</pre></div>
+    </scale-app-header>
+    <div style="height: 800px; padding: 48px 0;">
+      Scroll to test header behavior
+    </div>
+    <div style="height: 800px; padding: 48px 0;">
+      Scroll more to test header behavior
+    </div>
+  </scale-app-shell>
+  <script>
+    const header = document.getElementById('header');
+    document.body.addEventListener('keydown', function (event) {
+      if (['Escape', 'Esc'].includes(event.key)) {
+        event.preventDefault();
+        header.dispatchEvent(new Event('closeMenu'));
+      }
+    });
+  </script>
+</body>
+```
+
+### Standalone Header
+
+<Canvas of={Stories.StandaloneHeader} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-app-header claim-lang="en" logo-title="App Name" logo-href="/">
+</scale-app-header>
+```
+
+<ComponentApi
+  tags={[
+    'scale-app-shell',
+    'scale-app-header',
+    'scale-nav-main',
+    'scale-nav-icon',
+    'scale-nav-segment',
+    'scale-logo',
+  ]}
+/>
+
+<Usage en={usage_en} de={usage_de} />

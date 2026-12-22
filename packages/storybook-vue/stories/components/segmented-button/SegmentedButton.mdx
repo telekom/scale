@@ -1,0 +1,196 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './SegmentedButton.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './segmented-button.md?raw';
+import usage_de from './segmented-button_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Segmented Button" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-segmented-button>
+  <scale-segment selected>Apple</scale-segment>
+  <scale-segment>One+</scale-segment>
+  <scale-segment>Samsung</scale-segment>
+  <scale-segment>Huawei</scale-segment>
+</scale-segmented-button>
+```
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --background-color: var(--telekom-color-ui-faint);
+  --radius: var(--telekom-radius-standard);
+  --height: 32px;
+
+  /* medium styles */
+  --height-medium: 40px;
+
+  /* large styles */
+  --height-large: 44px;
+}
+
+:host(scale-segmented) {
+  /* not selected */
+  --background-color-selected: var(--telekom-color-ui-base);
+  --button-radius: 6px;
+  --padding-top-bottom: var(--telekom-spacing-composition-space-03);
+  --height: 28px;
+  --font: var(--telekom-text-style-caption-bold);
+  --label-disabled: var(--telekom-color-text-and-icon-disabled);
+  --transition: all var(--telekom-motion-duration-transition)
+    var(--telekom-motion-easing-standard);
+  --color: var(--telekom-color-text-and-icon-standard);
+
+  --color-selected: var(--telekom-color-text-and-icon-primary-standard);
+
+  /* medium styles */
+  --font-medium: var(--telekom-text-style-ui-bold);
+  --height-medium: 36px;
+
+  /* large styles */
+  --font-large: var(--telekom-text-style-ui-bold);
+  --height-large: 40px;
+
+  /* hover styles */
+  --background-color-hover: var(--telekom-color-ui-state-fill-hovered);
+
+  /* active styles */
+  --background-color-active: var(--telekom-color-ui-state-fill-pressed);
+}
+```
+
+### Multi Select
+
+<Canvas of={Stories.MultiSelect} />
+
+```html
+<scale-segmented-button multi-select>
+  <scale-segment selected>Apple</scale-segment>
+  <scale-segment selected>One+</scale-segment>
+  <scale-segment>Samsung</scale-segment>
+  <scale-segment>Huawei</scale-segment>
+</scale-segmented-button>
+```
+
+### Disabled
+
+#### Disabled Segment
+
+<Canvas of={Stories.DisabledSegment} />
+
+```html
+<scale-segmented-button>
+  <scale-segment disabled>Apple</scale-segment>
+  <scale-segment>One+</scale-segment>
+  <scale-segment>Samsung</scale-segment>
+  <scale-segment>Huawei</scale-segment>
+</scale-segmented-button>
+```
+
+#### Disabled Button
+
+<Canvas of={Stories.DisabledButton} />
+
+```html
+<scale-segmented-button disabled>
+  <scale-segment>Apple</scale-segment>
+  <scale-segment selected>One+</scale-segment>
+  <scale-segment>Samsung</scale-segment>
+  <scale-segment>Huawei</scale-segment>
+</scale-segmented-button>
+```
+
+### Icon only
+
+<Canvas of={Stories.IconOnly} />
+
+```html
+<scale-segmented-button>
+  <scale-segment selected>
+    <scale-icon-weather-cloudy slot="segment-icon"> </scale-icon-weather-cloudy>
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-weather-rain slot="segment-icon"> </scale-icon-weather-rain>
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-weather-sunny slot="segment-icon"> </scale-icon-weather-sunny>
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-weahter-heavy-snow slot="segment-icon">
+    </scale-icon-weahter-heavy-snow>
+  </scale-segment>
+</scale-segmented-button>
+```
+
+### Icon and Text
+
+<Canvas of={Stories.IconAndText} />
+
+```html
+<scale-segmented-button>
+  <scale-segment selected>
+    <scale-icon-device-device-phone slot="segment-icon">
+    </scale-icon-device-device-phone>
+    Apple
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-device-device-phone slot="segment-icon">
+    </scale-icon-device-device-phone>
+    One+
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-device-device-phone slot="segment-icon">
+    </scale-icon-device-device-phone>
+    Samsung
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-device-device-phone slot="segment-icon">
+    </scale-icon-device-device-phone>
+    Huawei
+  </scale-segment>
+</scale-segmented-button>
+```
+
+### Invalid
+
+<Canvas of={Stories.Invalid} />
+
+```html
+<scale-segmented-button invalid>
+  <scale-segment>
+    <scale-icon-device-device-phone slot="segment-icon">
+    </scale-icon-device-device-phone>
+    Apple
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-device-device-phone slot="segment-icon">
+    </scale-icon-device-device-phone>
+    One+
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-device-device-phone slot="segment-icon">
+    </scale-icon-device-device-phone>
+    Samsung
+  </scale-segment>
+  <scale-segment>
+    <scale-icon-device-device-phone slot="segment-icon">
+    </scale-icon-device-device-phone>
+    Huawei
+  </scale-segment>
+</scale-segmented-button>
+```
+
+<ComponentApi tags={['scale-segmented-button', 'scale-segment']} />
+
+<Usage en={usage_en} de={usage_de} />

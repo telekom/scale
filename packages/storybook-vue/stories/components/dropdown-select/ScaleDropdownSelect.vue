@@ -25,17 +25,15 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
   name: 'Dropdown Select',
+  emits: ['scale-change', 'scale-focus', 'scale-blur', 'scale-keydown'],
   props: {
     label: { type: String },
     helperText: { type: String },
     invalid: { type: Boolean },
     disabled: { type: Boolean },
     size: { type: String },
-    floatingStrategy: { type: 'absolute' | 'fixed' , default: 'absolute' },
     variant: { type: String },
     comboboxId: { type: String },
     hideLabelVisually: { type: Boolean, default: false },
@@ -50,19 +48,15 @@ export default {
   },
   methods: {
     scaleChange($event) {
-      action('scale-change')($event.detail);
       this.$emit('scale-change', $event);
     },
     scaleFocus($event) {
-      action('scale-focus')($event.detail);
       this.$emit('scale-focus', $event);
     },
     scaleBlur($event) {
-      action('scale-blur')($event.detail);
       this.$emit('scale-blur', $event);
     },
     scaleKeydown($event) {
-      action('scale-keydown')($event.detail);
       this.$emit('scale-keydown', $event);
     },
   },

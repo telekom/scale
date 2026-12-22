@@ -17,6 +17,7 @@
 
 <script>
 export default {
+  emits: ['scaleChange'],
   props: {
     label: {
       type: String,

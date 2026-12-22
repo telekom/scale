@@ -41,7 +41,8 @@
   <script>
   export default {
     props: {
-        type: { type: 'standard' | 'minimal' , default: 'standard'}
+        // 'standard' | 'minimal'
+        type: { type: String, default: 'standard' }
     }
   };
   </script>

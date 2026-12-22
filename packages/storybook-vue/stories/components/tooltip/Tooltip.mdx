@@ -1,0 +1,125 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Tooltip.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './tooltip.md?raw';
+import usage_de from './tooltip_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Tooltip" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-tooltip content="Tooltip">
+  <scale-button>Hover me</scale-button>
+</scale-tooltip>
+```
+
+#### Scoped CSS variables
+
+```css
+:host {
+  /* tooltip */
+  --radius: var(--telekom-radius-small);
+  --background: var(--telekom-color-background-surface-highlight);
+  --color: var(--telekom-color-text-and-icon-white-standard);
+  --font-weight: var(--telekom-typography-font-weight-regular);
+  --font-size: var(--telekom-typography-font-size-body);
+  --line-height: var(--telekom-typography-line-spacing-standard);
+  --spacing: var(--telekom-spacing-composition-space-02)
+    var(--telekom-spacing-composition-space-04);
+  --width: auto;
+
+  /* arrow */
+  --arrow-size: 12px;
+
+  /* tooltip hide */
+  --transition-delay-hide: var(--telekom-motion-duration-instant);
+  --transition-duration-hide: var(--telekom-motion-duration-immediate);
+  --transition-timing-function-hide: var(--telekom-motion-easing-standard);
+
+  /* tooltip show */
+  --transition-duration-show: var(--telekom-motion-duration-immediate);
+  --transition-timing-function-show: var(--telekom-motion-easing-standard);
+  --z-index: var(--scl-z-index-70);  
+}
+```
+
+### Placement
+
+#### Left
+
+<Canvas of={Stories.PlacementLeft} />
+
+```html
+<scale-tooltip content="Tooltip" placement="left">
+  <scale-button>Hover me</scale-button>
+</scale-tooltip>
+```
+
+#### Right
+
+<Canvas of={Stories.PlacementRight} />
+
+```html
+<scale-tooltip content="Tooltip" placement="right">
+  <scale-button>Hover me</scale-button>
+</scale-tooltip>
+```
+
+#### Below
+
+<Canvas of={Stories.PlacementBelow} />
+
+```html
+<scale-tooltip content="Tooltip" placement="bottom">
+  <scale-button>Hover me</scale-button>
+</scale-tooltip>
+```
+
+### Trigger
+
+<Canvas of={Stories.Trigger} />
+
+```html
+<scale-tooltip content="Tooltip" trigger="focus">
+  <scale-button>Focus me</scale-button>
+</scale-tooltip>
+```
+
+### Slot
+
+#### Link Example
+
+<Canvas of={Stories.Slot} />
+
+```html
+<scale-tooltip trigger="click">
+  <span slot="content">
+    I'm a HTML-tooltip
+    <scale-link href="https://github.com/telekom/scale">with a link</scale-link>
+  </span>
+  <scale-button>Click me</scale-button>
+</scale-tooltip>
+```
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+```html
+<scale-tooltip content="Tooltip" disabled="true">
+  <scale-button disabled>Hover me</scale-button>
+</scale-tooltip>
+```
+
+<ComponentApi tag="scale-tooltip" />
+
+<Usage en={usage_en} de={usage_de} />

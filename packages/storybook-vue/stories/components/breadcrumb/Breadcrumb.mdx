@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Breadcrumb.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './breadcrumb.md?raw';
+import usage_de from './breadcrumb_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Breadcrumb" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-breadcrumb separator="---">
+  <a href="#1">First link</a>
+  <a href="#2">Second link</a>
+  <a href="#3">Third link</a>
+</scale-breadcrumb>
+```
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --spacing-left: calc(-1 * var(--telekom-spacing-composition-space-04));
+
+  --font-size-list-item: var(--telekom-typography-font-size-caption);
+
+  --color-separator: var(--telekom-color-text-and-icon-additional);
+
+  --spacing-y-item: var(--telekom-spacing-composition-space-03);
+  --spacing-x-item: var(--telekom-spacing-composition-space-04);
+
+  --color-link: var(--telekom-color-text-and-icon-additional);
+  --radius-link: var(--telekom-radius-standard);
+  --color-link-hover: var(--telekom-color-text-and-icon-primary-hovered);
+  --color-link-active: var(--telekom-color-text-and-icon-primary-pressed);
+
+  --focus-outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-standard);
+  --font-current: var(--telekom-text-style-caption-bold);
+  --color-current: var(--telekom-color-text-and-icon-standard);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+<ComponentApi tag="scale-breadcrumb" />
+
+<Usage en={usage_en} de={usage_de} />

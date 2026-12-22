@@ -7,16 +7,17 @@
     :checked="checked"
     :size="size"
     :styles="styles"
-    @scale-change="scaleChange"
     style="--color-on: blue"
+    @scale-change="$emit('scale-change', $event)"
   >
   </scale-switch>
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
+  // Re-emit the Scale event for Vue listeners. The Actions panel logs it
+  // through the global decorator in .storybook/preview.js.
+  emits: ['scale-change'],
   props: {
     disabled: { type: Boolean, default: false },
     inputId: { type: String },
@@ -25,12 +26,6 @@ export default {
     size: String,
     name: String,
     styles: String,
-  },
-  methods: {
-    scaleChange($event) {
-      action('scale-change')($event.detail);
-      this.$emit('scale-change', $event);
-    },
   },
 };
 </script>

@@ -1,0 +1,101 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './NotificationToast.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './notification-toast.md?raw';
+import usage_de from './notification-toast_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Notification Toast" badge="deprecated" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-notification-toast opened>
+  <p slot="header">Informational toast headline</p>
+</scale-notification-toast>
+```
+
+### Warning
+
+<Canvas of={Stories.Warning} />
+
+```html
+<scale-notification-toast variant="warning" opened>
+  <p slot="header">Informational toast headline</p>
+</scale-notification-toast>
+```
+
+### Error
+
+<Canvas of={Stories.Error} />
+
+```html
+<scale-notification-toast variant="error" opened>
+  <p slot="header">Informational toast headline</p>
+</scale-notification-toast>
+```
+
+### Success
+
+<Canvas of={Stories.Success} />
+
+```html
+<scale-notification-toast variant="success" opened>
+  <p slot="header">Informational toast headline</p>
+</scale-notification-toast>
+```
+
+### Informational
+
+<Canvas of={Stories.Informational} />
+
+```html
+<scale-notification-toast variant="informational" opened>
+  <p slot="header">Informational toast headline</p>
+</scale-notification-toast>
+```
+
+### Timeout
+
+<Canvas of={Stories.Timeout} />
+
+```html
+<scale-notification-toast opened>
+  <p slot="header" auto-hide auto-hide-duration="4000">
+    Informational toast headline
+  </p>
+</scale-notification-toast>
+```
+
+### With Text
+
+<Canvas of={Stories.WithText} />
+
+```html
+<scale-notification-toast>
+  <p slot="header">Informational toast headline</p>
+  <p slot="body">Subheadline goes here.</p>
+</scale-notification-toast>
+```
+
+### With Link
+
+<Canvas of={Stories.WithLink} />
+
+```html
+<scale-notification-toast variant="success" opened>
+  <p slot="header">Informational toast headline</p>
+  <p slot="link">Link Text</p>
+</scale-notification-toast>
+```
+
+<ComponentApi tag="scale-notification-toast" />
+
+<Usage en={usage_en} de={usage_de} />

@@ -18,8 +18,8 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
 export default {
+  emits: ['scale-pagination'],
   props: {
     hideBorders: { type: Boolean, default: false },
     hideBorder: { type: Boolean, default: false },
@@ -36,7 +36,6 @@ export default {
   },
   methods: {
     scalePagination($event) {
-      action('scale-pagination')($event.detail);
       this.$emit('scale-pagination', $event);
     },
   },

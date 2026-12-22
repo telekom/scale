@@ -11,15 +11,17 @@
     :selected-index="selectedIndex"
     :aria-label-translation="ariaLabelTranslation"
     :longest-button-width="longestButtonWidth"
-    @scale-change="scaleChange"
+    @scale-change="$emit('scale-change', $event)"
   >
     <slot></slot>
   </scale-segmented-button>
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
 export default {
+  // Re-emit the Scale event for Vue listeners. The Actions panel logs it
+  // through the global decorator in .storybook/preview.js.
+  emits: ['scale-change'],
   props: {
     size: { type: String, default: 'small' },
     disabled: { type: Boolean, default: false },
@@ -30,14 +32,8 @@ export default {
     fullWidth: { type: Boolean, default: false },
     styles: { type: String },
     selectedIndex: { type: Number },
-    ariaLabelTranslation: { type: `segment button with $slottedSegments` },
+    ariaLabelTranslation: { type: String },
     longestButtonWidth: { type: String },
-  },
-  methods: {
-    scaleChange($event) {
-      action('scale-change')($event.detail);
-      this.$emit('scale-change', $event);
-    },
   },
 };
 </script>

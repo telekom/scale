@@ -12,14 +12,16 @@
     :readonly="readonly"
     :info-text="infoText"
     :hide-label="hideLabel"
-    @scale-change="scaleChange"
+    @scale-change="$emit('scale-change', $event)"
   >
   </scale-rating-stars>
 </template>
 
 <script>
-import { action } from "@storybook/addon-actions";
 export default {
+  // Re-emit the Scale event for Vue listeners. The Actions panel logs it
+  // through the global decorator in .storybook/preview.js.
+  emits: ['scale-change'],
   props: {
     maxRating: { type: Number, default: 5 },
     max: { type: Number, default: 5 },
@@ -34,11 +36,5 @@ export default {
     hideLabel: { type: Boolean, default: false },
     readonly: { type: Boolean, default: false },
   },
-  methods: {
-    scaleChange($event) {
-      action("scale-change")($event.detail);
-      this.$emit("scale-change", $event);
-    },
-  }
 };
 </script>

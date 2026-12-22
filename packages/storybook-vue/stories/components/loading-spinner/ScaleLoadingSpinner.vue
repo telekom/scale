@@ -10,18 +10,16 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
   props: {
-    variant: { type: 'white' | 'primary', default: 'primary' },
+    variant: { type: String, default: 'primary' },
     alignment: {
-      type: 'horizontal' | 'vertical',
+      type: String,
       default: 'horizontal',
     },
     text: { type: String },
     accessibilityTitle: { type: String },
-    size: { type: 'small' | 'large', default: 'small' },
+    size: { type: String, default: 'small' },
   },
 };
 </script>

@@ -17,7 +17,7 @@ export default {
     innerTabindex: Number,
   },
   render() {
-    return this.$slots.default;
+    return this.$slots.default?.();
   }
 };
 </script>

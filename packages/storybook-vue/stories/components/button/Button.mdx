@@ -1,0 +1,308 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Button.stories.js';
+import {
+  ComponentHeader,
+  ExamplesHeading,
+  ComponentApi,
+  Usage,
+} from '../../../.storybook/blocks';
+import usage_en from './button.md?raw';
+import usage_de from './button_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Button" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-button>Label</scale-button>
+```
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --width: auto;
+  --spacing-x-right: var(--telekom-spacing-composition-space-07);
+  --spacing-x-left: var(--telekom-spacing-composition-space-07);
+  --spacing-x-icon-only: var(--telekom-spacing-composition-space-05);
+  --min-height: var(--telekom-spacing-composition-space-13);
+  --min-width: var(--telekom-spacing-composition-space-13);
+  --radius: var(--telekom-radius-standard);
+  --transition: all var(--telekom-motion-duration-transition)
+    var(--telekom-motion-easing-standard);
+  --color-focus: var(--telekom-color-functional-focus-standard);
+  --font-weight: var(--telekom-typography-font-weight-bold);
+  --font-size: var(--telekom-typography-font-size-body);
+  --line-height: var(--telekom-typography-line-spacing-tight);
+  --spacing-icon-x: var(--telekom-spacing-composition-space-04);
+  --vertical-align: middle;
+
+  /* size: small */
+  --font-size-small: var(--telekom-typography-font-size-caption);
+  --line-height-small: 1.125rem;
+  --min-height-small: var(--telekom-spacing-composition-space-10);
+  --spacing-x-right-small: var(--telekom-spacing-composition-space-06);
+  --spacing-x-left-small: var(--telekom-spacing-composition-space-06);
+  --spacing-x-icon-only-small: var(--telekom-spacing-composition-space-00);
+  --spacing-icon-x-small: var(--telekom-spacing-composition-space-03);
+
+  /* variant: primary */
+  --radius-primary: var(--radius);
+  --background-primary: var(--telekom-color-primary-standard);
+  --background-primary-hover: var(--telekom-color-primary-hovered);
+  --background-primary-active: var(--telekom-color-primary-pressed);
+  --background-primary-disabled: var(--telekom-color-ui-disabled);
+  --color-primary: var(--telekom-color-text-and-icon-white-standard);
+  --color-primary-disabled: var(--telekom-color-text-and-icon-disabled);
+
+  /* variant: secondary */
+  --radius-secondary: var(--radius);
+  --border-width-secondary: var(--telekom-spacing-composition-space-01);
+  --background-secondary: transparent;
+  --color-secondary: var(--telekom-color-text-and-icon-standard);
+  --color-secondary-hover: var(--telekom-color-text-and-icon-standard);
+  --color-secondary-active: var(--telekom-color-text-and-icon-standard);
+  --color-secondary-disabled: var(--telekom-color-text-and-icon-disabled);
+  --background-secondary: var(--telekom-color-ui-state-fill-standard);
+  --background-secondary-hover: var(--telekom-color-ui-state-fill-hovered);
+  --background-secondary-active: var(--telekom-color-ui-state-fill-pressed);
+  --background-secondary-disabled: none;
+  --border-secondary: var(--telekom-color-ui-border-standard);
+  --border-secondary-hover: var(--telekom-color-ui-border-hovered);
+  --border-secondary-active: var(--telekom-color-ui-border-pressed);
+  --border-secondary-focus: var(--telekom-color-functional-focus-standard);
+
+  /* variant: secondary white */
+  --border-secondary-white: var(--telekom-color-ui-white);
+  --color-secondary-white: var(--telekom-color-ui-white);
+  --background-secondary-white-hover: var(
+    --telekom-color-ui-state-fill-hovered-inverted
+  );
+  --background-secondary-white-active: var(
+    --telekom-color-ui-state-fill-pressed-inverted
+  );
+  --secondary-white-opacity: 0.5;
+
+  /* variant: ghost */
+  --radius-ghost: var(--radius);
+  --border-width-ghost: var(--telekom-spacing-composition-space-01);
+  --spacing-x-ghost: var(--telekom-spacing-composition-space-04);
+  --color-ghost: var(--telekom-color-text-and-icon-primary-standard);
+  --color-ghost-hover: var(--telekom-color-text-and-icon-primary-hovered);
+  --color-ghost-active: var(--telekom-color-text-and-icon-primary-pressed);
+  --color-ghost-disabled: var(--telekom-color-text-and-icon-disabled);
+  --background-ghost-hover: var(--telekom-color-ui-state-fill-hovered);
+  --background-ghost-active: var(--telekom-color-ui-state-fill-pressed);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+### Secondary
+
+<Canvas of={Stories.Secondary} />
+
+```html
+<scale-button variant="secondary">Label</scale-button>
+```
+
+### Secondary White
+
+<Canvas of={Stories.SecondaryWhite} />
+
+```html
+<scale-button variant="secondary-white">Label</scale-button>
+```
+
+### Ghost Standard
+
+<Canvas of={Stories.GhostStandard} />
+
+```html
+<scale-button variant="ghost">Label</scale-button>
+```
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+```html
+<scale-button disabled>Label</scale-button>
+```
+
+### Secondary Disabled
+
+<Canvas of={Stories.SecondaryDisabled} />
+
+```html
+<scale-button variant="secondary" disabled>Label</scale-button>
+```
+
+### Ghost Disabled
+
+<Canvas of={Stories.GhostDisabled} />
+
+```html
+<scale-button variant="ghost" disabled>Label</scale-button>
+```
+
+### With Icon Before
+
+<Canvas of={Stories.WithIconBefore} />
+
+```html
+<scale-button>
+  <scale-icon-content-heart></scale-icon-content-heart> Label
+</scale-button>
+```
+
+### With Icon After
+
+<Canvas of={Stories.WithIconAfter} />
+
+```html
+<scale-button icon-position="after">
+  Label <scale-icon-navigation-right></scale-icon-navigation-right>
+</scale-button>
+```
+
+### Icon Only
+
+<Canvas of={Stories.IconOnly} />
+
+```html
+<scale-button icon-only>
+  <scale-icon-content-heart accessibility-title="like" />
+</scale-button>
+```
+
+### Link
+
+<Canvas of={Stories.Link} />
+
+```html
+<scale-button href="https://example.com" target="_blank">Label</scale-button>
+```
+
+### Link Download
+
+<Canvas of={Stories.LinkDownload} />
+
+```html
+<scale-button href="assets/welcome.png" download="welcome.png"
+  >Download</scale-button
+>
+```
+
+### External Link
+
+If the button with a link is used to point the user to an external address, then the user should be informed of this.
+We recommend using an icon (visually) and an additional caption for screen readers.
+If the icon is an `img` element, its `alt` attribute should be empty.
+
+<Canvas of={Stories.ExternalLink} />
+
+```html
+<scale-button href="https://example.com" target="_blank">
+  External link, opens in new tab
+  <scale-icon-navigation-external-link
+    accesibility-title="External link, opens in new tab"
+  ></scale-icon-navigation-external-link>
+</scale-button>
+```
+
+### Small Standard
+
+<Canvas of={Stories.SmallStandard} />
+
+```html
+<scale-button size="small">Label</scale-button>
+```
+
+### Small Secondary
+
+<Canvas of={Stories.SmallSecondary} />
+
+```html
+<scale-button size="small" variant="secondary">Label</scale-button>
+```
+
+### Small Disabled
+
+<Canvas of={Stories.SmallDisabled} />
+
+```html
+<scale-button size="small" disabled>Label</scale-button>
+```
+
+### Small Secondary Disabled
+
+<Canvas of={Stories.SmallSecondaryDisabled} />
+
+```html
+<scale-button size="small" variant="secondary" disabled>Label</scale-button>
+```
+
+### Small With Icon Before
+
+<Canvas of={Stories.SmallWithIconBefore} />
+
+```html
+<scale-button size="small">
+  <scale-icon-action-search></scale-icon-action-search> Label
+</scale-button>
+```
+
+### Small With Icon After
+
+<Canvas of={Stories.SmallWithIconAfter} />
+
+```html
+<scale-button size="small">
+  Label <scale-icon-navigation-right></scale-icon-navigation-right>
+</scale-button>
+```
+
+### Small Icon Only
+
+<Canvas of={Stories.SmallIconOnly} />
+
+```html
+<scale-button size="small">
+  <scale-icon-navigation-external-link
+    accessibility-title="External link, opens in new tab"
+  ></scale-icon-navigation-external-link>
+</scale-button>
+```
+
+### Small Link
+
+<Canvas of={Stories.SmallLink} />
+
+```html
+<scale-button size="small" href="https://example.com" target="_blank">
+  Label
+</scale-button>
+```
+
+### Small Link Download
+
+<Canvas of={Stories.SmallLinkDownload} />
+
+```html
+<scale-button size="small" icon-only>
+  <scale-icon-action-add accessibility-title="add"></scale-icon-action-add>
+</scale-button>
+```
+
+<ComponentApi tag="scale-button" />
+
+<Usage en={usage_en} de={usage_de} />

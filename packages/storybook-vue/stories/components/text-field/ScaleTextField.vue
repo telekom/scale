@@ -39,8 +39,6 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
   props: {
     name: { type: String },
@@ -73,25 +71,27 @@ export default {
     step: { type: String, default: '1' },
     list: { type: String },
   },
+  emits: [
+    'scale-input',
+    'scale-change',
+    'scale-focus',
+    'scale-blur',
+    'scale-keydown',
+  ],
   methods: {
     scaleInput($event) {
-      action('scale-input')($event.detail);
       this.$emit('scale-input', $event);
     },
     scaleChange($event) {
-      action('scale-change')($event.detail);
       this.$emit('scale-change', $event);
     },
     scaleFocus($event) {
-      action('scale-focus')($event.detail);
       this.$emit('scale-focus', $event);
     },
     scaleBlur($event) {
-      action('scale-blur')($event.detail);
       this.$emit('scale-blur', $event);
     },
     scaleKeydown($event) {
-      action('scale-keydown')($event.detail);
       this.$emit('scale-keydown', $event);
     },
   },

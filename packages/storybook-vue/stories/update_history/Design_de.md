@@ -18,7 +18,7 @@ Das Schriftformat “Footnote” wurde aus der Typografie-Skala entfernt.
 
 20.03.2023
 
-Die im Januar veröffentlichte Beta-Komponente “Telekom Brand Header & Navigation” wird um zwei neue Basistypen ergänzt – “Slim Header” und “Subtle Header”. Mehr Informationen findest du im Usage Text des [neuen Brand Headers](./?path=/docs/components-telekom-brand-header-navigation--standard).
+Die im Januar veröffentlichte Beta-Komponente “Telekom Brand Header & Navigation” wird um zwei neue Basistypen ergänzt – “Slim Header” und “Subtle Header”. Mehr Informationen findest du im Usage Text des [neuen Brand Headers](./?path=/docs/components-telekom-brand-header-navigation--docs).
 
 ## Neuer Brand Footer
 
@@ -30,7 +30,7 @@ Veröffentlichung des neuen Brand Footers als Beta-Version. Dieser ersetzt die a
 
 31.01.2023
 
-Veröffentlichung des neuen Brand Headers als Beta-Version. Dieser ersetzt die aktuelle Komponente, wenn die Qualitätskontrolle abgeschlossen ist und die WCAG-Zertifizierung für Barrierefreiheit vorliegt. Bis dahin freuen wir uns über <a href="https://deploy-preview-1537--marvelous-moxie-a6e2fe.netlify.app/?path=/docs/contact-your-feedback--page" target="_blank" rel="noopener noreferrer">euer Feedback</a> zur neuen Komponente.
+Veröffentlichung des neuen Brand Headers als Beta-Version. Dieser ersetzt die aktuelle Komponente, wenn die Qualitätskontrolle abgeschlossen ist und die WCAG-Zertifizierung für Barrierefreiheit vorliegt. Bis dahin freuen wir uns über <a href="https://deploy-preview-1537--marvelous-moxie-a6e2fe.netlify.app/?path=/docs/contact-your-feedback--docs" target="_blank" rel="noopener noreferrer">euer Feedback</a> zur neuen Komponente.
 
 ## Neue Beta-Komponenten
 
@@ -135,9 +135,9 @@ Die neuen UI-Farben „White“ und „Black“ sind für Anwendungsfälle geeig
 
 02.08.2022
 
-Das Dropdown-Menü ist nun ein integrierter Bestandteil der Komponente und wird nicht mehr wie in der [bestehenden Version](./?path=/docs/deprecated-components-dropdown--standard) vom Browser generiert. Dadurch ist die Komponente weniger fehleranfällig. Insbesondere Fehler, die beim Switch zwischen Light- und Dark Mode entstehen konnten, werden nun vermieden.
+Das Dropdown-Menü ist nun ein integrierter Bestandteil der Komponente und wird nicht mehr wie in der [bestehenden Version](./?path=/docs/deprecated-components-dropdown--docs) vom Browser generiert. Dadurch ist die Komponente weniger fehleranfällig. Insbesondere Fehler, die beim Switch zwischen Light- und Dark Mode entstehen konnten, werden nun vermieden.
 
-Wir planen, die bestehende [Dropdown-Komponente](./?path=/docs/deprecated-components-dropdown--standard) zugunsten der neu veröffentlichten Beta-Version von [Dropdown Select](./?path=/docs/components-dropdown-select--standard) zu verwerfen, sobald die neue Komponente die Beta-Phase verlassen hat.
+Wir planen, die bestehende [Dropdown-Komponente](./?path=/docs/deprecated-components-dropdown--docs) zugunsten der neu veröffentlichten Beta-Version von [Dropdown Select](./?path=/docs/components-dropdown-select--docs) zu verwerfen, sobald die neue Komponente die Beta-Phase verlassen hat.
 
 ## Vereinfachung der UI-Farbtokens
 
@@ -197,11 +197,11 @@ Alle Komponenten
 <p><a href="sketch://add-library?url=https%3A%2F%2Fwww.brand-design.telekom.com%2Fsketch-light.rss" rel="nofollow" class="matomo_download">Telekom Scale Components (Light)</a><br /><a href="sketch://add-library?url=https%3A%2F%2Fwww.brand-design.telekom.com%2Fsketch-dark.rss" rel="nofollow" class="matomo_download">Telekom Scale Components (Dark)</a></p>
 
 [Hinweise zum Release](./?path=/docs/new-release-release-notes--page)<br>
-[Sketch Library Update](./?path=/docs/new-release-sketch-library-update--page)<br>
-[Design Tokens](./?path=/docs/guidelines-design-tokens--page)<br>
-[Typografie](./?path=/docs/guidelines-typography--page)<br>
-[Farben](./?path=/docs/guidelines-colors--page)<br>
-[Schatten](./?path=/docs/guidelines-shadows--page)<br>
+[Sketch Library Update](./?path=/docs/new-release-sketch-library-update--docs)<br>
+[Design Tokens](./?path=/docs/guidelines-design-tokens--docs)<br>
+[Typografie](./?path=/docs/guidelines-typography--docs)<br>
+[Farben](./?path=/docs/guidelines-colors--docs)<br>
+[Schatten](./?path=/docs/guidelines-shadows--docs)<br>
 
 ## Rundungen
 
@@ -210,19 +210,19 @@ Alle Komponenten
 - Die Rundungen der Elemente wurden angepasst. Dadurch verbessern wir den visuellen Zusammenhalt der Elemente  
   <br>
   Betroffene Inhalte: <br>
-  [Brand Header](./?path=/docs/components-brand-header-navigation--standard)  
-  [Card](./?path=/docs/components-card--standard)  
-  [Data Grid](./?path=/docs/components-data-grid--standard)  
-  [Date Picker](./?path=/docs/components-date-picker--standard)  
-  [Dropdown](./?path=/docs/deprecated-components-dropdown--standard)  
-  [Flyout Menu](./?path=/docs/components-flyout-menu--standard)  
-  [Footer](./?path=/docs/deprecated-components-footer--standard)  
-  [Modal](./?path=/docs/components-modal--standard)  
-  [Pagination](./?path=/docs/components-pagination--standard)  
-  [Table](./?path=/docs/components-table--standard)  
-  [Tag](./?path=/docs/components-tag--standard)  
-  [Text Area](./?path=/docs/components-text-area--standard)  
-  [Text Field](./?path=/docs/components-text-field--standard)
+  [Brand Header](./?path=/docs/deprecated-components-brand-header-navigation--docs)  
+  [Card](./?path=/docs/components-card--docs)  
+  [Data Grid](./?path=/docs/components-data-grid--docs)  
+  [Date Picker](./?path=/docs/components-date-picker--docs)  
+  [Dropdown](./?path=/docs/deprecated-components-dropdown--docs)  
+  [Flyout Menu](./?path=/docs/components-flyout-menu--docs)  
+  [Footer](./?path=/docs/deprecated-components-footer--docs)  
+  [Modal](./?path=/docs/components-modal--docs)  
+  [Pagination](./?path=/docs/components-pagination--docs)  
+  [Table](./?path=/docs/components-table--docs)  
+  [Tag](./?path=/docs/components-tag--docs)  
+  [Text Area](./?path=/docs/components-text-area--docs)  
+  [Text Field](./?path=/docs/components-text-field--docs)
 
 ## Link Farbe und Unterstreichung
 
@@ -232,4 +232,4 @@ Alle Komponenten
 - Die Option „Link ohne Unterstreichung“ wurde hinzugefügt.  
   <br>
   Betroffene Inhalte: <br>
-  [Link](./?path=/docs/components-link--standard)
+  [Link](./?path=/docs/components-link--docs)

@@ -10,7 +10,7 @@ export default {
     styles: { type: String }
   },
   render() {
-    return this.$slots.default
+    return this.$slots.default?.();
   }
 }
 </script>

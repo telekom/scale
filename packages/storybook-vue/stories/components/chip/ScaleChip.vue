@@ -3,6 +3,7 @@
     :type="type"
     :variant="variant"
     :selected="selected"
+    :label="label"
     :aria-checked-state="ariaCheckedState"
     :aria-role-title="ariaRoleTitle"
     :disabled="disabled"
@@ -19,9 +20,10 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
 export default {
+  emits: ['scale-change', 'scale-close'],
   props: {
+    label: { type: String },
     type: { type: 'dynamic' | 'persistent', default: 'persistent' },
     variant: { type: 'standard' | 'outline', default: 'standard' },
     selected: { type: Boolean, default: false },
@@ -35,11 +37,9 @@ export default {
   },
   methods: {
     scaleChange($event) {
-      action('scale-change')($event.detail);
       this.$emit('scale-change', $event);
     },
     scaleClose($event) {
-      action('scale-close')($event.detail);
       this.$emit('scale-close', $event);
     },
   },

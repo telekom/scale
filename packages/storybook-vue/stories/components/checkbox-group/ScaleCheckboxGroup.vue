@@ -10,16 +10,12 @@
     :value="value"
     :input-id="inputId"
     :styles="styles"
-    :status="status"
-    @scale-change="handler">
+    :status="status">
     <slot></slot>
   </scale-checkbox-group>
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
-const handler = action('scale-change');
 export default {
   props: {
     name: { type: String },
@@ -34,8 +30,5 @@ export default {
     styles: { type: String },
     status: { type: String, default: 'COMMENT: DEPRECATED - \'invalid\' should replace status'}
   },
-  methods: {
-    handler
-  }
 };
 </script>

@@ -25,9 +25,8 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
+  emits: ['scale-edit', 'scale-sort', 'scale-selection'],
   props: {
     fields: { type: Array },
     rows: { type: Array },
@@ -72,15 +71,12 @@ export default {
       }
     },
     scaleEdit($event) {
-      action('scale-edit')($event.detail);
       this.$emit('scale-edit', $event);
     },
     scaleSort($event) {
-      action('scale-sort')($event.detail);
       this.$emit('scale-sort', $event);
     },
     scaleSelection($event) {
-      action('scale-selection')($event.detail);
       this.$emit('scale-selection', $event);
     },
   },

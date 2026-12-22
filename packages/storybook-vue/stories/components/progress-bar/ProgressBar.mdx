@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './ProgressBar.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './progress-bar.md?raw';
+import usage_de from './progress-bar_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Progress Bar" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --track-color: var(--telekom-color-ui-faint);
+  --bar-color: var(--telekom-color-primary-standard);
+
+  --icon-color-error: var(--telekom-color-text-and-icon-functional-danger);
+  --track-color-error: var(--telekom-color-functional-danger-subtle);
+  --bar-color-error: var(--telekom-color-functional-danger-standard);
+
+  --icon-color-success: var(--telekom-color-text-and-icon-functional-success);
+  --track-color-success: var(--telekom-color-functional-success-subtle);
+  --bar-color-success: var(--telekom-color-functional-success-standard);
+
+  --bar-color-disabled: var(--telekom-color-ui-disabled);
+  --color-disabled: var(--telekom-color-text-and-icon-disabled);
+
+  --progress-bar-outer-size: 6px;
+  --progress-bar-inner-size: var(--telekom-spacing-composition-space-03);
+  --font-label: var(--telekom-text-style-ui);
+  --color-label: var(--telekom-color-text-and-icon-standard);
+
+  --color-status-description: var(--telekom-color-text-and-icon-additional);
+  --font-status-description: var(--telekom-text-style-small-bold);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+### Description
+
+<Canvas of={Stories.Description} />
+
+```html
+<scale-progress-bar
+  percentage="40"
+  label="Description"
+  status-description="Progress status description text"
+  show-status="true"
+></scale-progress-bar>
+```
+
+### Completed
+
+<Canvas of={Stories.Completed} />
+
+```html
+<scale-progress-bar
+  percentage="100"
+  label="Completed"
+  status-description="Upload complete"
+  show-status="true"
+>
+</scale-progress-bar>
+```
+
+### Error
+
+<Canvas of={Stories.Error} />
+
+```html
+<scale-progress-bar
+  percentage="40"
+  label="Error"
+  status-description="Upload failed"
+  show-status="true"
+  has-error
+>
+</scale-progress-bar>
+```
+
+### Interactive
+
+<Canvas of={Stories.Interactive} />
+
+<ComponentApi tag="scale-progress-bar" />
+
+<Usage en={usage_en} de={usage_de} />

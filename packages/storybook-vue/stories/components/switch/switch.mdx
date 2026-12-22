@@ -1,0 +1,113 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './switch.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './switch.md?raw';
+import usage_de from './switch_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Switch" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --width: 42px;
+  --height: 24px;
+  --offset: 2px;
+  --radius: 1em;
+  --transition-duration: var(--telekom-motion-duration-immediate);
+  --transition-easing: var(--telekom-motion-easing-standard);
+  --shadow-thumb: 0 0 2px 0 rgba(0, 0, 0, 0.24), 0 2px 4px 0 rgba(0, 0, 0, 0.24),
+    0 4px 12px 0 rgba(0, 0, 0, 0.26);
+  --spacing-x-label: var(--telekom-spacing-composition-space-04);
+  --font-label: var(--telekom-text-style-ui);
+  --font-io-text: var(--telekom-text-style-small-bold);
+  --color-label: var(--telekom-color-text-and-icon-standard);
+}
+```
+
+### Small
+
+<Canvas of={Stories.Small} />
+
+```html
+<scale-switch size="small" label="Standard disabled"></scale-switch>
+```
+
+### Standard disabled
+
+<Canvas of={Stories.StandardDisabled} />
+
+```html
+<scale-switch disabled label="Standard disabled"></scale-switch>
+```
+
+### Selected
+
+<Canvas of={Stories.Selected} />
+
+```html
+<scale-switch checked label="Selected"></scale-switch>
+```
+
+### Selected disabled
+
+<Canvas of={Stories.SelectedDisabled} />
+
+```html
+<scale-switch disabled checked label="Selected disabled"></scale-switch>
+```
+
+### Android
+
+<Canvas of={Stories.Android} />
+
+```html
+<div data-platform="android">
+  <scale-switch label="Platform Android"></scale-switch>
+</div>
+```
+
+### Android Disabled
+
+<Canvas of={Stories.AndroidDisabled} />
+
+```html
+<div data-platform="android">
+  <scale-switch disabled label="Platform Android"></scale-switch>
+</div>
+```
+
+### Android Selected
+
+<Canvas of={Stories.AndroidSelected} />
+
+```html
+<div data-platform="android">
+  <scale-switch checked label="Platform Android"></scale-switch>
+</div>
+```
+
+### Android Selected Disabled
+
+<Canvas of={Stories.AndroidSelectedDisabled} />
+
+```html
+<div data-platform="android">
+  <scale-switch disabled checked label="Platform Android"></scale-switch>
+</div>
+```
+
+<ComponentApi tag="scale-switch" />
+
+<Usage en={usage_en} de={usage_de} />

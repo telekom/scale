@@ -5,12 +5,11 @@ const { spawnSync } = require('child_process');
 const repository = path.resolve(__dirname, '../../..');
 const visual = path.resolve(__dirname, '..');
 
-function run(workspace, script, environment = {}) {
+function run(workspace, script) {
   const result = spawnSync('yarn', ['workspace', workspace, script], {
     cwd: repository,
     stdio: 'inherit',
     shell: process.platform === 'win32',
-    env: { ...process.env, ...environment },
   });
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status || 1);
@@ -19,10 +18,7 @@ function run(workspace, script, environment = {}) {
 if (!process.argv.includes('--copy')) {
   run('@telekom/scale-components', 'generate');
   run('@telekom/scale-components', 'build');
-  run('@telekom/scale-storybook-vue', 'build', {
-    NODE_OPTIONS:
-      `${process.env.NODE_OPTIONS || ''} --openssl-legacy-provider`.trim(),
-  });
+  run('@telekom/scale-storybook-vue', 'build');
 }
 
 const source = path.join(repository, 'packages/storybook-vue/storybook-static');

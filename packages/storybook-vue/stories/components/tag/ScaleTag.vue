@@ -1,5 +1,4 @@
 <script>
-import { action } from '@storybook/addon-actions';
 export default {
   props: {
     disabled: { type: Boolean, default: false },
@@ -8,29 +7,16 @@ export default {
     dismissText: String,
     size: String,
     target: { type: String, default: '_self' },
-    color: {
-      type:
-        'cyan' |
-        'yellow' |
-        'green' |
-        'orange' |
-        'red' |
-        'violet' |
-        'brown' |
-        'olive' |
-        'teal' |
-        'standard',
-      default: 'standard',
-    },
-    type: {
-      type: 'strong' | 'standard',
-      default: 'standard',
-    },
+    // 'cyan' | 'yellow' | 'green' | 'orange' | 'red' | 'violet' | 'brown' |
+    // 'olive' | 'teal' | 'standard'
+    color: { type: String, default: 'standard' },
+    // 'strong' | 'standard'
+    type: { type: String, default: 'standard' },
     styles: String,
   },
+  emits: ['scale-close'],
   methods: {
     scaleClose($event) {
-      action('scale-close')($event.detail);
       this.$emit('scale-close', $event);
     },
   },

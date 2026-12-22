@@ -21,8 +21,6 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
   props: {
     heading: { type: String, default: 'Today is your lucky day' },
@@ -36,17 +34,15 @@ export default {
     allowInjectingStyleToBody: Boolean,
     styles: { type: String },
   },
+  emits: ['scale-open', 'scale-before-close', 'scale-close'],
   methods: {
     scaleOpen($event) {
-      action('scale-open')($event.detail);
       this.$emit('scale-open', $event);
     },
     scaleBeforeClose($event) {
-      action('scale-before-close')($event.detail);
       this.$emit('scale-before-close', $event);
     },
     scaleClose($event) {
-      action('scale-close')($event.detail);
       this.$emit('scale-close', $event);
     },
   },

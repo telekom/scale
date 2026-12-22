@@ -1,0 +1,117 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './NotificationMessage.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './notification-message.md?raw';
+import usage_de from './notification-message_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Notification Message" badge="deprecated" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-notification-message opened
+  >Notification text goes here</scale-notification-message
+>
+```
+
+### Scoped CSS variables
+
+```css
+:host {
+  --width: 100%;
+  --radius: var(--telekom-radius-standard);
+  --border: var(--telekom-line-weight-standard) solid transparent;
+
+  --background-error: var(--telekom-color-functional-danger-subtle);
+  --background-warning: var(--telekom-color-functional-warning-subtle);
+  --background-informational: var(
+    --telekom-color-functional-informational-subtle
+  );
+  --background-success: var(--telekom-color-functional-success-subtle);
+}
+```
+
+### Variants
+
+#### Warning
+
+<Canvas of={Stories.Warning} />
+
+```html
+<scale-notification-message variant="warning" opened>
+  Notification text goes here
+</scale-notification-message>
+```
+
+#### Error
+
+<Canvas of={Stories.Error} />
+
+```html
+<scale-notification-message variant="error" opened>
+  Notification text goes here
+</scale-notification-message>
+```
+
+#### Success
+
+<Canvas of={Stories.Success} />
+
+```html
+<scale-notification-message variant="success" opened>
+  Notification text goes here
+</scale-notification-message>
+```
+
+#### Informational
+
+<Canvas of={Stories.Informational} />
+
+```html
+<scale-notification-message variant="informational" opened>
+  Notification text goes here
+</scale-notification-message>
+```
+
+### Dismissible
+
+<Canvas of={Stories.Dismissible} />
+
+```html
+<scale-notification-message dismissible opened>
+  Notification text goes here
+</scale-notification-message>
+```
+
+### Timeout
+
+<Canvas of={Stories.Timeout} />
+
+```html
+<scale-notification-message auto-hide-duration="4000" auto-hide opened>
+  Notification text goes here
+</scale-notification-message>
+```
+
+### With Text
+
+<Canvas of={Stories.WithText} />
+
+```html
+<scale-notification-message opened>
+  Notification text goes here.
+  <p slot="text">Here you can add some more text.</p>
+</scale-notification-message>
+```
+
+<ComponentApi tag="scale-notification-message" />
+
+<Usage en={usage_en} de={usage_de} />

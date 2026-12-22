@@ -23,7 +23,7 @@ Each color of a component is replaced by a matching color from the other mode. T
 ## An optimized color palette
 
 We’ve optimized the Scale color palette so that it provides a consistent look and feel across both modes. Of course, all colors in our components are
-certified for accessibility. To learn more, [check out an overview of the new color palette](./?path=/docs/guidelines-colors--page)
+certified for accessibility. To learn more, [check out an overview of the new color palette](./?path=/docs/guidelines-colors--docs)
 
 ![Dark mode example palette](assets/img_color.png)
 
@@ -37,7 +37,7 @@ Scale allows you to design in either light or dark mode. Switching is possible a
 
 ### Sketch
 
-- Go to <a href="./?path=/docs/setup-info-getting-started-for-designers--page">Getting Started for Designers</a> and import the libraries for light and dark mode.
+- Go to <a href="./?path=/docs/setup-info-getting-started-for-designers--docs">Getting Started for Designers</a> and import the libraries for light and dark mode.
 - Design your interface with the library of your choice.
 - To change the mode, go to Preferences > Libraries and select the other library. When asked, select "Replace". Close the preferences window.
 - In Sketch, click the notification icon (bell) in the upper-right corner and select "Component updates available".
@@ -67,7 +67,7 @@ body {
 }
 ```
 
-There are more color tokens at your disposal for different use cases. Please make sure to check our guideline on [Colors](./?path=/docs/guidelines-colors--page).
+There are more color tokens at your disposal for different use cases. Please make sure to check our guideline on [Colors](./?path=/docs/guidelines-colors--docs).
 
 ### Disabling automatic switching
 

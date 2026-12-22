@@ -26,7 +26,7 @@ export default {
     innerAriaValueText: { type: '$from to $to'}
   },
   render() {
-    return this.$slots.default;
+    return this.$slots.default?.();
   }
 };
 </script>

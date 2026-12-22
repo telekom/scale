@@ -8,8 +8,8 @@
 export default {
   props: {
     heading: { type: String },
-    type: { type: 'inline' | 'banner' | 'toast', default: 'inline' },
-    variant: { type: 'danger' | 'warning' | 'success' | 'informational', default: 'informational' },
+    type: { type: String, default: 'inline' },
+    variant: { type: String, default: 'informational' },
     opened: { type: Boolean },
     dismissible: { type: Boolean },
     delay: { type: Number },

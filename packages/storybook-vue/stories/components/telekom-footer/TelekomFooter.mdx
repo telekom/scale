@@ -1,0 +1,131 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './TelekomFooter.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './telekom-footer.md?raw';
+import usage_de from './telekom-footer_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Telekom Footer" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --font-size: var(--telekom-typography-font-size-caption);
+  --font-color: var(--telekom-color-text-and-icon-white-standard);
+
+  --font-large: var(--telekom-text-style-ui);
+  --background-footer: var(--telekom-color-ui-black);
+  --background-footer-minimal: var(--telekom-color-background-canvas);
+}
+```
+
+```html
+<scale-telekom-footer>
+  <scale-telekom-footer-content>
+    <span slot="notice"> © Deutsche Telekom AG </span>
+    <ul slot="navigation">
+      <li>
+        <a href="#"> Imprint </a>
+      </li>
+      <li>
+        <a href="#"> Data privacy </a>
+      </li>
+      <li>
+        <a href="#"> Terms and conditions </a>
+      </li>
+      <li>
+        <a href="#"> Consumer protection </a>
+      </li>
+      <li>
+        <a href="#"> Product information sheet </a>
+      </li>
+      <li>
+        <a href="#"> Youth protection </a>
+      </li>
+    </ul>
+  </scale-telekom-footer-content>
+</scale-telekom-footer>
+```
+
+### Minimal
+
+<Canvas of={Stories.Minimal} />
+
+```html
+<scale-telekom-footer type="minimal">
+  <!-- … -->
+</scale-telekom-footer>
+```
+
+### Extended
+
+<Canvas of={Stories.Extended} />
+
+```html
+<scale-telekom-footer>
+  <scale-telekom-footer-content>
+    <scale-telekom-footer-extended-navigation slot="extended-navigation">
+      <scale-telekom-footer-extended-navigation-column heading="Topic One">
+        <ul>
+          <li>
+            <a href="#">Topic One</a>
+          </li>
+          <li>
+            <a href="#">Topic One</a>
+          </li>
+          <li>
+            <a href="#">Topic One</a>
+          </li>
+          <li>
+            <a href="#">Topic One</a>
+          </li>
+        </ul>
+      </scale-telekom-footer-extended-navigation-column>
+      <!-- … -->
+    </scale-telekom-footer-extended-navigation>
+    <!-- … -->
+  </scale-telekom-footer-content>
+</scale-telekom-footer>
+```
+
+### Data API (Backward compatibility)
+
+> This scale-telekom-footer-data-back-compat component is only meant to make it easier to migrate from a [previous version of the Brand Footer](?path=/docs/deprecated-components-footer--docs). If you do not need to migrate, please avoid it. Learn more about the [expected data shape](https://github.com/telekom/scale/blob/main/packages/storybook-vue/stories/components/telekom-brand-header-navigation/fixtures.js).
+
+<Canvas of={Stories.DataAPI} />
+
+```html
+<scale-telekom-footer-data-back-compat
+  type="minimal"
+  copyright="© Deutsche Telekom AG"
+></scale-telekom-footer-data-back-compat>
+
+<script>
+  const footer = window.document.querySelector(
+    'scale-telekom-footer-data-back-compat'
+  );
+  footer.footerNavigation = [...[]];
+</script>
+```
+
+<ComponentApi
+  tags={[
+    'scale-telekom-footer',
+    'scale-telekom-footer-content',
+    'scale-telekom-footer-extended-navigation',
+    'scale-telekom-footer-extended-navigation-column',
+    'scale-telekom-footer-data-back-compat',
+  ]}
+/>
+
+<Usage en={usage_en} de={usage_de} />

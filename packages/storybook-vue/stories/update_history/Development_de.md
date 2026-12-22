@@ -6,7 +6,7 @@ Diese Seite dokumentiert Aktualisierungen in `@telekom/scale-components` und ver
 
 26.02.2024
 
-Der "Telekom Brand Header & Navigation" wird durch das neue Profilmenü ergänzt. Nutzer\*innen können sich über dieses Menü an- und abmelden. Mehr Informationen findest du im Usage Text des [neuen Brand Headers](./?path=/docs/components-telekom-brand-header-navigation--standard-header).
+Der "Telekom Brand Header & Navigation" wird durch das neue Profilmenü ergänzt. Nutzer\*innen können sich über dieses Menü an- und abmelden. Mehr Informationen findest du im Usage Text des [neuen Brand Headers](./?path=/docs/components-telekom-brand-header-navigation--docs).
 
 ## Visual Design Updates
 
@@ -50,7 +50,7 @@ Die Logovarianten mit Claim wurden aus Scale entfernt, da sie nicht für digital
 
 20.03.2023
 
-Die im Januar veröffentlichte Beta-Komponente “Telekom Brand Header & Navigation” wird um zwei neue Basistypen ergänzt – “Slim Header” und “Subtle Header”. Mehr Informationen findest du im Usage Text des [neuen Brand Headers](./?path=/docs/components-telekom-brand-header-navigation--standard).
+Die im Januar veröffentlichte Beta-Komponente “Telekom Brand Header & Navigation” wird um zwei neue Basistypen ergänzt – “Slim Header” und “Subtle Header”. Mehr Informationen findest du im Usage Text des [neuen Brand Headers](./?path=/docs/components-telekom-brand-header-navigation--docs).
 
 ## Neuer Brand Footer
 
@@ -62,7 +62,7 @@ Veröffentlichung des neuen Brand Footers als Beta-Version. Dieser ersetzt die a
 
 31.01.2023
 
-Veröffentlichung des neuen Brand Headers als Beta-Version. Dieser ersetzt die aktuelle Komponente, wenn die Qualitätskontrolle abgeschlossen ist und die WCAG-Zertifizierung für Barrierefreiheit vorliegt. Bis dahin freuen wir uns über <a href="https://deploy-preview-1537--marvelous-moxie-a6e2fe.netlify.app/?path=/docs/contact-your-feedback--page" target="_blank" rel="noopener noreferrer">euer Feedback</a> zur neuen Komponente.
+Veröffentlichung des neuen Brand Headers als Beta-Version. Dieser ersetzt die aktuelle Komponente, wenn die Qualitätskontrolle abgeschlossen ist und die WCAG-Zertifizierung für Barrierefreiheit vorliegt. Bis dahin freuen wir uns über <a href="https://deploy-preview-1537--marvelous-moxie-a6e2fe.netlify.app/?path=/docs/contact-your-feedback--docs" target="_blank" rel="noopener noreferrer">euer Feedback</a> zur neuen Komponente.
 
 ## Neue Beta-Komponenten
 
@@ -167,9 +167,9 @@ Die neuen UI-Farben „White“ und „Black“ sind für Anwendungsfälle geeig
 
 02.08.2022
 
-Das Dropdown-Menü ist nun ein integrierter Bestandteil der Komponente und wird nicht mehr wie in der [bestehenden Version](./?path=/docs/deprecated-components-dropdown--standard) vom Browser generiert. Dadurch ist die Komponente weniger fehleranfällig. Insbesondere Fehler, die beim Switch zwischen Light- und Dark Mode entstehen konnten, werden nun vermieden.
+Das Dropdown-Menü ist nun ein integrierter Bestandteil der Komponente und wird nicht mehr wie in der [bestehenden Version](./?path=/docs/deprecated-components-dropdown--docs) vom Browser generiert. Dadurch ist die Komponente weniger fehleranfällig. Insbesondere Fehler, die beim Switch zwischen Light- und Dark Mode entstehen konnten, werden nun vermieden.
 
-Wir planen, die bestehende [Dropdown-Komponente](./?path=/docs/deprecated-components-dropdown--standard) zugunsten der neu veröffentlichten Beta-Version von [Dropdown Select](./?path=/docs/components-dropdown-select--standard) zu verwerfen, sobald die neue Komponente die Beta-Phase verlassen hat.
+Wir planen, die bestehende [Dropdown-Komponente](./?path=/docs/deprecated-components-dropdown--docs) zugunsten der neu veröffentlichten Beta-Version von [Dropdown Select](./?path=/docs/components-dropdown-select--docs) zu verwerfen, sobald die neue Komponente die Beta-Phase verlassen hat.
 
 ## Dark mode (`v3.0.0-beta.100`)
 
@@ -185,11 +185,11 @@ Mehr zu den Änderungen findest du <a href="https://github.com/telekom/scale/blo
 
 Alle Komponenten
 [Hinweise zum Release](./?path=/docs/new-release-release-notes--page)
-[Sketch Library Update](./?path=/docs/new-release-sketch-library-update--page)
-[Design Tokens](./?path=/docs/guidelines-design-tokens--page)
-[Typografie](./?path=/docs/guidelines-typography--page)
-[Farben](./?path=/docs/guidelines-colors--page)
-[Schatten](./?path=/docs/guidelines-shadows--page)
+[Sketch Library Update](./?path=/docs/new-release-sketch-library-update--docs)
+[Design Tokens](./?path=/docs/guidelines-design-tokens--docs)
+[Typografie](./?path=/docs/guidelines-typography--docs)
+[Farben](./?path=/docs/guidelines-colors--docs)
+[Schatten](./?path=/docs/guidelines-shadows--docs)
 
 ## v1 zu v2 Migration
 

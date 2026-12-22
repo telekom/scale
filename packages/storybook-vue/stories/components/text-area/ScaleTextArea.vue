@@ -31,8 +31,6 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
   props: {
     name: { type: String },
@@ -56,27 +54,30 @@ export default {
     styles: { type: String },
     ariaDetailsId: { type: String },
     status: { type: String },
-    variant: { type: 'informational' | 'warning' | 'danger' | 'success', default: 'informational'},
+    // 'informational' | 'warning' | 'danger' | 'success'
+    variant: { type: String, default: 'informational' },
   },
+  emits: [
+    'scale-input',
+    'scale-change',
+    'scale-focus',
+    'scale-blur',
+    'scale-keydown',
+  ],
   methods: {
     scaleInput($event) {
-      action('scale-input')($event.detail);
       this.$emit('scale-input', $event);
     },
     scaleChange($event) {
-      action('scale-change')($event.detail);
       this.$emit('scale-change', $event);
     },
     scaleFocus($event) {
-      action('scale-focus')($event.detail);
       this.$emit('scale-focus', $event);
     },
     scaleBlur($event) {
-      action('scale-blur')($event.detail);
       this.$emit('scale-blur', $event);
     },
     scaleKeydown($event) {
-      action('scale-keydown')($event.detail);
       this.$emit('scale-keydown', $event);
     },
   },

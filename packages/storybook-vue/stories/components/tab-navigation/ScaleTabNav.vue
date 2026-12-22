@@ -56,7 +56,7 @@ export default {
     disabled: { type: Boolean, default: false },
     preselected: { type: Boolean, default: false },
     withIcon: { type: Boolean, default: true },
-    size: { type: 'small' | 'large' , default: 'small' }, 
+    size: { type: String, default: 'small' },
     small: { type: Boolean, default: false },
   },
 };

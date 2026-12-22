@@ -1,0 +1,196 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './SidebarNav.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './sidebar-nav.md?raw';
+import usage_de from './sidebar-nav_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Sidebar Navigation" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-sidebar-nav collapsible-label="Explore this topic">
+  <scale-sidebar-nav-item>
+    <a href="#">Overview</a>
+  </scale-sidebar-nav-item>
+  <scale-sidebar-nav-collapsible label="Reference" expanded>
+    <scale-sidebar-nav-collapsible label="Function A" expanded>
+      <scale-sidebar-nav-item current active>
+        <a href="#">Endpoint 1</a>
+      </scale-sidebar-nav-item>
+      <scale-sidebar-nav-item>
+        <a href="#">Endpoint 2</a>
+      </scale-sidebar-nav-item>
+      <scale-sidebar-nav-item>
+        <a href="#">Endpoint 3</a>
+      </scale-sidebar-nav-item>
+    </scale-sidebar-nav-collapsible>
+    <scale-sidebar-nav-collapsible label="Function B">
+      <scale-sidebar-nav-item>
+        <a href="#">Endpoint 4</a>
+      </scale-sidebar-nav-item>
+      <scale-sidebar-nav-item>
+        <a href="#">Endpoint 5</a>
+      </scale-sidebar-nav-item>
+      <scale-sidebar-nav-item>
+        <a href="#">Endpoint 6</a>
+      </scale-sidebar-nav-item>
+    </scale-sidebar-nav-collapsible>
+  </scale-sidebar-nav-collapsible>
+  <scale-sidebar-nav-collapsible label="Etcetera">
+    <scale-sidebar-nav-item>
+      <a href="#">Some foo</a>
+    </scale-sidebar-nav-item>
+    <scale-sidebar-nav-item>
+      <a href="#">More bar</a>
+    </scale-sidebar-nav-item>
+    <scale-sidebar-nav-item>
+      <a href="#">Links baz</a>
+    </scale-sidebar-nav-item>
+  </scale-sidebar-nav-collapsible>
+  <scale-sidebar-nav-item>
+    <a href="#">Console</a>
+  </scale-sidebar-nav-item>
+</scale-sidebar-nav>
+```
+
+#### Scoped CSS variables
+
+```css
+/* sidebar-nav */
+:host {
+  --max-width: 15rem;
+  --spacing-indent: var(--telekom-spacing-composition-space-08);
+  --spacing-collapsible: var(--telekom-spacing-composition-space-06);
+  --opacity-chevron: 0;
+  --left-current-border: 0;
+
+  --color-hover: var(--telekom-color-text-and-icon-primary-hovered);
+  --color-active: var(--telekom-color-text-and-icon-primary-pressed);
+  --focus-outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-standard);
+  --color-toggle-button: var(--telekom-color-ui-regular);
+  --border-y-toggle-button: 1px solid var(--telekom-color-ui-faint);
+  --radius-toggle-button: var(--telekom-radius-small);
+}
+
+/* sidebar-nav-collapsible */
+:host {
+  --opacity-chevron: 1;
+  --border-bottom-color: var(--telekom-color-ui-faint);
+  --border-left-color-third-nesting: var(--telekom-color-ui-strong);
+  --color-active: var(--telekom-color-text-and-icon-primary-pressed);
+  --color-hover: var(--telekom-color-text-and-icon-primary-hovered);
+  --color-primary: var(--telekom-color-text-and-icon-primary-standard);
+  --background-color-before-active: var(--color-primary);
+  --font-weight-bold: var(--telekom-typography-font-weight-bold);
+  --box-shadow-focus: inset 0 0 0 var(--telekom-line-weight-highlight)
+    var(--telekom-color-functional-focus-standard);
+}
+
+/* sidebar-nav-item */
+:host {
+  --border-bottom-color: var(--telekom-color-ui-faint);
+  --border-left-color-third-nesting: var(--telekom-color-ui-strong);
+  --color-active: var(--telekom-color-text-and-icon-primary-pressed);
+  --color-hover: var(--telekom-color-text-and-icon-primary-hovered);
+  --color-primary: var(--telekom-color-text-and-icon-primary-standard);
+  --background-color-before-active: var(--color-primary);
+  --font-bold: var(--telekom-text-style-ui-bold);
+  --box-shadow-focus: inset 0 0 0 var(--telekom-line-weight-highlight)
+    var(--telekom-color-functional-focus-standard);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+### Active on Level 1
+
+<Canvas of={Stories.ActiveOnLevel1} />
+
+```html
+<scale-sidebar-nav>
+  <scale-sidebar-nav-item>
+    <a href="#">Overview</a>
+  </scale-sidebar-nav-item>
+  <scale-sidebar-nav-item current active>
+    <a href="#">Resources</a>
+  </scale-sidebar-nav-item>
+  <scale-sidebar-nav-item>
+    <a href="#">Console</a>
+  </scale-sidebar-nav-item>
+</scale-sidebar-nav>
+```
+
+### Active on Level 2
+
+<Canvas of={Stories.ActiveOnLevel2} />
+
+```html
+<scale-sidebar-nav>
+  <scale-sidebar-nav-item>
+    <a href="#">Overview</a>
+  </scale-sidebar-nav-item>
+  <scale-sidebar-nav-collapsible label="Reference" expanded>
+    <scale-sidebar-nav-item current active>
+      <a href="#">Day</a>
+    </scale-sidebar-nav-item>
+    <scale-sidebar-nav-item>
+      <a href="#">Night</a>
+    </scale-sidebar-nav-item>
+  </scale-sidebar-nav-collapsible>
+  <scale-sidebar-nav-item>
+    <a href="#">Console</a>
+  </scale-sidebar-nav-item>
+</scale-sidebar-nav>
+```
+
+### Active on Level 3
+
+<Canvas of={Stories.ActiveOnLevel3} />
+
+```html
+<scale-sidebar-nav>
+  <scale-sidebar-nav-collapsible label="Reference" expanded>
+    <scale-sidebar-nav-collapsible label="Function A" expanded>
+      <scale-sidebar-nav-item current active>
+        <a href="#">Endpoint 1</a>
+      </scale-sidebar-nav-item>
+      <scale-sidebar-nav-item>
+        <a href="#">Endpoint 2</a>
+      </scale-sidebar-nav-item>
+    </scale-sidebar-nav-collapsible>
+  </scale-sidebar-nav-collapsible>
+</scale-sidebar-nav>
+```
+
+### Custom Media Query
+
+<Canvas of={Stories.CustomMediaQuery} />
+
+```html
+<scale-sidebar-nav
+  collapsible-label="Menu"
+  collapsible-media-query="(max-width: 44em)"
+>
+  <scale-sidebar-nav-item>
+    <a href="#">Overview</a>
+  </scale-sidebar-nav-item>
+  <!-- ... -->
+  <scale-sidebar-nav-item>
+    <a href="#">Console</a>
+  </scale-sidebar-nav-item>
+</scale-sidebar-nav>
+```
+
+<ComponentApi tags={['scale-sidebar-nav', 'scale-sidebar-nav-collapsible', 'scale-sidebar-nav-item']} />
+
+<Usage en={usage_en} de={usage_de} />

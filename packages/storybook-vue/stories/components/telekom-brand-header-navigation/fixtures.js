@@ -355,7 +355,7 @@ export const mainNavigationFlyout = [
 ];
 export const iconNavigation = [
   { name: 'Search', id: 'Search35', href: '#search', icon: 'action-search' },
-  { 
+  {
     name: 'Cart',
     id: 'Cart36',
     href: '#cart',
@@ -364,7 +364,7 @@ export const iconNavigation = [
     badgeLabel: 'Cart',
     labelVisuallyHidden: true,
     badgeCount: 3,
-    ariaLabelTranslation: '$badgeLabel - $badgeCount item'
+    ariaLabelTranslation: '$badgeLabel - $badgeCount item',
   },
   { id: 'menu', defaultName: 'Menu', openedName: 'Close' },
 ];

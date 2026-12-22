@@ -1,0 +1,314 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './DataGrid.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './data-grid.md?raw';
+import usage_de from './data-grid_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Data Grid" badge="aa" />
+
+<ExamplesHeading />
+
+#### Properties
+
+<Controls of={Stories.Standard} />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+```html
+<scale-data-grid
+  heading="Default"
+  :fields="fields"
+  :rows="rows"
+  :localization="localization"
+  @scale-edit="handleEdit"
+  @scale-sort="handleSort"
+  @scale-selection="handleSelection"
+></scale-data-grid>
+
+<script>
+        dataGrid.fields = [
+  {
+    type: 'number',
+    label: 'ID',
+  },
+  {
+    type: 'text',
+    label: 'Name',
+    sortable: true,
+  },
+  {
+    type: 'date',
+    label: 'Time',
+    stretchWeight: 1,
+  },
+];
+        dataGrid.rows = [
+  [1, 'John', '12:30'],
+  [2, 'Mary', '2:12'],
+  [3, 'Patek', '16:01'],
+  [4, 'Heidi', '3:15'],
+  [5, 'Muhammad', '21:45'],
+];
+        dataGrid.localization = {
+  sortBy: 'Sort By',
+  toggle: 'Toogle Visibility',
+  select: 'Select / Deselect All'
+      }
+    }
+</script>
+```
+
+### Fields Structure
+
+The `fields` property is an array of field options. Each set of options defines the parameters for that field/column.
+
+The field columns will display in the same order as this array.
+
+The number of objects in the `fields` array determines the number of items that must be in each row supplied to the `rows` property.
+
+The only required field option is `type`. All common options are listed further down the page, as well as individual cell type options.
+
+```html
+const fields = [ { type: 'number', label: 'ID', }, { type: 'text', label:
+'Name', }, { type: 'date', label: 'Time', }, ];
+```
+
+### Rows Structure
+
+The `rows` property is an array of row data. Each row is a flat array that must match the length of the `fields` property array.
+
+Each item in the row contains the cell value for the associated field type, and must therefore match the expected format of the field options.
+
+Eg. the first item in the fields example above is a `text` field type, therefore the first item in each row must be a `string`. Each type's expected format is documented further down the page.
+
+```html
+const rows = [ [1, 'John', '12:30'], [2, 'Mary', '2:12'], [3, 'Patek', '16:01'],
+[4, 'Heidi', '3:15'], [5, 'Muhammad', '21:45'], ];
+```
+
+### Field Cell Types
+
+- `actions`
+- `checkbox`
+- `email`
+- `date`
+- `graph`
+- `html`
+- `link`
+- `number`
+- `select`
+- `tags`
+- `telephone`
+- `text`
+
+### Field Options
+
+###### Common options, and their defaults
+
+- `type: string`
+- `label?: string`
+- `maxWidth?: number = Infinity`
+- `minWidth?: number = 20`
+- `mobileTitle?: boolean = false`
+- `resizable?: boolean = true`
+- `sortable?: boolean = false`
+- `sortBy?: 'number' | 'text' = 'text'`
+- `presort?: boolean = false`
+- `presortDirection?: 'ascending' | 'descending' = 'ascending'`
+- `textAlign?: 'left' | 'center' | 'right' = 'left'`
+- `stretchWeight?: 'number'`
+- `visible?: boolean = true`
+- `width?: number`
+
+### Cell Type Options
+
+### Actions Cell
+
+Expected format: an array of objects, e.g. `[{ label: 'Edit', onClick: () => { /* ... */ }]`
+
+###### Unique options, and their defaults
+
+- `label: string = '' | object = { __html: '' }`
+- any `scale-button` attributes
+
+<Canvas of={Stories.ActionsCell} sourceState="hidden" />
+
+### Checkbox Cell
+
+Expected format: `boolean`, eg `true`
+
+###### Unique options, and their defaults
+
+- `style?: 'checkbox' | 'switch' = 'checkbox'`
+- `editable?: boolean = false`
+
+<Canvas of={Stories.CheckboxCell} sourceState="hidden" />
+
+### Email Cell
+
+Expected format: a email `string`, eg: `'mailto:example@domain.org'`
+
+Email label is partially beautified by automatically removing the protocol (`mailto:`)
+
+<Canvas of={Stories.EmailCell} sourceState="hidden" />
+
+### Date Cell
+
+Expected format: date/time `string`, eg `'10:23:00'`
+
+###### Unique options, and their defaults
+
+- `format?: string = 'MM.dd.yyyy'`
+
+to properly sort by date, the date string value is parsed according to this format. For more info and additional formatting options, e.g. `'dd/MM/yyyy'` check the [date-fn docs](https://date-fns.org/v2.30.0/docs/parse).
+
+<Canvas of={Stories.DateCell} sourceState="hidden" />
+
+### Graph Cell
+
+Expected format: `number`, eg `10230.32`
+
+###### Unique options, and their defaults
+
+- `style?: 'progress' | 'bar' = 'progress'`
+- `min?: number = 0`
+- `max?: number = 100`
+
+<Canvas of={Stories.GraphCell} sourceState="hidden" />
+
+### HTML Cell
+
+Expected format: `HTMLElement`
+
+<Canvas of={Stories.HTMLCell} sourceState="hidden" />
+
+### Link Cell
+
+Expected format: a url `string`, eg: `'https://sample.com'`
+
+Link label is partially beautified by automatically removing the protocol (`http://` / `https://`)
+
+<Canvas of={Stories.LinkCell} sourceState="hidden" />
+
+### Number Cell
+
+Expected format: `number` or `string`, eg `120.0`
+
+###### Unique options, and their defaults
+
+- `decimalSymbol?: string = '.'`
+- `groupSymbol?: string = ''`
+- `precision?: number Infinity`
+- `prefix?: string`
+- `suffix?: string`
+
+<Canvas of={Stories.NumberCell} sourceState="hidden" />
+
+### Select Cell
+
+Expected format: string
+
+###### Unique options, and their defaults
+
+- `options: string[]`
+- `editable?: boolean = false`
+
+<Canvas of={Stories.SelectCell} sourceState="hidden" />
+
+### Tags Cell
+
+Expected format: comma delimited `string`, eg `'one, two, three'` or array of objects with required content key and optional color, type, size keys, e.g. `{content: 'Apple', color: 'red'}`. Acceptable values for color, type, size are same as for [Tag component](?path=/docs/components-tag--docs).
+
+<Canvas of={Stories.TagsCell} sourceState="hidden" />
+
+### Telephone Cell
+
+Expected format: a telephone `string`, eg: `'tel: +0011122223333'`
+
+telephone label is partially beautified by automatically removing the protocol (`tel:`)
+
+<Canvas of={Stories.TelephoneCell} sourceState="hidden" />
+
+### Text Cell
+
+Expected format: unformatted `string`, eg `'this is a string'`
+
+###### Unique options, and their defaults
+
+- `variant?: 'body' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' = 'body'`
+- `iconPrefix?: scale-icon-string (eg 'action-download')`
+- `iconSuffix?: scale-icon-string (eg 'action-download')`
+- `iconPrefixAccessibilityTitle?: string (eg 'Download')`
+- `iconSuffixAccessibilityTitle?: string (eg 'Download')`
+- `editable?: boolean = false`
+- `textFieldProps?: Object (eg { type: 'number', helperText: 'Enter a number' })`
+
+
+ If `editable` is set to `true`, a `scale-text-field` is used for the element. The properties of the `scale-text-field` can be passed directly to the editable component using the `textFieldProps` attribute.
+ and if the `editable` is set to `false`, the `textFieldProps` has no effect, as the cell will be read-only.
+
+<Canvas of={Stories.TextCell} sourceState="hidden" />
+
+### Component Properties
+
+### Freeze Header And Height
+
+<Canvas of={Stories.FreezeHeader} sourceState="hidden" />
+
+### Heading
+
+<Canvas of={Stories.Heading} sourceState="hidden" />
+
+### Hide Extras
+
+<Canvas of={Stories.HideExtras} sourceState="hidden" />
+
+### Numbered
+
+<Canvas of={Stories.Numbered} sourceState="hidden" />
+
+### Pagination
+
+<Canvas of={Stories.Pagination} sourceState="hidden" />
+
+### Selection Export
+
+<Canvas of={Stories.SelectionExport} sourceState="hidden" />
+
+{/* This is not accessible yet! */}
+{/* ## Menu Slot */}
+
+{/* <Canvas withSource="close"> <Story name="Menu Slot"> ... </Story> </Canvas> */}
+
+### Column Stretch
+
+<Canvas of={Stories.ColumnStretch} sourceState="hidden" />
+
+### Show More
+
+<Canvas of={Stories.ShowMore} sourceState="hidden" />
+
+### Presort
+
+To make grid presorted by certain field on init, add next props to this field: `sortable: true`, `presort: true`, `presortDirection: 'ascending' | 'descending'`.
+
+<Canvas of={Stories.Presort} sourceState="hidden" />
+
+{/* TODO */}
+{/* manual pagination example */}
+{/* search filtering example */}
+{/* custom data end-point example */}
+
+{/* Story Template With One Root */}
+{/* <Canvas withSource="close"> <Story name="Default"> ... </Story> </Canvas> */}
+
+{/* Story Template With Multiple Roots And/Or Script */}
+{/* <Canvas withSource="close"> <Story name="Standard"> ... </Story> </Canvas> */}
+
+<ComponentApi tag="scale-data-grid" />
+
+<Usage en={usage_en} de={usage_de} />

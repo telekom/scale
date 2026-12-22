@@ -7,6 +7,7 @@
 
 <script>
   export default {
+    emits: ['scale-open', 'scale-close', 'scale-select'],
     props: {
       closeOnSelect: { type: Boolean, default: true },
       direction: { type: String, default: 'bottom-right' },

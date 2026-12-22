@@ -20,23 +20,12 @@
 <script>
 export default {
   props: {
-    variant: { type: 'magenta' | 'white', default: 'magenta' },
+    variant: { type: String, default: 'magenta' },
     transparent: { type: Boolean, default: false },
     focusable: { type: Boolean, default: false },
     scrollIntoViewOnFocus: { type: Boolean, default: false },
     language: {
-      type:
-        'de' |
-        'en' |
-        'cz' |
-        'hr' |
-        'hu' |
-        'me' |
-        'mk_kyr' |
-        'mk_lat' |
-        'ro' |
-        'sk' |
-        '',
+      type: String,
       default: 'de',
     },
     size: { type: Number, default: 38 },

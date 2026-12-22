@@ -1,0 +1,49 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Logo.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './logo.md?raw';
+import usage_de from './logo_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Logo" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+### White
+
+<Canvas of={Stories.White} />
+
+```html
+<scale-logo variant="white"></scale-logo>
+```
+
+### Sizing
+
+<Canvas of={Stories.Sizing} />
+
+```html
+<scale-logo size="100"></scale-logo>
+```
+
+### Link
+
+<Canvas of={Stories.Link} />
+
+```html
+<scale-logo
+  language="de"
+  href="https://www.telekom.de/start"
+  logo-title="Telekom Logo – Erleben, was verbindet – Zur Startseite"
+></scale-logo>
+```
+
+<ComponentApi tag="scale-logo" />
+
+<Usage en={usage_en} de={usage_de} />

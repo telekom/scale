@@ -2,22 +2,21 @@
   <scale-toggle-group
     :size="size"
     :background="background"
-	  :full-width="fullWidth"
+    :full-width="fullWidth"
     :disabled="disabled"
     :hide-border="hideBorder"
     :single-select="singleSelect"
     :aria-label-translation="ariaLabelTranslation"
     :variant="variant"
     :styles="styles"
-    @scaleChange="scaleChange"
+    @scale-change="$emit('scale-change', $event)"
+    @scaleChange="$emit('scaleChange', $event)"
   >
     <slot></slot>
   </scale-toggle-group>
 </template>
 
 <script>
-import { action } from "@storybook/addon-actions";
-
 export default {
   props: {
     size: { type: String, default: 'regular' },
@@ -30,15 +29,6 @@ export default {
     variant: { type: String, default: 'color' },
     styles: { type: String },
   },
-  methods: {
-    scaleChange($event) {
-      action("scaleChange");
-      this.$emit("scaleChange", $event);
-    },
-    'scale-change'($event) {
-      action("scale-change");
-      this.$emit("scale-change", $event);
-    },
-  }
+  emits: ['scale-change', 'scaleChange'],
 };
 </script>

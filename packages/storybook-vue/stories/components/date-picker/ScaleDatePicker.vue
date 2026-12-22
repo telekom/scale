@@ -30,9 +30,8 @@
 </template>
 
 <script>
-import { action } from '@storybook/addon-actions';
-
 export default {
+  emits: ['scale-change', 'scale-focus', 'scale-blur'],
   props: {
     name: { type: String },
     identifier: { type: String },
@@ -56,7 +55,7 @@ export default {
     ariaDetailsId: { type: String },
     innerRole: { type: String },
     status: { type: String },
-    variant: { type: 'informational' | 'warning' | 'danger' | 'success' | 'informational'},
+    variant: { type: String },
   },
   mounted() {
     this.setupLocalization();
@@ -136,15 +135,12 @@ export default {
       }
     },
     scaleChange($event) {
-      action('scale-change')($event.detail);
       this.$emit('scale-change', $event);
     },
     scaleFocus($event) {
-      action('scale-focus')($event.detail);
       this.$emit('scale-focus', $event);
     },
     scaleBlur($event) {
-      action('scale-blur')($event.detail);
       this.$emit('scale-blur', $event);
     },
   },

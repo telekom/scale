@@ -1,185 +1,181 @@
 [
   {
-    "elementSelector": "#scale-design-system--page",
+    "id": "scale-design-system--docs",
     "en": "Scale Design System",
     "de": "Scale Design System"
   },
   {
-    "elementSelector": "#about-scale--page",
+    "id": "about-scale--docs",
     "en": "About Scale",
     "de": "Über Scale"
   },
   {
-    "elementSelector": "#faq--page",
+    "id": "faq--docs",
     "en": "FAQ",
     "de": "FAQ"
   },
   {
-    "elementSelector": "#setup-info",
+    "id": "setup-info",
     "en": "Setup & Info",
     "de": "Setup & Info"
   },
   {
-    "elementSelector": "#new-release",
+    "id": "new-release",
     "en": "New Release",
     "de": "New Release"
   },
   {
-    "elementSelector": "#new-release-release-notes--page",
+    "id": "new-release-release-notes--docs",
     "en": "Release Notes",
     "de": "Release Notes"
   },
   {
-    "elementSelector": "#new-release-sketch-library-update--page",
+    "id": "new-release-sketch-library-update--docs",
     "en": "Scale Figma Libraries",
     "de": "Scale Figma Libraries"
   },
   {
-    "elementSelector": "#setup-info-getting-started-for-designers--page",
+    "id": "setup-info-getting-started-for-designers--docs",
     "en": "Getting Started for Designers",
     "de": "Erste Schritte für Designer*innen"
   },
   {
-    "elementSelector": "#setup-info-getting-started-for-developers--page",
+    "id": "setup-info-getting-started-for-developers--docs",
     "en": "Getting Started for Developers",
     "de": "Erste Schritte für Entwickler*innen"
   },
   {
-    "elementSelector": "#setup-info-scale-and-vue--page",
+    "id": "setup-info-scale-and-vue--docs",
     "en": "Scale and Vue",
     "de": "Scale und Vue"
   },
   {
-    "elementSelector": "#setup-info-scale-and-angular--page",
+    "id": "setup-info-scale-and-angular--docs",
     "en": "Scale and Angular",
     "de": "Scale und Angular"
   },
   {
-    "elementSelector": "#setup-info-scale-and-react--page",
+    "id": "setup-info-scale-and-react--docs",
     "en": "Scale and React",
     "de": "Scale und React"
   },
   {
-    "elementSelector": "#setup-info-accessibility--page",
+    "id": "setup-info-accessibility--docs",
     "en": "Accessibility",
     "de": "Barrierefreiheit"
   },
   {
-    "elementSelector": "#setup-info-browser-support--page",
+    "id": "setup-info-browser-support--docs",
     "en": "Browser Support",
     "de": "Unterstützte Internet-Browser"
   },
-
   {
-    "elementSelector": "#guidelines",
+    "id": "guidelines",
     "en": "Guidelines",
     "de": "Guidelines"
   },
-
   {
-    "elementSelector": "#guidelines-grid--page",
+    "id": "guidelines-grid--docs",
     "en": "Grid",
     "de": "Gestaltungsraster"
   },
   {
-    "elementSelector": "#guidelines-spacing--page",
+    "id": "guidelines-spacing--docs",
     "en": "Spacing",
     "de": "Abstände"
   },
   {
-    "elementSelector": "#guidelines-typography--page",
+    "id": "guidelines-typography--docs",
     "en": "Typography",
     "de": "Typografie"
   },
   {
-    "elementSelector": "#guidelines-colors--page",
+    "id": "guidelines-colors--docs",
     "en": "Colors",
     "de": "Farben"
   },
   {
-    "elementSelector": "#guidelines-design-tokens--page",
+    "id": "guidelines-design-tokens--docs",
     "en": "Design Tokens",
     "de": "Design Tokens"
   },
   {
-    "elementSelector": "#guidelines-customization-and-themes--page",
+    "id": "guidelines-customization-and-themes--docs",
     "en": "Customization and Themes",
     "de": "Anpassungen und Themes"
   },
   {
-    "elementSelector": "#guidelines-light-and-dark-mode--page",
+    "id": "guidelines-light-and-dark-mode--docs",
     "en": "Light and Dark Mode",
     "de": "Light und Dark Mode"
   },
   {
-    "elementSelector": "#guidelines-shadows--page",
+    "id": "guidelines-shadows--docs",
     "en": "Shadows",
     "de": "Shadows"
   },
-
   {
-    "elementSelector": "#components",
+    "id": "components",
     "en": "Components",
     "de": "Komponenten"
   },
   {
-    "elementSelector": "#beta-components",
+    "id": "beta-components",
     "en": "Beta Components",
     "de": "Beta Komponenten"
   },
   {
-    "elementSelector": "#deprecated",
+    "id": "deprecated",
     "en": "Deprecated",
     "de": "Deprecated"
   },
   {
-    "elementSelector": "#update-history",
+    "id": "update-history",
     "en": "Update History",
     "de": "Update History"
   },
   {
-    "elementSelector": "#update-history-design--page",
+    "id": "update-history-design--docs",
     "en": "Design",
     "de": "Design"
   },
   {
-    "elementSelector": "#update-history-development--page",
+    "id": "update-history-development--docs",
     "en": "Code",
     "de": "Code"
   },
-
   {
-    "elementSelector": "#contact",
+    "id": "contact",
     "en": "Contact",
     "de": "Kontakt"
   },
   {
-    "elementSelector": "#legal",
+    "id": "legal",
     "en": "Legal",
     "de": "Legal"
   },
   {
-    "elementSelector": "#contact-contributing-to-scale--page",
+    "id": "contact-contributing-to-scale--docs",
     "en": "Contributing to Scale",
     "de": "An Scale mitwirken"
   },
   {
-    "elementSelector": "#contact-your-feedback--page",
+    "id": "contact-your-feedback--docs",
     "en": "Your Feedback",
     "de": "Feedback"
   },
   {
-    "elementSelector": "#legal-disclaimer--page",
+    "id": "legal-disclaimer--docs",
     "en": "Disclaimer",
     "de": "Haftungsausschluss"
   },
   {
-    "elementSelector": "#legal-legal-notice--page",
+    "id": "legal-legal-notice--docs",
     "en": "Legal Notice",
     "de": "Impressum"
   },
   {
-    "elementSelector": "#legal-privacy--page",
+    "id": "legal-privacy--docs",
     "en": "Data Privacy Policy",
     "de": "Datenschutzhinweise"
   }

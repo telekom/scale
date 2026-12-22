@@ -1,0 +1,152 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './LoadingSpinner.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './loading-spinner.md?raw';
+import usage_de from './loading-spinner_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Loading-Spinner" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+### Small Size & Horizontal Text (Primary)
+
+<Canvas of={Stories.SmallPrimaryHorizontal} />
+
+```html
+<scale-loading-spinner text="Loading ..."></scale-loading-spinner>
+```
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --size-outer-small: 24px;
+  --size-outer-large: 48px;
+  --size-inner-small: 24px;
+  --size-inner-large: 48px;
+
+  --line-height-size-small: 24px;
+  --line-height-size-large: 48px;
+
+  --font: var(--telekom-text-style-ui-bold);
+
+  --color-circle-primary: var(--telekom-color-primary-standard);
+  --color-circle-primary-inner: var(--telekom-color-ui-subtle);
+  --color-text-primary: var(--telekom-color-text-and-icon-additional);
+  --color-circle-white: var(--telekom-color-ui-base);
+  --color-circle-white-inner: var(--telekom-color-ui-regular);
+  --color-text-white: var(--telekom-color-text-and-icon-white-standard);
+
+  --spacing-vertical: var(--telekom-spacing-composition-space-05);
+  --spacing-horizontal: var(--telekom-spacing-composition-space-06);
+}
+```
+
+### Small Size & Vertical Text (Primary)
+
+<Canvas of={Stories.SmallPrimaryVertical} />
+
+```html
+<scale-loading-spinner
+  text="Loading ..."
+  alignment="vertical"
+></scale-loading-spinner>
+```
+
+### Large Size & Horizontal Text (Primary)
+
+<Canvas of={Stories.LargePrimaryHorizontal} />
+
+```html
+<scale-loading-spinner size="large" text="Loading ..."></scale-loading-spinner>
+```
+
+### Large Size & Vertical Text (Primary)
+
+<Canvas of={Stories.LargePrimaryVertical} />
+
+```html
+<scale-loading-spinner
+  size="large"
+  text="Loading ..."
+  alignment="vertical"
+></scale-loading-spinner>
+```
+
+### Small Size (White)
+
+<Canvas of={Stories.SmallWhite} />
+
+```html
+<scale-loading-spinner size="small" variant="white"></scale-loading-spinner>
+```
+
+### Small Size & Horizontal Text (White)
+
+<Canvas of={Stories.SmallWhiteHorizontal} />
+
+```html
+<scale-loading-spinner
+  size="small"
+  text="Loading ..."
+  variant="white"
+></scale-loading-spinner>
+```
+
+### Small Size & Vertical Text (White)
+
+<Canvas of={Stories.SmallWhiteVertical} />
+
+```html
+<scale-loading-spinner
+  size="small"
+  text="Loading ..."
+  variant="white"
+  alignment="vertical"
+></scale-loading-spinner>
+```
+
+### Large Size (White)
+
+<Canvas of={Stories.LargeWhite} />
+
+```html
+<scale-loading-spinner size="large" variant="white"></scale-loading-spinner>
+```
+
+### Large Size & Horizontal Text (White)
+
+<Canvas of={Stories.LargeWhiteHorizontal} />
+
+```html
+<scale-loading-spinner
+  size="large"
+  text="Loading ..."
+  variant="white"
+></scale-loading-spinner>
+```
+
+### Large Size & Vertical Text (White)
+
+<Canvas of={Stories.LargeWhiteVertical} />
+
+```html
+<scale-loading-spinner
+  size="large"
+  variant="white"
+  alignment="vertical"
+  text="Loading ..."
+></scale-loading-spinner>
+```
+
+<ComponentApi tag="scale-loading-spinner" />
+
+<Usage en={usage_en} de={usage_de} />

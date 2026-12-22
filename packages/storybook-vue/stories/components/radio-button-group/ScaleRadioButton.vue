@@ -14,13 +14,9 @@ export default {
     ariaDetailsId: { type: String },
     status: { type: String , default: 'COMMENT: DEPRECATED - invalid should replace status'}
   },
-  methods: {
-    fireEvents() {
-      this.$emit('scale-change');
-    },
-  },
+  emits: ['scale-change'],
   render() {
-    return this.$slots.default;
+    return this.$slots.default?.();
   },
 };
 </script>

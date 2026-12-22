@@ -1,0 +1,140 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Checkbox.stories.js';
+import { ComponentHeader, ExamplesHeading, ComponentApi, Usage } from '../../../.storybook/blocks';
+import usage_en from './checkbox.md?raw';
+import usage_de from './checkbox_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Checkbox" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+scale-checkbox {
+  --spacing-x: var(--telekom-spacing-composition-space-04);
+  --transition: all var(--telekom-motion-duration-transition)
+    var(--telekom-motion-easing-standard);
+  --color-text: var(--telekom-color-text-and-icon-standard);
+  --color-error: var(--telekom-color-functional-danger-standard);
+  --color-disabled: var(--telekom-color-text-and-icon-disabled);
+  /* FIXME unused variable */
+  --color-standard: var(--telekom-color-background-surface);
+  --background-disabled: none;
+  --color-primary: var(--telekom-color-primary-standard);
+  --color-focus: var(--telekom-color-functional-focus-standard);
+  --color-primary-hover: var(--telekom-color-text-and-icon-standard);
+  --color-primary-active: var(--telekom-color-text-and-icon-standard);
+
+  /*control*/
+  --width-control: var(--telekom-spacing-composition-space-07);
+  --height-control: var(--telekom-spacing-composition-space-07);
+  --transition-control: var(--transition);
+  --spacing-control: var(--telekom-spacing-composition-space-02);
+  --spacing-left-control: var(--telekom-spacing-composition-space-03);
+  --radius-control: var(--telekom-radius-small);
+  --border-width-control: var(--telekom-line-weight-standard);
+
+  /*helper-text*/
+  --transition-helper-text: var(--transition);
+  --spacing-left-helper-text: calc(var(--width-control) + var(--spacing-x));
+  --font-size-helper-text: var(--telekom-typography-font-size-small);
+  --font-weight-helper-text: var(--telekom-typography-font-weight-bold);
+  --line-height-helper-text: var(--telekom-typography-line-spacing-standard);
+  --color-helper-text: var(
+    --telekom-color-text-and-icon-functional-informational
+  );
+  /*label*/
+  --font-weight-label: var(--telekom-typography-font-weight-medium);
+  --transition-label: var(--transition);
+
+  /*icon*/
+  --color-icon-checked-disabled: var(--telekom-color-text-and-icon-disabled);
+  --color-icon-checked-active: var(
+    --telekom-color-text-and-icon-white-standard
+  );
+  --width-icon: var(--telekom-spacing-composition-space-06);
+  --height-icon: var(--telekom-spacing-composition-space-06);
+  --stroke-width: var(--stroke-width-checkbox, 0.5px);
+}
+```
+
+### Standard Disabled
+
+<Canvas of={Stories.StandardDisabled} />
+
+```html
+<scale-checkbox disabled label="Standard Disabled"></scale-checkbox>
+```
+
+### Selected
+
+<Canvas of={Stories.Selected} />
+
+```html
+<scale-checkbox checked label="Selected"></scale-checkbox>
+```
+
+### Selected Disabled
+
+<Canvas of={Stories.SelectedDisabled} />
+
+```html
+<scale-checkbox checked disabled label="Selected Disabled"></scale-checkbox>
+```
+
+### Indeterminate
+
+<Canvas of={Stories.Indeterminate} />
+
+```html
+<scale-checkbox indeterminate label="Indeterminate"></scale-checkbox>
+```
+
+### Helper Text
+
+<Canvas of={Stories.HelperText} />
+
+```html
+<scale-checkbox
+  label="Helper Text"
+  helper-text="Make sure to check this"
+></scale-checkbox>
+```
+
+### Error
+
+<Canvas of={Stories.Error} />
+
+```html
+<scale-checkbox
+  label="Standard with error"
+  helper-text="This is the error message"
+  invalid
+></scale-checkbox>
+```
+
+### Custom Label
+
+<Canvas of={Stories.CustomLabel} />
+
+```html
+<scale-checkbox>
+  <span style="display: flex; align-items: center">
+    Custom label &nbsp;<scale-icon-alert-imprint-dataprivacy
+    ></scale-icon-alert-imprint-dataprivacy>
+  </span>
+</scale-checkbox>
+```
+
+<ComponentApi tag="scale-checkbox" />
+
+<Usage en={usage_en} de={usage_de} />
