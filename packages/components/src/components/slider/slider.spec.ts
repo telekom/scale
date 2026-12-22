@@ -122,6 +122,57 @@ describe('Slider', () => {
     expect(await page.instance.value).toBe(60);
   });
 
+  it('renders step marks when the range is not an exact multiple of step', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: `<scale-slider min="0" max="0.7" step="0.1" show-step-marks></scale-slider>`,
+    });
+    expect(
+      page.root.shadowRoot.querySelectorAll('[part="step-mark"]').length
+    ).toBe(8);
+
+    page.root.max = 10;
+    page.root.step = 3;
+    await page.waitForChanges();
+    expect(
+      page.root.shadowRoot.querySelectorAll('[part="step-mark"]').length
+    ).toBe(4);
+  });
+
+  it('snaps dragged values to the nearest step counted from min', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: `<scale-slider min="5" max="105" step="10"></scale-slider>`,
+    });
+    const slider = page.rootInstance;
+    slider.sliderTrack = {
+      offsetWidth: 100,
+      getBoundingClientRect: () => ({ left: 0 }),
+    };
+    slider.onDragStart();
+    slider.onDragging({ type: 'mousemove', clientX: 42 });
+    expect(slider.value).toBe(45);
+    slider.onDragging({ type: 'mousemove', clientX: 48 });
+    expect(slider.value).toBe(55);
+    slider.onDragging({ type: 'mousemove', clientX: 100 });
+    expect(slider.value).toBe(105);
+  });
+
+  it('does not add floating point noise to dragged values', async () => {
+    const page = await newSpecPage({
+      components: [Slider],
+      html: `<scale-slider min="0" max="1" step="0.1"></scale-slider>`,
+    });
+    const slider = page.rootInstance;
+    slider.sliderTrack = {
+      offsetWidth: 100,
+      getBoundingClientRect: () => ({ left: 0 }),
+    };
+    slider.onDragStart();
+    slider.onDragging({ type: 'mousemove', clientX: 30 });
+    expect(slider.value).toBe(0.3);
+  });
+
   it('mousedown [part="thumb-wrapper"]', async () => {
     const page = await render<any>(`<scale-slider></scale-slider>`);
     // The Jest version set `dragging` on the host element here, which was a

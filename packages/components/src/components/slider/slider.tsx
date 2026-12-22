@@ -214,9 +214,9 @@ export class Slider {
     const position: number =
       ((currentX - offsetLeft) / this.sliderTrack.offsetWidth) * 100;
     const nextValue = (position * (this.max - this.min)) / 100 + this.min;
-    // https://stackoverflow.com/q/14627566
-    const roundedNextValue = Math.ceil(nextValue / this.step) * this.step;
-    this.setValue(roundedNextValue, valueKey);
+    // Snap to the nearest step, counting steps from `min`
+    const stepsFromMin = Math.round((nextValue - this.min) / this.step);
+    this.setValue(this.min + stepsFromMin * this.step, valueKey);
   };
 
   onDragEnd = () => {
@@ -237,7 +237,8 @@ export class Slider {
     nextValue: number,
     valueKey: string | 'value' | 'valueFrom' | 'valueTo' = 'value'
   ) => {
-    this[valueKey] = this.clamp(nextValue);
+    // Drop floating point noise, e.g. 0.30000000000000004 -> 0.3
+    this[valueKey] = this.clamp(parseFloat(nextValue.toFixed(10)));
     emitEvent(
       this,
       'scale-input',
@@ -293,8 +294,12 @@ export class Slider {
   };
 
   getNumberOfSteps = () => {
-    const n = (this.max - this.min) / this.step + 1;
-    return [...Array(n).keys()];
+    // Round first so float noise (0.7 / 0.1 = 6.999...) does not drop a
+    // step, then floor so ranges that are not a multiple of `step` work
+    const steps = Math.floor(
+      parseFloat(((this.max - this.min) / this.step).toFixed(10))
+    );
+    return [...Array(Math.max(steps, 0) + 1).keys()];
   };
 
   clamp = (val: number) => {
