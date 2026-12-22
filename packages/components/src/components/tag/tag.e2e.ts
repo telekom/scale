@@ -31,6 +31,8 @@ test.describe('scale-tag', () => {
           <button id="after">After</button>
         </div>
       `);
+      await expect(page.locator('#tag1')).toHaveClass(/(^|\s)hydrated(\s|$)/);
+      await expect(page.locator('#tag2')).toHaveClass(/(^|\s)hydrated(\s|$)/);
 
       await page.focus('#before');
       await page.keyboard.press('Tab');

@@ -133,17 +133,25 @@ test.describe('scale-combobox', () => {
     await page.setContent(
       withOptions("['React', 'Vue']", 'allow-custom="false"')
     );
-    const scaleChangeEvent = await page.spyOnEvent('scaleChange');
+    // The component emits `scale-change` (the Jest version spied on `scaleChange`,
+    // which is never emitted, so the check could not fail).
+    const scaleChangeEvent = await page.spyOnEvent('scale-change');
+    const combobox = page.locator('scale-combobox');
     const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
 
     // Type a custom value that's not in the options
     await input.pressSequentially('Custom Value');
+    await expect(input).toHaveValue('Custom Value');
 
-    // Press Enter - should NOT emit scaleChange for custom values
+    // Press Enter - should NOT accept the custom value
     await input.press('Enter');
 
-    // Verify no scaleChange event was emitted
+    // The value stays empty. This also waits for a page round trip, so a
+    // scale-change event from the Enter key would be recorded by now.
+    await expect(combobox).toHaveJSProperty('value', '');
+
+    // Verify no scale-change event was emitted
     await expect(scaleChangeEvent).not.toHaveReceivedEvent();
   });
 

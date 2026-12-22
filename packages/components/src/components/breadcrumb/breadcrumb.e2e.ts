@@ -48,7 +48,11 @@ test.describe('scale-breadcrumb', () => {
         <a href="/b">B</a>
       </scale-breadcrumb>
     `);
-    const separator = page.locator('scale-breadcrumb span').first();
+    // Scope to the separator in the shadow DOM. A plain `span` locator matches the
+    // light-DOM slot content first, so the check could not fail.
+    const separator = page
+      .locator('scale-breadcrumb .breadcrumb__separator')
+      .first();
     await expect(separator).toBeAttached();
     expect((await separator.innerHTML()).trim()).toBe('<span>/</span>');
     await expect(page.locator('scale-breadcrumb li')).toHaveCount(2);
