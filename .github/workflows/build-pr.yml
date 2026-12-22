@@ -128,7 +128,7 @@ jobs:
           yarn lerna run generate
 
       - name: Install core E2E browser
-        run: yarn workspace @telekom/scale-components exec playwright install --with-deps chromium
+        run: yarn workspace @telekom/scale-components playwright install --with-deps chromium
 
       - name: Run e2e tests
         run: |
