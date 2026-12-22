@@ -188,16 +188,20 @@ See the `scripts` section inside `package.json` for a list of all available comm
 
 ### Testing
 
-| Command                           | Description                            |
-| --------------------------------- | -------------------------------------- |
-| `yarn test --spec`                | Run all tests                          |
-| `yarn test --spec component-name` | Run all tests for a specific component |
-| `yarn test --spec --watch`        | Run all tests in watch mode            |
-| `yarn test --spec -u`             | Run all tests and update snapshots     |
-| `yarn test --spec--coverage`      | Run all tests and show coverage        |
-| `yarn test --e2e`                 | Run all visual tests                   |
+Spec tests (`*.spec.ts`) run with [Vitest](https://vitest.dev) and `@stencil/vitest`. E2E tests (`*.e2e.ts`) run with [Playwright](https://playwright.dev) and `@stencil/playwright`.
 
-> Some test commands can be combined e.g. `yarn test -u --coverage`
+| Command                            | Description                                          |
+| ---------------------------------- | ---------------------------------------------------- |
+| `yarn test`                        | Run all spec tests, then all e2e tests               |
+| `yarn test:spec`                   | Run all spec tests once                              |
+| `yarn test:spec component-name`    | Run the spec tests whose file path contains the name |
+| `yarn vitest`                      | Run the spec tests in watch mode                     |
+| `yarn test:spec -u`                | Run all spec tests and update the snapshots          |
+| `yarn test:e2e`                    | Run all e2e tests (builds and serves Stencil first)  |
+| `yarn test:e2e component-name`     | Run the e2e tests whose file path contains the name  |
+| `yarn playwright install chromium` | Install the browser for the e2e tests (one time)     |
+
+> Arguments after `test:spec` go to `vitest run`, and arguments after `test:e2e` go to `playwright test`. `yarn test` takes no arguments.
 
 ### Format & lint
 
@@ -212,7 +216,10 @@ In order to satisfy the `CI` pipeline it is advised to run some scripts before p
 
 `yarn format`
 `yarn lint`
-`yarn test --spec --e2e -u`
+`yarn test:spec`
+`yarn test:e2e`
+
+If a snapshot changed on purpose, run `yarn test:spec -u` and review the changed `__snapshots__` files before you commit them.
 
 > If any of the above commands throw an error, please fix the errors before pushing to remote
 
