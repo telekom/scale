@@ -9,35 +9,36 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { Toast } from './toast';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { Toast } from './toast';
+import './toast';
+
+vi.mock('date-fns');
 
 describe('Toast', () => {
   let element;
   beforeEach(async () => {
-    element = new Toast();
-    jest.useFakeTimers();
-    jest.mock('date-fns');
+    element = document.createElement('scale-toast') as unknown as Toast;
+    vi.useFakeTimers();
   });
-
-  const components = [Toast];
 
   const timeStamp = 1540035262000;
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components,
-      html: `<scale-toast>Toast message</scale-toast>`,
-    });
+    // render() waits for animation frames, which fake timers would block.
+    vi.useRealTimers();
+    const page = await render<any>(`<scale-toast>Toast message</scale-toast>`);
     expect(page.root.shadowRoot).toBeTruthy();
     expect(page.root).toMatchSnapshot();
   });
 
   it('should match snapshot when opened', async () => {
-    const page = await newSpecPage({
-      components,
-      html: `<scale-toast opened=true >Label</scale-toast>`,
-    });
+    // render() waits for animation frames, which fake timers would block.
+    vi.useRealTimers();
+    const page = await render<any>(
+      `<scale-toast opened=true >Label</scale-toast>`
+    );
     expect(page.root.shadowRoot).toBeTruthy();
     expect(page.root).toMatchSnapshot();
   });

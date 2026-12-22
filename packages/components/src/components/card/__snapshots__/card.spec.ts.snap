@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Card should handle label prop 1`] = `
-<scale-card label="card label">
+exports[`Card > should handle label prop 1`] = `
+<scale-card class="hydrated" label="card label">
   <template shadowrootmode="open">
     <div class="card-border" part="border">
       <div aria-label="card label" class="card" part="base" role="group" target="_self">
@@ -15,8 +15,8 @@ exports[`Card should handle label prop 1`] = `
 </scale-card>
 `;
 
-exports[`Card should handle rel prop 1`] = `
-<scale-card rel="card rel">
+exports[`Card > should handle rel prop 1`] = `
+<scale-card class="hydrated" rel="card rel">
   <template shadowrootmode="open">
     <div class="card-border" part="border">
       <div class="card" part="base" rel="card rel" role="group" target="_self">
@@ -30,8 +30,8 @@ exports[`Card should handle rel prop 1`] = `
 </scale-card>
 `;
 
-exports[`Card should handle styles prop 1`] = `
-<scale-card styles="color=red">
+exports[`Card > should handle styles prop 1`] = `
+<scale-card class="hydrated" styles="color=red">
   <template shadowrootmode="open">
     <style>
       color=red
@@ -48,8 +48,8 @@ exports[`Card should handle styles prop 1`] = `
 </scale-card>
 `;
 
-exports[`Card should handle target prop 1`] = `
-<scale-card target="card target">
+exports[`Card > should handle target prop 1`] = `
+<scale-card class="hydrated" target="card target">
   <template shadowrootmode="open">
     <div class="card-border" part="border">
       <div class="card" part="base" role="group" target="card target">
@@ -63,8 +63,8 @@ exports[`Card should handle target prop 1`] = `
 </scale-card>
 `;
 
-exports[`Card should handle to prop 1`] = `
-<scale-card to="adresse">
+exports[`Card > should handle to prop 1`] = `
+<scale-card class="hydrated" to="adresse">
   <template shadowrootmode="open">
     <div class="card-border" part="border">
       <a class="card card--interactive" href="adresse" part="base interactive" target="_self">
@@ -78,8 +78,8 @@ exports[`Card should handle to prop 1`] = `
 </scale-card>
 `;
 
-exports[`Card should match snapshot 1`] = `
-<scale-card>
+exports[`Card > should match snapshot 1`] = `
+<scale-card class="hydrated">
   <template shadowrootmode="open">
     <div class="card-border" part="border">
       <div class="card" part="base" role="group" target="_self">

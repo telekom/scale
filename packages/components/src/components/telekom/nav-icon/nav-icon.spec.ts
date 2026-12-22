@@ -9,23 +9,19 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { NavIcon } from './nav-icon';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render, type RenderResult } from '@stencil/vitest';
+import './nav-icon';
 describe('nav-icon', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [NavIcon],
-      html: `<scale-nav-icon></scale-nav-icon>`,
-    });
+    page = await render<any>(`<scale-nav-icon></scale-nav-icon>`);
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
   });
   it('should reflect to set attributes/props', async () => {
-    const specPage = await newSpecPage({
-      components: [NavIcon],
-      html: `<scale-nav-icon
+    const specPage = await render<any>(`<scale-nav-icon
                 is-active="true"
                 active="true"
                 href="href"
@@ -34,21 +30,20 @@ describe('nav-icon', () => {
                 is-mobile-menu-open="true"
                 mobile-menu-open="true"
                 ref-mobile-menu-toggle="">
-              </scale-nav-icon>`,
-    });
+              </scale-nav-icon>`);
     // DEPRECATED - active should replace isActive
-    expect(specPage.rootInstance.isActive).toBe(true);
-    expect(specPage.rootInstance.active).toBe(true);
-    expect(specPage.rootInstance.href).toBe('href');
-    expect(specPage.rootInstance.clickLink).toBe('true');
-    expect(specPage.rootInstance.icon).toBe('icon');
+    expect(specPage.instance.isActive).toBe(true);
+    expect(specPage.instance.active).toBe(true);
+    expect(specPage.instance.href).toBe('href');
+    expect(specPage.instance.clickLink).toBe('true');
+    expect(specPage.instance.icon).toBe('icon');
     // DEPRECATED - active should replace isActive
-    expect(specPage.rootInstance.isMobileMenuOpen).toBe(true);
-    expect(specPage.rootInstance.mobileMenuOpen).toBe(true);
-    expect(specPage.rootInstance.refMobileMenuToggle).toBe('');
+    expect(specPage.instance.isMobileMenuOpen).toBe(true);
+    expect(specPage.instance.mobileMenuOpen).toBe(true);
+    expect(specPage.instance.refMobileMenuToggle).toBe('');
   });
   it('should trigger onClick()', async () => {
-    page.root.clickLink = jest.fn();
+    page.root.clickLink = vi.fn();
     const anchor = page.root.querySelector(
       '.meta-navigation__item-link'
     ) as HTMLElement;
@@ -58,7 +53,7 @@ describe('nav-icon', () => {
     expect(page.root.clickLink).toHaveBeenCalled();
   });
   it('should trigger onKeyDown', async () => {
-    page.root.clickLink = jest.fn();
+    page.root.clickLink = vi.fn();
     page.root.refMobileMenuToggle = () => {};
     const anchor = page.root.querySelector(
       '.meta-navigation__item-link'
@@ -76,7 +71,7 @@ describe('nav-icon', () => {
     expect(page.root.clickLink).toHaveBeenCalled();
   });
   it('should trigger onClick()', async () => {
-    page.root.clickLink = jest.fn();
+    page.root.clickLink = vi.fn();
     const anchor = page.root.querySelector(
       '.meta-navigation__item-link'
     ) as HTMLElement;

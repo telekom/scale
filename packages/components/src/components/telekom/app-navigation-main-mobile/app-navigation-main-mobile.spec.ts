@@ -9,9 +9,10 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render } from '@stencil/vitest';
 import { MenuItem } from '../app-interfaces';
-import { MainNavigationMobile } from './app-navigation-main-mobile';
+import './app-navigation-main-mobile';
 
 const nav = {
   name: 'nav1',
@@ -34,10 +35,9 @@ const nav = {
 describe('AppNavigationMainMobile', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [MainNavigationMobile],
-      html: `<app-navigation-main-mobile></app-navigation-main-mobile>`,
-    });
+    page = await render<any>(
+      `<app-navigation-main-mobile></app-navigation-main-mobile>`
+    );
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
@@ -51,9 +51,9 @@ describe('AppNavigationMainMobile', () => {
   });
   it('should handle keydown on escape', async () => {
     page.root.navigation = [nav];
-    page.root.hide = jest.fn();
+    page.root.hide = vi.fn();
     await page.waitForChanges();
-    const element = page.doc.querySelector('a');
+    const element = document.querySelector('a');
     element.dispatchEvent(
       new KeyboardEvent('keydown', {
         view: window,

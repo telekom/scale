@@ -1,21 +1,67 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Notification  should match snapshot 1`] = `
-<scale-notification-toast
-  opened=""
-/>
+exports[`Notification > renders the banner type 1`] = `
+<scale-notification class="hydrated" heading="Notification" opened="" type="banner">
+  <template shadowrootmode="open">
+    <div part="base type-banner variant-informational open" role="alert">
+      <div aria-hidden="true" part="icon">
+        <slot name="icon">
+          <scale-icon-alert-information size="20"></scale-icon-alert-information>
+        </slot>
+      </div>
+      <div part="body">
+        <div aria-label="Information Notification" aria-level="2" part="heading" role="heading">
+          <span>
+            Notification
+          </span>
+          <slot name="heading"></slot>
+        </div>
+      </div>
+    </div>
+  </template>
+</scale-notification>
 `;
 
-exports[`Notification  should match snapshot, type=banner 1`] = `
-<scale-notification-toast
-  opened=""
-  type="banner"
-/>
+exports[`Notification > renders the default type 1`] = `
+<scale-notification class="hydrated" heading="Notification" opened="">
+  <template shadowrootmode="open">
+    <div part="base type-inline variant-informational open" role="alert">
+      <div aria-hidden="true" part="icon">
+        <slot name="icon">
+          <scale-icon-alert-information size="20"></scale-icon-alert-information>
+        </slot>
+      </div>
+      <div part="body">
+        <div aria-label="Information Notification" aria-level="2" part="heading" role="heading">
+          <span>
+            Notification
+          </span>
+          <slot name="heading"></slot>
+        </div>
+      </div>
+    </div>
+  </template>
+</scale-notification>
 `;
 
-exports[`Notification  should match snapshot, type=toast 1`] = `
-<scale-notification-toast
-  opened=""
-  type="toast"
-/>
+exports[`Notification > renders the toast type 1`] = `
+<scale-notification class="hydrated" heading="Notification" opened="" type="toast">
+  <template shadowrootmode="open">
+    <div part="base type-toast variant-informational open" role="alert">
+      <div aria-hidden="true" part="icon">
+        <slot name="icon">
+          <scale-icon-alert-information selected="" size="20"></scale-icon-alert-information>
+        </slot>
+      </div>
+      <div part="body">
+        <div aria-label="Information Notification" aria-level="2" part="heading" role="heading">
+          <span>
+            Notification
+          </span>
+          <slot name="heading"></slot>
+        </div>
+      </div>
+    </div>
+  </template>
+</scale-notification>
 `;

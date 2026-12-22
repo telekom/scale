@@ -9,19 +9,20 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-tag', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-tag', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-tag>Click me!</scale-tag>');
-    const element = await page.find('scale-tag');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-tag');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 
-  describe('Accessibility', () => {
-    it('should keep read-only tags out of the tab order', async () => {
-      const page = await newE2EPage();
+  test.describe('Accessibility', () => {
+    test('should keep read-only tags out of the tab order', async ({
+      page,
+    }) => {
       await page.setContent(`
         <div>
           <button id="before">Before</button>
@@ -30,6 +31,8 @@ describe('scale-tag', () => {
           <button id="after">After</button>
         </div>
       `);
+      await expect(page.locator('#tag1')).toHaveClass(/(^|\s)hydrated(\s|$)/);
+      await expect(page.locator('#tag2')).toHaveClass(/(^|\s)hydrated(\s|$)/);
 
       await page.focus('#before');
       await page.keyboard.press('Tab');
@@ -41,8 +44,9 @@ describe('scale-tag', () => {
       expect(activeElementId).toBe('after');
     });
 
-    it('should not emit option semantics without a listbox owner', async () => {
-      const page = await newE2EPage();
+    test('should not emit option semantics without a listbox owner', async ({
+      page,
+    }) => {
       await page.setContent(`
         <div>
           <scale-tag id="tag1">Tag 1</scale-tag>
@@ -50,8 +54,10 @@ describe('scale-tag', () => {
         </div>
       `);
 
-      const firstTag = await page.find('#tag1');
-      const secondTag = await page.find('#tag2');
+      const firstTag = page.locator('#tag1');
+      const secondTag = page.locator('#tag2');
+      await expect(firstTag).toHaveClass(/(^|\s)hydrated(\s|$)/);
+      await expect(secondTag).toHaveClass(/(^|\s)hydrated(\s|$)/);
 
       expect(await firstTag.getAttribute('role')).toBeNull();
       expect(await firstTag.getAttribute('aria-selected')).toBeNull();
@@ -59,8 +65,9 @@ describe('scale-tag', () => {
       expect(await secondTag.getAttribute('aria-selected')).toBeNull();
     });
 
-    it('should expose wrapped read-only tags without making them tabbable', async () => {
-      const page = await newE2EPage();
+    test('should expose wrapped read-only tags without making them tabbable', async ({
+      page,
+    }) => {
       await page.setContent(`
         <ul>
           <li><scale-tag id="tag1">Tag 1</scale-tag></li>
@@ -69,20 +76,22 @@ describe('scale-tag', () => {
         </ul>
       `);
 
-      const tags = await page.findAll('scale-tag');
-      expect(tags.length).toBe(3);
+      const tags = page.locator('scale-tag');
+      await expect(tags).toHaveCount(3);
+      await expect(tags.nth(2)).toHaveClass(/(^|\s)hydrated(\s|$)/);
 
-      expect(await tags[0].getAttribute('tabindex')).toBeNull();
-      expect(await tags[1].getAttribute('tabindex')).toBeNull();
-      expect(await tags[2].getAttribute('tabindex')).toBeNull();
-      expect(await tags[0].getAttribute('aria-label')).toBe('Tag 1');
-      expect(await tags[1].getAttribute('aria-disabled')).toBe('true');
-      expect(await tags[1].getAttribute('aria-label')).toBe('Tag 2');
-      expect(await tags[2].getAttribute('aria-label')).toBe('Tag 3');
+      expect(await tags.nth(0).getAttribute('tabindex')).toBeNull();
+      expect(await tags.nth(1).getAttribute('tabindex')).toBeNull();
+      expect(await tags.nth(2).getAttribute('tabindex')).toBeNull();
+      expect(await tags.nth(0).getAttribute('aria-label')).toBe('Tag 1');
+      expect(await tags.nth(1).getAttribute('aria-disabled')).toBe('true');
+      expect(await tags.nth(1).getAttribute('aria-label')).toBe('Tag 2');
+      expect(await tags.nth(2).getAttribute('aria-label')).toBe('Tag 3');
     });
 
-    it('should keep href and dismissable tags interactive without host tab stops', async () => {
-      const page = await newE2EPage();
+    test('should keep href and dismissable tags interactive without host tab stops', async ({
+      page,
+    }) => {
       await page.setContent(`
         <div>
           <button id="before">Before</button>
@@ -94,10 +103,12 @@ describe('scale-tag', () => {
         </div>
       `);
 
-      const linkTag = await page.find('#link-tag');
-      const dismissableTag = await page.find('#dismissable-tag');
-      const link = await page.find('#link-tag >>> a');
-      const button = await page.find('#dismissable-tag >>> button');
+      const linkTag = page.locator('#link-tag');
+      const dismissableTag = page.locator('#dismissable-tag');
+      const link = page.locator('#link-tag a');
+      const button = page.locator('#dismissable-tag button');
+      await expect(link).toBeAttached();
+      await expect(button).toBeAttached();
 
       expect(await linkTag.getAttribute('tabindex')).toBeNull();
       expect(await dismissableTag.getAttribute('tabindex')).toBeNull();

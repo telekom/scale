@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ChartStack should match snapshot 1`] = `
-<scale-chart-stack-card data="[{&quot;type&quot;:&quot;Android&quot;,&quot;value&quot;:&quot;55&quot;,&quot;percentage&quot;:&quot;55&quot;},{&quot;type&quot;:&quot;IOS&quot;,&quot;value&quot;:&quot;35&quot;,&quot;percentage&quot;:&quot;35&quot;},{&quot;type&quot;:&quot;Other&quot;,&quot;value&quot;:&quot;10&quot;,&quot;percentage&quot;:&quot;10&quot;}]" heading="Operating System">
+exports[`ChartStack > should match snapshot 1`] = `
+<scale-chart-stack-card class="hydrated" data="[{&quot;type&quot;:&quot;Android&quot;,&quot;value&quot;:&quot;55&quot;,&quot;percentage&quot;:&quot;55&quot;},{&quot;type&quot;:&quot;IOS&quot;,&quot;value&quot;:&quot;35&quot;,&quot;percentage&quot;:&quot;35&quot;},{&quot;type&quot;:&quot;Other&quot;,&quot;value&quot;:&quot;10&quot;,&quot;percentage&quot;:&quot;10&quot;}]" heading="Operating System">
   <div class="chart-stack-card">
     <scale-card styles="
       .card:after {

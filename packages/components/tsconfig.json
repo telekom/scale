@@ -4,7 +4,7 @@
     "allowUnreachableCode": false,
     "declaration": true,
     "experimentalDecorators": true,
-    "lib": ["dom", "es2017", "dom.iterable"],
+    "lib": ["dom", "es2017", "dom.iterable", "ESNext.Disposable"],
     "moduleResolution": "node",
     "module": "esnext",
     "target": "es2017",

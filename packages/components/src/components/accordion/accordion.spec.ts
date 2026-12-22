@@ -9,17 +9,16 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { Accordion } from './accordion';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { Accordion } from './accordion';
+import './accordion';
 
 describe('Accordion', () => {
   let page: any;
 
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [Accordion],
-      html: `<scale-accordion></scale-accordion>`,
-    });
+    page = await render<any>(`<scale-accordion></scale-accordion>`);
   });
 
   it('should match snapshot', async () => {
@@ -27,44 +26,44 @@ describe('Accordion', () => {
   });
 
   it('should match getCssClassMap', async () => {
-    const element = new Accordion();
+    const element = document.createElement(
+      'scale-accordion'
+    ) as unknown as Accordion;
     expect(element.getCssClassMap()).toContain('accordion');
   });
 
   it('should handle true dependent prop', async () => {
     const setDependent = true;
-    page.rootInstance.dependent = setDependent;
+    page.instance.dependent = setDependent;
     await page.waitForChanges();
-    expect(page.rootInstance.dependent).toBe(setDependent);
+    expect(page.instance.dependent).toBe(setDependent);
   });
 
   it('should handle false dependent prop', async () => {
     const setDependent = false;
-    page.rootInstance.dependent = setDependent;
+    page.instance.dependent = setDependent;
     await page.waitForChanges();
-    expect(page.rootInstance.dependent).toBe(setDependent);
+    expect(page.instance.dependent).toBe(setDependent);
   });
 
   it('should handle true expanded prop', async () => {
     const setExpanded = true;
-    page.rootInstance.expanded = setExpanded;
+    page.instance.expanded = setExpanded;
     await page.waitForChanges();
-    expect(page.rootInstance.expanded).toBe(setExpanded);
+    expect(page.instance.expanded).toBe(setExpanded);
   });
 
   it('should handle false expanded prop', async () => {
     const setExpanded = false;
-    page.rootInstance.expanded = setExpanded;
+    page.instance.expanded = setExpanded;
     await page.waitForChanges();
-    expect(page.rootInstance.expanded).toBe(setExpanded);
+    expect(page.instance.expanded).toBe(setExpanded);
   });
 });
 
 describe('Handle', () => {
   it('expanded prop match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Accordion],
-      html: `
+    const page = await render<any>(`
         <scale-accordion expanded>
           <scale-collapsible>
             <h3>Leo integer malesuada nunc vel risus</h3>
@@ -78,14 +77,11 @@ describe('Handle', () => {
             <h3>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam</h3>
             <p>Biodiesel chia af hoodie tumeric bespoke letterpress…</p>
           </scale-collapsible>
-        </scale-accordion>`,
-    });
+        </scale-accordion>`);
     expect(page.root).toMatchSnapshot();
   });
   it('dependent prop match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Accordion],
-      html: `
+    const page = await render<any>(`
       <scale-accordion headline="multi" dependent>
       <scale-collapsible is-expanded>
         <scale-text slot="headline" variant="collapsible"
@@ -107,9 +103,8 @@ describe('Handle', () => {
           placeholder="Hello"
         ></scale-input>
       </scale-collapsible>
-    </scale-accordion>`,
-    });
-    expect(page.rootInstance.dependent).toBe(true);
+    </scale-accordion>`);
+    expect(page.instance.dependent).toBe(true);
     expect(page.root).toMatchSnapshot();
   });
 });

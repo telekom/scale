@@ -9,21 +9,20 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { Carousel } from './carousel';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { Carousel } from './carousel';
+import './carousel';
 
 describe('Carousel', () => {
   let element;
 
   beforeEach(async () => {
-    element = new Carousel();
+    element = document.createElement('scale-carousel') as unknown as Carousel;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Carousel],
-      html: `<scale-carousel>Label</scale-carousel>`,
-    });
+    const page = await render<any>(`<scale-carousel>Label</scale-carousel>`);
     expect(page.root).toMatchSnapshot();
   });
 

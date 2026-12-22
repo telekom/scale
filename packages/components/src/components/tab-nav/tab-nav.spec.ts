@@ -9,16 +9,14 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { TabNav } from './tab-nav';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import './tab-nav';
 
 describe('TabNav', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [TabNav],
-      html: `<scale-tab-nav></scale-tab-nav>`,
-    });
+    page = await render<any>(`<scale-tab-nav></scale-tab-nav>`);
   });
 
   it('should match snapshot', async () => {

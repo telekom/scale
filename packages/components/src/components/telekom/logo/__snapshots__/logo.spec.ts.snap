@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`component prop snapshots all props are not set 1`] = `
-<scale-logo exportparts="logo-svg">
+exports[`component prop snapshots > all props > are not set 1`] = `
+<scale-logo class="hydrated" exportparts="logo-svg">
   <template shadowrootmode="open">
     <style>
       :host { --logo-size: 38px; }
@@ -13,8 +13,8 @@ exports[`component prop snapshots all props are not set 1`] = `
 </scale-logo>
 `;
 
-exports[`component prop snapshots all props are set 1`] = `
-<scale-logo exportparts="logo-svg">
+exports[`component prop snapshots > all props > are set 1`] = `
+<scale-logo class="hydrated" exportparts="logo-svg">
   <template shadowrootmode="open">
     <style>
       :host { --logo-size: 100px; }
@@ -26,8 +26,8 @@ exports[`component prop snapshots all props are set 1`] = `
 </scale-logo>
 `;
 
-exports[`component prop snapshots all props should handle no link 1`] = `
-<scale-logo exportparts="logo-svg">
+exports[`component prop snapshots > all props > should handle no link 1`] = `
+<scale-logo class="hydrated" exportparts="logo-svg">
   <template shadowrootmode="open">
     <style>
       :host { --logo-size: 38px; }

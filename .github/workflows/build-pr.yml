@@ -96,7 +96,7 @@ jobs:
 
       - name: Run unit tests
         run: |
-          yarn workspace @telekom/scale-components test --spec --max-workers=8
+          yarn workspace @telekom/scale-components test:spec
   e2e-tests:
     runs-on: ubuntu-22.04
     steps:
@@ -128,11 +128,11 @@ jobs:
           yarn lerna run generate
 
       - name: Install core E2E browser
-        run: node node_modules/puppeteer/install.mjs
+        run: yarn workspace @telekom/scale-components playwright install --with-deps chromium
 
       - name: Run e2e tests
         run: |
-          yarn workspace @telekom/scale-components test --e2e --max-workers=8 --debug
+          yarn workspace @telekom/scale-components test:e2e
 
   visual-storybook:
     runs-on: ubuntu-22.04
@@ -142,8 +142,6 @@ jobs:
         with:
           node-version: 24
       - name: Install project dependencies
-        env:
-          PUPPETEER_SKIP_DOWNLOAD: 'true'
         run: yarn install --frozen-lockfile --non-interactive
       - name: Build candidate Storybook
         run: yarn workspace @telekom/scale-visual-tests test:prepare

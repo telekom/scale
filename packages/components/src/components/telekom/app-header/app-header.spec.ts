@@ -9,8 +9,10 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { Header } from './app-header';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render, type RenderResult } from '@stencil/vitest';
+import type { Header } from './app-header';
+import './app-header';
 
 const keyboardEvent = (key) =>
   new KeyboardEvent('keydown', {
@@ -21,21 +23,16 @@ const keyboardEvent = (key) =>
   });
 
 describe('app-Header', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
 
   describe('snapshots', () => {
     it('smoke test', async () => {
-      page = await newSpecPage({
-        components: [Header],
-        html: `<scale-app-header></scale-app-header>`,
-      });
+      page = await render<any>(`<scale-app-header></scale-app-header>`);
       expect(page.root).toMatchSnapshot();
     });
 
     it('hasSlots', async () => {
-      page = await newSpecPage({
-        components: [Header],
-        html: `
+      page = await render<any>(`
          <scale-app-header>
            <div slot="menu-main"></div>
            <div slot="menu-icon"></div>
@@ -43,16 +40,13 @@ describe('app-Header', () => {
            <div slot="menu-addon"></div>
            <div slot="menu-mobile"></div>
            <div slot="logo"></div>
-         </scale-app-header>`,
-      });
+         </scale-app-header>`);
       expect(page.root).toMatchSnapshot();
     });
   });
 
   it('check props', async () => {
-    page = await newSpecPage({
-      components: [Header],
-      html: `
+    page = await render<any>(`
        <scale-app-header
          logo-href="logoHref"
          logo-title="logoTitle" 
@@ -63,36 +57,41 @@ describe('app-Header', () => {
          active-sector-id="activeSectorId"
          mega-menu-visible="true"
          mobile-menu-visible="true"
-       ></scale-app-header>`,
-    });
-    expect(page.rootInstance.logoHref).toBe('logoHref');
-    expect(page.rootInstance.logoTitle).toBe('logoTitle');
-    expect(page.rootInstance.logoHideTitle).toBe(false);
-    expect(page.rootInstance.claimLang).toBe('us');
-    expect(page.rootInstance.portalName).toBe('portalName');
-    expect(page.rootInstance.activeRouteId).toBe('activeRouteId');
-    expect(page.rootInstance.activeSectorId).toBe('activeSectorId');
-    expect(page.rootInstance.megaMenuVisible).toBe(true);
-    expect(page.rootInstance.mobileMenuVisible).toBe(true);
+       ></scale-app-header>`);
+    expect(page.instance.logoHref).toBe('logoHref');
+    expect(page.instance.logoTitle).toBe('logoTitle');
+    expect(page.instance.logoHideTitle).toBe(false);
+    expect(page.instance.claimLang).toBe('us');
+    expect(page.instance.portalName).toBe('portalName');
+    expect(page.instance.activeRouteId).toBe('activeRouteId');
+    expect(page.instance.activeSectorId).toBe('activeSectorId');
+    expect(page.instance.megaMenuVisible).toBe(true);
+    expect(page.instance.mobileMenuVisible).toBe(true);
   });
 
   describe('functions', () => {
     it('handleActiveSegment()', async () => {
       const testObj = {};
-      const element = new Header();
+      const element = document.createElement(
+        'scale-app-header'
+      ) as unknown as Header;
       element.handleActiveSegment(1);
       expect(element.activeSegment).toEqual(testObj);
     });
 
     it('megaMenuVisibleChange()', async () => {
-      const element = new Header();
+      const element = document.createElement(
+        'scale-app-header'
+      ) as unknown as Header;
       element.visibleMegaMenu = '';
       element.megaMenuVisibleChange('visible');
       expect(element.visibleMegaMenu).toEqual('visible');
     });
 
     it('onScroll()', async () => {
-      const element = new Header();
+      const element = document.createElement(
+        'scale-app-header'
+      ) as unknown as Header;
       element.scrolled = true;
       element.onScroll();
       expect(element.scrolled).toEqual(false);
@@ -100,42 +99,39 @@ describe('app-Header', () => {
 
     describe('emitter', () => {
       beforeEach(async () => {
-        page = await newSpecPage({
-          components: [Header],
-          html: `<scale-app-header></scale-app-header>`,
-        });
+        page = await render<any>(`<scale-app-header></scale-app-header>`);
       });
 
       it('handleMobileMenu(event) toggles mobileMenu', async () => {
         const event = keyboardEvent('Enter');
-        page.rootInstance.mobileMenu = false;
-        page.rootInstance.handleMobileMenu(event);
+        page.instance.mobileMenu = false;
+        page.instance.handleMobileMenu(event);
         await page.waitForChanges();
-        expect(page.rootInstance.mobileMenu).toBe(true);
+        expect(page.instance.mobileMenu).toBe(true);
       });
 
       it('handleMobileMenu(event) does not toggle mobileMenu', async () => {
         const event = keyboardEvent('Enter');
-        page.rootInstance.mobileMenu = true;
-        page.rootInstance.handleMobileMenu(event);
+        page.instance.mobileMenu = true;
+        page.instance.handleMobileMenu(event);
         await page.waitForChanges();
-        expect(page.rootInstance.mobileMenu).toBe(true);
+        expect(page.instance.mobileMenu).toBe(true);
       });
 
       it('handleMobileMenu(event) does not toggle mobileMenu', async () => {
         const event = keyboardEvent('Escape');
-        page.rootInstance.mobileMenu = false;
-        page.rootInstance.handleMobileMenu(event);
+        page.instance.mobileMenu = false;
+        page.instance.handleMobileMenu(event);
         await page.waitForChanges();
-        expect(page.rootInstance.mobileMenu).toBe(false);
+        expect(page.instance.mobileMenu).toBe(false);
       });
 
       it('handleMobileMenu(event) does toggle mobileMenu', async () => {
         const event = keyboardEvent('Escape');
-        page.rootInstance.mobileMenu = true;
-        page.rootInstance.handleMobileMenu(event);
+        page.instance.mobileMenu = true;
+        page.instance.handleMobileMenu(event);
         await page.waitForChanges();
-        expect(page.rootInstance.mobileMenu).toBe(false);
+        expect(page.instance.mobileMenu).toBe(false);
       });
 
       it('Escape sets visibleMegaMenu to "" ', async () => {
@@ -144,13 +140,13 @@ describe('app-Header', () => {
         const event = keyboardEvent('Escape');
         ul.dispatchEvent(event);
         await page.waitForChanges();
-        expect(page.rootInstance.visibleMegaMenu).toBe('');
+        expect(page.instance.visibleMegaMenu).toBe('');
       });
 
       it('triggers closeMenu Listener', async () => {
         page.root.dispatchEvent(new Event('closeMenu', { bubbles: true }));
         await page.waitForChanges();
-        expect(page.rootInstance.mobileMenu).toBe(false);
+        expect(page.instance.mobileMenu).toBe(false);
       });
 
       /* ToDo

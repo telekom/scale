@@ -13,19 +13,16 @@ From the repository root:
 
 ```sh
 # macOS, Linux, or Git Bash
-PUPPETEER_SKIP_DOWNLOAD=true yarn install --frozen-lockfile
+yarn install --frozen-lockfile
 yarn workspace @telekom/scale-visual-tests test:prepare
 ```
 
 In PowerShell, use:
 
 ```powershell
-$env:PUPPETEER_SKIP_DOWNLOAD = 'true'
 yarn install --frozen-lockfile
 yarn workspace @telekom/scale-visual-tests test:prepare
 ```
-
-This skips downloading the separate Puppeteer browser used by core E2E tests.
 
 Preparation generates and builds components, builds Storybook from this source,
 and copies its output. It runs separately from tests so repeated comparisons do
@@ -100,8 +97,8 @@ yarn workspace @telekom/scale-visual-tests test:interaction
 ```
 
 These checks assert keyboard focus/activation and checkbox state without images
-or Docker. They do not replace Stencil spec/E2E tests; the core package declares
-its existing Jest dependencies directly. Set `SCALE_VISUAL_PORT`
+or Docker. They do not replace the core package spec (Vitest) and E2E
+(Playwright) tests. Set `SCALE_VISUAL_PORT`
 for a second worktree; the server will not attach to an existing server.
 Playwright stops the test server after the run.
 

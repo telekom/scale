@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`component prop snapshots all props are not set 1`] = `
-<scale-logo-svg>
+exports[`component prop snapshots > all props > are not set 1`] = `
+<scale-logo-svg class="hydrated">
   <svg aria-labelledby="logo-title-1" fill="#e20074" part="logo-svg" role="img" viewBox="0 0 32 38" xmlns="http://www.w3.org/2000/svg">
     <title id="logo-title-1">
       Telekom Logo
@@ -11,8 +11,8 @@ exports[`component prop snapshots all props are not set 1`] = `
 </scale-logo-svg>
 `;
 
-exports[`component prop snapshots all props are set 1`] = `
-<scale-logo-svg>
+exports[`component prop snapshots > all props > are set 1`] = `
+<scale-logo-svg class="hydrated">
   <svg aria-labelledby="logo-title-2" part="logo-svg" role="img" viewBox="0 0 32 38" xmlns="http://www.w3.org/2000/svg">
     <title id="logo-title-2">
       title
@@ -21,4 +21,3 @@ exports[`component prop snapshots all props are set 1`] = `
   </svg>
 </scale-logo-svg>
 `;
-

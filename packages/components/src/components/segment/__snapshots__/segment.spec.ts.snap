@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Segment should match standard snapshot 1`] = `
-<scale-segment segment-id="segment-0">
+exports[`Segment > should match standard snapshot 1`] = `
+<scale-segment class="hydrated" segment-id="segment-0">
   <template shadowrootmode="open">
     <button aria-description="deselected" class="segment segment--small" id="segment-0" part="segment small" type="button">
       <div class="segment--mask">

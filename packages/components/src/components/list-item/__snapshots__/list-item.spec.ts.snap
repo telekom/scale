@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ListItem should match snapshot 1`] = `
-<scale-list-item role="listitem">
+exports[`ListItem > should match snapshot 1`] = `
+<scale-list-item class="hydrated" role="listitem">
   <template shadowrootmode="open">
     <div class="list-item list-item--unordered" part="base unordered">
       <slot></slot>

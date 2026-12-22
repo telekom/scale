@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Accordion should match snapshot 1`] = `
-<scale-accordion>
+exports[`Accordion > should match snapshot 1`] = `
+<scale-accordion class="hydrated">
   <template shadowrootmode="open">
     <div class="accordion" part="base">
       <slot></slot>
@@ -10,8 +10,8 @@ exports[`Accordion should match snapshot 1`] = `
 </scale-accordion>
 `;
 
-exports[`Handle dependent prop match snapshot 1`] = `
-<scale-accordion dependent="" headline="multi">
+exports[`Handle > dependent prop match snapshot 1`] = `
+<scale-accordion class="hydrated" dependent="" headline="multi">
   <template shadowrootmode="open">
     <div class="accordion" part="base">
       <slot></slot>
@@ -32,8 +32,8 @@ exports[`Handle dependent prop match snapshot 1`] = `
 </scale-accordion>
 `;
 
-exports[`Handle expanded prop match snapshot 1`] = `
-<scale-accordion expanded="">
+exports[`Handle > expanded prop match snapshot 1`] = `
+<scale-accordion class="hydrated" expanded="">
   <template shadowrootmode="open">
     <div class="accordion" part="base">
       <slot></slot>

@@ -9,22 +9,20 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { TabPanel } from './tab-panel';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import './tab-panel';
 
 describe('TabPanel', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [TabPanel],
-      html: `<scale-tab-panel></scale-tab-panel>`,
-    });
+    page = await render<any>(`<scale-tab-panel></scale-tab-panel>`);
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
   });
   it('should handle styles', async () => {
-    page.rootInstance.styles = 'background-color:red';
+    page.instance.styles = 'background-color:red';
     await page.waitForChanges();
     expect(page.root).toMatchSnapshot();
   });

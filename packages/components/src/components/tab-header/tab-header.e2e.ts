@@ -9,26 +9,25 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-tab-header', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-tab-header', () => {
+  test('renders', async ({ page }) => {
     await page.setContent(
       '<scale-tab-header slot="tab">General</scale-tab-header>'
     );
-    const element = await page.find('scale-tab-header');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-tab-header');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 
-  it('should set size for icons', async () => {
-    const page = await newE2EPage();
+  test('should set size for icons', async ({ page }) => {
     await page.setContent(`
        <scale-tab-header>
          <scale-icon-home-home></scale-icon-home-home> General
        </scale-tab-header>
      `);
-    const element = await page.find('scale-icon-home-home');
-    expect(element.getAttribute('size')).toBe('20');
+    const element = page.locator('scale-icon-home-home');
+    await expect(element).toHaveAttribute('size', '20');
   });
 });

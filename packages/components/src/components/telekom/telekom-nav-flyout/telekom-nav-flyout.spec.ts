@@ -1,5 +1,7 @@
-import { newSpecPage } from '@stencil/core/testing';
-import { TelekomNavItem } from './telekom-nav-flyout';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { TelekomNavItem } from './telekom-nav-flyout';
+import './telekom-nav-flyout';
 
 const keyboardEvent = (key: string) =>
   new KeyboardEvent('keydown', {
@@ -8,19 +10,25 @@ const keyboardEvent = (key: string) =>
     key,
   });
 
+// The html starts with the trigger <a>, so page.root of render() is the <a>. The
+// Jest page.root was the first registered component, so the tests query the flyout.
 describe('scale-telekom-nav-flyout', () => {
+  // let pending requestAnimationFrame callbacks of show()/hide() finish
+  afterEach(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  });
+
   it('opens a collapsed hover flyout on Enter', async () => {
-    const page = await newSpecPage({
-      components: [TelekomNavItem],
-      html: `
+    const page = await render<any>(`
         <a id="trigger" href="#target">Topic One</a>
         <scale-telekom-nav-flyout hover>
           <scale-telekom-mega-menu></scale-telekom-mega-menu>
         </scale-telekom-nav-flyout>
-      `,
-    });
-    const trigger = page.doc.querySelector('#trigger') as HTMLAnchorElement;
-    const flyout = page.root as HTMLScaleTelekomNavFlyoutElement;
+      `);
+    const trigger = document.querySelector('#trigger') as HTMLAnchorElement;
+    const flyout = document.querySelector(
+      'scale-telekom-nav-flyout'
+    ) as HTMLScaleTelekomNavFlyoutElement;
 
     const keydown = keyboardEvent('Enter');
     trigger.dispatchEvent(keydown);
@@ -40,16 +48,13 @@ describe('scale-telekom-nav-flyout', () => {
   });
 
   it('does not block keyboard activation when a hover flyout is already expanded', async () => {
-    const page = await newSpecPage({
-      components: [TelekomNavItem],
-      html: `
+    const page = await render<any>(`
         <a id="trigger" href="#target">Topic One</a>
         <scale-telekom-nav-flyout hover expanded>
           <scale-telekom-mega-menu></scale-telekom-mega-menu>
         </scale-telekom-nav-flyout>
-      `,
-    });
-    const trigger = page.doc.querySelector('#trigger') as HTMLAnchorElement;
+      `);
+    const trigger = document.querySelector('#trigger') as HTMLAnchorElement;
 
     const keydown = keyboardEvent('Enter');
     trigger.dispatchEvent(keydown);
@@ -59,17 +64,16 @@ describe('scale-telekom-nav-flyout', () => {
   });
 
   it('does not block a second Enter activation after the flyout was opened by Enter', async () => {
-    const page = await newSpecPage({
-      components: [TelekomNavItem],
-      html: `
+    const page = await render<any>(`
         <a id="trigger" href="#target">Topic One</a>
         <scale-telekom-nav-flyout hover>
           <scale-telekom-mega-menu></scale-telekom-mega-menu>
         </scale-telekom-nav-flyout>
-      `,
-    });
-    const trigger = page.doc.querySelector('#trigger') as HTMLAnchorElement;
-    const flyout = page.root as HTMLScaleTelekomNavFlyoutElement;
+      `);
+    const trigger = document.querySelector('#trigger') as HTMLAnchorElement;
+    const flyout = document.querySelector(
+      'scale-telekom-nav-flyout'
+    ) as HTMLScaleTelekomNavFlyoutElement;
 
     const firstKeydown = keyboardEvent('Enter');
     trigger.dispatchEvent(firstKeydown);
@@ -95,18 +99,17 @@ describe('scale-telekom-nav-flyout', () => {
   });
 
   it('runs show only once when opening via Enter in hover mode', async () => {
-    const page = await newSpecPage({
-      components: [TelekomNavItem],
-      html: `
+    const page = await render<any>(`
         <a id="trigger" href="#target">Topic One</a>
         <scale-telekom-nav-flyout hover>
           <scale-telekom-mega-menu></scale-telekom-mega-menu>
         </scale-telekom-nav-flyout>
-      `,
-    });
-    const trigger = page.doc.querySelector('#trigger') as HTMLAnchorElement;
-    const flyout = page.rootInstance as TelekomNavItem;
-    const showSpy = jest.spyOn(flyout, 'show');
+      `);
+    const trigger = document.querySelector('#trigger') as HTMLAnchorElement;
+    const flyout = document.querySelector(
+      'scale-telekom-nav-flyout'
+    ) as unknown as TelekomNavItem;
+    const showSpy = vi.spyOn(flyout, 'show');
 
     const keydown = keyboardEvent('Enter');
     trigger.dispatchEvent(keydown);

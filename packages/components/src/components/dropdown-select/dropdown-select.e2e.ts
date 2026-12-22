@@ -1,83 +1,75 @@
-import { E2EElement, E2EPage, newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { E2EPage, test } from '@stencil/playwright';
 
-describe('DropdownSelect', function () {
-  it('should be able to change it`s value via keyboard nav', async () => {
-    const page = await newE2EPage({
-      html: `
+// Press each key and wait for Stencil to re-render after every press.
+const pressKeys = async (page: E2EPage, keys: string[]) => {
+  for (const key of keys) {
+    await page.keyboard.press(key);
+    await page.waitForChanges();
+  }
+};
+
+const hydrated = /(^|\s)hydrated(\s|$)/;
+
+test.describe('DropdownSelect', () => {
+  test('should be able to change it`s value via keyboard nav', async ({
+    page,
+  }) => {
+    await page.setContent(`
       <scale-dropdown-select>
         <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
         <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
         <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
-      </scale-dropdown-select>`,
-    });
+      </scale-dropdown-select>`);
 
-    const selectEl = await page.find('scale-dropdown-select');
-    const comboboxEl = await page.find(
-      'scale-dropdown-select >>> [part="combobox"]'
-    );
+    const selectEl = page.locator('scale-dropdown-select');
+    const comboboxEl = page.locator('scale-dropdown-select [part="combobox"]');
+    await expect(selectEl).toHaveClass(hydrated);
 
-    await page.keyboard.press('Tab');
-    await page.waitForChanges();
-    await page.keyboard.press('Enter');
-    await page.waitForChanges();
-    await page.keyboard.press('ArrowDown');
-    await page.waitForChanges();
-    await page.keyboard.press('ArrowDown');
-    await page.waitForChanges();
-    await page.keyboard.press('ArrowDown');
-    await page.waitForChanges();
-    await page.keyboard.press('Enter');
-    await page.waitForChanges();
+    await pressKeys(page, [
+      'Tab',
+      'Enter',
+      'ArrowDown',
+      'ArrowDown',
+      'ArrowDown',
+      'Enter',
+    ]);
 
-    expect(comboboxEl).toEqualText('Cem');
-    expect(selectEl).toEqualAttribute('value', 'cem');
+    await expect(comboboxEl).toHaveText('Cem');
+    await expect(selectEl).toHaveAttribute('value', 'cem');
   });
-  it('should be able to change it`s value via typing', async () => {
-    const page = await newE2EPage({
-      html: `
+
+  test('should be able to change it`s value via typing', async ({ page }) => {
+    await page.setContent(`
       <scale-dropdown-select>
         <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
         <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
         <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
-      </scale-dropdown-select>`,
-    });
+      </scale-dropdown-select>`);
 
-    const selectEl = await page.find('scale-dropdown-select');
-    const comboboxEl = await page.find(
-      'scale-dropdown-select >>> [part="combobox"]'
-    );
+    const selectEl = page.locator('scale-dropdown-select');
+    const comboboxEl = page.locator('scale-dropdown-select [part="combobox"]');
+    await expect(selectEl).toHaveClass(hydrated);
 
-    await page.keyboard.press('Tab');
-    await page.waitForChanges();
-    await page.keyboard.press('Enter');
-    await page.waitForChanges();
-    await page.keyboard.press('c');
-    await page.waitForChanges();
-    await page.keyboard.press('e');
-    await page.waitForChanges();
-    await page.keyboard.press('d');
-    await page.waitForChanges();
-    await page.keyboard.press('r');
-    await page.waitForChanges();
-    await page.keyboard.press('i');
-    await page.waitForChanges();
-    await page.keyboard.press('c');
-    await page.waitForChanges();
-    await page.keyboard.press('Enter');
-    await page.waitForChanges();
+    await pressKeys(page, [
+      'Tab',
+      'Enter',
+      'c',
+      'e',
+      'd',
+      'r',
+      'i',
+      'c',
+      'Enter',
+    ]);
 
-    expect(comboboxEl).toEqualText('Cedric');
-    expect(selectEl).toEqualAttribute('value', 'cedric');
+    await expect(comboboxEl).toHaveText('Cedric');
+    await expect(selectEl).toHaveAttribute('value', 'cedric');
   });
 
-  describe('when contains some disabled options', () => {
-    let page: E2EPage;
-    let selectEl: E2EElement;
-    let comboboxEl: E2EElement;
-
-    beforeEach(async () => {
-      page = await newE2EPage({
-        html: `
+  test.describe('when contains some disabled options', () => {
+    test.beforeEach(async ({ page }) => {
+      await page.setContent(`
         <scale-dropdown-select>
           <scale-dropdown-select-item value="adam">Adam</scale-dropdown-select-item>
           <scale-dropdown-select-item value="cedrik" disabled>Cedrik</scale-dropdown-select-item>
@@ -86,57 +78,47 @@ describe('DropdownSelect', function () {
           <scale-dropdown-select-item value="chris">Chris</scale-dropdown-select-item>
           <scale-dropdown-select-item value="christian">Christian</scale-dropdown-select-item>
           <scale-dropdown-select-item value="christiano">Christiano</scale-dropdown-select-item>
-        </scale-dropdown-select>`,
-      });
+        </scale-dropdown-select>`);
+      await expect(page.locator('scale-dropdown-select')).toHaveClass(hydrated);
+    });
 
-      selectEl = await page.find('scale-dropdown-select');
-      comboboxEl = await page.find(
-        'scale-dropdown-select >>> [part="combobox"]'
+    test('should skip disabled options when navigating with keyboard', async ({
+      page,
+    }) => {
+      await pressKeys(page, [
+        'Tab',
+        'Enter',
+        'ArrowDown',
+        'ArrowDown',
+        'Enter',
+      ]);
+
+      // should skip Cedrik and Cedric
+      await expect(
+        page.locator('scale-dropdown-select [part="combobox"]')
+      ).toHaveText('Cem');
+      await expect(page.locator('scale-dropdown-select')).toHaveAttribute(
+        'value',
+        'cem'
       );
     });
 
-    it('should skip disabled options when navigating with keyboard', async () => {
-      await page.keyboard.press('Tab');
-      await page.waitForChanges();
-      await page.keyboard.press('Enter');
-      await page.waitForChanges();
-      await page.keyboard.press('ArrowDown');
-      await page.waitForChanges();
-      await page.keyboard.press('ArrowDown');
-      await page.waitForChanges();
-      await page.keyboard.press('Enter');
-      await page.waitForChanges();
+    test('should skip disabled options when typing', async ({ page }) => {
+      await pressKeys(page, ['Tab', 'Enter', 'c', 'e', 'Enter']);
 
-      // should skip Cedrik and Cedric
-      expect(comboboxEl).toEqualText('Cem');
-      expect(selectEl).toEqualAttribute('value', 'cem');
-    });
-
-    it('should skip disabled options when typing', async () => {
-      await page.keyboard.press('Tab');
-      await page.waitForChanges();
-      await page.keyboard.press('Enter');
-      await page.waitForChanges();
-      await page.keyboard.press('c');
-      await page.waitForChanges();
-      await page.keyboard.press('e');
-      await page.waitForChanges();
-      await page.keyboard.press('Enter');
-      await page.waitForChanges();
-
-      expect(comboboxEl).toEqualText('Cem');
-      expect(selectEl).toEqualAttribute('value', 'cem');
+      await expect(
+        page.locator('scale-dropdown-select [part="combobox"]')
+      ).toHaveText('Cem');
+      await expect(page.locator('scale-dropdown-select')).toHaveAttribute(
+        'value',
+        'cem'
+      );
     });
   });
 
-  describe('when ALL options are disabled', () => {
-    let page: E2EPage;
-    let selectEl: E2EElement;
-    let comboboxEl: E2EElement;
-
-    beforeEach(async () => {
-      page = await newE2EPage({
-        html: `
+  test.describe('when ALL options are disabled', () => {
+    test.beforeEach(async ({ page }) => {
+      await page.setContent(`
         <scale-dropdown-select value="default">
           <scale-dropdown-select-item disabled value="adam">Adam</scale-dropdown-select-item>
           <scale-dropdown-select-item disabled value="cedrik">Cedrik</scale-dropdown-select-item>
@@ -145,55 +127,44 @@ describe('DropdownSelect', function () {
           <scale-dropdown-select-item disabled value="chris">Chris</scale-dropdown-select-item>
           <scale-dropdown-select-item disabled value="christian">Christian</scale-dropdown-select-item>
           <scale-dropdown-select-item disabled value="christiano">Christiano</scale-dropdown-select-item>
-        </scale-dropdown-select>`,
-      });
+        </scale-dropdown-select>`);
+      await expect(page.locator('scale-dropdown-select')).toHaveClass(hydrated);
+    });
 
-      selectEl = await page.find('scale-dropdown-select');
-      comboboxEl = await page.find(
-        'scale-dropdown-select >>> [part="combobox"]'
+    test('should not be able to select any option', async ({ page }) => {
+      await pressKeys(page, [
+        'Tab',
+        'Enter',
+        'ArrowDown',
+        'ArrowDown',
+        'ArrowDown',
+        'ArrowUp',
+        'ArrowUp',
+        'ArrowDown',
+        'Enter',
+      ]);
+
+      await expect(
+        page.locator('scale-dropdown-select [part="combobox"]')
+      ).toHaveText('');
+      await expect(page.locator('scale-dropdown-select')).toHaveAttribute(
+        'value',
+        'default'
       );
     });
 
-    it('should not be able to select any option', async () => {
-      await page.keyboard.press('Tab');
-      await page.waitForChanges();
-      await page.keyboard.press('Enter');
-      await page.waitForChanges();
-      await page.keyboard.press('ArrowDown');
-      await page.waitForChanges();
-      await page.keyboard.press('ArrowDown');
-      await page.waitForChanges();
-      await page.keyboard.press('ArrowDown');
-      await page.waitForChanges();
-      await page.keyboard.press('ArrowUp');
-      await page.waitForChanges();
-      await page.keyboard.press('ArrowUp');
-      await page.waitForChanges();
-      await page.keyboard.press('ArrowDown');
-      await page.waitForChanges();
-      await page.keyboard.press('Enter');
-      await page.waitForChanges();
+    test('should not be able to select any option by typing', async ({
+      page,
+    }) => {
+      await pressKeys(page, ['Tab', 'Enter', 'c', 'e', 'd', 'Enter']);
 
-      expect(comboboxEl).toEqualText('');
-      expect(selectEl).toEqualAttribute('value', 'default');
-    });
-
-    it('should not be able to select any option by typing', async () => {
-      await page.keyboard.press('Tab');
-      await page.waitForChanges();
-      await page.keyboard.press('Enter');
-      await page.waitForChanges();
-      await page.keyboard.press('c');
-      await page.waitForChanges();
-      await page.keyboard.press('e');
-      await page.waitForChanges();
-      await page.keyboard.press('d');
-      await page.waitForChanges();
-      await page.keyboard.press('Enter');
-      await page.waitForChanges();
-
-      expect(comboboxEl).toEqualText('');
-      expect(selectEl).toEqualAttribute('value', 'default');
+      await expect(
+        page.locator('scale-dropdown-select [part="combobox"]')
+      ).toHaveText('');
+      await expect(page.locator('scale-dropdown-select')).toHaveAttribute(
+        'value',
+        'default'
+      );
     });
   });
 });

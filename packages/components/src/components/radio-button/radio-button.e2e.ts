@@ -9,13 +9,13 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-radio-button', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-radio-button', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-radio-button/>');
-    const element = await page.find('scale-radio-button');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-radio-button');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 });

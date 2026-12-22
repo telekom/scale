@@ -1,27 +1,24 @@
-import { newSpecPage } from '@stencil/core/testing';
-import { Combobox } from './combobox';
+import { describe, it, expect, vi } from 'vitest';
+import { render } from '@stencil/vitest';
+import './combobox';
 
-jest.mock('@floating-ui/dom', () => ({
-  computePosition: jest.fn().mockResolvedValue({ x: 0, y: 0 }),
-  flip: jest.fn(),
+vi.mock('@floating-ui/dom', () => ({
+  computePosition: vi.fn().mockResolvedValue({ x: 0, y: 0 }),
+  flip: vi.fn(),
 }));
 
 describe('Combobox', () => {
   describe('snapshots', () => {
     it('should match default snapshot', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
 
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with label, helper text and invalid state', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox label="Framework" helper-text="Please choose" invalid="true"></scale-combobox>`,
-      });
+      const page = await render<any>(
+        `<scale-combobox label="Framework" helper-text="Please choose" invalid="true"></scale-combobox>`
+      );
 
       expect(page.root).toMatchSnapshot();
     });
@@ -29,27 +26,21 @@ describe('Combobox', () => {
 
   describe('props', () => {
     it('should have expected default props', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
 
-      expect(page.rootInstance.label).toBe('');
-      expect(page.rootInstance.placeholder).toBe('');
-      expect(page.rootInstance.options).toEqual([]);
-      expect(page.rootInstance.value).toBe('');
-      expect(page.rootInstance.disabled).toBe(false);
-      expect(page.rootInstance.allowCustom).toBe(false);
-      expect(page.rootInstance.helperText).toBe('');
-      expect(page.rootInstance.invalid).toBe(false);
-      expect(page.rootInstance.inputValue).toBe('');
+      expect(page.instance.label).toBe('');
+      expect(page.instance.placeholder).toBe('');
+      expect(page.instance.options).toEqual([]);
+      expect(page.instance.value).toBe('');
+      expect(page.instance.disabled).toBe(false);
+      expect(page.instance.allowCustom).toBe(false);
+      expect(page.instance.helperText).toBe('');
+      expect(page.instance.invalid).toBe(false);
+      expect(page.instance.inputValue).toBe('');
     });
 
     it('should handle props being set and keep input value synced with value', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
 
       page.root.label = 'My Label';
       page.root.placeholder = 'Select value';
@@ -61,24 +52,21 @@ describe('Combobox', () => {
       page.root.invalid = true;
       await page.waitForChanges();
 
-      expect(page.rootInstance.label).toBe('My Label');
-      expect(page.rootInstance.placeholder).toBe('Select value');
-      expect(page.rootInstance.options).toEqual(['React', 'Vue']);
-      expect(page.rootInstance.value).toBe('Vue');
-      expect(page.rootInstance.inputValue).toBe('Vue');
-      expect(page.rootInstance.disabled).toBe(true);
-      expect(page.rootInstance.allowCustom).toBe(true);
-      expect(page.rootInstance.helperText).toBe('Helpful info');
-      expect(page.rootInstance.invalid).toBe(true);
+      expect(page.instance.label).toBe('My Label');
+      expect(page.instance.placeholder).toBe('Select value');
+      expect(page.instance.options).toEqual(['React', 'Vue']);
+      expect(page.instance.value).toBe('Vue');
+      expect(page.instance.inputValue).toBe('Vue');
+      expect(page.instance.disabled).toBe(true);
+      expect(page.instance.allowCustom).toBe(true);
+      expect(page.instance.helperText).toBe('Helpful info');
+      expect(page.instance.invalid).toBe(true);
     });
   });
 
   describe('functions and interactions', () => {
     it('should filter options on input and open listbox', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
 
       page.root.options = ['React', 'Vue', 'Angular'];
       await page.waitForChanges();
@@ -94,16 +82,13 @@ describe('Combobox', () => {
 
       const options = page.root.shadowRoot.querySelectorAll('.combobox-option');
 
-      expect(page.rootInstance.isOpen).toBe(true);
+      expect(page.instance.isOpen).toBe(true);
       expect(options.length).toBe(1);
       expect(options[0].textContent).toBe('React');
     });
 
     it('should apply custom filter function', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
 
       page.root.options = ['test', 'estt', 'stte'];
       page.root.filterFunction = (option, query) =>
@@ -126,10 +111,7 @@ describe('Combobox', () => {
     });
 
     it('should select highlighted option with keyboard enter', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
 
       page.root.options = ['React', 'Vue'];
       await page.waitForChanges();
@@ -144,14 +126,11 @@ describe('Combobox', () => {
       await page.waitForChanges();
 
       expect(page.root.value).toBe('React');
-      expect(page.rootInstance.isOpen).toBe(false);
+      expect(page.instance.isOpen).toBe(false);
     });
 
     it('should close listbox on escape', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
 
       page.root.options = ['React', 'Vue'];
       await page.waitForChanges();
@@ -165,17 +144,14 @@ describe('Combobox', () => {
       input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
       await page.waitForChanges();
 
-      expect(page.rootInstance.isOpen).toBe(false);
+      expect(page.instance.isOpen).toBe(false);
     });
   });
 
   describe('events', () => {
     it('should emit scale-change on option mousedown', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
-      const mock = jest.fn();
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
 
       page.root.options = ['React', 'Vue'];
@@ -200,11 +176,10 @@ describe('Combobox', () => {
     });
 
     it('should emit scale-change for custom value when allow-custom is true', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox allow-custom="true"></scale-combobox>`,
-      });
-      const mock = jest.fn();
+      const page = await render<any>(
+        `<scale-combobox allow-custom="true"></scale-combobox>`
+      );
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
 
       const input = page.root.shadowRoot.querySelector(
@@ -225,11 +200,8 @@ describe('Combobox', () => {
     });
 
     it('should not emit custom value when allow-custom is false and no option highlighted', async () => {
-      const page = await newSpecPage({
-        components: [Combobox],
-        html: `<scale-combobox></scale-combobox>`,
-      });
-      const mock = jest.fn();
+      const page = await render<any>(`<scale-combobox></scale-combobox>`);
+      const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
 
       page.root.options = ['React', 'Vue'];

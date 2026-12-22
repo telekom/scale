@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`NotificationBanner handle variant prop 1`] = `
-<scale-notification-banner opened="">
+exports[`NotificationBanner > handle variant prop 1`] = `
+<scale-notification-banner class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-banner notification-banner--has-no-link notification-banner--has-no-text notification-banner--variant-error" part="notification-banner variant-error has-no-text has-no-link" role="alert" tabindex="0">
       <div class="notification-banner__container" part="container">
@@ -16,8 +16,8 @@ exports[`NotificationBanner handle variant prop 1`] = `
 </scale-notification-banner>
 `;
 
-exports[`NotificationBanner handle variant prop 2`] = `
-<scale-notification-banner opened="">
+exports[`NotificationBanner > handle variant prop 2`] = `
+<scale-notification-banner class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-banner notification-banner--has-no-link notification-banner--has-no-text notification-banner--variant-warning" part="notification-banner variant-warning has-no-text has-no-link" role="alert" tabindex="0">
       <div class="notification-banner__container" part="container">
@@ -32,8 +32,8 @@ exports[`NotificationBanner handle variant prop 2`] = `
 </scale-notification-banner>
 `;
 
-exports[`NotificationBanner handle variant prop 3`] = `
-<scale-notification-banner opened="">
+exports[`NotificationBanner > handle variant prop 3`] = `
+<scale-notification-banner class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-banner notification-banner--has-no-link notification-banner--has-no-text notification-banner--variant-informational" part="notification-banner variant-informational has-no-text has-no-link" role="alert" tabindex="0">
       <div class="notification-banner__container" part="container">
@@ -48,8 +48,8 @@ exports[`NotificationBanner handle variant prop 3`] = `
 </scale-notification-banner>
 `;
 
-exports[`NotificationBanner handle variant prop 4`] = `
-<scale-notification-banner opened="">
+exports[`NotificationBanner > handle variant prop 4`] = `
+<scale-notification-banner class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-banner notification-banner--has-no-link notification-banner--has-no-text notification-banner--variant-success" part="notification-banner variant-success has-no-text has-no-link" role="alert" tabindex="0">
       <div class="notification-banner__container" part="container">
@@ -64,8 +64,8 @@ exports[`NotificationBanner handle variant prop 4`] = `
 </scale-notification-banner>
 `;
 
-exports[`NotificationBanner should match snapshot 1`] = `
-<scale-notification-banner opened="">
+exports[`NotificationBanner > should match snapshot 1`] = `
+<scale-notification-banner class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-banner notification-banner--has-no-link notification-banner--has-no-text notification-banner--variant-informational" part="notification-banner variant-informational has-no-text has-no-link" role="alert" tabindex="0">
       <div class="notification-banner__container" part="container">

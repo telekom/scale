@@ -9,35 +9,29 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { RadioButton } from './radio-button';
+import { describe, it, expect, vi } from 'vitest';
+import { render } from '@stencil/vitest';
+import './radio-button';
 
 describe('RadioButton', () => {
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [RadioButton],
-      html: `<scale-radio-button></scale-radio-button>`,
-    });
+    const page = await render<any>(`<scale-radio-button></scale-radio-button>`);
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle change of checked', async () => {
-    const page = await newSpecPage({
-      components: [RadioButton],
-      html: `<scale-radio-button inputId="testing" checked="false"></scale-radio-button>`,
-    });
-    page.rootInstance.checked = true;
+    const page = await render<any>(
+      `<scale-radio-button inputId="testing" checked="false"></scale-radio-button>`
+    );
+    page.instance.checked = true;
     expect(page.root).toMatchSnapshot();
   });
 
   it('should emit on change', async () => {
-    const page = await newSpecPage({
-      components: [RadioButton],
-      html: `<scale-radio-button></scale-radio-button>`,
-    });
-    const changeSpy = jest.fn();
-    page.rootInstance.checked = true;
-    page.doc.addEventListener('scale-change', changeSpy);
+    const page = await render<any>(`<scale-radio-button></scale-radio-button>`);
+    const changeSpy = vi.fn();
+    page.instance.checked = true;
+    document.addEventListener('scale-change', changeSpy);
     const element = page.root.querySelector('input');
     element.dispatchEvent(new Event('change'));
     await page.waitForChanges();

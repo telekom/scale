@@ -22,10 +22,11 @@ When opening a new MR it is advised to branch off the latest `master` branch. We
 
 ### Tests
 
-When developing new features or components it is required to provide `unit tests` and `end to end` tests if appropriate and aim at 100% test coverage. In addition we use `screenshot tests` for components via `jest-image-snapshot`. Stencil uses `Jest` as the testing framework, please take a look at the existing components as an example or visit the official documentation:
+When developing new features or components it is required to provide `unit tests` and `end to end` tests if appropriate and aim at 100% test coverage. Unit tests (`*.spec.ts`) run with `Vitest` and `@stencil/vitest`, end to end tests (`*.e2e.ts`) run with `Playwright` and `@stencil/playwright`. In addition we use `screenshot tests` for components in `packages/visual-tests`. Please take a look at the existing components as an example or visit the official documentation:
 
 - https://stenciljs.com/docs/testing-overview
-- https://jestjs.io/
+- https://vitest.dev/
+- https://playwright.dev/
 
 ### Tooling
 

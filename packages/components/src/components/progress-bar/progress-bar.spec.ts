@@ -9,27 +9,28 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { ProgressBar } from './progress-bar';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { ProgressBar } from './progress-bar';
+import './progress-bar';
 
 describe('ProgressBar', () => {
   let element;
   beforeEach(async () => {
-    element = new ProgressBar();
+    element = document.createElement(
+      'scale-progress-bar'
+    ) as unknown as ProgressBar;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [ProgressBar],
-      html: `<scale-progress-bar>Label</scale-progress-bar>`,
-    });
+    const page = await render<any>(
+      `<scale-progress-bar>Label</scale-progress-bar>`
+    );
     expect(page.root).toMatchSnapshot();
   });
 
   it('check props', async () => {
-    const page = await newSpecPage({
-      components: [ProgressBar],
-      html: `
+    const page = await render<any>(`
         <scale-progress-bar 
           label="testLabel"
           status-description="statusDescription"
@@ -42,20 +43,18 @@ describe('ProgressBar', () => {
           styles="color:blue;"
           >
             Label
-        </scale-progress-bar>`,
-    });
+        </scale-progress-bar>`);
     expect(page.root).toMatchSnapshot();
   });
 
   // Does not effect coverage
   it('this.progressBarId is set on componentWillLoad() -> SpecPage', async () => {
-    const page = await newSpecPage({
-      components: [ProgressBar],
-      html: `<scale-progress-bar>Label</scale-progress-bar>`,
-    });
+    const page = await render<any>(
+      `<scale-progress-bar>Label</scale-progress-bar>`
+    );
     page.root.progressBarId = null;
-    await page.rootInstance.componentWillLoad();
-    expect(page.rootInstance.progressBarId.substr(0, 13)).toBe('progress-bar-');
+    await page.instance.componentWillLoad();
+    expect(page.instance.progressBarId.substr(0, 13)).toBe('progress-bar-');
   });
 
   it('should handle css classes -> hasError', () => {

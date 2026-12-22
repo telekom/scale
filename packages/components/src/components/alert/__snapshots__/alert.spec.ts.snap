@@ -1,14 +1,14 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Alert should match snapshot 1`] = `
-<scale-alert>
+exports[`Alert > should match snapshot 1`] = `
+<scale-alert class="hydrated">
   <template shadowrootmode="open"></template>
   Notifications
 </scale-alert>
 `;
 
-exports[`Alert should match snapshot when opened 1`] = `
-<scale-alert opened="">
+exports[`Alert > should match snapshot when opened 1`] = `
+<scale-alert class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="alert">
       <div class="alert__body">
@@ -27,8 +27,8 @@ exports[`Alert should match snapshot when opened 1`] = `
 </scale-alert>
 `;
 
-exports[`Alert should match snapshot with hasSlotClose 1`] = `
-<scale-alert opened="">
+exports[`Alert > should match snapshot with hasSlotClose 1`] = `
+<scale-alert class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="alert">
       <div class="alert__body">

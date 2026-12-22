@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`TextField should match snapshot 1`] = `
-<scale-collapsible>
+exports[`TextField > should match snapshot 1`] = `
+<scale-collapsible class="hydrated">
   <template shadowrootmode="open">
     <div class="collapsible" part="base">
       <h2 aria-level="2" class="collapsible__heading" part="heading">

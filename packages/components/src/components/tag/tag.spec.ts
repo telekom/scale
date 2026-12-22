@@ -9,28 +9,24 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { Tag } from './tag';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { Tag } from './tag';
+import './tag';
 
 describe('Tag', () => {
   let element;
   beforeEach(async () => {
-    element = new Tag();
+    element = document.createElement('scale-tag') as unknown as Tag;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Tag],
-      html: `<scale-tag>Label</scale-tag>`,
-    });
+    const page = await render<any>(`<scale-tag>Label</scale-tag>`);
     expect(page.root).toMatchSnapshot();
   });
 
   it('should have a link', async () => {
-    const page = await newSpecPage({
-      components: [Tag],
-      html: `<scale-tag href="#">Label</scale-tag>`,
-    });
+    const page = await render<any>(`<scale-tag href="#">Label</scale-tag>`);
     expect(page.root).toMatchSnapshot();
   });
 
@@ -47,10 +43,7 @@ describe('Tag', () => {
 
   describe('Accessibility', () => {
     it('should keep read-only tags out of tab order and invalid option context', async () => {
-      const page = await newSpecPage({
-        components: [Tag],
-        html: `<scale-tag>Tag 1</scale-tag>`,
-      });
+      const page = await render<any>(`<scale-tag>Tag 1</scale-tag>`);
       const tag = page.root;
       expect(tag.hasAttribute('tabindex')).toBe(false);
       expect(tag.hasAttribute('role')).toBe(false);
@@ -59,27 +52,23 @@ describe('Tag', () => {
     });
 
     it('should preserve explicit aria-label on read-only tags', async () => {
-      const page = await newSpecPage({
-        components: [Tag],
-        html: `<scale-tag aria-label="Custom label">Tag 1</scale-tag>`,
-      });
+      const page = await render<any>(
+        `<scale-tag aria-label="Custom label">Tag 1</scale-tag>`
+      );
       const tag = page.root;
       expect(tag.getAttribute('aria-label')).toBe('Custom label');
     });
 
     it('should not put wrapped read-only tags into tab order', async () => {
-      const page = await newSpecPage({
-        components: [Tag],
-        html: `
+      await render<any>(`
           <ul>
             <li><scale-tag>Tag 1</scale-tag></li>
             <li><scale-tag disabled>Tag 2</scale-tag></li>
             <li><scale-tag>Tag 3</scale-tag></li>
           </ul>
-        `,
-      });
+        `);
 
-      const tags = page.body.querySelectorAll('scale-tag');
+      const tags = document.body.querySelectorAll('scale-tag');
       tags.forEach((tag) => {
         expect(tag.hasAttribute('tabindex')).toBe(false);
         expect(tag.hasAttribute('role')).toBe(false);
@@ -89,16 +78,13 @@ describe('Tag', () => {
     });
 
     it('should keep href and dismissable behavior on the internal controls', async () => {
-      const page = await newSpecPage({
-        components: [Tag],
-        html: `
+      await render<any>(`
           <scale-tag href="https://example.com">Link tag</scale-tag>
           <scale-tag dismissable dismiss-text="Remove tag">Dismissable tag</scale-tag>
-        `,
-      });
+        `);
 
       const [linkTag, dismissableTag] = Array.from(
-        page.body.querySelectorAll('scale-tag')
+        document.body.querySelectorAll('scale-tag')
       );
       const link = linkTag.shadowRoot.querySelector('a');
       const button = dismissableTag.shadowRoot.querySelector('button');

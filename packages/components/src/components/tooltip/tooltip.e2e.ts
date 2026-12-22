@@ -9,12 +9,14 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-tooltip', () => {
-  it('keeps a bottom tooltip horizontally centered on an icon trigger near the viewport edge', async () => {
-    const page = await newE2EPage();
-    await page.setViewport({ width: 320, height: 240 });
+test.describe('scale-tooltip', () => {
+  test('keeps a bottom tooltip horizontally centered on an icon trigger near the viewport edge', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 240 });
     await page.setContent(`
       <div style="padding: 40px 0 0 36px;">
         <scale-tooltip opened placement="bottom" content="SEPA-Lastschrift">

@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Toast should match snapshot 1`] = `
-<scale-toast>
+exports[`Toast > should match snapshot 1`] = `
+<scale-toast class="hydrated">
   <template shadowrootmode="open">
     <style>
       @keyframes fadeIn {
@@ -59,8 +59,8 @@ exports[`Toast should match snapshot 1`] = `
 </scale-toast>
 `;
 
-exports[`Toast should match snapshot when opened 1`] = `
-<scale-toast opened="">
+exports[`Toast > should match snapshot when opened 1`] = `
+<scale-toast class="hydrated" opened="">
   <template shadowrootmode="open">
     <style>
       @keyframes fadeIn {

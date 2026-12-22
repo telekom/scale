@@ -9,34 +9,32 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { NavMain } from './nav-main';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { NavMain } from './nav-main';
+import './nav-main';
 
 describe('NavMain', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [NavMain],
-      html: `<scale-nav-main></scale-nav-main>`,
-    });
+    page = await render<any>(`<scale-nav-main></scale-nav-main>`);
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
   });
   it('should handle is active props', async () => {
-    const specPage = await newSpecPage({
-      components: [NavMain],
-      html: `
+    const specPage = await render<any>(`
       <scale-nav-main
         active=true
         mega-menu-visible=true
         name='nameDummy'
-      ></scale-nav-main>`,
-    });
+      ></scale-nav-main>`);
     expect(specPage.root).toMatchSnapshot();
   });
   it('should handle css classes', () => {
-    const element = new NavMain();
+    const element = document.createElement(
+      'scale-nav-main'
+    ) as unknown as NavMain;
 
     // DEPRECATED - megaMenuVisible should replace isMegaMenuVisible
     element.megaMenuVisible = true;

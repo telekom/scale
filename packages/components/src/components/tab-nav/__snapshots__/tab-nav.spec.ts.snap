@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`TabNav should match snapshot 1`] = `
-<scale-tab-nav class="scale-tab-nav" role="tablist">
+exports[`TabNav > should match snapshot 1`] = `
+<scale-tab-nav class="hydrated scale-tab-nav" role="tablist">
   <template shadowrootmode="open">
     <div class="tab-nav tab-nav--" part="tab-nav">
       <slot name="tab"></slot>

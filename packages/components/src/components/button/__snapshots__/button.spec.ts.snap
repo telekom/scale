@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Button should handle click 1`] = `
-<scale-button icon-position="before">
+exports[`Button > should handle click 1`] = `
+<scale-button class="hydrated" icon-position="before">
   <template shadowrootmode="open">
     <button class="button button--icon-before button--size-large button--variant-primary" part="base variant-primary before">
       <slot></slot>
@@ -11,8 +11,8 @@ exports[`Button should handle click 1`] = `
 </scale-button>
 `;
 
-exports[`Button should handle click 2`] = `
-<scale-button icon-position="before">
+exports[`Button > should handle click 2`] = `
+<scale-button class="hydrated" icon-position="before">
   <template shadowrootmode="open">
     <button class="button button--icon-before button--size-large button--variant-primary" part="base variant-primary before">
       <slot></slot>
@@ -22,8 +22,8 @@ exports[`Button should handle click 2`] = `
 </scale-button>
 `;
 
-exports[`Button should handle icon after 1`] = `
-<scale-button icon-position="after">
+exports[`Button > should handle icon after 1`] = `
+<scale-button class="hydrated" icon-position="after">
   <template shadowrootmode="open">
     <button class="button button--icon-after button--size-large button--variant-primary" part="base variant-primary after">
       <slot></slot>
@@ -34,8 +34,8 @@ exports[`Button should handle icon after 1`] = `
 </scale-button>
 `;
 
-exports[`Button should handle icon before 1`] = `
-<scale-button icon-position="before">
+exports[`Button > should handle icon before 1`] = `
+<scale-button class="hydrated" icon-position="before">
   <template shadowrootmode="open">
     <button class="button button--icon-before button--size-large button--variant-primary" part="base variant-primary before">
       <slot></slot>
@@ -46,8 +46,8 @@ exports[`Button should handle icon before 1`] = `
 </scale-button>
 `;
 
-exports[`Button should match snapshot 1`] = `
-<scale-button icon-position="before">
+exports[`Button > should match snapshot 1`] = `
+<scale-button class="hydrated" icon-position="before">
   <template shadowrootmode="open">
     <button class="button button--icon-before button--size-large button--variant-primary" part="base variant-primary before">
       <slot></slot>

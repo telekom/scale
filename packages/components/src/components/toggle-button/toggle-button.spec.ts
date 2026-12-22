@@ -9,78 +9,69 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { ToggleButton } from './toggle-button';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render, type RenderResult } from '@stencil/vitest';
+import type { ToggleButton } from './toggle-button';
+import './toggle-button';
 
 describe('Toggle Button', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
   describe('snapshots', () => {
     it('default props', async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button>Test</scale-toggle-button>`,
-      });
+      page = await render<any>(
+        `<scale-toggle-button>Test</scale-toggle-button>`
+      );
       expect(page.root).toMatchSnapshot();
     });
     it('regular size secondary', async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button size="regular" variant="secondary">Test</scale-toggle-button>`,
-      });
+      page = await render<any>(
+        `<scale-toggle-button size="regular" variant="secondary">Test</scale-toggle-button>`
+      );
       expect(page.root).toMatchSnapshot();
     });
     it('black color scheme', async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button color-scheme="black">Test</scale-toggle-button>`,
-      });
+      page = await render<any>(
+        `<scale-toggle-button color-scheme="black">Test</scale-toggle-button>`
+      );
       expect(page.root).toMatchSnapshot();
     });
     it('disabled', async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button size="large" disabled>Test</scale-toggle-button>`,
-      });
+      page = await render<any>(
+        `<scale-toggle-button size="large" disabled>Test</scale-toggle-button>`
+      );
       expect(page.root).toMatchSnapshot();
     });
     it('selected', async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button size="xs" selected>Test</scale-toggle-button>`,
-      });
+      page = await render<any>(
+        `<scale-toggle-button size="xs" selected>Test</scale-toggle-button>`
+      );
       expect(page.root).toMatchSnapshot();
     });
     it('iconOnly', async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button selected radius="both">
+      page = await render<any>(`<scale-toggle-button selected radius="both">
 			  <scale-icon-action-search></scale-icon-action-search>
-			  </scale-toggle-button>`,
-      });
+			  </scale-toggle-button>`);
       expect(page.root).toMatchSnapshot();
     });
     it('iconBefore', async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button radius="right">
+      page = await render<any>(`<scale-toggle-button radius="right">
 				<scale-icon-action-search></scale-icon-action-search>Test
-				</scale-toggle-button>`,
-      });
+				</scale-toggle-button>`);
       expect(page.root).toMatchSnapshot();
     });
     it('iconAfter', async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button radius="left" styles="color:red">
+      page =
+        await render<any>(`<scale-toggle-button radius="left" styles="color:red">
 				  Test<scale-icon-action-search></scale-icon-action-search>
-				  </scale-toggle-button>`,
-      });
+				  </scale-toggle-button>`);
       expect(page.root).toMatchSnapshot();
     });
   });
   describe('classes', () => {
     it('should handle getCssClassMap() and getBasePartMap()', () => {
-      const element = new ToggleButton();
+      const element = document.createElement(
+        'scale-toggle-button'
+      ) as unknown as ToggleButton;
       expect(element.getCssClassMap()).toContain('toggle-button');
       expect(element.getCssClassMap()).toContain('toggle-button--secondary');
       expect(element.getCssClassMap()).toContain('toggle-button--icon-before');
@@ -98,28 +89,25 @@ describe('Toggle Button', () => {
 
   describe('functions', () => {
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [ToggleButton],
-        html: `<scale-toggle-button>
+      page = await render<any>(`<scale-toggle-button>
 						Test<scale-icon-action-search></scale-icon-action-search>
-					</scale-toggle-button>`,
-      });
+					</scale-toggle-button>`);
     });
     it('setIconPositionProp() returns "after"', async () => {
-      page.rootInstance.setIconPositionProp();
+      page.instance.setIconPositionProp();
       await page.waitForChanges();
-      expect(page.rootInstance.iconPosition).toBe('after');
+      expect(page.instance.iconPosition).toBe('after');
     });
     it('"selected" Prop toggles on click', async () => {
-      page.rootInstance.selected = false;
+      page.instance.selected = false;
       const toggleButton = page.root.shadowRoot.querySelector('.toggle-button');
       await page.waitForChanges();
       toggleButton.dispatchEvent(new Event('click'));
       await page.waitForChanges();
-      expect(page.rootInstance.selected).toBe(true);
+      expect(page.instance.selected).toBe(true);
       toggleButton.dispatchEvent(new Event('click'));
       await page.waitForChanges();
-      expect(page.rootInstance.selected).toBe(false);
+      expect(page.instance.selected).toBe(false);
     });
   });
 });

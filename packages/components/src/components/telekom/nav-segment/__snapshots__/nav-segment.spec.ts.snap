@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`NavSegment has slot 1`] = `
-<scale-nav-segment is-active="">
+exports[`NavSegment > has slot 1`] = `
+<scale-nav-segment class="hydrated" is-active="">
   <!---->
   <li class="segment-navigation__item">
     <a aria-current="true" class="active segment-navigation__item-link" href="javascript:void(0);">
@@ -14,8 +14,8 @@ exports[`NavSegment has slot 1`] = `
 </scale-nav-segment>
 `;
 
-exports[`NavSegment smoke test 1`] = `
-<scale-nav-segment>
+exports[`NavSegment > smoke test 1`] = `
+<scale-nav-segment class="hydrated">
   <!---->
   <li class="segment-navigation__item">
     <a aria-current="false" class="segment-navigation__item-link" href="javascript:void(0);"></a>

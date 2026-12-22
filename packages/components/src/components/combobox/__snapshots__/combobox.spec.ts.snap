@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Combobox snapshots should match default snapshot 1`] = `
-<scale-combobox>
+exports[`Combobox > snapshots > should match default snapshot 1`] = `
+<scale-combobox class="hydrated">
   <template shadowrootmode="open">
     <div class="combobox-container" part="combobox-container">
       <div class="combobox-wrapper">
@@ -12,8 +12,8 @@ exports[`Combobox snapshots should match default snapshot 1`] = `
 </scale-combobox>
 `;
 
-exports[`Combobox snapshots should match snapshot with label, helper text and invalid state 1`] = `
-<scale-combobox helper-text="Please choose" invalid="true" label="Framework">
+exports[`Combobox > snapshots > should match snapshot with label, helper text and invalid state 1`] = `
+<scale-combobox class="hydrated" helper-text="Please choose" invalid="true" label="Framework">
   <template shadowrootmode="open">
     <div class="combobox-container combobox-invalid" part="combobox-container">
       <div class="combobox-wrapper">

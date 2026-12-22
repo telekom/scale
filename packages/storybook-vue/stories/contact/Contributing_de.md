@@ -22,10 +22,11 @@ Wenn du einen neuen Pull Request öffnest, starte mit dem aktuellen `master` Bra
 
 ### Tests
 
-Wenn neue Features und Komponenten entwickelt werden, benötigen wir `unit tests` und `end to end` Tests. Wir zielen auf 100% Test-Abdeckung. Zusätzlich nutzen wir `screenshot tests` für Komponenten in `jest-image-snapshot`. Stencil nutz `Jest` als Test-Framework. Bitte sieh Dir die existierenden Komponenten als Beispiele an und lies die offizielle Dokumentation:
+Wenn neue Features und Komponenten entwickelt werden, benötigen wir `unit tests` und `end to end` Tests. Wir zielen auf 100% Test-Abdeckung. Unit Tests (`*.spec.ts`) laufen mit `Vitest` und `@stencil/vitest`, End-to-End Tests (`*.e2e.ts`) mit `Playwright` und `@stencil/playwright`. Zusätzlich nutzen wir `screenshot tests` für Komponenten in `packages/visual-tests`. Bitte sieh Dir die existierenden Komponenten als Beispiele an und lies die offizielle Dokumentation:
 
 - https://stenciljs.com/docs/testing-overview
-- https://jestjs.io/
+- https://vitest.dev/
+- https://playwright.dev/
 
 ### Tooling
 

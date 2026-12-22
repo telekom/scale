@@ -14,15 +14,6 @@ export const config: Config = {
   tsconfig: process.env.WHITELABEL
     ? 'tsconfig.whitelabel.json'
     : 'tsconfig.json',
-  testing: {
-    testRegex: ['/src/.*\\.(spec|e2e)\\.(ts|tsx)$'],
-    collectCoverageFrom: [
-      '**/src/**/*.{ts,tsx}',
-      '!**/node_modules/**',
-      '!**/*.{d,esm,iife,styles}.ts',
-    ],
-    setupFilesAfterEnv: ['./test-setup.ts'],
-  },
   namespace: 'scale-components',
   globalScript: 'src/global/scale.ts',
   globalStyle: process.env.WHITELABEL

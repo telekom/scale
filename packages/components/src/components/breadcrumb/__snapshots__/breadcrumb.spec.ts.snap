@@ -1,7 +1,11 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Breadcrumb should match snapshot 1`] = `
-<scale-breadcrumb>
-  <template shadowrootmode="open"></template>
+exports[`Breadcrumb > should match snapshot 1`] = `
+<scale-breadcrumb class="hydrated">
+  <template shadowrootmode="open">
+    <nav aria-label="Breadcrumb" class="breadcrumb" part="base">
+      <ol class="breadcrumb__list" part="list"></ol>
+    </nav>
+  </template>
 </scale-breadcrumb>
 `;

@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`SidebarNavItem should match snapshot 1`] = `
-<scale-sidebar-nav-item>
+exports[`SidebarNavItem > should match snapshot 1`] = `
+<scale-sidebar-nav-item class="hydrated">
   <template shadowrootmode="open">
     <li class="sidebar-nav-item" part="sidebar-nav-item" role="listitem">
       <slot></slot>
@@ -10,8 +10,8 @@ exports[`SidebarNavItem should match snapshot 1`] = `
 </scale-sidebar-nav-item>
 `;
 
-exports[`SidebarNavItem should match snapshot 2`] = `
-<scale-sidebar-nav-item>
+exports[`SidebarNavItem > should match snapshot 2`] = `
+<scale-sidebar-nav-item class="hydrated">
   <template shadowrootmode="open">
     <li class="sidebar-nav-item" part="sidebar-nav-item" role="listitem">
       <slot></slot>
@@ -23,8 +23,8 @@ exports[`SidebarNavItem should match snapshot 2`] = `
 </scale-sidebar-nav-item>
 `;
 
-exports[`SidebarNavItem should match snapshot after using createScreenReaderOnlySpan() 1`] = `
-<scale-sidebar-nav-item active="">
+exports[`SidebarNavItem > should match snapshot after using createScreenReaderOnlySpan() 1`] = `
+<scale-sidebar-nav-item active="" class="hydrated">
   <template shadowrootmode="open">
     <li class="sidebar-nav-item sidebar-nav-item--active" part="sidebar-nav-item active" role="listitem">
       <slot></slot>
@@ -39,8 +39,8 @@ exports[`SidebarNavItem should match snapshot after using createScreenReaderOnly
 </scale-sidebar-nav-item>
 `;
 
-exports[`SidebarNavItem should match snapshot after using createScreenReaderOnlySpan() 2`] = `
-<scale-sidebar-nav-item active="">
+exports[`SidebarNavItem > should match snapshot after using createScreenReaderOnlySpan() 2`] = `
+<scale-sidebar-nav-item active="" class="hydrated">
   <template shadowrootmode="open">
     <li class="sidebar-nav-item sidebar-nav-item--active" part="sidebar-nav-item active" role="listitem">
       <slot></slot>
@@ -55,8 +55,8 @@ exports[`SidebarNavItem should match snapshot after using createScreenReaderOnly
 </scale-sidebar-nav-item>
 `;
 
-exports[`SidebarNavItem should match snapshot after using currentChanged() 1`] = `
-<scale-sidebar-nav-item active="">
+exports[`SidebarNavItem > should match snapshot after using currentChanged() 1`] = `
+<scale-sidebar-nav-item active="" class="hydrated">
   <template shadowrootmode="open">
     <li class="sidebar-nav-item sidebar-nav-item--active" part="sidebar-nav-item active" role="listitem">
       <slot></slot>
@@ -71,8 +71,8 @@ exports[`SidebarNavItem should match snapshot after using currentChanged() 1`] =
 </scale-sidebar-nav-item>
 `;
 
-exports[`SidebarNavItem should match snapshot after using currentChanged() 2`] = `
-<scale-sidebar-nav-item>
+exports[`SidebarNavItem > should match snapshot after using currentChanged() 2`] = `
+<scale-sidebar-nav-item class="hydrated">
   <template shadowrootmode="open">
     <li class="sidebar-nav-item" part="sidebar-nav-item" role="listitem">
       <slot></slot>

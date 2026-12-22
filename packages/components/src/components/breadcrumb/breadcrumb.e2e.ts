@@ -9,37 +9,36 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-breadcrumb', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-breadcrumb', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-breadcrumb/>');
-    const element = await page.find('scale-breadcrumb');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-breadcrumb');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 
-  it('should set aria-label="Breadcrumb" on its nav element', async () => {
-    const page = await newE2EPage();
+  test('should set aria-label="Breadcrumb" on its nav element', async ({
+    page,
+  }) => {
     await page.setContent('<scale-breadcrumb/>');
-    const element = await page.find('scale-breadcrumb >>> nav');
-    expect(element.getAttribute('aria-label')).toBe('Breadcrumb');
+    const element = page.locator('scale-breadcrumb nav');
+    await expect(element).toHaveAttribute('aria-label', 'Breadcrumb');
   });
 
-  it('should accept a custom separator via prop', async () => {
-    const page = await newE2EPage();
+  test('should accept a custom separator via prop', async ({ page }) => {
     await page.setContent(`
       <scale-breadcrumb separator="/">
         <a href="/a">A</a>
         <a href="/b">B</a>
       </scale-breadcrumb>
     `);
-    const element = await page.find('scale-breadcrumb >>> span');
-    expect(element).toEqualText('/');
+    const element = page.locator('scale-breadcrumb span').first();
+    await expect(element).toHaveText('/');
   });
 
-  it('should accept a custom separator via slot', async () => {
-    const page = await newE2EPage();
+  test('should accept a custom separator via slot', async ({ page }) => {
     await page.setContent(`
       <scale-breadcrumb separator="/">
         <span slot="separator">
@@ -49,33 +48,39 @@ describe('scale-breadcrumb', () => {
         <a href="/b">B</a>
       </scale-breadcrumb>
     `);
-    const separator = await page.find('scale-breadcrumb >>> span');
-    expect(separator.innerHTML.trim()).toBe('<span>/</span>');
-    const list = await page.findAll('scale-breadcrumb >>> li');
-    expect(list.length).toBe(2);
+    // Scope to the separator in the shadow DOM. A plain `span` locator matches the
+    // light-DOM slot content first, so the check could not fail.
+    const separator = page
+      .locator('scale-breadcrumb .breadcrumb__separator')
+      .first();
+    await expect(separator).toBeAttached();
+    expect((await separator.innerHTML()).trim()).toBe('<span>/</span>');
+    await expect(page.locator('scale-breadcrumb li')).toHaveCount(2);
   });
 
-  it('should add aria-current="page" attribute to last item, when link', async () => {
-    const page = await newE2EPage();
+  test('should add aria-current="page" attribute to last item, when link', async ({
+    page,
+  }) => {
     await page.setContent(`
       <scale-breadcrumb separator="/">
         <a href="/a">A</a>
         <a href="/b">B</a>
       </scale-breadcrumb>
     `);
-    const element = await page.find('scale-breadcrumb >>> li:last-child a');
-    expect(element.getAttribute('aria-current')).toBe('page');
+    const element = page.locator('scale-breadcrumb li:last-child a');
+    await expect(element).toHaveAttribute('aria-current', 'page');
   });
 
-  it('should render last item as plain text when no href is found', async () => {
-    const page = await newE2EPage();
+  test('should render last item as plain text when no href is found', async ({
+    page,
+  }) => {
     await page.setContent(`
       <scale-breadcrumb separator="/">
         <a href="/a">A</a>
         <span>B</span>
       </scale-breadcrumb>
     `);
-    const element = await page.find('scale-breadcrumb >>> li:last-child span');
-    expect(element).toEqualText('B');
+    const element = page.locator('scale-breadcrumb li:last-child span');
+    await expect(element).toHaveText('B');
   });
 });

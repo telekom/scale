@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Textarea should match snapshot -> counter 1`] = `
-<scale-textarea counter="true">
+exports[`Textarea > should match snapshot -> counter 1`] = `
+<scale-textarea class="hydrated" counter="true">
   <div class="textarea textarea--variant-informational">
     <div class="textarea__wrapper">
       <label class="textarea__label" for="input-textarea-2"></label><textarea class="textarea__control" id="input-textarea-2" value=""></textarea>
@@ -15,8 +15,8 @@ exports[`Textarea should match snapshot -> counter 1`] = `
 </scale-textarea>
 `;
 
-exports[`Textarea should match snapshot -> helpertext 1`] = `
-<scale-textarea helper-text="helpertext" invalid="true">
+exports[`Textarea > should match snapshot -> helpertext 1`] = `
+<scale-textarea class="hydrated" helper-text="helpertext" invalid="true">
   <div class="textarea textarea--status-error textarea--variant-informational">
     <div class="textarea__wrapper">
       <label class="textarea__label" for="input-textarea-1"></label><textarea aria-describedby="helper-message-1" aria-invalid="true" class="textarea__control" id="input-textarea-1" value=""></textarea>
@@ -28,8 +28,8 @@ exports[`Textarea should match snapshot -> helpertext 1`] = `
 </scale-textarea>
 `;
 
-exports[`Textarea should match snapshot -> hide-label-visually 1`] = `
-<scale-textarea hide-label-visually="true" label="My Label">
+exports[`Textarea > should match snapshot -> hide-label-visually 1`] = `
+<scale-textarea class="hydrated" hide-label-visually="true" label="My Label">
   <div class="textarea textarea--hide-label textarea--variant-informational">
     <div class="textarea__wrapper">
       <label class="textarea__label" for="input-textarea-3">
@@ -40,8 +40,8 @@ exports[`Textarea should match snapshot -> hide-label-visually 1`] = `
 </scale-textarea>
 `;
 
-exports[`Textarea should match snapshot 1`] = `
-<scale-textarea>
+exports[`Textarea > should match snapshot 1`] = `
+<scale-textarea class="hydrated">
   <div class="textarea textarea--variant-informational">
     <div class="textarea__wrapper">
       <label class="textarea__label" for="input-textarea-0"></label><textarea class="textarea__control" id="input-textarea-0" value=""></textarea>

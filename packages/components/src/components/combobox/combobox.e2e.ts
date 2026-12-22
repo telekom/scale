@@ -9,199 +9,154 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-combobox', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+const withOptions = (options: string, attributes = '') => `
+  <scale-combobox ${attributes}></scale-combobox>
+  <script>
+    const combobox = document.querySelector('scale-combobox');
+    combobox.options = ${options};
+  </script>
+`;
+
+test.describe('scale-combobox', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-combobox/>');
-    const element = await page.find('scale-combobox');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-combobox');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 
-  it('displays label when provided', async () => {
-    const page = await newE2EPage();
+  test('displays label when provided', async ({ page }) => {
     await page.setContent(
       '<scale-combobox label="Select framework"></scale-combobox>'
     );
-    const label = await page.find('scale-combobox >>> .combobox-label');
-    expect(label).toEqualText('Select framework');
+    const label = page.locator('scale-combobox .combobox-label');
+    await expect(label).toHaveText('Select framework');
   });
 
-  it('displays placeholder text in input', async () => {
-    const page = await newE2EPage();
+  test('displays placeholder text in input', async ({ page }) => {
     await page.setContent(
       '<scale-combobox placeholder="Type or select..."></scale-combobox>'
     );
-    const input = await page.find('scale-combobox >>> .combobox-input');
-    expect(input).toHaveAttribute('placeholder');
-    const placeholderValue = await input.getAttribute('placeholder');
-    expect(placeholderValue).toEqual('Type or select...');
+    const input = page.locator('scale-combobox .combobox-input');
+    await expect(input).toHaveAttribute('placeholder', 'Type or select...');
   });
 
-  it('opens dropdown on input focus', async () => {
-    const page = await newE2EPage();
-    const html = `
-      <scale-combobox></scale-combobox>
-      <script>
-        const combobox = document.querySelector('scale-combobox');
-        combobox.options = ['React', 'Vue', 'Angular'];
-      </script>
-    `;
-    await page.setContent(html);
-    const input = await page.find('scale-combobox >>> .combobox-input');
+  test('opens dropdown on input focus', async ({ page }) => {
+    await page.setContent(withOptions("['React', 'Vue', 'Angular']"));
+    const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
-    const listbox = await page.find('scale-combobox >>> .combobox-listbox');
-    expect(listbox).toBeTruthy();
+    const listbox = page.locator('scale-combobox .combobox-listbox');
+    await expect(listbox).toHaveCount(1);
   });
 
-  it('filters options based on input value', async () => {
-    const page = await newE2EPage();
-    const html = `
-      <scale-combobox></scale-combobox>
-      <script>
-        const combobox = document.querySelector('scale-combobox');
-        combobox.options = ['React', 'Vue', 'Angular'];
-      </script>
-    `;
-    await page.setContent(html);
-    const input = await page.find('scale-combobox >>> .combobox-input');
+  test('filters options based on input value', async ({ page }) => {
+    await page.setContent(withOptions("['React', 'Vue', 'Angular']"));
+    const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
-    await input.type('Re');
+    await input.pressSequentially('Re');
     await page.waitForChanges();
-    const options = await page.findAll('scale-combobox >>> .combobox-option');
+    const options = page.locator('scale-combobox .combobox-option');
     // Should only show React
-    expect(options.length).toBe(1);
-    expect(options[0]).toEqualText('React');
+    await expect(options).toHaveCount(1);
+    await expect(options.first()).toHaveText('React');
   });
 
-  it('selects option on click', async () => {
-    const page = await newE2EPage();
-    const html = `
-      <scale-combobox></scale-combobox>
-      <script>
-        const combobox = document.querySelector('scale-combobox');
-        combobox.options = ['React', 'Vue', 'Angular'];
-      </script>
-    `;
-    await page.setContent(html);
-    const input = await page.find('scale-combobox >>> .combobox-input');
+  test('selects option on click', async ({ page }) => {
+    await page.setContent(withOptions("['React', 'Vue', 'Angular']"));
+    const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
-    const option = await page.find('scale-combobox >>> .combobox-option');
+    const option = page.locator('scale-combobox .combobox-option').first();
     await option.click();
-    const inputValue = await input.getProperty('value');
-    expect(inputValue).toBeTruthy();
+    await expect(input).not.toHaveValue('');
   });
 
-  it('shows disabled state', async () => {
-    const page = await newE2EPage();
+  test('shows disabled state', async ({ page }) => {
     await page.setContent(
       '<scale-combobox disabled label="Disabled field"></scale-combobox>'
     );
-    const input = await page.find('scale-combobox >>> .combobox-input');
-    expect(input).toHaveAttribute('disabled');
+    const input = page.locator('scale-combobox .combobox-input');
+    await expect(input).toHaveAttribute('disabled', /.*/);
   });
 
-  it('shows invalid state styling', async () => {
-    const page = await newE2EPage();
+  test('shows invalid state styling', async ({ page }) => {
     await page.setContent(
       '<scale-combobox invalid label="Invalid field"></scale-combobox>'
     );
-    const container = await page.find('scale-combobox >>> .combobox-container');
-    const classes = container.getAttribute('class');
-    expect(classes).toContain('combobox-invalid');
+    const container = page.locator('scale-combobox .combobox-container');
+    await expect(container).toHaveAttribute('class', /combobox-invalid/);
   });
 
-  it('displays helper text', async () => {
-    const page = await newE2EPage();
+  test('displays helper text', async ({ page }) => {
     await page.setContent(
       '<scale-combobox helper-text="Please select an option"></scale-combobox>'
     );
-    const helperText = await page.find('scale-combobox >>> scale-helper-text');
-    expect(helperText).toBeTruthy();
-    const helperTextContent = await helperText.getProperty('helperText');
-    expect(helperTextContent).toEqual('Please select an option');
+    const helperText = page.locator('scale-combobox scale-helper-text');
+    await expect(helperText).toHaveCount(1);
+    await expect(helperText).toHaveJSProperty(
+      'helperText',
+      'Please select an option'
+    );
   });
 
-  it('emits scaleChange event on selection', async () => {
-    const page = await newE2EPage();
-    const html = `
-      <scale-combobox></scale-combobox>
-      <script>
-        const combobox = document.querySelector('scale-combobox');
-        combobox.options = ['React', 'Vue'];
-      </script>
-    `;
-    await page.setContent(html);
+  test('emits scaleChange event on selection', async ({ page }) => {
+    await page.setContent(withOptions("['React', 'Vue']"));
     const scaleChangeEvent = await page.spyOnEvent('scale-change');
-    const input = await page.find('scale-combobox >>> .combobox-input');
+    const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
-    const option = await page.find('scale-combobox >>> .combobox-option');
+    const option = page.locator('scale-combobox .combobox-option').first();
     await option.click();
-    expect(scaleChangeEvent).toHaveReceivedEvent();
+    await expect(scaleChangeEvent).toHaveReceivedEvent();
   });
 
-  it('closes dropdown on escape key', async () => {
-    const page = await newE2EPage();
-    const html = `
-      <scale-combobox></scale-combobox>
-      <script>
-        const combobox = document.querySelector('scale-combobox');
-        combobox.options = ['React', 'Vue', 'Angular'];
-      </script>
-    `;
-    await page.setContent(html);
-    const input = await page.find('scale-combobox >>> .combobox-input');
+  test('closes dropdown on escape key', async ({ page }) => {
+    await page.setContent(withOptions("['React', 'Vue', 'Angular']"));
+    const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
     await input.press('Escape');
-    const listbox = await page.find('scale-combobox >>> .combobox-listbox');
-    expect(listbox).toBeFalsy();
+    const listbox = page.locator('scale-combobox .combobox-listbox');
+    await expect(listbox).toHaveCount(0);
   });
 
-  it('respects allow-custom prop', async () => {
-    const page = await newE2EPage();
-    const html = `
-      <scale-combobox allow-custom="true"></scale-combobox>
-      <script>
-        const combobox = document.querySelector('scale-combobox');
-        combobox.options = ['React', 'Vue'];
-      </script>
-    `;
-    await page.setContent(html);
-    const input = await page.find('scale-combobox >>> .combobox-input');
+  test('respects allow-custom prop', async ({ page }) => {
+    await page.setContent(
+      withOptions("['React', 'Vue']", 'allow-custom="true"')
+    );
+    const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
-    await input.type('Custom Value');
-    const inputValue = await input.getProperty('value');
-    expect(inputValue).toContain('Custom Value');
+    await input.pressSequentially('Custom Value');
+    await expect(input).toHaveValue(/Custom Value/);
   });
 
-  it('respects allow-custom prop set to false', async () => {
-    const page = await newE2EPage();
-    const html = `
-      <scale-combobox allow-custom="false"></scale-combobox>
-      <script>
-        const combobox = document.querySelector('scale-combobox');
-        combobox.options = ['React', 'Vue'];
-      </script>
-    `;
-    await page.setContent(html);
-    const scaleChangeEvent = await page.spyOnEvent('scaleChange');
-    const input = await page.find('scale-combobox >>> .combobox-input');
+  test('respects allow-custom prop set to false', async ({ page }) => {
+    await page.setContent(
+      withOptions("['React', 'Vue']", 'allow-custom="false"')
+    );
+    // The component emits `scale-change` (the Jest version spied on `scaleChange`,
+    // which is never emitted, so the check could not fail).
+    const scaleChangeEvent = await page.spyOnEvent('scale-change');
+    const combobox = page.locator('scale-combobox');
+    const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
 
     // Type a custom value that's not in the options
-    await input.type('Custom Value');
+    await input.pressSequentially('Custom Value');
+    await expect(input).toHaveValue('Custom Value');
 
-    // Press Enter - should NOT emit scaleChange for custom values
+    // Press Enter - should NOT accept the custom value
     await input.press('Enter');
 
-    // Verify no scaleChange event was emitted
-    expect(scaleChangeEvent).not.toHaveReceivedEvent();
+    // The value stays empty. This also waits for a page round trip, so a
+    // scale-change event from the Enter key would be recorded by now.
+    await expect(combobox).toHaveJSProperty('value', '');
+
+    // Verify no scale-change event was emitted
+    await expect(scaleChangeEvent).not.toHaveReceivedEvent();
   });
 
-  it('respects custom filter function', async () => {
-    const page = await newE2EPage();
-    const html = `
+  test('respects custom filter function', async ({ page }) => {
+    await page.setContent(`
       <scale-combobox></scale-combobox>
       <script>
         const combobox = document.querySelector('scale-combobox');
@@ -209,24 +164,24 @@ describe('scale-combobox', () => {
         combobox.filterFunction = (option, query) =>
           option.toLowerCase().startsWith(query.toLowerCase());
       </script>
-    `;
-    await page.setContent(html);
-    const input = await page.find('scale-combobox >>> .combobox-input');
+    `);
+    const input = page.locator('scale-combobox .combobox-input');
     await input.focus();
-    await input.type('st');
+    await input.pressSequentially('st');
     await page.waitForChanges();
-    const options = await page.findAll('scale-combobox >>> .combobox-option');
+    const options = page.locator('scale-combobox .combobox-option');
     // Should only show stte due to custom filter function
-    expect(options.length).toBe(1);
-    expect(options[0]).toEqualText('stte');
+    await expect(options).toHaveCount(1);
+    await expect(options.first()).toHaveText('stte');
   });
 
-  it('adds required attribute to input when required prop is set', async () => {
-    const page = await newE2EPage();
+  test('adds required attribute to input when required prop is set', async ({
+    page,
+  }) => {
     await page.setContent(
       '<scale-combobox required label="Required field"></scale-combobox>'
     );
-    const input = await page.find('scale-combobox >>> .combobox-input');
-    expect(input).toHaveAttribute('required');
+    const input = page.locator('scale-combobox .combobox-input');
+    await expect(input).toHaveAttribute('required', /.*/);
   });
 });

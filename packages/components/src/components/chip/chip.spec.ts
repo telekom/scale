@@ -1,18 +1,17 @@
-import { newSpecPage } from '@stencil/core/testing';
-import { Chip } from './chip';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { Chip } from './chip';
+import './chip';
 
 describe('Chip', () => {
   let element;
 
   beforeEach(async () => {
-    element = new Chip();
+    element = document.createElement('scale-chip') as unknown as Chip;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Chip],
-      html: `<scale-chip>Label</scale-chip>`,
-    });
+    const page = await render<any>(`<scale-chip>Label</scale-chip>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should handle css classes', () => {
@@ -24,10 +23,9 @@ describe('Chip', () => {
   });
 
   it('should allow customizing checkmark accessibility', async () => {
-    const page = await newSpecPage({
-      components: [Chip],
-      html: `<scale-chip selected checkmark-accessibility-title="translated" checkmark-decorative="true">Label</scale-chip>`,
-    });
+    const page = await render<any>(
+      `<scale-chip selected checkmark-accessibility-title="translated" checkmark-decorative="true">Label</scale-chip>`
+    );
     const icon = page.root.shadowRoot.querySelector(
       'scale-icon-action-checkmark'
     ) as HTMLElement;

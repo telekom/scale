@@ -9,27 +9,25 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-button', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-button', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-button>Click me!</scale-button>');
-    const element = await page.find('scale-button');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-button');
+    await expect(element).toHaveClass(/hydrated/);
   });
 
-  it('should set tabindex on its inner element', async () => {
-    const page = await newE2EPage();
+  test('should set tabindex on its inner element', async ({ page }) => {
     await page.setContent(
       '<scale-button inner-tabindex="5">Click me!</scale-button>'
     );
-    const element = await page.find('scale-button >>> button');
-    expect(element.getAttribute('tabindex')).toBe('5');
+    const button = page.locator('scale-button button');
+    await expect(button).toHaveAttribute('tabindex', '5');
   });
 
-  it('should allow submitting forms with the Enter key', async () => {
-    const page = await newE2EPage();
+  test('should allow submitting forms with the Enter key', async ({ page }) => {
     await page.setContent(`
       <form>
         <input type="text" name="a" />
@@ -37,10 +35,8 @@ describe('scale-button', () => {
         <scale-button>Submit</scale-button>
       </form>
     `);
-    const form = await page.find('form');
-    const input = await page.find('input[name="a"]');
-    const spy = await form.spyOnEvent('submit');
-    await input.press('Enter');
-    expect(spy).toHaveReceivedEvent();
+    const spy = await page.spyOnEvent('submit');
+    await page.locator('input[name="a"]').press('Enter');
+    await expect(spy).toHaveReceivedEvent();
   });
 });

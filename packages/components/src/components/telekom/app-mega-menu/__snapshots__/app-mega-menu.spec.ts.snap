@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`MegaMenu snapshots MenuItem w/o children 1`] = `
-<app-mega-menu>
+exports[`MegaMenu > snapshots > MenuItem w/o children 1`] = `
+<app-mega-menu class="hydrated">
   <!---->
   <div class="mega-menu">
     <div class="mega-menu__wrapper">
@@ -18,8 +18,8 @@ exports[`MegaMenu snapshots MenuItem w/o children 1`] = `
 </app-mega-menu>
 `;
 
-exports[`MegaMenu snapshots MenuItem with children 1`] = `
-<app-mega-menu>
+exports[`MegaMenu > snapshots > MenuItem with children 1`] = `
+<app-mega-menu class="hydrated">
   <!---->
   <div class="mega-menu">
     <div class="mega-menu__wrapper">
@@ -47,8 +47,8 @@ exports[`MegaMenu snapshots MenuItem with children 1`] = `
 </app-mega-menu>
 `;
 
-exports[`MegaMenu snapshots hasSlots 1`] = `
-<app-mega-menu>
+exports[`MegaMenu > snapshots > hasSlots 1`] = `
+<app-mega-menu class="hydrated">
   <!---->
   <div class="mega-menu">
     <div class="mega-menu__wrapper">
@@ -58,8 +58,8 @@ exports[`MegaMenu snapshots hasSlots 1`] = `
 </app-mega-menu>
 `;
 
-exports[`MegaMenu snapshots smoke test 1`] = `
-<app-mega-menu>
+exports[`MegaMenu > snapshots > smoke test 1`] = `
+<app-mega-menu class="hydrated">
   <!---->
   <div class="mega-menu">
     <div class="mega-menu__wrapper">

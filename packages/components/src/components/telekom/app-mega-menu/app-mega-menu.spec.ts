@@ -9,9 +9,10 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render, type RenderResult } from '@stencil/vitest';
 import { MenuItem } from '../app-interfaces';
-import { MegaMenu } from './app-mega-menu';
+import './app-mega-menu';
 
 const nav = {
   name: 'nav1',
@@ -32,27 +33,21 @@ const nav = {
 };
 
 describe('MegaMenu', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
 
   describe('snapshots', async () => {
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [MegaMenu],
-        html: `<app-mega-menu></app-mega-menu>`,
-      });
+      page = await render<any>(`<app-mega-menu></app-mega-menu>`);
     });
     it('smoke test', async () => {
       expect(page.root).toMatchSnapshot();
     });
 
     it('hasSlots', async () => {
-      page = await newSpecPage({
-        components: [MegaMenu],
-        html: `
+      page = await render<any>(`
 				  <app-mega-menu>
 					  <div slot="custom-body"></div>
-				  </app-mega-menu>`,
-      });
+				  </app-mega-menu>`);
       expect(page.root).toMatchSnapshot();
     });
 
@@ -75,14 +70,11 @@ describe('MegaMenu', () => {
 
   describe('mocking', async () => {
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [MegaMenu],
-        html: `<app-mega-menu></app-mega-menu>`,
-      });
+      page = await render<any>(`<app-mega-menu></app-mega-menu>`);
     });
     it('should trigger hide() on keydown', async () => {
       page.root.navigation = [nav];
-      page.root.hide = jest.fn();
+      page.root.hide = vi.fn();
       await page.waitForChanges();
       const anchor = page.root.querySelector('.mega-menu__row-item');
       anchor.dispatchEvent(
@@ -100,8 +92,8 @@ describe('MegaMenu', () => {
 
     it('should trigger hide() on click', async () => {
       page.root.navigation = [nav];
-      page.root.hide = jest.fn();
-      nav.children[0].onClick = jest.fn();
+      page.root.hide = vi.fn();
+      nav.children[0].onClick = vi.fn();
       await page.waitForChanges();
       const anchor = page.root.querySelector('.mega-menu__row-item');
       anchor.dispatchEvent(new Event('click'));

@@ -9,46 +9,46 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-checkbox', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-checkbox', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-checkbox/>');
-    const element = await page.find('scale-checkbox');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-checkbox');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 
-  it('uses the dark-mode danger helper text color', async () => {
-    const page = await newE2EPage();
+  test('uses the dark-mode danger helper text color', async ({ page }) => {
     await page.setContent(
       '<div data-mode="dark"><scale-checkbox label="Label" helper-text="This is the error message" invalid></scale-checkbox></div>'
     );
-    const element = await page.find('scale-checkbox');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-checkbox');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
 
-    const expectedColor = await page.$eval(
-      '[data-mode="dark"]',
-      (modeElement: HTMLElement) => {
+    const expectedColor = await page
+      .locator('[data-mode="dark"]')
+      .evaluate((modeElement: HTMLElement) => {
         const probe = document.createElement('span');
         probe.style.color = 'var(--scl-color-form-error-message)';
         modeElement.appendChild(probe);
         const computedColor = getComputedStyle(probe).color;
         probe.remove();
         return computedColor;
-      }
-    );
+      });
 
-    const color = await page.$eval(
-      'scale-checkbox [part="helper-text"]',
-      (helperText: HTMLElement) => getComputedStyle(helperText).color
-    );
+    const color = await page
+      .locator('scale-checkbox [part="helper-text"]')
+      .evaluate(
+        (helperText: HTMLElement) => getComputedStyle(helperText).color
+      );
 
     expect(color).toBe(expectedColor);
   });
 
-  it('should submit the native default checkbox value after user interaction', async () => {
-    const page = await newE2EPage();
+  test('should submit the native default checkbox value after user interaction', async ({
+    page,
+  }) => {
     await page.setContent(`
       <form>
         <scale-checkbox
@@ -58,8 +58,8 @@ describe('scale-checkbox', () => {
       </form>
     `);
 
-    const checkbox = await page.find('scale-checkbox >>> input');
-    await checkbox.click();
+    // The native input is visually covered by its label, so click it directly.
+    await page.locator('scale-checkbox input').click({ force: true });
     await page.waitForChanges();
 
     const formEntries = await page.evaluate(() =>
@@ -69,8 +69,9 @@ describe('scale-checkbox', () => {
     expect(formEntries).toEqual([['scale-checkbox', 'on']]);
   });
 
-  it('should preserve an explicitly provided checkbox value in forms', async () => {
-    const page = await newE2EPage();
+  test('should preserve an explicitly provided checkbox value in forms', async ({
+    page,
+  }) => {
     await page.setContent(`
       <form>
         <scale-checkbox

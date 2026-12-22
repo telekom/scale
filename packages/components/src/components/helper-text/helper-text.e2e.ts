@@ -9,38 +9,35 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('scale-helper-text', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('scale-helper-text', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<scale-helper-text>default</scale-helper-text>');
-    const element = await page.find('scale-helper-text');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-helper-text');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
 
-  it('uses the dark-mode danger token', async () => {
-    const page = await newE2EPage();
+  test('uses the dark-mode danger token', async ({ page }) => {
     await page.setContent(
       '<div data-mode="dark"><scale-helper-text variant="danger">default</scale-helper-text></div>'
     );
-    const element = await page.find('scale-helper-text');
-    expect(element).toHaveClass('hydrated');
+    const element = page.locator('scale-helper-text');
+    await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
 
-    const expectedColor = await page.$eval(
-      '[data-mode="dark"]',
-      (modeElement: HTMLElement) => {
+    const expectedColor = await page
+      .locator('[data-mode="dark"]')
+      .evaluate((modeElement: HTMLElement) => {
         const probe = document.createElement('span');
         probe.style.color = 'var(--scl-color-form-error-message)';
         modeElement.appendChild(probe);
         const computedColor = getComputedStyle(probe).color;
         probe.remove();
         return computedColor;
-      }
-    );
+      });
 
-    const color = await page.$eval(
-      'scale-helper-text',
+    const color = await element.evaluate(
       (helperText: HTMLElement) =>
         getComputedStyle(
           helperText.shadowRoot.querySelector('.helper-text') as HTMLElement

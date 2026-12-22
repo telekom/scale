@@ -9,17 +9,15 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { LogoSvg } from './logo-svg';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import './logo-svg';
 
 describe('component prop snapshots', () => {
   let page: any;
 
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [LogoSvg],
-      html: `<scale-logo-svg></scale-logo-svg>`,
-    });
+    page = await render<any>(`<scale-logo-svg></scale-logo-svg>`);
   });
 
   const color: string = 'magenta';
@@ -27,19 +25,19 @@ describe('component prop snapshots', () => {
   describe('all props', () => {
     it('are not set', async () => {
       await page.waitForChanges();
-      expect(page.rootInstance.color).toBe(color);
+      expect(page.instance.color).toBe(color);
       expect(page.root).toMatchSnapshot();
     });
     it('are set', async () => {
       const setColor = 'black';
       const setLogoTitle = 'title';
 
-      page.rootInstance.color = setColor;
-      page.rootInstance.logoTitle = setLogoTitle;
+      page.instance.color = setColor;
+      page.instance.logoTitle = setLogoTitle;
 
       await page.waitForChanges();
-      expect(page.rootInstance.logoTitle).toBe(setLogoTitle);
-      expect(page.rootInstance.color).toBe(setColor);
+      expect(page.instance.logoTitle).toBe(setLogoTitle);
+      expect(page.instance.color).toBe(setColor);
 
       expect(page.root).toMatchSnapshot();
     });
@@ -51,23 +49,23 @@ describe('testing colors', () => {
   let component: any;
 
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [LogoSvg],
-      html: `<div></div>`,
-    });
-    component = page.doc.createElement('scale-logo-svg');
+    page = await render<any>(`<div></div>`);
+    component = document.createElement('scale-logo-svg');
     page.root.appendChild(component);
+    // The Jest page.rootInstance found the first component in the page, which is
+    // this appended <scale-logo-svg>. With render(), the root is the <div>, so the
+    // tests read the component directly (the element is the component instance).
   });
   it('magenta', async () => {
     const setColor = 'magenta';
     component.color = setColor;
     await page.waitForChanges();
-    expect(page.rootInstance.color).toBe(setColor);
+    expect(component.color).toBe(setColor);
   });
   it('black', async () => {
     const setColor = 'white';
     component.color = setColor;
     await page.waitForChanges();
-    expect(page.rootInstance.color).toBe(setColor);
+    expect(component.color).toBe(setColor);
   });
 });

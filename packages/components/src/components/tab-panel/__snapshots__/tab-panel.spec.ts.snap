@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`TabPanel should handle styles 1`] = `
-<scale-tab-panel id="scale-tab-panel-1" role="tabpanel" tabindex="0">
+exports[`TabPanel > should handle styles 1`] = `
+<scale-tab-panel class="hydrated" id="scale-tab-panel-1" role="tabpanel" tabindex="0">
   <template shadowrootmode="open">
     <style>
       background-color:red
@@ -13,8 +13,8 @@ exports[`TabPanel should handle styles 1`] = `
 </scale-tab-panel>
 `;
 
-exports[`TabPanel should match snapshot 1`] = `
-<scale-tab-panel id="scale-tab-panel-0" role="tabpanel" tabindex="0">
+exports[`TabPanel > should match snapshot 1`] = `
+<scale-tab-panel class="hydrated" id="scale-tab-panel-0" role="tabpanel" tabindex="0">
   <template shadowrootmode="open">
     <div class="tab-panel" part="tab-panel">
       <slot></slot>

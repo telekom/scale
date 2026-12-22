@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`SidebarNav should handle click 1`] = `
-<scale-sidebar-nav collapsible="">
+exports[`SidebarNav > should handle click 1`] = `
+<scale-sidebar-nav class="hydrated" collapsible="">
   <template shadowrootmode="open">
     <div class="sidebar-nav sidebar-nav--collapsible" part="sidebar-nav collapsible">
       <button aria-expanded="false" class="sidebar-nav__toggle-button" part="toggle-button">
@@ -19,8 +19,8 @@ exports[`SidebarNav should handle click 1`] = `
 </scale-sidebar-nav>
 `;
 
-exports[`SidebarNav should handle scale-sidebar-nav-collapsuible child 1`] = `
-<scale-sidebar-nav collapsible="">
+exports[`SidebarNav > should handle scale-sidebar-nav-collapsuible child 1`] = `
+<scale-sidebar-nav class="hydrated" collapsible="">
   <template shadowrootmode="open">
     <div class="sidebar-nav sidebar-nav--collapsible" part="sidebar-nav collapsible">
       <button aria-expanded="false" class="sidebar-nav__toggle-button" part="toggle-button">
@@ -38,8 +38,8 @@ exports[`SidebarNav should handle scale-sidebar-nav-collapsuible child 1`] = `
 </scale-sidebar-nav>
 `;
 
-exports[`SidebarNav should handle scale-sidebar-nav-collapsuible child level 1 1`] = `
-<scale-sidebar-nav collapsible="">
+exports[`SidebarNav > should handle scale-sidebar-nav-collapsuible child level 1 1`] = `
+<scale-sidebar-nav class="hydrated" collapsible="">
   <template shadowrootmode="open">
     <div class="sidebar-nav sidebar-nav--collapsible" part="sidebar-nav collapsible">
       <button aria-expanded="false" class="sidebar-nav__toggle-button" part="toggle-button">
@@ -59,8 +59,8 @@ exports[`SidebarNav should handle scale-sidebar-nav-collapsuible child level 1 1
 </scale-sidebar-nav>
 `;
 
-exports[`SidebarNav should handle scale-sidebar-nav-collapsuible child level 2 1`] = `
-<scale-sidebar-nav collapsible="">
+exports[`SidebarNav > should handle scale-sidebar-nav-collapsuible child level 2 1`] = `
+<scale-sidebar-nav class="hydrated" collapsible="">
   <template shadowrootmode="open">
     <div class="sidebar-nav sidebar-nav--collapsible" part="sidebar-nav collapsible">
       <button aria-expanded="false" class="sidebar-nav__toggle-button" part="toggle-button">
@@ -82,8 +82,8 @@ exports[`SidebarNav should handle scale-sidebar-nav-collapsuible child level 2 1
 </scale-sidebar-nav>
 `;
 
-exports[`SidebarNav should handle scale-sidebar-nav-collapsuible child level 2 2`] = `
-<scale-sidebar-nav collapsible="">
+exports[`SidebarNav > should handle scale-sidebar-nav-collapsuible child level 2 2`] = `
+<scale-sidebar-nav class="hydrated" collapsible="">
   <template shadowrootmode="open">
     <div class="sidebar-nav sidebar-nav--collapsible" part="sidebar-nav collapsible">
       <button aria-expanded="false" class="sidebar-nav__toggle-button" part="toggle-button">
@@ -106,8 +106,8 @@ exports[`SidebarNav should handle scale-sidebar-nav-collapsuible child level 2 2
 </scale-sidebar-nav>
 `;
 
-exports[`SidebarNav should handle scale-sidebar-nav-item child 1`] = `
-<scale-sidebar-nav collapsible="">
+exports[`SidebarNav > should handle scale-sidebar-nav-item child 1`] = `
+<scale-sidebar-nav class="hydrated" collapsible="">
   <template shadowrootmode="open">
     <div class="sidebar-nav sidebar-nav--collapsible" part="sidebar-nav collapsible">
       <button aria-expanded="false" class="sidebar-nav__toggle-button" part="toggle-button">
@@ -125,8 +125,8 @@ exports[`SidebarNav should handle scale-sidebar-nav-item child 1`] = `
 </scale-sidebar-nav>
 `;
 
-exports[`SidebarNav should match snapshot 1`] = `
-<scale-sidebar-nav collapsible="">
+exports[`SidebarNav > should match snapshot 1`] = `
+<scale-sidebar-nav class="hydrated" collapsible="">
   <template shadowrootmode="open">
     <div class="sidebar-nav sidebar-nav--collapsible" part="sidebar-nav collapsible">
       <button aria-expanded="false" class="sidebar-nav__toggle-button" part="toggle-button">

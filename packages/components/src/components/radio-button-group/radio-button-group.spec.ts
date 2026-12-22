@@ -1,11 +1,10 @@
-import { newSpecPage } from '@stencil/core/testing';
-import { RadioButtonGroup } from './radio-button-group';
+import { describe, it, expect } from 'vitest';
+import { render } from '@stencil/vitest';
+import './radio-button-group';
 
 describe('RadioButtonGroup', () => {
   it('should match standard snapshot', async () => {
-    const page = await newSpecPage({
-      components: [RadioButtonGroup],
-      html: `
+    const page = await render<any>(`
               <scale-radio-button-group label="Radio Button Label">
               <div slot="radio-button-list">
                 <scale-radio-button
@@ -30,14 +29,11 @@ describe('RadioButtonGroup', () => {
                   input-id="choiceThree"
                 ></scale-radio-button>
               </div>
-            </scale-radio-button-group>`,
-    });
+            </scale-radio-button-group>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should match selected snapshot', async () => {
-    const page = await newSpecPage({
-      components: [RadioButtonGroup],
-      html: `
+    const page = await render<any>(`
       <scale-radio-button-group label="Radio Button Label">
       <div slot="radio-button-list">
         <scale-radio-button
@@ -64,14 +60,11 @@ describe('RadioButtonGroup', () => {
         ></scale-radio-button>
       </div>
     </scale-radio-button-group>
-`,
-    });
+`);
     expect(page.root).toMatchSnapshot();
   });
   it('should match error snapshot', async () => {
-    const page = await newSpecPage({
-      components: [RadioButtonGroup],
-      html: `
+    const page = await render<any>(`
       <scale-radio-button-group
         label="Radio Button Label"
         helper-text="Error message"
@@ -103,8 +96,7 @@ describe('RadioButtonGroup', () => {
           input-id="choiceThree"
         ></scale-radio-button>
       </div>
-    </scale-radio-button-group>`,
-    });
+    </scale-radio-button-group>`);
     expect(page.root).toMatchSnapshot();
   });
 });

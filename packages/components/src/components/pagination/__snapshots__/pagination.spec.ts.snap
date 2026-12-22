@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`pagination should match snapshot 1`] = `
-<scale-pagination>
+exports[`pagination > should match snapshot 1`] = `
+<scale-pagination class="hydrated">
   <template shadowrootmode="open">
     <div class="pagination" part="pagination">
       <div class="pagination__info-responsive" part="info-responsive">

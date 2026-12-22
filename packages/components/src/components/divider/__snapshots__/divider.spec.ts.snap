@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Divider should handle style 1`] = `
-<scale-divider styles="color:blue;">
+exports[`Divider > should handle style 1`] = `
+<scale-divider class="hydrated" styles="color:blue;">
   <template shadowrootmode="open">
     <style>
       color:blue;
@@ -13,8 +13,8 @@ exports[`Divider should handle style 1`] = `
 </scale-divider>
 `;
 
-exports[`Divider should match snapshot 1`] = `
-<scale-divider>
+exports[`Divider > should match snapshot 1`] = `
+<scale-divider class="hydrated">
   <template shadowrootmode="open">
     <div aria-hidden="true" class="divider" part="base">
       <hr class="divider__horizontal" part="rule-horizontal">
@@ -23,8 +23,8 @@ exports[`Divider should match snapshot 1`] = `
 </scale-divider>
 `;
 
-exports[`Divider should match snapshot when horizontal false 1`] = `
-<scale-divider vertical="true">
+exports[`Divider > should match snapshot when horizontal false 1`] = `
+<scale-divider class="hydrated" vertical="true">
   <template shadowrootmode="open">
     <div aria-hidden="true" class="divider divider--vertical" part="base vertical">
       <span class="divider__vertical" part="rule-vertical"></span>

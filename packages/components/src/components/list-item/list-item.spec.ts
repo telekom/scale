@@ -9,15 +9,15 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { ListItem } from './list-item';
+import { describe, it, expect } from 'vitest';
+import { render } from '@stencil/vitest';
+import './list-item';
 
 describe('ListItem', () => {
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [ListItem],
-      html: `<scale-list-item>default</scale-list-item>`,
-    });
+    const page = await render<any>(
+      `<scale-list-item>default</scale-list-item>`
+    );
     expect(page.root).toMatchSnapshot();
   });
 });

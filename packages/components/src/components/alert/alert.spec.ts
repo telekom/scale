@@ -9,48 +9,49 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { Alert } from './alert';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { Alert } from './alert';
+import './alert';
 
 describe('Alert', () => {
   let element;
+  let setTimeoutSpy;
 
   beforeEach(async () => {
-    element = new Alert();
-    jest.useFakeTimers();
+    element = document.createElement('scale-alert') as unknown as Alert;
+    vi.useFakeTimers();
+    setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout');
   });
 
-  const components = [Alert];
-
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components,
-      html: `<scale-alert>Notifications</scale-alert>`,
-    });
+    // render() waits for animation frames, which fake timers would block.
+    vi.useRealTimers();
+    const page = await render<any>(`<scale-alert>Notifications</scale-alert>`);
     expect(page.root).toMatchSnapshot();
   });
 
   it('should match snapshot when opened', async () => {
-    const page = await newSpecPage({
-      components,
-      html: `<scale-alert opened=true >Notifications</scale-alert>`,
-    });
+    // render() waits for animation frames, which fake timers would block.
+    vi.useRealTimers();
+    const page = await render<any>(
+      `<scale-alert opened=true >Notifications</scale-alert>`
+    );
     expect(page.root.shadowRoot).toBeTruthy();
     expect(page.root).toMatchSnapshot();
   });
 
   it('should match snapshot with hasSlotClose', async () => {
-    const page = await newSpecPage({
-      components,
-      html: `
+    // render() waits for animation frames, which fake timers would block.
+    vi.useRealTimers();
+    const page = await render<any>(`
       <scale-alert opened=true>
         Notifications
         <div slot="close">
           Close
         </div>
       </scale-alert>
-      `,
-    });
+      `);
     expect(page.root.shadowRoot).toBeTruthy();
     expect(page.root).toMatchSnapshot();
   });
@@ -76,8 +77,8 @@ describe('Alert', () => {
     element.timeout = true;
     element.onCloseAlertWithTimeout();
 
-    expect(setTimeout).toHaveBeenCalledTimes(1);
-    expect(setTimeout).toHaveBeenLastCalledWith(
+    expect(setTimeoutSpy).toHaveBeenCalledTimes(1);
+    expect(setTimeoutSpy).toHaveBeenLastCalledWith(
       expect.any(Function),
       element.defaultTimeout
     );
@@ -87,8 +88,8 @@ describe('Alert', () => {
     element.timeout = 500;
     element.onCloseAlertWithTimeout();
 
-    expect(setTimeout).toHaveBeenCalledTimes(1);
-    expect(setTimeout).toHaveBeenLastCalledWith(expect.any(Function), 500);
+    expect(setTimeoutSpy).toHaveBeenCalledTimes(1);
+    expect(setTimeoutSpy).toHaveBeenLastCalledWith(expect.any(Function), 500);
   });
 
   it('should handle css classes', () => {

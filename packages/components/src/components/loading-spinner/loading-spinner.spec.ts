@@ -1,17 +1,20 @@
-import { newSpecPage } from '@stencil/core/testing';
-import { LoadingSpinner } from './loading-spinner';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { LoadingSpinner } from './loading-spinner';
+import './loading-spinner';
 
 describe('LoadingSpinner', () => {
   let element;
   beforeEach(async () => {
-    element = new LoadingSpinner();
+    element = document.createElement(
+      'scale-loading-spinner'
+    ) as unknown as LoadingSpinner;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [LoadingSpinner],
-      html: `<scale-loading-spinner></scale-loading-spinner>`,
-    });
+    const page = await render<any>(
+      `<scale-loading-spinner></scale-loading-spinner>`
+    );
     expect(page.root).toMatchSnapshot();
   });
 

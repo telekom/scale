@@ -9,29 +9,20 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { Notification } from './notification';
+import { describe, it, expect } from 'vitest';
+import { render } from '@stencil/vitest';
+import './notification';
 
-describe('Notification ', () => {
-  it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Notification],
-      html: `<scale-notification-toast opened></scale-notification-toast>`,
-    });
-    expect(page.root).toMatchSnapshot();
-  });
-  it('should match snapshot, type=banner', async () => {
-    const page = await newSpecPage({
-      components: [Notification],
-      html: `<scale-notification-toast opened type="banner"></scale-notification-toast>`,
-    });
-    expect(page.root).toMatchSnapshot();
-  });
-  it('should match snapshot, type=toast', async () => {
-    const page = await newSpecPage({
-      components: [Notification],
-      html: `<scale-notification-toast opened type="toast"></scale-notification-toast>`,
-    });
-    expect(page.root).toMatchSnapshot();
-  });
+describe('Notification', () => {
+  it.each(['default', 'banner', 'toast'])(
+    'renders the %s type',
+    async (type) => {
+      const typeAttribute = type === 'default' ? '' : ` type="${type}"`;
+      const { root } = await render(
+        `<scale-notification opened heading="Notification"${typeAttribute}></scale-notification>`
+      );
+      expect(root.shadowRoot?.querySelector('[role="alert"]')).toBeTruthy();
+      expect(root).toMatchSnapshot();
+    }
+  );
 });

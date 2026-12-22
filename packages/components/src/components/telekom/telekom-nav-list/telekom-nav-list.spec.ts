@@ -9,25 +9,23 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { TelekomNavList } from './telekom-nav-list';
-import { TelekomNavItem } from '../telekom-nav-item/telekom-nav-item';
+import { describe, it, expect } from 'vitest';
+import { render } from '@stencil/vitest';
+import './telekom-nav-list';
+import '../telekom-nav-item/telekom-nav-item';
 
 const renderList = (attributes: string) =>
-  newSpecPage({
-    components: [TelekomNavList, TelekomNavItem],
-    html: `
+  render<any>(`
       <scale-telekom-nav-list ${attributes}>
         <scale-telekom-nav-item><a href="/overview">Overview</a></scale-telekom-nav-item>
-      </scale-telekom-nav-list>`,
-  });
+      </scale-telekom-nav-list>`);
 
 describe('scale-telekom-nav-list roles', () => {
   it('exposes the main navigation as a list of links', async () => {
-    const page = await renderList('variant="main-nav"');
-    const list = page.body.querySelector('scale-telekom-nav-list');
-    const item = page.body.querySelector('scale-telekom-nav-item');
-    const link = page.body.querySelector('a');
+    await renderList('variant="main-nav"');
+    const list = document.body.querySelector('scale-telekom-nav-list');
+    const item = document.body.querySelector('scale-telekom-nav-item');
+    const link = document.body.querySelector('a');
 
     expect(list.getAttribute('role')).toBe('list');
     expect(item.getAttribute('role')).toBe('listitem');
@@ -35,19 +33,19 @@ describe('scale-telekom-nav-list roles', () => {
   });
 
   it('uses the main navigation roles when no variant is set', async () => {
-    const page = await renderList('');
+    await renderList('');
 
     expect(
-      page.body.querySelector('scale-telekom-nav-list').getAttribute('role')
+      document.body.querySelector('scale-telekom-nav-list').getAttribute('role')
     ).toBe('list');
-    expect(page.body.querySelector('a').hasAttribute('role')).toBe(false);
+    expect(document.body.querySelector('a').hasAttribute('role')).toBe(false);
   });
 
   it('keeps menu semantics for the other variants', async () => {
-    const page = await renderList('variant="functions"');
-    const list = page.body.querySelector('scale-telekom-nav-list');
-    const item = page.body.querySelector('scale-telekom-nav-item');
-    const link = page.body.querySelector('a');
+    await renderList('variant="functions"');
+    const list = document.body.querySelector('scale-telekom-nav-list');
+    const item = document.body.querySelector('scale-telekom-nav-item');
+    const link = document.body.querySelector('a');
 
     expect(list.getAttribute('role')).toBe('menu');
     expect(item.getAttribute('role')).toBe('none');
@@ -55,33 +53,32 @@ describe('scale-telekom-nav-list roles', () => {
   });
 
   it('makes a dropdown wrapper the list item', async () => {
-    const page = await newSpecPage({
-      components: [TelekomNavList, TelekomNavItem],
-      html: `
+    await render<any>(`
         <scale-telekom-nav-list variant="main-nav">
           <scale-menu-flyout>
             <scale-telekom-nav-item slot="trigger"><button>Topic One</button></scale-telekom-nav-item>
           </scale-menu-flyout>
-        </scale-telekom-nav-list>`,
-    });
+        </scale-telekom-nav-list>`);
 
     expect(
-      page.body.querySelector('scale-telekom-nav-list').getAttribute('role')
+      document.body.querySelector('scale-telekom-nav-list').getAttribute('role')
     ).toBe('list');
     expect(
-      page.body.querySelector('scale-menu-flyout').getAttribute('role')
+      document.body.querySelector('scale-menu-flyout').getAttribute('role')
     ).toBe('listitem');
     expect(
-      page.body.querySelector('scale-telekom-nav-item').getAttribute('role')
+      document.body.querySelector('scale-telekom-nav-item').getAttribute('role')
     ).toBe('none');
-    expect(page.body.querySelector('button').hasAttribute('role')).toBe(false);
+    expect(document.body.querySelector('button').hasAttribute('role')).toBe(
+      false
+    );
   });
 
   it('respects a role set by the consumer', async () => {
-    const page = await renderList('variant="main-nav" role="menu"');
-    const list = page.body.querySelector('scale-telekom-nav-list');
-    const item = page.body.querySelector('scale-telekom-nav-item');
-    const link = page.body.querySelector('a');
+    await renderList('variant="main-nav" role="menu"');
+    const list = document.body.querySelector('scale-telekom-nav-list');
+    const item = document.body.querySelector('scale-telekom-nav-item');
+    const link = document.body.querySelector('a');
 
     expect(list.getAttribute('role')).toBe('menu');
     expect(item.getAttribute('role')).toBe('none');

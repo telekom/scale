@@ -9,15 +9,13 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { Switch } from './switch';
+import { describe, it, expect } from 'vitest';
+import { render } from '@stencil/vitest';
+import './switch';
 
 describe('Switch', () => {
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Switch],
-      html: `<scale-switch></scale-switch>`,
-    });
+    const page = await render<any>(`<scale-switch></scale-switch>`);
     expect(page.root).toMatchSnapshot();
   });
 });

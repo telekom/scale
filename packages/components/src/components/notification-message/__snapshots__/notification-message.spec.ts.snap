@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`NotificationMessage handle variant prop 1`] = `
-<scale-notification-message opened="">
+exports[`NotificationMessage > handle variant prop 1`] = `
+<scale-notification-message class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-message notification-message--variant-error" part="notification-message variant-error" role="alert" tabindex="0">
       <div class="notification-message__container" part="container">
@@ -16,8 +16,8 @@ exports[`NotificationMessage handle variant prop 1`] = `
 </scale-notification-message>
 `;
 
-exports[`NotificationMessage handle variant prop 2`] = `
-<scale-notification-message opened="">
+exports[`NotificationMessage > handle variant prop 2`] = `
+<scale-notification-message class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-message notification-message--variant-warning" part="notification-message variant-warning" role="alert" tabindex="0">
       <div class="notification-message__container" part="container">
@@ -32,8 +32,8 @@ exports[`NotificationMessage handle variant prop 2`] = `
 </scale-notification-message>
 `;
 
-exports[`NotificationMessage handle variant prop 3`] = `
-<scale-notification-message opened="">
+exports[`NotificationMessage > handle variant prop 3`] = `
+<scale-notification-message class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-message notification-message--variant-informational" part="notification-message variant-informational" role="alert" tabindex="0">
       <div class="notification-message__container" part="container">
@@ -48,8 +48,8 @@ exports[`NotificationMessage handle variant prop 3`] = `
 </scale-notification-message>
 `;
 
-exports[`NotificationMessage handle variant prop 4`] = `
-<scale-notification-message opened="">
+exports[`NotificationMessage > handle variant prop 4`] = `
+<scale-notification-message class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-message notification-message--variant-success" part="notification-message variant-success" role="alert" tabindex="0">
       <div class="notification-message__container" part="container">
@@ -64,8 +64,8 @@ exports[`NotificationMessage handle variant prop 4`] = `
 </scale-notification-message>
 `;
 
-exports[`NotificationMessage should match snapshot 1`] = `
-<scale-notification-message opened="">
+exports[`NotificationMessage > should match snapshot 1`] = `
+<scale-notification-message class="hydrated" opened="">
   <template shadowrootmode="open">
     <div class="notification-message notification-message--variant-informational" part="notification-message variant-informational" role="alert" tabindex="0">
       <div class="notification-message__container" part="container">

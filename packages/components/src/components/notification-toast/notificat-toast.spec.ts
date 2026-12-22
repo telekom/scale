@@ -9,21 +9,24 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { NotificationToast } from './notification-toast';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import type { NotificationToast } from './notification-toast';
+import './notification-toast';
 
 describe('NotificationToast ', () => {
   let element;
 
   beforeEach(async () => {
-    element = new NotificationToast();
+    element = document.createElement(
+      'scale-notification-toast'
+    ) as unknown as NotificationToast;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [NotificationToast],
-      html: `<scale-notification-toast opened="true"></scale-notification-toast>`,
-    });
+    const page = await render<any>(
+      `<scale-notification-toast opened="true"></scale-notification-toast>`
+    );
     expect(page.root).toMatchSnapshot();
   });
 
@@ -33,10 +36,9 @@ describe('NotificationToast ', () => {
   });
 
   it('handle variant prop', async () => {
-    const page = await newSpecPage({
-      components: [NotificationToast],
-      html: `<scale-notification-toast opened="true">Label</scale-notification-toast>`,
-    });
+    const page = await render<any>(
+      `<scale-notification-toast opened="true">Label</scale-notification-toast>`
+    );
     page.root.variant = 'error';
     await page.waitForChanges();
     expect(page.root).toMatchSnapshot();

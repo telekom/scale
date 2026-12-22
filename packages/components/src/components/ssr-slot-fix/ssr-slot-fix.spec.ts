@@ -9,16 +9,14 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { newSpecPage } from '@stencil/core/testing';
-import { SsrSlotFix } from './ssr-slot-fix';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render } from '@stencil/vitest';
+import './ssr-slot-fix';
 
 describe('SidebarNav', () => {
   let page: any;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [SsrSlotFix],
-      html: `<scale-ssr-slot-fix></div>`,
-    });
+    page = await render<any>(`<scale-ssr-slot-fix></div>`);
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
