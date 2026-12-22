@@ -57,7 +57,7 @@ export class TelekomNavItem {
 
   @Event({ eventName: 'scale-expanded', bubbles: true }) scaleExpanded;
 
-  private parentElement: HTMLElement;
+  private hostParentElement: HTMLElement;
   private suppressKeyboardTriggerClick = false;
 
   @Listen('keydown', { target: 'window' })
@@ -97,8 +97,14 @@ export class TelekomNavItem {
     newValue ? this.show() : this.hide();
   }
 
+  componentWillLoad() {
+    // In the custom elements build the field initializer runs before the
+    // `expanded` attribute is applied, so sync the state here.
+    this.isExpanded = this.expanded;
+  }
+
   connectedCallback() {
-    this.parentElement = this.hostElement.parentElement;
+    this.hostParentElement = this.hostElement.parentElement;
     if (this.triggerElement == null) {
       return;
     }
@@ -161,7 +167,10 @@ export class TelekomNavItem {
     event.preventDefault();
     event.stopImmediatePropagation();
     this.expanded = !this.expanded;
-    this.parentElement.removeEventListener('mouseleave', this.handlePointerOut);
+    this.hostParentElement.removeEventListener(
+      'mouseleave',
+      this.handlePointerOut
+    );
   };
 
   handlePointerIn = () => {
