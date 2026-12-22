@@ -10,138 +10,115 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { Input } from './input';
+import { render } from '@stencil/vitest';
+import type { Input } from './input';
+import './input';
 
 describe('Input', () => {
   describe('snapshots', () => {
     it('should match default snapshot (type="text")', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input></scale-input>`,
-      });
+      const page = await render<any>(`<scale-input></scale-input>`);
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with slot', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input icon="icon"><div>test</div></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input icon="icon"><div>test</div></scale-input>`
+      );
       page.root.type = 'select';
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="checkbox"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="checkbox"></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input type="checkbox"></scale-input>`
+      );
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="radio"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="radio"></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input type="radio"></scale-input>`
+      );
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="textarea"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="textarea"></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input type="textarea"></scale-input>`
+      );
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="input"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="input"></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input type="input"></scale-input>`
+      );
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="email"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="email"></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input type="email"></scale-input>`
+      );
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="hidden"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="hidden"></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input type="hidden"></scale-input>`
+      );
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="number"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="number"></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input type="number"></scale-input>`
+      );
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="password"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="password"></scale-input>`,
-      });
+      const page = await render<any>(
+        `<scale-input type="password"></scale-input>`
+      );
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="tel"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="tel"></scale-input>`,
-      });
+      const page = await render<any>(`<scale-input type="tel"></scale-input>`);
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should match snapshot with type="url"', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input type="url"></scale-input>`,
-      });
+      const page = await render<any>(`<scale-input type="url"></scale-input>`);
       await page.waitForChanges();
       expect(page.root).toMatchSnapshot();
     });
 
     it('should handle inputId with value null', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `
+      const page = await render<any>(`
           <scale-input 
            input-id
            >
-          </scale-input>`,
-      });
-      expect(page.rootInstance.inputId).toBe('');
+          </scale-input>`);
+      expect(page.instance.inputId).toBe('');
     });
   });
 
   describe('props', () => {
     it('should reflect attributes', async () => {
-      const page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input></scale-input>`,
-      });
+      const page = await render<any>(`<scale-input></scale-input>`);
       page.root.type = 'select';
       page.root.name = 'name';
       page.root.variant = 'animated';
@@ -158,28 +135,28 @@ describe('Input', () => {
       page.root.transparent = false;
       page.root.controlled = false;
       await page.waitForChanges();
-      expect(page.rootInstance.type).toBe('select');
-      expect(page.rootInstance.name).toBe('name');
-      expect(page.rootInstance.variant).toBe('animated');
-      expect(page.rootInstance.label).toBe('label');
-      expect(page.rootInstance.size).toBe('small');
-      expect(page.rootInstance.helperText).toBe('helper text');
-      expect(page.rootInstance.invalid).toBe(true);
-      expect(page.rootInstance.disabled).toBe(false);
-      expect(page.rootInstance.required).toBe(true);
-      expect(page.rootInstance.checked).toBe(true);
-      expect(page.rootInstance.resize).toBe('none');
-      expect(page.rootInstance.value).toBe('');
-      expect(page.rootInstance.multiple).toBe(false);
-      expect(page.rootInstance.transparent).toBe(false);
-      expect(page.rootInstance.controlled).toBe(false);
+      expect(page.instance.type).toBe('select');
+      expect(page.instance.name).toBe('name');
+      expect(page.instance.variant).toBe('animated');
+      expect(page.instance.label).toBe('label');
+      expect(page.instance.size).toBe('small');
+      expect(page.instance.helperText).toBe('helper text');
+      expect(page.instance.invalid).toBe(true);
+      expect(page.instance.disabled).toBe(false);
+      expect(page.instance.required).toBe(true);
+      expect(page.instance.checked).toBe(true);
+      expect(page.instance.resize).toBe('none');
+      expect(page.instance.value).toBe('');
+      expect(page.instance.multiple).toBe(false);
+      expect(page.instance.transparent).toBe(false);
+      expect(page.instance.controlled).toBe(false);
       expect(page.root).toMatchSnapshot();
     });
   });
 
   describe('css', () => {
     it('should handle css classes', () => {
-      const element = new Input();
+      const element = document.createElement('scale-input') as unknown as Input;
       element.type = 'number';
       element.hasFocus = true;
       element.checked = true;
@@ -203,13 +180,13 @@ describe('Input', () => {
 
   describe('functions', () => {
     it('inputId is set on componentWillLoad', () => {
-      const element = new Input();
+      const element = document.createElement('scale-input') as unknown as Input;
       element.componentWillLoad();
       expect(element.inputId.substr(0, 6)).toBe('input-');
     });
 
     it('icon is default icon on componentWillLoad', () => {
-      const element = new Input();
+      const element = document.createElement('scale-input') as unknown as Input;
       element.type = 'select';
       element.icon = null;
       element.componentWillLoad();
@@ -219,7 +196,7 @@ describe('Input', () => {
     });
 
     it('test function handleCheckboxClick()', () => {
-      const element = new Input();
+      const element = document.createElement('scale-input') as unknown as Input;
       element.disabled = false;
       element.checked = true;
       element.handleCheckboxClick();
@@ -231,7 +208,7 @@ describe('Input', () => {
     });
 
     it('test function emitChange()', () => {
-      const element = new Input();
+      const element = document.createElement('scale-input') as unknown as Input;
       element.emitChange();
       expect(element.scaleChange.emit).toBeTruthy();
     });
@@ -240,10 +217,7 @@ describe('Input', () => {
   describe('events', async () => {
     let page;
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [Input],
-        html: `<scale-input></scale-input>`,
-      });
+      page = await render<any>(`<scale-input></scale-input>`);
     });
 
     it('onFocus type="select"', async () => {
@@ -291,7 +265,7 @@ describe('Input', () => {
       );
       await select.dispatchEvent(new Event('change'));
       await page.waitForChanges();
-      expect(page.rootInstance.checked).toBe(true);
+      expect(page.instance.checked).toBe(true);
     });
 
     it('onInput type="textarea"', async () => {
@@ -303,7 +277,7 @@ describe('Input', () => {
       const select = await page.root.querySelector('textarea.input__textarea');
       await select.dispatchEvent(new Event('input'));
       await page.waitForChanges();
-      expect(page.rootInstance.value).toBe('');
+      expect(page.instance.value).toBe('');
       expect(mock).toHaveBeenCalled();
     });
 
@@ -316,7 +290,7 @@ describe('Input', () => {
       const select = await page.root.querySelector('textarea.input__textarea');
       await select.dispatchEvent(new Event('change'));
       await page.waitForChanges();
-      expect(page.rootInstance.value).toBe('');
+      expect(page.instance.value).toBe('');
       expect(mock).toHaveBeenCalled();
     });
   });

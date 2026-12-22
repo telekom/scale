@@ -10,15 +10,12 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { Icon } from './icon';
+import { render } from '@stencil/vitest';
+import './icon';
 
 describe('Icon', () => {
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Icon],
-      html: `<scale-icon path="m 10 10"></scale-icon>`,
-    });
+    const page = await render<any>(`<scale-icon path="m 10 10"></scale-icon>`);
     expect(page.root).toMatchSnapshot();
   });
 });

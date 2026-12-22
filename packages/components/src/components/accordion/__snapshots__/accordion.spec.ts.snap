@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Accordion > should match snapshot 1`] = `
-<scale-accordion>
+<scale-accordion class="hydrated">
   <template shadowrootmode="open">
     <div class="accordion" part="base">
       <slot></slot>
@@ -11,7 +11,7 @@ exports[`Accordion > should match snapshot 1`] = `
 `;
 
 exports[`Handle > dependent prop match snapshot 1`] = `
-<scale-accordion dependent="" headline="multi">
+<scale-accordion class="hydrated" dependent="" headline="multi">
   <template shadowrootmode="open">
     <div class="accordion" part="base">
       <slot></slot>
@@ -33,7 +33,7 @@ exports[`Handle > dependent prop match snapshot 1`] = `
 `;
 
 exports[`Handle > expanded prop match snapshot 1`] = `
-<scale-accordion expanded="">
+<scale-accordion class="hydrated" expanded="">
   <template shadowrootmode="open">
     <div class="accordion" part="base">
       <slot></slot>

@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`SidebarNav > should match snapshot 1`] = `
-<scale-ssr-slot-fix>
+<scale-ssr-slot-fix class="hydrated">
   <!---->
 </scale-ssr-slot-fix>
 `;

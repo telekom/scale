@@ -10,21 +10,23 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { NotificationBanner } from './notification-banner';
+import { render } from '@stencil/vitest';
+import type { NotificationBanner } from './notification-banner';
+import './notification-banner';
 
 describe('NotificationBanner', () => {
   let element;
 
   beforeEach(async () => {
-    element = new NotificationBanner();
+    element = document.createElement(
+      'scale-notification-banner'
+    ) as unknown as NotificationBanner;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [NotificationBanner],
-      html: `<scale-notification-banner opened="true"></scale-notification-banner>`,
-    });
+    const page = await render<any>(
+      `<scale-notification-banner opened="true"></scale-notification-banner>`
+    );
     expect(page.root).toMatchSnapshot();
   });
 
@@ -40,10 +42,9 @@ describe('NotificationBanner', () => {
   });
 
   it('handle variant prop', async () => {
-    const page = await newSpecPage({
-      components: [NotificationBanner],
-      html: `<scale-notification-banner opened="true">Label</scale-notification-banner>`,
-    });
+    const page = await render<any>(
+      `<scale-notification-banner opened="true">Label</scale-notification-banner>`
+    );
     page.root.variant = 'error';
     await page.waitForChanges();
     expect(page.root).toMatchSnapshot();
@@ -59,16 +60,15 @@ describe('NotificationBanner', () => {
   });
 
   it('should emit onClick and set opened to false', async () => {
-    const page = await newSpecPage({
-      components: [NotificationBanner],
-      html: `<scale-notification-banner opened="true" dismissible="true">Label</scale-notification-banner>`,
-    });
+    const page = await render<any>(
+      `<scale-notification-banner opened="true" dismissible="true">Label</scale-notification-banner>`
+    );
     const closeButton = page.root.shadowRoot.querySelector(
       '.notification-banner__button-close'
     );
     await page.waitForChanges();
     closeButton.dispatchEvent(new Event('click'));
     await page.waitForChanges();
-    expect(page.rootInstance.opened).toBe(false);
+    expect(page.instance.opened).toBe(false);
   });
 });

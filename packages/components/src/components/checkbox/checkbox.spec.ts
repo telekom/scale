@@ -10,17 +10,14 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { Checkbox } from './checkbox';
+import { render, type RenderResult } from '@stencil/vitest';
+import './checkbox';
 
 describe('Checkbox', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
 
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [Checkbox],
-      html: `<scale-checkbox></scale-checkbox>`,
-    });
+    page = await render<any>(`<scale-checkbox></scale-checkbox>`);
   });
 
   it('should match snapshot', async () => {
@@ -28,17 +25,14 @@ describe('Checkbox', () => {
   });
 
   it('should match snapshot', async () => {
-    const specPage = await newSpecPage({
-      components: [Checkbox],
-      html: `<scale-checkbox helper-text="helpertext"></scale-checkbox>`,
-    });
+    const specPage = await render<any>(
+      `<scale-checkbox helper-text="helpertext"></scale-checkbox>`
+    );
     expect(specPage.root).toMatchSnapshot();
   });
 
   it('should reflect attributes', async () => {
-    page = await newSpecPage({
-      components: [Checkbox],
-      html: `
+    page = await render<any>(`
         <scale-checkbox
           name="testname"
           label="testlabel"
@@ -46,28 +40,24 @@ describe('Checkbox', () => {
           disabled
           invalid="true"
           value="testvalue">
-        </scale-checkbox>`,
-    });
+        </scale-checkbox>`);
     await page.waitForChanges();
-    expect(page.rootInstance.name).toBe('testname');
-    expect(page.rootInstance.label).toBe('testlabel');
-    expect(page.rootInstance.disabled).toBe(true);
-    expect(page.rootInstance.checked).toBe(true);
-    expect(page.rootInstance.invalid).toBe(true);
-    expect(page.rootInstance.value).toBe('testvalue');
+    expect(page.instance.name).toBe('testname');
+    expect(page.instance.label).toBe('testlabel');
+    expect(page.instance.disabled).toBe(true);
+    expect(page.instance.checked).toBe(true);
+    expect(page.instance.invalid).toBe(true);
+    expect(page.instance.value).toBe('testvalue');
   });
 
   it('should use the native checkbox default value', async () => {
-    page = await newSpecPage({
-      components: [Checkbox],
-      html: `
+    page = await render<any>(`
         <form>
           <scale-checkbox checked name="scale-checkbox"></scale-checkbox>
-        </form>`,
-    });
+        </form>`);
     await page.waitForChanges();
 
-    const input = page.doc.querySelector('input');
+    const input = document.querySelector('input');
 
     expect(input.value).toBe('on');
   });
@@ -75,21 +65,18 @@ describe('Checkbox', () => {
   it('should emit on change', async () => {
     const changeSpy = vi.fn();
     const element = page.root.querySelector('input');
-    page.doc.addEventListener('scale-change', changeSpy);
+    document.addEventListener('scale-change', changeSpy);
     element.dispatchEvent(new Event('change'));
     await page.waitForChanges();
     expect(changeSpy).toHaveBeenCalled();
   });
 
   it('should handle inputId with undefined value', async () => {
-    page = await newSpecPage({
-      components: [Checkbox],
-      html: `
+    page = await render<any>(`
         <scale-checkbox
          input-id
          >
-        </scale-checkbox>`,
-    });
-    expect(page.rootInstance.inputId).toContain('input-checkbox');
+        </scale-checkbox>`);
+    expect(page.instance.inputId).toContain('input-checkbox');
   });
 });

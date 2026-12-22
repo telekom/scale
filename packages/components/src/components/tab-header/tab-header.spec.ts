@@ -10,34 +10,33 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { TabHeader } from './tab-header';
+import { render } from '@stencil/vitest';
+import type { TabHeader } from './tab-header';
+import './tab-header';
 
 describe('TabHeader', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [TabHeader],
-      html: `<scale-tab-header></scale-tab-header>`,
-    });
+    page = await render<any>(`<scale-tab-header></scale-tab-header>`);
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle selected', async () => {
-    const specPage = await newSpecPage({
-      components: [TabHeader],
-      html: `<scale-tab-header selected=true></scale-tab-header>`,
-    });
+    const specPage = await render<any>(
+      `<scale-tab-header selected=true></scale-tab-header>`
+    );
     specPage.root.shadowRoot.querySelector('slot').remove();
-    specPage.rootInstance.selected = false;
+    specPage.instance.selected = false;
     await specPage.waitForChanges();
     expect(specPage.root).toMatchSnapshot();
   });
 
   it('should handle css classes', () => {
-    const element = new TabHeader();
+    const element = document.createElement(
+      'scale-tab-header'
+    ) as unknown as TabHeader;
 
     element.selected = true;
     expect(element.getCssClassMap()).toContain('selected');
@@ -53,13 +52,13 @@ describe('TabHeader', () => {
     const element = page.root.shadowRoot.host;
     await element.dispatchEvent(new Event('blur'));
     await page.waitForChanges();
-    expect(page.rootInstance.hasFocus).toBeFalsy();
+    expect(page.instance.hasFocus).toBeFalsy();
   });
 
   it('should handle focus event', async () => {
     const element = page.root.shadowRoot.host;
     await element.dispatchEvent(new Event('focus'));
     await page.waitForChanges();
-    expect(page.rootInstance.hasFocus).toBeTruthy();
+    expect(page.instance.hasFocus).toBeTruthy();
   });
 });

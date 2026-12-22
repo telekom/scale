@@ -10,19 +10,18 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { Table } from './table';
+import { render } from '@stencil/vitest';
+import type { Table } from './table';
+import './table';
 describe('Table', () => {
   let element;
 
   beforeEach(async () => {
-    element = new Table();
+    element = document.createElement('scale-table') as unknown as Table;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Table],
-      html: `
+    const page = await render<any>(`
       <scale-table>
         <div>Table header</div>
         <table>
@@ -69,8 +68,7 @@ describe('Table', () => {
           </tfoot>
         </table>
       </scale-table>
-      `,
-    });
+      `);
     expect(page.root).toMatchSnapshot();
   });
   it('should handle css classes', () => {

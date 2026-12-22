@@ -10,60 +10,53 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { ToggleGroup } from './toggle-group';
+import { render, type RenderResult } from '@stencil/vitest';
+import type { ToggleGroup } from './toggle-group';
+import './toggle-group';
 
 describe('Toggle Group', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
   describe('snapshots', () => {
     it('default props', async () => {
-      page = await newSpecPage({
-        components: [ToggleGroup],
-        html: `<scale-toggle-group>
+      page = await render<any>(`<scale-toggle-group>
 		   <scale-toggle-button>Click Me!</scale-toggle-button>
 		   <scale-toggle-button>Click Me!</scale-toggle-button>
 		   <scale-toggle-button selected>Click Me!</scale-toggle-button>
-		 </scale-toggle-group>`,
-      });
+		 </scale-toggle-group>`);
       expect(page.root).toMatchSnapshot();
     });
     it('size small, multi false', async () => {
-      page = await newSpecPage({
-        components: [ToggleGroup],
-        html: `<scale-toggle-group size="small" single-select="true">
+      page =
+        await render<any>(`<scale-toggle-group size="small" single-select="true">
 		   <scale-toggle-button>Click Me!</scale-toggle-button>
 		   <scale-toggle-button>Click Me!</scale-toggle-button>
 		   <scale-toggle-button selected>Click Me!</scale-toggle-button>
-		 </scale-toggle-group>`,
-      });
+		 </scale-toggle-group>`);
       expect(page.root).toMatchSnapshot();
     });
     it('disabled', async () => {
-      page = await newSpecPage({
-        components: [ToggleGroup],
-        html: `<scale-toggle-group disabled aria-label="Aria Label">
+      page =
+        await render<any>(`<scale-toggle-group disabled aria-label="Aria Label">
 		   <scale-toggle-button>Click Me!</scale-toggle-button>
 		   <scale-toggle-button>Click Me!</scale-toggle-button>
 		   <scale-toggle-button selected>Click Me!</scale-toggle-button>
-		 </scale-toggle-group>`,
-      });
+		 </scale-toggle-group>`);
       expect(page.root).toMatchSnapshot();
     });
     it('styles', async () => {
-      page = await newSpecPage({
-        components: [ToggleGroup],
-        html: `<scale-toggle-group styles="color:red">
+      page = await render<any>(`<scale-toggle-group styles="color:red">
 		   <scale-toggle-button>Click Me!</scale-toggle-button>
 		   <scale-toggle-button>Click Me!</scale-toggle-button>
 		   <scale-toggle-button selected>Click Me!</scale-toggle-button>
-		 </scale-toggle-group>`,
-      });
+		 </scale-toggle-group>`);
       expect(page.root).toMatchSnapshot();
     });
   });
   describe('classes', () => {
     it('should handle getCssClassMap() and getBasePartMap()', () => {
-      const element = new ToggleGroup();
+      const element = document.createElement(
+        'scale-toggle-group'
+      ) as unknown as ToggleGroup;
       expect(element.getCssClassMap()).toContain('toggle-group');
       expect(element.getCssClassMap()).toContain('toggle-group--inline');
 
@@ -73,75 +66,69 @@ describe('Toggle Group', () => {
   });
   describe('emitter', () => {
     it('state changes with event listened to (multi)', async () => {
-      page = await newSpecPage({
-        components: [ToggleGroup],
-        html: `<scale-toggle-group single-select="false">
+      page = await render<any>(`<scale-toggle-group single-select="false">
           <scale-toggle-button toggle-button-id="toggle-button-1">Click Me!</scale-toggle-button>
           <scale-toggle-button toggle-button-id="toggle-button-2">Click Me!</scale-toggle-button>
           <scale-toggle-button toggle-button-id="toggle-button-3" selected>Click Me!</scale-toggle-button>
-        </scale-toggle-group>`,
-      });
-      expect(page.rootInstance.status).toEqual([
+        </scale-toggle-group>`);
+      expect(page.instance.status).toEqual([
         { id: 'toggle-button-1', selected: false },
         { id: 'toggle-button-2', selected: false },
         { id: 'toggle-button-3', selected: true },
       ]);
-      page.rootInstance.scaleClickHandler({
+      page.instance.scaleClickHandler({
         detail: { id: 'toggle-button-1', selected: true },
       });
       await page.waitForChanges();
-      expect(page.rootInstance.status).toEqual([
+      expect(page.instance.status).toEqual([
         { id: 'toggle-button-1', selected: true },
         { id: 'toggle-button-2', selected: false },
         { id: 'toggle-button-3', selected: true },
       ]);
-      page.rootInstance.scaleClickHandler({
+      page.instance.scaleClickHandler({
         detail: { id: 'toggle-button-2', selected: true },
       });
       await page.waitForChanges();
-      expect(page.rootInstance.status).toEqual([
+      expect(page.instance.status).toEqual([
         { id: 'toggle-button-1', selected: true },
         { id: 'toggle-button-2', selected: true },
         { id: 'toggle-button-3', selected: true },
       ]);
     });
     it('state changes with event listened to (single-select)', async () => {
-      page = await newSpecPage({
-        components: [ToggleGroup],
-        html: `<scale-toggle-group single-select="true">
+      page = await render<any>(`<scale-toggle-group single-select="true">
           <scale-toggle-button toggle-button-id="toggle-button-1">Click Me!</scale-toggle-button>
           <scale-toggle-button toggle-button-id="toggle-button-2">Click Me!</scale-toggle-button>
           <scale-toggle-button toggle-button-id="toggle-button-3" selected>Click Me!</scale-toggle-button>
-        </scale-toggle-group>`,
-      });
-      expect(page.rootInstance.status).toEqual([
+        </scale-toggle-group>`);
+      expect(page.instance.status).toEqual([
         { id: 'toggle-button-1', selected: false },
         { id: 'toggle-button-2', selected: false },
         { id: 'toggle-button-3', selected: true },
       ]);
-      page.rootInstance.scaleClickHandler({
+      page.instance.scaleClickHandler({
         detail: { id: 'toggle-button-3', selected: false },
       });
       await page.waitForChanges();
-      expect(page.rootInstance.status).toEqual([
+      expect(page.instance.status).toEqual([
         { id: 'toggle-button-1', selected: false },
         { id: 'toggle-button-2', selected: false },
         { id: 'toggle-button-3', selected: false },
       ]);
-      page.rootInstance.scaleClickHandler({
+      page.instance.scaleClickHandler({
         detail: { id: 'toggle-button-2', selected: true },
       });
       await page.waitForChanges();
-      expect(page.rootInstance.status).toEqual([
+      expect(page.instance.status).toEqual([
         { id: 'toggle-button-1', selected: false },
         { id: 'toggle-button-2', selected: true },
         { id: 'toggle-button-3', selected: false },
       ]);
-      page.rootInstance.scaleClickHandler({
+      page.instance.scaleClickHandler({
         detail: { id: 'toggle-button-1', selected: true },
       });
       await page.waitForChanges();
-      expect(page.rootInstance.status).toEqual([
+      expect(page.instance.status).toEqual([
         { id: 'toggle-button-1', selected: true },
         { id: 'toggle-button-2', selected: false },
         { id: 'toggle-button-3', selected: false },

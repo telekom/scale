@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`RatingStars > snapshots > deprecated overwrite actual props 1`] = `
-<scale-rating-stars label="Rating" max="12" max-rating="12" rating="0" size="small" star-size="small">
+<scale-rating-stars class="hydrated" label="Rating" max="12" max-rating="12" rating="0" size="small" star-size="small">
   <template shadowrootmode="open">
     <div part="container">
       <label for="scale-rating-star-5" id="scale-rating-star-5-label" part="label">
@@ -90,7 +90,7 @@ exports[`RatingStars > snapshots > deprecated overwrite actual props 1`] = `
 `;
 
 exports[`RatingStars > snapshots > rating 2 1`] = `
-<scale-rating-stars label="Rating" max="5" rating="2" size="large">
+<scale-rating-stars class="hydrated" label="Rating" max="5" rating="2" size="large">
   <template shadowrootmode="open">
     <div part="container">
       <label for="scale-rating-star-1" id="scale-rating-star-1-label" part="label">
@@ -137,7 +137,7 @@ exports[`RatingStars > snapshots > rating 2 1`] = `
 `;
 
 exports[`RatingStars > snapshots > rating 2, maxRating 7 1`] = `
-<scale-rating-stars label="Rating" max="7" max-rating="7" rating="2" size="large">
+<scale-rating-stars class="hydrated" label="Rating" max="7" max-rating="7" rating="2" size="large">
   <template shadowrootmode="open">
     <div part="container">
       <label for="scale-rating-star-3" id="scale-rating-star-3-label" part="label">
@@ -196,7 +196,7 @@ exports[`RatingStars > snapshots > rating 2, maxRating 7 1`] = `
 `;
 
 exports[`RatingStars > snapshots > rating 3, disabled 1`] = `
-<scale-rating-stars class="disabled" disabled="" label="Rating" max="5" rating="0" size="large">
+<scale-rating-stars class="disabled hydrated" disabled="" label="Rating" max="5" rating="0" size="large">
   <template shadowrootmode="open">
     <div part="container">
       <label for="scale-rating-star-4" id="scale-rating-star-4-label" part="label">
@@ -243,7 +243,7 @@ exports[`RatingStars > snapshots > rating 3, disabled 1`] = `
 `;
 
 exports[`RatingStars > snapshots > rating 3, minRating 1 1`] = `
-<scale-rating-stars label="Rating" max="5" min-rating="1" rating="3" size="large">
+<scale-rating-stars class="hydrated" label="Rating" max="5" min-rating="1" rating="3" size="large">
   <template shadowrootmode="open">
     <div part="container">
       <label for="scale-rating-star-2" id="scale-rating-star-2-label" part="label">

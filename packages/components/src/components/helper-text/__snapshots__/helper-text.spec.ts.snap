@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Helper Text > should render danger text with danger icon if dange variant is specified 1`] = `
-<scale-helper-text variant="danger">
+<scale-helper-text class="hydrated" variant="danger">
   <template shadowrootmode="open">
     <div class="helper-text helper-text--danger" part="base">
       <span part="text">
@@ -15,7 +15,7 @@ exports[`Helper Text > should render danger text with danger icon if dange varia
 `;
 
 exports[`Helper Text > should render informational helper text with info icon if informational variant is specified 1`] = `
-<scale-helper-text variant="informational">
+<scale-helper-text class="hydrated" variant="informational">
   <template shadowrootmode="open">
     <div class="helper-text helper-text--informational" part="base">
       <span part="text">
@@ -29,7 +29,7 @@ exports[`Helper Text > should render informational helper text with info icon if
 `;
 
 exports[`Helper Text > should render informational helper text with info icon if no variant is specified 1`] = `
-<scale-helper-text>
+<scale-helper-text class="hydrated">
   <template shadowrootmode="open">
     <div class="helper-text helper-text--informational" part="base">
       <span part="text">
@@ -43,7 +43,7 @@ exports[`Helper Text > should render informational helper text with info icon if
 `;
 
 exports[`Helper Text > should render neutral text without icon if neutral variant is specified 1`] = `
-<scale-helper-text variant="neutral">
+<scale-helper-text class="hydrated" variant="neutral">
   <template shadowrootmode="open">
     <div class="helper-text helper-text--neutral" part="base">
       <span part="text">
@@ -56,7 +56,7 @@ exports[`Helper Text > should render neutral text without icon if neutral varian
 `;
 
 exports[`Helper Text > should render success text with success icon if success variant is specified 1`] = `
-<scale-helper-text variant="success">
+<scale-helper-text class="hydrated" variant="success">
   <template shadowrootmode="open">
     <div class="helper-text helper-text--success" part="base">
       <span part="text">
@@ -70,7 +70,7 @@ exports[`Helper Text > should render success text with success icon if success v
 `;
 
 exports[`Helper Text > should render warning text with warning icon if warning variant is specified 1`] = `
-<scale-helper-text variant="warning">
+<scale-helper-text class="hydrated" variant="warning">
   <template shadowrootmode="open">
     <div class="helper-text helper-text--warning" part="base">
       <span part="text">

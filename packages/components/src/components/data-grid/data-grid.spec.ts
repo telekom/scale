@@ -10,8 +10,8 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { DataGrid } from './data-grid';
+import { render } from '@stencil/vitest';
+import './data-grid';
 import { HTMLCell } from './cell-handlers/html-cell';
 
 class ResizeObserverMock {
@@ -28,6 +28,13 @@ describe('DataGrid', () => {
   it.each(['light DOM', 'nested shadow DOM'])(
     'measures automatic HTML cell widths after components in %s are ready',
     async (location) => {
+      // waitForChanges() of render() also waits for componentOnReady() of nested
+      // elements, which this test keeps pending on purpose. Until the cell is
+      // hydrated, wait only for the Stencil render cycle (two animation frames).
+      const nextRender = () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+        );
       let hydrated = false;
       let finishHydration: () => void;
       const ready = new Promise<void>((resolve) => {
@@ -62,13 +69,10 @@ describe('DataGrid', () => {
         wrapper.appendChild(content);
       }
 
-      const page = await newSpecPage({
-        components: [DataGrid],
-        html: '<scale-data-grid></scale-data-grid>',
-      });
+      const page = await render<any>('<scale-data-grid></scale-data-grid>');
       page.root.fields = [{ type: 'html', display: 'inline', width: 'auto' }];
       page.root.rows = [[wrapper]];
-      await page.waitForChanges();
+      await nextRender();
 
       const measurement = page.root.shadowRoot.querySelector(
         '.data-grid__auto-width-check td'
@@ -78,7 +82,7 @@ describe('DataGrid', () => {
         clientWidth: { get: () => (hydrated ? 120 : 12) },
       });
       page.root.rows = [...page.root.rows];
-      await page.waitForChanges();
+      await nextRender();
       expect(page.root.fields[0].width).toBe('auto');
 
       finishHydration();
@@ -91,10 +95,7 @@ describe('DataGrid', () => {
     const inlineButton = document.createElement('button');
     inlineButton.textContent = 'Open details';
 
-    const page = await newSpecPage({
-      components: [DataGrid],
-      html: '<scale-data-grid></scale-data-grid>',
-    });
+    const page = await render<any>('<scale-data-grid></scale-data-grid>');
 
     page.root.fields = [
       {
@@ -118,10 +119,7 @@ describe('DataGrid', () => {
     const nestedContent = document.createElement('div');
     nestedContent.textContent = 'Nested details';
 
-    const page = await newSpecPage({
-      components: [DataGrid],
-      html: '<scale-data-grid></scale-data-grid>',
-    });
+    const page = await render<any>('<scale-data-grid></scale-data-grid>');
 
     page.root.fields = [
       {
@@ -171,10 +169,9 @@ describe('DataGrid', () => {
   });
 
   it('should forward accessibility titles to prefix and suffix text cell icons', async () => {
-    const page = await newSpecPage({
-      components: [DataGrid],
-      html: `<scale-data-grid hide-menu hide-info fields='[{"type":"text","label":"Attachment","iconPrefix":"action-download","iconPrefixAccessibilityTitle":"Download attachment","iconSuffix":"action-download","iconSuffixAccessibilityTitle":"Attachment ready"}]' rows='[["Invoice.pdf"]]'></scale-data-grid>`,
-    });
+    const page = await render<any>(
+      `<scale-data-grid hide-menu hide-info fields='[{"type":"text","label":"Attachment","iconPrefix":"action-download","iconPrefixAccessibilityTitle":"Download attachment","iconSuffix":"action-download","iconSuffixAccessibilityTitle":"Attachment ready"}]' rows='[["Invoice.pdf"]]'></scale-data-grid>`
+    );
 
     const icons = page.root.shadowRoot.querySelectorAll(
       'scale-icon-action-download'
@@ -190,10 +187,9 @@ describe('DataGrid', () => {
   });
 
   it('should preserve label fallback when text cell icon accessibility titles are not provided', async () => {
-    const page = await newSpecPage({
-      components: [DataGrid],
-      html: `<scale-data-grid hide-menu hide-info fields='[{"type":"text","label":"Status","iconPrefix":"action-download","iconSuffix":"action-download"}]' rows='[["Complete"]]'></scale-data-grid>`,
-    });
+    const page = await render<any>(
+      `<scale-data-grid hide-menu hide-info fields='[{"type":"text","label":"Status","iconPrefix":"action-download","iconSuffix":"action-download"}]' rows='[["Complete"]]'></scale-data-grid>`
+    );
 
     const icons = page.root.shadowRoot.querySelectorAll(
       'scale-icon-action-download'
@@ -205,10 +201,9 @@ describe('DataGrid', () => {
   });
 
   it('should fall back to label when accessibility titles are empty strings', async () => {
-    const page = await newSpecPage({
-      components: [DataGrid],
-      html: `<scale-data-grid hide-menu hide-info fields='[{"type":"text","label":"Status","iconPrefix":"action-download","iconPrefixAccessibilityTitle":"","iconSuffix":"action-download","iconSuffixAccessibilityTitle":""}]' rows='[["Complete"]]'></scale-data-grid>`,
-    });
+    const page = await render<any>(
+      `<scale-data-grid hide-menu hide-info fields='[{"type":"text","label":"Status","iconPrefix":"action-download","iconPrefixAccessibilityTitle":"","iconSuffix":"action-download","iconSuffixAccessibilityTitle":""}]' rows='[["Complete"]]'></scale-data-grid>`
+    );
 
     const icons = page.root.shadowRoot.querySelectorAll(
       'scale-icon-action-download'

@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`app-Header > snapshots > hasSlots 1`] = `
-<scale-app-header>
+<scale-app-header class="hydrated">
   <!---->
   <header class="header__container">
     <div class="header">
@@ -60,7 +60,7 @@ exports[`app-Header > snapshots > hasSlots 1`] = `
 `;
 
 exports[`app-Header > snapshots > smoke test 1`] = `
-<scale-app-header>
+<scale-app-header class="hydrated">
   <!---->
   <header class="header__container">
     <div class="header">

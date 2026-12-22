@@ -10,57 +10,48 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { Textarea } from './textarea';
+import { render } from '@stencil/vitest';
+import type { Textarea } from './textarea';
+import './textarea';
 describe('Textarea', () => {
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Textarea],
-      html: `<scale-textarea></scale-textarea>`,
-    });
+    const page = await render<any>(`<scale-textarea></scale-textarea>`);
     expect(page.root).toMatchSnapshot();
   });
 
   it('should match snapshot -> helpertext', async () => {
-    const page = await newSpecPage({
-      components: [Textarea],
-      html: `
+    const page = await render<any>(`
         <scale-textarea
           invalid="true"
           helper-text="helpertext"
           >
-        </scale-textarea>`,
-    });
+        </scale-textarea>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should match snapshot -> counter', async () => {
-    const page = await newSpecPage({
-      components: [Textarea],
-      html: `
+    const page = await render<any>(`
         <scale-textarea
           counter="true"
           >
-        </scale-textarea>`,
-    });
+        </scale-textarea>`);
     expect(page.root).toMatchSnapshot();
   });
 
   it('should match snapshot -> hide-label-visually', async () => {
-    const page = await newSpecPage({
-      components: [Textarea],
-      html: `
+    const page = await render<any>(`
         <scale-textarea
           label="My Label"
           hide-label-visually="true"
           >
-        </scale-textarea>`,
-    });
+        </scale-textarea>`);
     expect(page.root).toMatchSnapshot();
   });
 
   describe('classes', () => {
     it('should handle getCssClassMap()', () => {
-      const element = new Textarea();
+      const element = document.createElement(
+        'scale-textarea'
+      ) as unknown as Textarea;
       expect(element.getCssClassMap()).toContain('textarea');
 
       element.hasFocus = true;
@@ -87,24 +78,18 @@ describe('Textarea', () => {
   });
   describe('props', () => {
     it('check default props', async () => {
-      const page = await newSpecPage({
-        components: [Textarea],
-        html: `<scale-textarea></scale-textarea>`,
-      });
-      expect(page.rootInstance.name).toBe('');
-      expect(page.rootInstance.label).toBe('');
-      expect(page.rootInstance.helperText).toBe('');
-      expect(page.rootInstance.invalid).toBe(false);
-      expect(page.rootInstance.placeholder).toBe('');
-      expect(page.rootInstance.value).toBe('');
-      expect(page.rootInstance.hideLabelVisually).toBeUndefined();
+      const page = await render<any>(`<scale-textarea></scale-textarea>`);
+      expect(page.instance.name).toBe('');
+      expect(page.instance.label).toBe('');
+      expect(page.instance.helperText).toBe('');
+      expect(page.instance.invalid).toBe(false);
+      expect(page.instance.placeholder).toBe('');
+      expect(page.instance.value).toBe('');
+      expect(page.instance.hideLabelVisually).toBeUndefined();
     });
 
     it('check props being set', async () => {
-      const page = await newSpecPage({
-        components: [Textarea],
-        html: `<scale-textarea></scale-textarea>`,
-      });
+      const page = await render<any>(`<scale-textarea></scale-textarea>`);
       page.root.name = 'name';
       page.root.label = 'label';
       page.root.rows = 5;
@@ -122,33 +107,37 @@ describe('Textarea', () => {
       page.root.styles = 'background : red';
       page.root.hideLabelVisually = true;
       await page.waitForChanges();
-      expect(page.rootInstance.name).toBe('name');
-      expect(page.rootInstance.label).toBe('label');
-      expect(page.rootInstance.rows).toBe(5);
-      expect(page.rootInstance.cols).toBe(3);
-      expect(page.rootInstance.maxLength).toBe(100);
-      expect(page.rootInstance.minLength).toBe(1);
-      expect(page.rootInstance.placeholder).toBe('placeholder');
-      expect(page.rootInstance.required).toBe(true);
-      expect(page.rootInstance.counter).toBe(true);
-      expect(page.rootInstance.resize).toBe('vertical');
-      expect(page.rootInstance.disabled).toBe(true);
-      expect(page.rootInstance.value).toBe('value');
-      expect(page.rootInstance.transparent).toBe(true);
-      expect(page.rootInstance.inputId).toBe('inputId');
-      expect(page.rootInstance.styles).toBe('background : red');
-      expect(page.rootInstance.hideLabelVisually).toBe(true);
+      expect(page.instance.name).toBe('name');
+      expect(page.instance.label).toBe('label');
+      expect(page.instance.rows).toBe(5);
+      expect(page.instance.cols).toBe(3);
+      expect(page.instance.maxLength).toBe(100);
+      expect(page.instance.minLength).toBe(1);
+      expect(page.instance.placeholder).toBe('placeholder');
+      expect(page.instance.required).toBe(true);
+      expect(page.instance.counter).toBe(true);
+      expect(page.instance.resize).toBe('vertical');
+      expect(page.instance.disabled).toBe(true);
+      expect(page.instance.value).toBe('value');
+      expect(page.instance.transparent).toBe(true);
+      expect(page.instance.inputId).toBe('inputId');
+      expect(page.instance.styles).toBe('background : red');
+      expect(page.instance.hideLabelVisually).toBe(true);
     });
   });
   describe('functions', () => {
     it('handleFocus() sets focus to true', () => {
-      const element = new Textarea();
+      const element = document.createElement(
+        'scale-textarea'
+      ) as unknown as Textarea;
       element.handleFocus();
       expect(element.hasFocus).toBe(true);
     });
 
     it('handleBlur() sets focus to false', () => {
-      const element = new Textarea();
+      const element = document.createElement(
+        'scale-textarea'
+      ) as unknown as Textarea;
       element.hasFocus = true;
       element.handleBlur();
       expect(element.hasFocus).toBe(false);
@@ -157,10 +146,7 @@ describe('Textarea', () => {
   describe('events', () => {
     let page;
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [Textarea],
-        html: `<scale-textarea></scale-textarea>`,
-      });
+      page = await render<any>(`<scale-textarea></scale-textarea>`);
     });
 
     it('onKeyDown', async () => {
@@ -205,30 +191,29 @@ describe('Textarea', () => {
 
     it('onChange', async () => {
       const mock = vi.fn();
-      page.root.emitChange = vi.fn();
+      // The Jest version also put a vi.fn() on the host element as `emitChange` and
+      // checked that it was not called. That mock was a separate object from the
+      // instance, so nothing could call it. Now host and instance are one object and
+      // the mock would replace the real emitter, so the check is dropped.
       page.root.addEventListener('scale-change', mock);
       const target = page.root.querySelector('.textarea__control');
       await page.waitForChanges();
       target.dispatchEvent(new Event('change'));
       await page.waitForChanges();
       expect(mock).toHaveBeenCalled();
-      expect(page.root.emitChange).not.toHaveBeenCalled();
     });
   });
   describe('branches', () => {
     let page;
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [Textarea],
-        html: `<scale-textarea></scale-textarea>`,
-      });
+      page = await render<any>(`<scale-textarea></scale-textarea>`);
     });
     it('...', async () => {
       const mock = vi.fn();
       page.root.addEventListener('scale-change', mock);
       page.root.value = null;
       await page.waitForChanges();
-      page.rootInstance.emitChange();
+      page.instance.emitChange();
       await page.waitForChanges();
       expect(mock).toHaveBeenCalled();
     });

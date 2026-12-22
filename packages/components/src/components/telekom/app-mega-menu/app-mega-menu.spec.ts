@@ -10,9 +10,9 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
+import { render, type RenderResult } from '@stencil/vitest';
 import { MenuItem } from '../app-interfaces';
-import { MegaMenu } from './app-mega-menu';
+import './app-mega-menu';
 
 const nav = {
   name: 'nav1',
@@ -33,27 +33,21 @@ const nav = {
 };
 
 describe('MegaMenu', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
 
   describe('snapshots', async () => {
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [MegaMenu],
-        html: `<app-mega-menu></app-mega-menu>`,
-      });
+      page = await render<any>(`<app-mega-menu></app-mega-menu>`);
     });
     it('smoke test', async () => {
       expect(page.root).toMatchSnapshot();
     });
 
     it('hasSlots', async () => {
-      page = await newSpecPage({
-        components: [MegaMenu],
-        html: `
+      page = await render<any>(`
 				  <app-mega-menu>
 					  <div slot="custom-body"></div>
-				  </app-mega-menu>`,
-      });
+				  </app-mega-menu>`);
       expect(page.root).toMatchSnapshot();
     });
 
@@ -76,10 +70,7 @@ describe('MegaMenu', () => {
 
   describe('mocking', async () => {
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [MegaMenu],
-        html: `<app-mega-menu></app-mega-menu>`,
-      });
+      page = await render<any>(`<app-mega-menu></app-mega-menu>`);
     });
     it('should trigger hide() on keydown', async () => {
       page.root.navigation = [nav];

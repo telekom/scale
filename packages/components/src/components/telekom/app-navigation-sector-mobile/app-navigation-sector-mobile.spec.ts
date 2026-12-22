@@ -10,8 +10,8 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { NavigationSectorMobile } from './app-navigation-sector-mobile';
+import { render } from '@stencil/vitest';
+import './app-navigation-sector-mobile';
 import { MenuItem } from '../app-interfaces';
 
 const nav = {
@@ -35,10 +35,9 @@ const nav = {
 describe('NavigationSectorMobile', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [NavigationSectorMobile],
-      html: `<app-navigation-sector-mobile></app-navigation-sector-mobile>`,
-    });
+    page = await render<any>(
+      `<app-navigation-sector-mobile></app-navigation-sector-mobile>`
+    );
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();

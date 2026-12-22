@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Table > should match snapshot 1`] = `
-<scale-table class="table">
+<scale-table class="hydrated table">
   <!---->
   <div>
     Table header

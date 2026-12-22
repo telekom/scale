@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`NotificationToast  > handle variant prop 1`] = `
-<scale-notification-toast opened="">
+<scale-notification-toast class="hydrated" opened="">
   <template shadowrootmode="open">
     <style>
       @keyframes fadeIn {
@@ -61,7 +61,7 @@ exports[`NotificationToast  > handle variant prop 1`] = `
 `;
 
 exports[`NotificationToast  > handle variant prop 2`] = `
-<scale-notification-toast opened="">
+<scale-notification-toast class="hydrated" opened="">
   <template shadowrootmode="open">
     <style>
       @keyframes fadeIn {
@@ -121,7 +121,7 @@ exports[`NotificationToast  > handle variant prop 2`] = `
 `;
 
 exports[`NotificationToast  > handle variant prop 3`] = `
-<scale-notification-toast opened="">
+<scale-notification-toast class="hydrated" opened="">
   <template shadowrootmode="open">
     <style>
       @keyframes fadeIn {
@@ -181,7 +181,7 @@ exports[`NotificationToast  > handle variant prop 3`] = `
 `;
 
 exports[`NotificationToast  > handle variant prop 4`] = `
-<scale-notification-toast opened="">
+<scale-notification-toast class="hydrated" opened="">
   <template shadowrootmode="open">
     <style>
       @keyframes fadeIn {
@@ -241,7 +241,7 @@ exports[`NotificationToast  > handle variant prop 4`] = `
 `;
 
 exports[`NotificationToast  > should match snapshot 1`] = `
-<scale-notification-toast opened="">
+<scale-notification-toast class="hydrated" opened="">
   <template shadowrootmode="open">
     <style>
       @keyframes fadeIn {

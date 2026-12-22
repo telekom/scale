@@ -1,12 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { CheckboxGroup } from './checkbox-group';
+import { render } from '@stencil/vitest';
+import './checkbox-group';
 
 describe('CheckboxGroup', () => {
   it('should match standard snapshot', async () => {
-    const page = await newSpecPage({
-      components: [CheckboxGroup],
-      html: `<scale-checkbox-group>
+    const page = await render<any>(`<scale-checkbox-group>
       <div slot="checkbox-header">
         <scale-checkbox
           input-id="header-checkbox"
@@ -41,8 +39,7 @@ describe('CheckboxGroup', () => {
           ></scale-checkbox>
         </div>
       </div>
-    </scale-checkbox-group>`,
-    });
+    </scale-checkbox-group>`);
     const element = page.root.querySelectorAll('scale-checkbox');
     element[1].checked = false;
     await page.waitForChanges();
@@ -53,9 +50,7 @@ describe('CheckboxGroup', () => {
   });
 
   it('should select all on master click', async () => {
-    const page = await newSpecPage({
-      components: [CheckboxGroup],
-      html: `<scale-checkbox-group>
+    const page = await render<any>(`<scale-checkbox-group>
       <div slot="checkbox-header">
         <scale-checkbox
           input-id="header-checkbox"
@@ -100,8 +95,7 @@ describe('CheckboxGroup', () => {
           ></scale-checkbox>
         </div>
       </div>
-    </scale-checkbox-group>`,
-    });
+    </scale-checkbox-group>`);
     expect(page.root).toMatchSnapshot();
     const element = page.root.querySelectorAll('scale-checkbox');
     // select all but disabled checkboxex

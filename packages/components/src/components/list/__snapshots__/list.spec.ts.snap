@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`List > should handle listItem 1`] = `
-<scale-list ordered="">
+<scale-list class="hydrated" ordered="">
   <template shadowrootmode="open">
     <ol class="list list--type-ordered" part="base ordered">
       <slot></slot>
@@ -12,7 +12,7 @@ exports[`List > should handle listItem 1`] = `
 `;
 
 exports[`List > should match snapshot 1`] = `
-<scale-list>
+<scale-list class="hydrated">
   <template shadowrootmode="open">
     <ul class="list" part="base">
       <slot></slot>

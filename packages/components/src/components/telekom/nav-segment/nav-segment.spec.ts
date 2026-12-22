@@ -10,29 +10,24 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { NavSegment } from './nav-segment';
+import { render, type RenderResult } from '@stencil/vitest';
+import type { NavSegment } from './nav-segment';
+import './nav-segment';
 
 describe('NavSegment', async () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [NavSegment],
-      html: `<scale-nav-segment></scale-nav-segment>`,
-    });
+    page = await render<any>(`<scale-nav-segment></scale-nav-segment>`);
   });
   it('smoke test', async () => {
     expect(page.root).toMatchSnapshot();
   });
 
   it('has slot', async () => {
-    page = await newSpecPage({
-      components: [NavSegment],
-      html: `
+    page = await render<any>(`
 			<scale-nav-segment is-active>
 				<div></div>
-			</scale-nav-segment>`,
-    });
+			</scale-nav-segment>`);
     expect(page.root).toMatchSnapshot();
   });
 
@@ -49,7 +44,9 @@ describe('NavSegment', async () => {
   });
 
   it('has class segment-navigation__item', () => {
-    const element = new NavSegment();
+    const element = document.createElement(
+      'scale-nav-segment'
+    ) as unknown as NavSegment;
     expect(element.getCssClassMap()).toContain('segment-navigation__item');
   });
 });

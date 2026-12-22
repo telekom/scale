@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`NavigationSectorMobile > should handle menuItem 1`] = `
-<app-navigation-sector-mobile>
+<app-navigation-sector-mobile class="hydrated">
   <ul class="sector-navigation-mobile">
     <li class="sector-navigation-mobile__item">
       <a aria-current="true" class="sector-navigation-mobile__item-link sector-navigation-mobile__item-link--selected" href="#">
@@ -16,7 +16,7 @@ exports[`NavigationSectorMobile > should handle menuItem 1`] = `
 `;
 
 exports[`NavigationSectorMobile > should handle menuItem w/o children 1`] = `
-<app-navigation-sector-mobile>
+<app-navigation-sector-mobile class="hydrated">
   <ul class="sector-navigation-mobile">
     <li class="sector-navigation-mobile__item">
       <a aria-current="false" class="sector-navigation-mobile__item-link" href="#">
@@ -28,7 +28,7 @@ exports[`NavigationSectorMobile > should handle menuItem w/o children 1`] = `
 `;
 
 exports[`NavigationSectorMobile > should match snapshot 1`] = `
-<app-navigation-sector-mobile>
+<app-navigation-sector-mobile class="hydrated">
   <ul class="sector-navigation-mobile"></ul>
 </app-navigation-sector-mobile>
 `;

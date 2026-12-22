@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`AppNavigationMainMobile > should handle menuitem 1`] = `
-<app-navigation-main-mobile>
+<app-navigation-main-mobile class="hydrated">
   <div class="main-navigation-mobile">
     <div class="main-navigation-mobile__child-menu">
       <a class="main-navigation-mobile__child-menu-current" href="#" tabindex="0">
@@ -49,7 +49,7 @@ exports[`AppNavigationMainMobile > should handle menuitem 1`] = `
 `;
 
 exports[`AppNavigationMainMobile > should handle without childs 1`] = `
-<app-navigation-main-mobile>
+<app-navigation-main-mobile class="hydrated">
   <div class="main-navigation-mobile">
     <div></div>
     <ul class="main-navigation-mobile__main-menu">
@@ -68,7 +68,7 @@ exports[`AppNavigationMainMobile > should handle without childs 1`] = `
 `;
 
 exports[`AppNavigationMainMobile > should match snapshot 1`] = `
-<app-navigation-main-mobile>
+<app-navigation-main-mobile class="hydrated">
   <div class="main-navigation-mobile">
     <div></div>
     <ul class="main-navigation-mobile__main-menu"></ul>

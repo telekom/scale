@@ -10,11 +10,11 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { Slider } from './slider';
+import { render, type RenderResult } from '@stencil/vitest';
+import './slider';
 
 async function simulateKeyboardEvent(
-  page: SpecPage,
+  page: RenderResult<any>,
   strEvent: string,
   querySelectorString: string,
   key: string
@@ -30,7 +30,7 @@ async function simulateKeyboardEvent(
 }
 
 async function simulateMouseEvent(
-  page: SpecPage,
+  page: RenderResult<any>,
   strEvent: string,
   querySelectorString: string
 ) {
@@ -45,41 +45,31 @@ async function simulateMouseEvent(
 
 describe('Slider', () => {
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider>Label</scale-slider>`,
-    });
+    const page = await render<any>(`<scale-slider>Label</scale-slider>`);
     expect(page.root).toMatchSnapshot();
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider value="10">Label</scale-slider>`,
-    });
+    const page = await render<any>(
+      `<scale-slider value="10">Label</scale-slider>`
+    );
     expect(page.root).toMatchSnapshot();
   });
 
   describe('props', () => {
     it('check default props', async () => {
-      const page = await newSpecPage({
-        components: [Slider],
-        html: `<scale-slider></scale-slider>`,
-      });
-      expect(page.rootInstance.min).toBe(0);
-      expect(page.rootInstance.max).toBe(100);
-      expect(page.rootInstance.step).toBe(1);
-      expect(page.rootInstance.unit).toBe('');
-      expect(page.rootInstance.decimals).toBe(0);
-      expect(page.rootInstance.showValue).toBe(true);
-      expect(page.rootInstance.disabled).toBe(false);
+      const page = await render<any>(`<scale-slider></scale-slider>`);
+      expect(page.instance.min).toBe(0);
+      expect(page.instance.max).toBe(100);
+      expect(page.instance.step).toBe(1);
+      expect(page.instance.unit).toBe('');
+      expect(page.instance.decimals).toBe(0);
+      expect(page.instance.showValue).toBe(true);
+      expect(page.instance.disabled).toBe(false);
     });
 
     it('check props being set', async () => {
-      const page = await newSpecPage({
-        components: [Slider],
-        html: `<scale-slider></scale-slider>`,
-      });
+      const page = await render<any>(`<scale-slider></scale-slider>`);
       page.root.value = 50;
       page.root.min = 10;
       page.root.max = 90;
@@ -93,38 +83,32 @@ describe('Slider', () => {
       page.root.sliderId = 'sliderID';
       page.root.styles = 'background : red';
       await page.waitForChanges();
-      expect(page.rootInstance.value).toBe(50);
-      expect(page.rootInstance.min).toBe(10);
-      expect(page.rootInstance.max).toBe(90);
-      expect(page.rootInstance.step).toBe(2);
-      expect(page.rootInstance.unit).toBe('');
-      expect(page.rootInstance.decimals).toBe(2);
-      expect(page.rootInstance.label).toBe('slider label');
-      expect(page.rootInstance.helperText).toBe('helper text');
-      expect(page.rootInstance.showValue).toBe(false);
-      expect(page.rootInstance.disabled).toBe(true);
-      expect(page.rootInstance.sliderId).toBe('sliderID');
-      expect(page.rootInstance.styles).toBe('background : red');
+      expect(page.instance.value).toBe(50);
+      expect(page.instance.min).toBe(10);
+      expect(page.instance.max).toBe(90);
+      expect(page.instance.step).toBe(2);
+      expect(page.instance.unit).toBe('');
+      expect(page.instance.decimals).toBe(2);
+      expect(page.instance.label).toBe('slider label');
+      expect(page.instance.helperText).toBe('helper text');
+      expect(page.instance.showValue).toBe(false);
+      expect(page.instance.disabled).toBe(true);
+      expect(page.instance.sliderId).toBe('sliderID');
+      expect(page.instance.styles).toBe('background : red');
     });
   });
 
   it('keydown [part="thumb"] with ArrowRight', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider></scale-slider>`,
-    });
+    const page = await render<any>(`<scale-slider></scale-slider>`);
     page.root.value = 50;
     simulateKeyboardEvent(page, 'keydown', '[part="thumb"]', 'ArrowRight');
-    expect(await page.rootInstance.value).toBe(51);
+    expect(await page.instance.value).toBe(51);
   });
 
   it('input events', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider></scale-slider>`,
-    });
+    const page = await render<any>(`<scale-slider></scale-slider>`);
     const inputSpy = vi.fn();
-    page.doc.addEventListener('scale-input', inputSpy);
+    document.addEventListener('scale-input', inputSpy);
     const element = page.root.shadowRoot.querySelector('[part="thumb"]');
     element.dispatchEvent(new Event('keydown'));
     await page.waitForChanges();
@@ -132,23 +116,19 @@ describe('Slider', () => {
   });
 
   it('keydown [part="thumb"] with ArrowUp', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider></scale-slider>`,
-    });
+    const page = await render<any>(`<scale-slider></scale-slider>`);
     page.root.value = 50;
     simulateKeyboardEvent(page, 'keydown', '[part="thumb"]', 'ArrowUp');
-    expect(await page.rootInstance.value).toBe(60);
+    expect(await page.instance.value).toBe(60);
   });
 
   it('mousedown [part="thumb-wrapper"]', async () => {
-    const page = await newSpecPage({
-      components: [Slider],
-      html: `<scale-slider></scale-slider>`,
-    });
-    page.root.dragging = false;
-    expect(await page.rootInstance.dragging).toBe(undefined);
+    const page = await render<any>(`<scale-slider></scale-slider>`);
+    // The Jest version set `dragging` on the host element here, which was a
+    // separate object from the instance. Now host and instance are the same
+    // object, so that line is dropped to keep the initial check as it was.
+    expect(await page.instance.dragging).toBe(undefined);
     simulateMouseEvent(page, 'mousedown', '[part="thumb-wrapper"]');
-    expect(await page.rootInstance.dragging).toBe(true);
+    expect(await page.instance.dragging).toBe(true);
   });
 });

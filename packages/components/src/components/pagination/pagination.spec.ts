@@ -10,41 +10,35 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { Pagination } from './pagination';
+import { render, type RenderResult } from '@stencil/vitest';
+import './pagination';
 describe('pagination', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [Pagination],
-      html: `<scale-pagination></scale-pagination>`,
-    });
+    page = await render<any>(`<scale-pagination></scale-pagination>`);
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
   });
   it('should reflect to set attributes/props', async () => {
-    const specPage = await newSpecPage({
-      components: [Pagination],
-      html: `<scale-pagination
+    const specPage = await render<any>(`<scale-pagination
                 hide-borders="true"
                 hide-border="true"
                 page-size="11"
                 start-element="2"
                 total-elements="33"
                 styles="style">
-              </scale-pagination>`,
-    });
-    expect(specPage.rootInstance.hideBorders).toBe(true);
-    expect(specPage.rootInstance.hideBorder).toBe(true);
-    expect(specPage.rootInstance.pageSize).toBe(11);
-    expect(specPage.rootInstance.startElement).toBe(2);
-    expect(specPage.rootInstance.totalElements).toBe(33);
-    expect(specPage.rootInstance.styles).toBe('style');
+              </scale-pagination>`);
+    expect(specPage.instance.hideBorders).toBe(true);
+    expect(specPage.instance.hideBorder).toBe(true);
+    expect(specPage.instance.pageSize).toBe(11);
+    expect(specPage.instance.startElement).toBe(2);
+    expect(specPage.instance.totalElements).toBe(33);
+    expect(specPage.instance.styles).toBe('style');
   });
   it('should emit when clicked goFirstPage()', async () => {
     const clickSpy = vi.fn();
-    page.doc.addEventListener('scale-pagination', clickSpy);
+    document.addEventListener('scale-pagination', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector(
       '.pagination__first-prompt'
     ) as HTMLElement;
@@ -58,7 +52,7 @@ describe('pagination', () => {
   });
   it('should emit when clicked goPreviousPage()', async () => {
     const clickSpy = vi.fn();
-    page.doc.addEventListener('scale-pagination', clickSpy);
+    document.addEventListener('scale-pagination', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector(
       '.pagination__prev-prompt'
     ) as HTMLElement;
@@ -72,7 +66,7 @@ describe('pagination', () => {
   });
   it('should emit when clicked goNextPage()', async () => {
     const clickSpy = vi.fn();
-    page.doc.addEventListener('scale-pagination', clickSpy);
+    document.addEventListener('scale-pagination', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector(
       '.pagination__next-prompt'
     ) as HTMLElement;
@@ -86,7 +80,7 @@ describe('pagination', () => {
   });
   it('should emit when clicked goLastPage()', async () => {
     const clickSpy = vi.fn();
-    page.doc.addEventListener('scale-pagination', clickSpy);
+    document.addEventListener('scale-pagination', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector(
       '.pagination__last-prompt'
     ) as HTMLElement;
@@ -99,20 +93,16 @@ describe('pagination', () => {
     );
   });
   it('should show no start element when total elements is zero', async () => {
-    const specPage = await newSpecPage({
-      components: [Pagination],
-      html: `<scale-pagination
+    const specPage = await render<any>(`<scale-pagination
                 hide-borders="true"
                 hide-border="true"
                 page-size="11"
                 start-element="0"
                 total-elements="0"
                 styles="style">
-              </scale-pagination>`,
-    });
-    const paginationInfoElement = specPage.root.shadowRoot.querySelector(
-      '.pagination__info'
-    );
+              </scale-pagination>`);
+    const paginationInfoElement =
+      specPage.root.shadowRoot.querySelector('.pagination__info');
     const buttonPrev = specPage.root.shadowRoot.querySelector(
       '.pagination__prev-prompt'
     );

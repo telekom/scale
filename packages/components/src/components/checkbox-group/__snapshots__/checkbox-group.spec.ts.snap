@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`CheckboxGroup > should match standard snapshot 1`] = `
-<scale-checkbox-group class="checkbox-group">
+<scale-checkbox-group class="checkbox-group hydrated">
   <!---->
   <div hidden="" slot="checkbox-header">
     <scale-checkbox class="testing" helper-text="helperText" input-id="header-checkbox" label="checkbox" name="nameOfCheckbox" value="1"></scale-checkbox>
@@ -27,7 +27,7 @@ exports[`CheckboxGroup > should match standard snapshot 1`] = `
 `;
 
 exports[`CheckboxGroup > should match standard snapshot 2`] = `
-<scale-checkbox-group class="checkbox-group">
+<scale-checkbox-group class="checkbox-group hydrated">
   <!---->
   <div hidden="" slot="checkbox-header">
     <scale-checkbox class="testing" helper-text="helperText" input-id="header-checkbox" label="checkbox" name="nameOfCheckbox" value="1"></scale-checkbox>
@@ -53,7 +53,7 @@ exports[`CheckboxGroup > should match standard snapshot 2`] = `
 `;
 
 exports[`CheckboxGroup > should select all on master click 1`] = `
-<scale-checkbox-group class="checkbox-group">
+<scale-checkbox-group class="checkbox-group hydrated">
   <!---->
   <div hidden="" slot="checkbox-header">
     <scale-checkbox class="testing" helper-text="helperText" input-id="header-checkbox" label="checkbox" name="nameOfCheckbox" value="1"></scale-checkbox>
@@ -82,7 +82,7 @@ exports[`CheckboxGroup > should select all on master click 1`] = `
 `;
 
 exports[`CheckboxGroup > should select all on master click 2`] = `
-<scale-checkbox-group class="checkbox-group">
+<scale-checkbox-group class="checkbox-group hydrated">
   <!---->
   <div hidden="" slot="checkbox-header">
     <scale-checkbox class="testing" helper-text="helperText" input-id="header-checkbox" label="checkbox" name="nameOfCheckbox" value="1"></scale-checkbox>

@@ -1,20 +1,17 @@
 import { describe, it, expect, vi } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { DropdownSelect } from './dropdown-select';
+import { render } from '@stencil/vitest';
+import './dropdown-select';
 
-describe('DropdownSelect', function() {
+describe('DropdownSelect', function () {
   it('should take options via slots', async () => {
-    const page = await newSpecPage({
-      components: [DropdownSelect],
-      html: `
+    await render<any>(`
       <scale-dropdown-select>
         <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
         <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
         <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
-      </scale-dropdown-select>`,
-    });
+      </scale-dropdown-select>`);
 
-    const optionsEls = page.doc
+    const optionsEls = document
       .querySelector('scale-dropdown-select')
       .shadowRoot.querySelectorAll('[role="option"]');
     const { id, textContent } = optionsEls[0];
@@ -27,17 +24,14 @@ describe('DropdownSelect', function() {
 
   it('should render a label, helper-text, value', async () => {
     const [label, helperText] = ['My Select', 'Some info'];
-    const page = await newSpecPage({
-      components: [DropdownSelect],
-      html: `
+    const page = await render<any>(`
         <scale-dropdown-select label='${label}' helper-text='${helperText}' value="cedric">
             <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
             <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
             <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
-        </scale-dropdown-select>`,
-    });
+        </scale-dropdown-select>`);
 
-    const selectEl = page.doc.querySelector('scale-dropdown-select');
+    const selectEl = document.querySelector('scale-dropdown-select');
 
     const labelEl = selectEl.shadowRoot.querySelector('[part="label"]');
     const helperTextEl = selectEl.shadowRoot.querySelector('scale-helper-text');
@@ -52,16 +46,13 @@ describe('DropdownSelect', function() {
 
   it('should propagate aria details id to the combobox when no helper text is set', async () => {
     const ariaDetailsId = 'dropdown-select-extra-details';
-    const page = await newSpecPage({
-      components: [DropdownSelect],
-      html: `
+    await render<any>(`
         <scale-dropdown-select label="My Select" aria-details-id="${ariaDetailsId}">
           <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
           <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
-        </scale-dropdown-select>`,
-    });
+        </scale-dropdown-select>`);
 
-    const selectEl = page.doc.querySelector('scale-dropdown-select');
+    const selectEl = document.querySelector('scale-dropdown-select');
     const comboboxEl = selectEl.shadowRoot.querySelector(
       '[part="combobox"]'
     ) as HTMLElement;
@@ -72,9 +63,7 @@ describe('DropdownSelect', function() {
 
   it('should keep helper text as aria-describedby and aria details on the combobox', async () => {
     const ariaDetailsId = 'dropdown-select-extra-details';
-    const page = await newSpecPage({
-      components: [DropdownSelect],
-      html: `
+    await render<any>(`
         <scale-dropdown-select
           label="My Select"
           helper-text="Some info"
@@ -82,10 +71,9 @@ describe('DropdownSelect', function() {
         >
           <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
           <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
-        </scale-dropdown-select>`,
-    });
+        </scale-dropdown-select>`);
 
-    const selectEl = page.doc.querySelector('scale-dropdown-select');
+    const selectEl = document.querySelector('scale-dropdown-select');
     const comboboxEl = selectEl.shadowRoot.querySelector(
       '[part="combobox"]'
     ) as HTMLElement;
@@ -100,25 +88,22 @@ describe('DropdownSelect', function() {
   });
 
   it('should be able to change it`s value via click and emit an event', async () => {
-    const page = await newSpecPage({
-      components: [DropdownSelect],
-      html: `
+    const page = await render<any>(`
         <scale-dropdown-select>
             <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
             <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
             <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
-        </scale-dropdown-select>`,
-    });
+        </scale-dropdown-select>`);
 
     const changeSpy = vi.fn();
 
-    const selectEl = page.doc.querySelector('scale-dropdown-select');
+    const selectEl = document.querySelector('scale-dropdown-select');
     selectEl.addEventListener('scale-change', changeSpy);
     const comboboxEl = selectEl.shadowRoot.querySelector(
       '[part="combobox"]'
     ) as HTMLElement;
-    comboboxEl.scrollIntoView = function() {};
-    comboboxEl.focus = function() {};
+    comboboxEl.scrollIntoView = function () {};
+    comboboxEl.focus = function () {};
     const optionsEls = selectEl.shadowRoot.querySelectorAll(
       '[role="option"]'
     ) as NodeListOf<HTMLElement>;
@@ -139,29 +124,24 @@ describe('DropdownSelect', function() {
 
   describe('when clicking on disabled option', () => {
     it('should neither change it`s value, nor emit an event', async () => {
-      const page = await newSpecPage({
-        components: [DropdownSelect],
-        html: `
+      const page = await render<any>(`
         <scale-dropdown-select value="">
             <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
             <scale-dropdown-select-item value="cedric" disabled>Cedric</scale-dropdown-select-item>
             <scale-dropdown-select-item value="cem" disabled>Cem</scale-dropdown-select-item>
-        </scale-dropdown-select>`,
-      });
+        </scale-dropdown-select>`);
 
       const clickSpy = vi.fn();
       const changeSpy = vi.fn();
 
-      const selectEl = page.doc.querySelector('scale-dropdown-select');
+      const selectEl = document.querySelector('scale-dropdown-select');
       selectEl.addEventListener('scale-change', changeSpy);
-      const comboboxEl: HTMLElement = selectEl.shadowRoot.querySelector(
-        '[part="combobox"]'
-      );
-      comboboxEl.scrollIntoView = function() {};
-      comboboxEl.focus = function() {};
-      const optionsEls: NodeListOf<HTMLElement> = selectEl.shadowRoot.querySelectorAll(
-        '[role="option"]'
-      );
+      const comboboxEl: HTMLElement =
+        selectEl.shadowRoot.querySelector('[part="combobox"]');
+      comboboxEl.scrollIntoView = function () {};
+      comboboxEl.focus = function () {};
+      const optionsEls: NodeListOf<HTMLElement> =
+        selectEl.shadowRoot.querySelectorAll('[role="option"]');
       optionsEls[1].addEventListener('click', clickSpy);
 
       comboboxEl.click();
@@ -185,15 +165,14 @@ describe('DropdownSelect', function() {
       </scale-dropdown-select>`;
 
     async function setup() {
-      const page = await newSpecPage({ components: [DropdownSelect], html });
+      const page = await render<any>(html);
       const changeSpy = vi.fn();
-      const selectEl = page.doc.querySelector('scale-dropdown-select');
+      const selectEl = document.querySelector('scale-dropdown-select');
       selectEl.addEventListener('scale-change', changeSpy);
-      const comboboxEl: HTMLElement = selectEl.shadowRoot.querySelector(
-        '[part="combobox"]'
-      );
-      comboboxEl.scrollIntoView = function() {};
-      comboboxEl.focus = function() {};
+      const comboboxEl: HTMLElement =
+        selectEl.shadowRoot.querySelector('[part="combobox"]');
+      comboboxEl.scrollIntoView = function () {};
+      comboboxEl.focus = function () {};
       return { page, changeSpy, selectEl, comboboxEl };
     }
 
@@ -206,9 +185,8 @@ describe('DropdownSelect', function() {
 
     it('should neither open nor change it`s value on click', async () => {
       const { page, changeSpy, selectEl, comboboxEl } = await setup();
-      const optionsEls: NodeListOf<HTMLElement> = selectEl.shadowRoot.querySelectorAll(
-        '[role="option"]'
-      );
+      const optionsEls: NodeListOf<HTMLElement> =
+        selectEl.shadowRoot.querySelectorAll('[role="option"]');
 
       comboboxEl.click();
       await page.waitForChanges();
@@ -222,20 +200,16 @@ describe('DropdownSelect', function() {
     });
 
     it('should still close on blur when readonly is set while open', async () => {
-      const page = await newSpecPage({
-        components: [DropdownSelect],
-        html: `
+      const page = await render<any>(`
         <scale-dropdown-select value="caspar">
             <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
             <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
-        </scale-dropdown-select>`,
-      });
-      const selectEl = page.doc.querySelector('scale-dropdown-select');
-      const comboboxEl: HTMLElement = selectEl.shadowRoot.querySelector(
-        '[part="combobox"]'
-      );
-      comboboxEl.scrollIntoView = function() {};
-      comboboxEl.focus = function() {};
+        </scale-dropdown-select>`);
+      const selectEl = document.querySelector('scale-dropdown-select');
+      const comboboxEl: HTMLElement =
+        selectEl.shadowRoot.querySelector('[part="combobox"]');
+      comboboxEl.scrollIntoView = function () {};
+      comboboxEl.focus = function () {};
 
       comboboxEl.click();
       await page.waitForChanges();

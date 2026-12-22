@@ -10,60 +10,52 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { Card } from './card';
+import { render } from '@stencil/vitest';
+import './card';
 
 describe('Card', () => {
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Card],
-      html: `<scale-card>Label</scale-card>`,
-    });
+    const page = await render<any>(`<scale-card>Label</scale-card>`);
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle to prop', async () => {
-    const page = await newSpecPage({
-      components: [Card],
-      html: `<scale-card to="adresse">Label</scale-card>`,
-    });
-    expect(page.rootInstance.to).toBe('adresse');
+    const page = await render<any>(
+      `<scale-card to="adresse">Label</scale-card>`
+    );
+    expect(page.instance.to).toBe('adresse');
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle target prop', async () => {
-    const page = await newSpecPage({
-      components: [Card],
-      html: `<scale-card target="card target">Label</scale-card>`,
-    });
-    expect(page.rootInstance.target).toBe('card target');
+    const page = await render<any>(
+      `<scale-card target="card target">Label</scale-card>`
+    );
+    expect(page.instance.target).toBe('card target');
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle styles prop', async () => {
-    const page = await newSpecPage({
-      components: [Card],
-      html: `<scale-card styles="color=red">Label</scale-card>`,
-    });
-    expect(page.rootInstance.styles).toBe('color=red');
+    const page = await render<any>(
+      `<scale-card styles="color=red">Label</scale-card>`
+    );
+    expect(page.instance.styles).toBe('color=red');
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle rel prop', async () => {
-    const page = await newSpecPage({
-      components: [Card],
-      html: `<scale-card rel="card rel">Label</scale-card>`,
-    });
-    expect(page.rootInstance.rel).toBe('card rel');
+    const page = await render<any>(
+      `<scale-card rel="card rel">Label</scale-card>`
+    );
+    expect(page.instance.rel).toBe('card rel');
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle label prop', async () => {
-    const page = await newSpecPage({
-      components: [Card],
-      html: `<scale-card label="card label">Label</scale-card>`,
-    });
-    expect(page.rootInstance.label).toBe('card label');
+    const page = await render<any>(
+      `<scale-card label="card label">Label</scale-card>`
+    );
+    expect(page.instance.label).toBe('card label');
     expect(page.root).toMatchSnapshot();
   });
 });

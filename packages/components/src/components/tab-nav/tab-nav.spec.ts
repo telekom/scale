@@ -10,16 +10,13 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { TabNav } from './tab-nav';
+import { render } from '@stencil/vitest';
+import './tab-nav';
 
 describe('TabNav', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [TabNav],
-      html: `<scale-tab-nav></scale-tab-nav>`,
-    });
+    page = await render<any>(`<scale-tab-nav></scale-tab-nav>`);
   });
 
   it('should match snapshot', async () => {

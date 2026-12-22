@@ -10,23 +10,23 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { AppFooter } from './app-footer';
+import { render } from '@stencil/vitest';
+import type { AppFooter } from './app-footer';
+import './app-footer';
 
 describe('AppFooter', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [AppFooter],
-      html: `<scale-app-footer></scale-app-footer>`,
-    });
+    page = await render<any>(`<scale-app-footer></scale-app-footer>`);
   });
 
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
   });
   it('should handle css classes', () => {
-    const element = new AppFooter();
+    const element = document.createElement(
+      'scale-app-footer'
+    ) as unknown as AppFooter;
 
     element.variant = 'standard';
     expect(element.getCssClassMap()).toContain('footer--variant-standard');

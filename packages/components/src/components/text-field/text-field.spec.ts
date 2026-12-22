@@ -10,17 +10,17 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { TextField } from './text-field';
+import { render } from '@stencil/vitest';
+import type { TextField } from './text-field';
+import './text-field';
 
 describe('TextField', () => {
   let page;
   const TEST_VALUE = 'Test Value';
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [TextField],
-      html: `<scale-text-field label="test"></scale-text-field>`,
-    });
+    page = await render<any>(
+      `<scale-text-field label="test"></scale-text-field>`
+    );
   });
 
   it('should match snapshot', async () => {
@@ -28,9 +28,7 @@ describe('TextField', () => {
   });
 
   it('should reflect attributes/props being set', async () => {
-    const specPage = await newSpecPage({
-      components: [TextField],
-      html: `<scale-text-field
+    const specPage = await render<any>(`<scale-text-field
                  type ="email"
                  input-mode-type="email"
                  name ="name"
@@ -47,37 +45,40 @@ describe('TextField', () => {
                  transparent ="true"
                  styles ="styles"
                  list="datalist"
-              ></scale-text-field>`,
-    });
+              ></scale-text-field>`);
 
-    expect(specPage.rootInstance.type).toBe('email');
-    expect(specPage.rootInstance.inputModeType).toBe('email');
-    expect(specPage.rootInstance.name).toBe('name');
-    expect(specPage.rootInstance.label).toBe('label');
-    expect(specPage.rootInstance.maxLength).toBe(2);
-    expect(specPage.rootInstance.minLength).toBe(1);
-    expect(specPage.rootInstance.invalid).toBe(true);
-    expect(specPage.rootInstance.placeholder).toBe('placeholder');
-    expect(specPage.rootInstance.disabled).toBe(true);
-    expect(specPage.rootInstance.required).toBe(true);
-    expect(specPage.rootInstance.counter).toBe(true);
-    expect(specPage.rootInstance.value).toBe('value');
-    expect(specPage.rootInstance.transparent).toBe(true);
-    expect(specPage.rootInstance.styles).toBe('styles');
-    expect(specPage.rootInstance.inputId).toBe('input-text-field1');
-    expect(specPage.rootInstance.hasFocus).toBe(false);
-    expect(specPage.rootInstance.list).toBe('datalist');
+    expect(specPage.instance.type).toBe('email');
+    expect(specPage.instance.inputModeType).toBe('email');
+    expect(specPage.instance.name).toBe('name');
+    expect(specPage.instance.label).toBe('label');
+    expect(specPage.instance.maxLength).toBe(2);
+    expect(specPage.instance.minLength).toBe(1);
+    expect(specPage.instance.invalid).toBe(true);
+    expect(specPage.instance.placeholder).toBe('placeholder');
+    expect(specPage.instance.disabled).toBe(true);
+    expect(specPage.instance.required).toBe(true);
+    expect(specPage.instance.counter).toBe(true);
+    expect(specPage.instance.value).toBe('value');
+    expect(specPage.instance.transparent).toBe(true);
+    expect(specPage.instance.styles).toBe('styles');
+    expect(specPage.instance.inputId).toBe('input-text-field1');
+    expect(specPage.instance.hasFocus).toBe(false);
+    expect(specPage.instance.list).toBe('datalist');
   });
 
   it('should handle focus with right hasFocus state', async () => {
-    const textField = new TextField();
+    const textField = document.createElement(
+      'scale-text-field'
+    ) as unknown as TextField;
     textField.hasFocus = false;
     textField.handleFocus();
     expect(textField.hasFocus).toBeTruthy();
   });
 
   it('should handle blur with right hasFocus state', async () => {
-    const textField = new TextField();
+    const textField = document.createElement(
+      'scale-text-field'
+    ) as unknown as TextField;
     textField.hasFocus = true;
     textField.handleBlur();
     expect(textField.hasFocus).toBeFalsy();
@@ -86,25 +87,25 @@ describe('TextField', () => {
   it('should handle helperText prop', async () => {
     page.root.helperText = 'help';
     await page.waitForChanges();
-    expect(page.rootInstance.helperText).toBe('help');
+    expect(page.instance.helperText).toBe('help');
   });
 
   it('should handle maxLength prop', async () => {
     page.root.maxLength = 15;
     await page.waitForChanges();
-    expect(page.rootInstance.maxLength).toBe(15);
+    expect(page.instance.maxLength).toBe(15);
   });
 
   it('should handle minLength prop', async () => {
     page.root.minLength = 5;
     await page.waitForChanges();
-    expect(page.rootInstance.minLength).toBe(5);
+    expect(page.instance.minLength).toBe(5);
   });
 
   it('should emit on input', async () => {
     const inputSpy = vi.fn();
-    page.doc.addEventListener('scale-input', inputSpy);
-    const inputField = page.doc.querySelector('input');
+    document.addEventListener('scale-input', inputSpy);
+    const inputField = document.querySelector('input');
     inputField.value = TEST_VALUE;
     await inputField.dispatchEvent(new Event('input'));
     await page.waitForChanges();
@@ -112,29 +113,29 @@ describe('TextField', () => {
   });
   it('should react on change event', async () => {
     // const changeSpy = vi.fn();
-    // page.doc.addEventListener('scale-change', changeSpy);
-    const inputField = page.doc.querySelector('input');
+    // document.addEventListener('scale-change', changeSpy);
+    const inputField = document.querySelector('input');
     inputField.value = TEST_VALUE;
     await inputField.dispatchEvent(new Event('change'));
     await page.waitForChanges();
-    expect(page.rootInstance.value).toBe('Test Value');
+    expect(page.instance.value).toBe('Test Value');
     inputField.value = '';
     await inputField.dispatchEvent(new Event('change'));
     await page.waitForChanges();
-    expect(page.rootInstance.value).toBe('');
+    expect(page.instance.value).toBe('');
     // expect(changeSpy).toHaveBeenCalled();
   });
   it('should emit on change', async () => {
     const emitSpy = vi.fn();
-    page.doc.addEventListener('scale-change', emitSpy);
-    page.rootInstance.emitChange();
+    document.addEventListener('scale-change', emitSpy);
+    page.instance.emitChange();
     await page.waitForChanges();
     expect(emitSpy).toHaveBeenCalled();
   });
   it('should emit on focus', async () => {
     const focusSpy = vi.fn();
-    page.doc.addEventListener('scale-focus', focusSpy);
-    const inputField = page.doc.querySelector('input');
+    document.addEventListener('scale-focus', focusSpy);
+    const inputField = document.querySelector('input');
     inputField.value = TEST_VALUE;
     await inputField.dispatchEvent(new Event('focus'));
     await page.waitForChanges();
@@ -142,8 +143,8 @@ describe('TextField', () => {
   });
   it('should emit on blur', async () => {
     const blurSpy = vi.fn();
-    page.doc.addEventListener('scale-blur', blurSpy);
-    const inputField = page.doc.querySelector('input');
+    document.addEventListener('scale-blur', blurSpy);
+    const inputField = document.querySelector('input');
     inputField.value = TEST_VALUE;
     await inputField.dispatchEvent(new Event('blur'));
     await page.waitForChanges();
@@ -151,8 +152,8 @@ describe('TextField', () => {
   });
   it('should emit on keydown', async () => {
     const keyDownSpy = vi.fn();
-    page.doc.addEventListener('scale-keydown', keyDownSpy);
-    const inputField = page.doc.querySelector('input');
+    document.addEventListener('scale-keydown', keyDownSpy);
+    const inputField = document.querySelector('input');
     inputField.value = TEST_VALUE;
     await inputField.dispatchEvent(new Event('keydown'));
     await page.waitForChanges();
@@ -160,7 +161,9 @@ describe('TextField', () => {
   });
 
   it('should handle css classes', () => {
-    const element = new TextField();
+    const element = document.createElement(
+      'scale-text-field'
+    ) as unknown as TextField;
 
     element.type = 'email';
     expect(element.getCssClassMap()).toContain('text-field--type-email');
@@ -185,7 +188,9 @@ describe('TextField', () => {
   });
 
   it('should handle hasFocus right', () => {
-    const element = new TextField();
+    const element = document.createElement(
+      'scale-text-field'
+    ) as unknown as TextField;
     element.handleFocus();
     expect(element.hasFocus).toBeTruthy();
     element.handleBlur();
@@ -193,14 +198,13 @@ describe('TextField', () => {
   });
 
   it('should emit Onchange only once', async () => {
-    const controlledInputPage = await newSpecPage({
-      components: [TextField],
-      html: `<scale-text-field controlled></scale-text-field>`,
-    });
+    const controlledInputPage = await render<any>(
+      `<scale-text-field controlled></scale-text-field>`
+    );
     const inputSpy = vi.fn();
-    controlledInputPage.doc.addEventListener('scale-change', inputSpy);
+    document.addEventListener('scale-change', inputSpy);
 
-    const inputField = controlledInputPage.doc.querySelector('input');
+    const inputField = document.querySelector('input');
 
     inputField.value = TEST_VALUE;
     await inputField.dispatchEvent(new Event('input'));

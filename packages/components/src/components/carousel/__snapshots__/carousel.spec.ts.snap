@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Carousel > should match snapshot 1`] = `
-<scale-carousel>
+<scale-carousel class="hydrated">
   <template shadowrootmode="open">
     <div class="carousel">
       <div class="carousel__container">

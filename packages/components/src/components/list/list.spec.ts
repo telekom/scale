@@ -10,20 +10,18 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { List } from './list';
+import { render } from '@stencil/vitest';
+import type { List } from './list';
+import './list';
 
 describe('List', () => {
   let element;
   beforeEach(async () => {
-    element = new List();
+    element = document.createElement('scale-list') as unknown as List;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [List],
-      html: `<scale-list>default</scale-list>`,
-    });
+    const page = await render<any>(`<scale-list>default</scale-list>`);
     expect(page.root).toMatchSnapshot();
   });
 
@@ -33,14 +31,11 @@ describe('List', () => {
   });
 
   it('should handle listItem', async () => {
-    const page = await newSpecPage({
-      components: [List],
-      html: `
+    const page = await render<any>(`
         <scale-list ordered>
           <scale-list-item>
           </scale-list-item>
-        </scale-list>`,
-    });
+        </scale-list>`);
     expect(page.root).toMatchSnapshot();
   });
 });

@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`SegmentedButton > should match selected button snapshot 1`] = `
-<scale-segmented-button>
+<scale-segmented-button class="hydrated">
   <template shadowrootmode="open">
     <div aria-label="segment button with 2" class="segmented-button segmented-button--small" part="segmented-button small" role="group" style="grid-template-columns: repeat(2, auto);">
       <slot></slot>
@@ -17,7 +17,7 @@ exports[`SegmentedButton > should match selected button snapshot 1`] = `
 `;
 
 exports[`SegmentedButton > should match standard snapshot 1`] = `
-<scale-segmented-button>
+<scale-segmented-button class="hydrated">
   <template shadowrootmode="open">
     <div aria-label="segment button with 4" class="segmented-button segmented-button--small" part="segmented-button small" role="group" style="grid-template-columns: repeat(4, auto);">
       <slot></slot>

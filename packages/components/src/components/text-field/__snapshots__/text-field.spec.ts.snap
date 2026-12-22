@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`TextField > should match snapshot 1`] = `
-<scale-text-field label="test">
+<scale-text-field class="hydrated" label="test">
   <div class="text-field text-field--type-text text-field--variant-informational">
     <label class="text-field__label" for="input-text-field-0" id="input-text-field-0-label">
       test

@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Toggle Group > snapshots > default props 1`] = `
-<scale-toggle-group>
+<scale-toggle-group class="hydrated">
   <template shadowrootmode="open">
     <div aria-label="toggle button group with 3 buttons" class="toggle-group toggle-group--inline" part="toggle-group inline" role="group">
       <slot></slot>
@@ -20,7 +20,7 @@ exports[`Toggle Group > snapshots > default props 1`] = `
 `;
 
 exports[`Toggle Group > snapshots > disabled 1`] = `
-<scale-toggle-group aria-label="Aria Label" disabled="">
+<scale-toggle-group aria-label="Aria Label" class="hydrated" disabled="">
   <template shadowrootmode="open">
     <div aria-label="toggle button group with 3 buttons" class="toggle-group toggle-group--disabled toggle-group--inline" part="toggle-group inline disabled" role="group">
       <slot></slot>
@@ -39,7 +39,7 @@ exports[`Toggle Group > snapshots > disabled 1`] = `
 `;
 
 exports[`Toggle Group > snapshots > size small, multi false 1`] = `
-<scale-toggle-group single-select="true" size="small">
+<scale-toggle-group class="hydrated" single-select="true" size="small">
   <template shadowrootmode="open">
     <div aria-label="toggle button group with 3 buttons" class="toggle-group toggle-group--inline" part="toggle-group inline" role="group">
       <slot></slot>
@@ -58,7 +58,7 @@ exports[`Toggle Group > snapshots > size small, multi false 1`] = `
 `;
 
 exports[`Toggle Group > snapshots > styles 1`] = `
-<scale-toggle-group styles="color:red">
+<scale-toggle-group class="hydrated" styles="color:red">
   <template shadowrootmode="open">
     <style>
       color:red

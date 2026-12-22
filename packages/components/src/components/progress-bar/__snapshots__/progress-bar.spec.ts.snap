@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`ProgressBar > check props 1`] = `
-<scale-progress-bar label="testLabel" percentage="18" percentage-start="5" show-status="" status-description="statusDescription" status-inside="" stroke-width="24" styles="color:blue;" text-inside="">
+<scale-progress-bar class="hydrated" label="testLabel" percentage="18" percentage-start="5" show-status="" status-description="statusDescription" status-inside="" stroke-width="24" styles="color:blue;" text-inside="">
   <template shadowrootmode="open">
     <style>
       color:blue;
@@ -44,7 +44,7 @@ exports[`ProgressBar > check props 1`] = `
 `;
 
 exports[`ProgressBar > should match snapshot 1`] = `
-<scale-progress-bar>
+<scale-progress-bar class="hydrated">
   <template shadowrootmode="open">
     <style>
       @keyframes showProgress {

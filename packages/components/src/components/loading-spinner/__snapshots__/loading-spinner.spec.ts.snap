@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`LoadingSpinner > should match snapshot 1`] = `
-<scale-loading-spinner>
+<scale-loading-spinner class="hydrated">
   <template shadowrootmode="open">
     <div class="spinner spinner--alignment-horizontal spinner--size-small spinner--variant-primary" part="spinner alignment-horizontal variant-primary size-small">
       <div class="spinner__container" part="container">

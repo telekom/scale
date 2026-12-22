@@ -10,8 +10,9 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { Breadcrumb } from './breadcrumb';
+import { render, type RenderResult } from '@stencil/vitest';
+import type { Breadcrumb } from './breadcrumb';
+import './breadcrumb';
 // import { styles } from './breadcrumb.styles';
 // import jss from 'jss';
 
@@ -19,45 +20,48 @@ describe('Breadcrumb', () => {
   /* let element;
   let stylesheet;
   beforeEach(async () => {
-    element = new Breadcrumb();
+    element = (document.createElement('scale-breadcrumb') as unknown as Breadcrumb);
     stylesheet = element.stylesheet = jss.createStyleSheet(styles as any);
   }); */
 
   let element;
-  let page: SpecPage;
+  let page: RenderResult<any>;
   let component;
 
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [Breadcrumb],
-      html: `<div></div>`,
-    });
+    page = await render<any>(`<div></div>`);
 
-    component = page.doc.createElement('scale-breadcrumb');
+    component = document.createElement('scale-breadcrumb');
     page.root.appendChild(component);
   });
 
   it('has class breadcrumb', () => {
-    element = new Breadcrumb();
+    element = document.createElement(
+      'scale-breadcrumb'
+    ) as unknown as Breadcrumb;
     expect(element.getCssClassMap()).toContain('breadcrumb');
   });
 
   it('linksArray initially empty', () => {
-    element = new Breadcrumb();
+    element = document.createElement(
+      'scale-breadcrumb'
+    ) as unknown as Breadcrumb;
     element.setLinksArray();
     expect(element.linksArray.length).toEqual(0);
   });
 
   it('should match snapshot', async () => {
-    expect(page.root).toMatchSnapshot();
+    // The Jest page.root was the first component in the page (this breadcrumb),
+    // not the wrapping <div>.
+    expect(component).toMatchSnapshot();
   });
 
-  //  page.rootInstance is undefined => Solution to be found
+  //  page.instance is undefined => Solution to be found
 
   it('has no separator', async () => {
-    const el1 = page.doc.createElement('a');
-    const el2 = page.doc.createElement('a');
-    const el3 = page.doc.createElement('span');
+    const el1 = document.createElement('a');
+    const el2 = document.createElement('a');
+    const el3 = document.createElement('span');
     component.appendChild(el1);
     component.appendChild(el2);
     component.appendChild(el3);
@@ -68,9 +72,9 @@ describe('Breadcrumb', () => {
   });
 
   it('has separator', async () => {
-    /* const el1 = page.doc.createElement('a');
-    const el2 = page.doc.createElement('a'); */
-    const el3 = page.doc.createElement('span');
+    /* const el1 = document.createElement('a');
+    const el2 = document.createElement('a'); */
+    const el3 = document.createElement('span');
     el3.setAttribute('slot', 'separator');
     /*  component.appendChild(el1);
     component.appendChild(el2); */

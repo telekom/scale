@@ -10,8 +10,8 @@
  */
 
 import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { SidebarNav } from './sidebar-nav';
+import { render } from '@stencil/vitest';
+import './sidebar-nav';
 
 describe('SidebarNav', () => {
   let page: any;
@@ -27,40 +27,29 @@ describe('SidebarNav', () => {
     });
   });
   it('should match snapshot', async () => {
-    page = await newSpecPage({
-      components: [SidebarNav],
-      html: `<scale-sidebar-nav></scale-sidebar-nav>`,
-    });
+    page = await render<any>(`<scale-sidebar-nav></scale-sidebar-nav>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should handle scale-sidebar-nav-collapsuible child', async () => {
-    page = await newSpecPage({
-      components: [SidebarNav],
-      html: `
+    page = await render<any>(`
         <scale-sidebar-nav>
           <scale-sidebar-nav-collapsible>
           </scale-sidebar-nav-collapsible>
-        </scale-sidebar-nav>`,
-    });
+        </scale-sidebar-nav>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should handle scale-sidebar-nav-collapsuible child level 1', async () => {
-    page = await newSpecPage({
-      components: [SidebarNav],
-      html: `
+    page = await render<any>(`
         <scale-sidebar-nav>
           <scale-sidebar-nav-collapsible>
           <scale-sidebar-nav-item>
           </scale-sidebar-nav-item>
           </scale-sidebar-nav-collapsible>
-        </scale-sidebar-nav>`,
-    });
+        </scale-sidebar-nav>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should handle scale-sidebar-nav-collapsuible child level 2', async () => {
-    page = await newSpecPage({
-      components: [SidebarNav],
-      html: `
+    page = await render<any>(`
         <scale-sidebar-nav>
           <scale-sidebar-nav-collapsible>
           <scale-sidebar-nav-collapsible>
@@ -68,14 +57,11 @@ describe('SidebarNav', () => {
             </scale-sidebar-nav-item >
           </scale-sidebar-nav-collapsible>
           </scale-sidebar-nav-collapsible>
-        </scale-sidebar-nav>`,
-    });
+        </scale-sidebar-nav>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should handle scale-sidebar-nav-collapsuible child level 2', async () => {
-    page = await newSpecPage({
-      components: [SidebarNav],
-      html: `
+    page = await render<any>(`
         <scale-sidebar-nav>
           <scale-sidebar-nav-collapsible>
           <scale-sidebar-nav-collapsible>
@@ -84,30 +70,23 @@ describe('SidebarNav', () => {
             <scale-sidebar-nav-item >
           </scale-sidebar-nav-collapsible>
           </scale-sidebar-nav-collapsible>
-        </scale-sidebar-nav>`,
-    });
+        </scale-sidebar-nav>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should handle scale-sidebar-nav-item child', async () => {
-    page = await newSpecPage({
-      components: [SidebarNav],
-      html: `
+    page = await render<any>(`
         <scale-sidebar-nav>
           <scale-sidebar-nav-item>
           </scale-sidebar-nav-item>
-        </scale-sidebar-nav>`,
-    });
+        </scale-sidebar-nav>`);
     expect(page.root).toMatchSnapshot();
   });
   it('should handle click', async () => {
-    page = await newSpecPage({
-      components: [SidebarNav],
-      html: `
+    page = await render<any>(`
         <scale-sidebar-nav collapsible=true>
           <scale-sidebar-nav-item>
           </scale-sidebar-nav-item>
-        </scale-sidebar-nav>`,
-    });
+        </scale-sidebar-nav>`);
 
     simulateMouseEvent('click', 'button', expect(page.root).toMatchSnapshot());
   });

@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`TabHeader > should handle selected 1`] = `
-<scale-tab-header aria-selected="false" id="scale-tab-header-2" role="tab" selected="true" tabindex="-1">
+<scale-tab-header aria-selected="false" class="hydrated" id="scale-tab-header-2" role="tab" selected="true" tabindex="-1">
   <template shadowrootmode="open">
     <span class="tab-header" part="tab-header"></span>
   </template>
@@ -9,7 +9,7 @@ exports[`TabHeader > should handle selected 1`] = `
 `;
 
 exports[`TabHeader > should match snapshot 1`] = `
-<scale-tab-header aria-selected="false" id="scale-tab-header-0" role="tab" tabindex="-1">
+<scale-tab-header aria-selected="false" class="hydrated" id="scale-tab-header-0" role="tab" tabindex="-1">
   <template shadowrootmode="open">
     <span class="tab-header" part="tab-header">
       <slot></slot>

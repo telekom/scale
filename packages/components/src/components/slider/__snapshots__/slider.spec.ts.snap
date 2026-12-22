@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Slider > should match snapshot 1`] = `
-<scale-slider value="0" value-from="0" value-to="0">
+<scale-slider class="hydrated" value="0" value-from="0" value-to="0">
   <template shadowrootmode="open">
     <div part="base">
       <div part="label-wrapper">
@@ -27,7 +27,7 @@ exports[`Slider > should match snapshot 1`] = `
 `;
 
 exports[`Slider > should match snapshot 2`] = `
-<scale-slider value="10" value-from="0" value-to="0">
+<scale-slider class="hydrated" value="10" value-from="0" value-to="0">
   <template shadowrootmode="open">
     <div part="base">
       <div part="label-wrapper">

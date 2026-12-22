@@ -10,18 +10,15 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { RatingStars } from './rating-stars';
+import { render, type RenderResult } from '@stencil/vitest';
+import './rating-stars';
 
 describe('RatingStars', () => {
-  let page: SpecPage;
+  let page: RenderResult<any>;
 
   describe('props', () => {
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [RatingStars],
-        html: `<scale-rating-stars></scale-rating-stars>`,
-      });
+      page = await render<any>(`<scale-rating-stars></scale-rating-stars>`);
     });
 
     it('check non default props', async () => {
@@ -35,69 +32,61 @@ describe('RatingStars', () => {
       page.root.ariaLabelTranslation = '$value aus $max Sternen';
       page.root.label = 'Rating Label';
       await page.waitForChanges();
-      expect(page.rootInstance.maxRating).toBe(7);
-      expect(page.rootInstance.max).toBe(7);
-      expect(page.rootInstance.minRating).toBe(0);
-      expect(page.rootInstance.rating).toBe(4);
-      expect(page.rootInstance.starSize).toBe('small');
-      expect(page.rootInstance.size).toBe('small');
-      expect(page.rootInstance.disabled).toBe(true);
-      expect(page.rootInstance.ariaLabelTranslation).toBe(
+      expect(page.instance.maxRating).toBe(7);
+      expect(page.instance.max).toBe(7);
+      expect(page.instance.minRating).toBe(0);
+      expect(page.instance.rating).toBe(4);
+      expect(page.instance.starSize).toBe('small');
+      expect(page.instance.size).toBe('small');
+      expect(page.instance.disabled).toBe(true);
+      expect(page.instance.ariaLabelTranslation).toBe(
         '$value aus $max Sternen'
       );
-      expect(page.rootInstance.label).toBe('Rating Label');
+      expect(page.instance.label).toBe('Rating Label');
     });
   });
 
   describe('snapshots', () => {
     it('rating 2', async () => {
-      page = await newSpecPage({
-        components: [RatingStars],
-        html: `<scale-rating-stars rating="2"></scale-rating-stars>`,
-      });
+      page = await render<any>(
+        `<scale-rating-stars rating="2"></scale-rating-stars>`
+      );
       expect(page.root).toMatchSnapshot();
     });
 
     it('rating 3, minRating 1', async () => {
-      page = await newSpecPage({
-        components: [RatingStars],
-        html: `<scale-rating-stars rating="3" min-rating="1"></scale-rating-stars>`,
-      });
+      page = await render<any>(
+        `<scale-rating-stars rating="3" min-rating="1"></scale-rating-stars>`
+      );
       expect(page.root).toMatchSnapshot();
     });
 
     it('rating 2, maxRating 7', async () => {
-      page = await newSpecPage({
-        components: [RatingStars],
-        html: `<scale-rating-stars rating="2" max-rating="7"></scale-rating-stars>`,
-      });
+      page = await render<any>(
+        `<scale-rating-stars rating="2" max-rating="7"></scale-rating-stars>`
+      );
       expect(page.root).toMatchSnapshot();
     });
 
     it('rating 3, disabled', async () => {
-      page = await newSpecPage({
-        components: [RatingStars],
-        html: `<scale-rating-stars disabled></scale-rating-stars>`,
-      });
+      page = await render<any>(
+        `<scale-rating-stars disabled></scale-rating-stars>`
+      );
       expect(page.root).toMatchSnapshot();
     });
     it('deprecated overwrite actual props', async () => {
-      page = await newSpecPage({
-        components: [RatingStars],
-        html: `<scale-rating-stars max-rating="12" star-size="small"></scale-rating-stars>`,
-      });
+      page = await render<any>(
+        `<scale-rating-stars max-rating="12" star-size="small"></scale-rating-stars>`
+      );
       expect(page.root).toMatchSnapshot();
-      expect(page.rootInstance.max).toBe(12);
-      expect(page.rootInstance.size).toBe('small');
+      expect(page.instance.max).toBe(12);
+      expect(page.instance.size).toBe('small');
     });
   });
 
   describe('emitter', () => {
     beforeEach(async () => {
-      page = await newSpecPage({
-        components: [RatingStars],
-        html: `<scale-rating-stars></scale-rating-stars>`,
-      });
+      page = await render<any>(`<scale-rating-stars></scale-rating-stars>`);
     });
 
     // Vitest does not accept an empty suite.
@@ -106,7 +95,7 @@ describe('RatingStars', () => {
     /* Error Message: TypeError: ev.composedPath is not a function
 
     it('should change rating mouseUp', async () => {
-      expect(page.rootInstance.value).toBe(3);
+      expect(page.instance.value).toBe(3);
       const ratingStarTwo = page.root.shadowRoot.querySelector(
         '[data-value="2"]'
       );
@@ -120,7 +109,7 @@ describe('RatingStars', () => {
         })
       );
       await page.waitForChanges();
-      expect(page.rootInstance.value).toBe(2);
+      expect(page.instance.value).toBe(2);
     }); 
 */
   });

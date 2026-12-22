@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Input > props > should reflect attributes 1`] = `
-<scale-input checked="">
+<scale-input checked="" class="hydrated">
   <!---->
   <div class="input input--checked input--resize-none input--size-small input--status-error input--type-select input--variant-animated">
     <label class="input__label" for="input-13">
@@ -20,7 +20,7 @@ exports[`Input > props > should reflect attributes 1`] = `
 `;
 
 exports[`Input > snapshots > should match default snapshot (type="text") 1`] = `
-<scale-input>
+<scale-input class="hydrated">
   <!---->
   <div class="input input--type-text input--variant-static">
     <label class="input__label" for="input-0"></label>
@@ -30,7 +30,7 @@ exports[`Input > snapshots > should match default snapshot (type="text") 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with slot 1`] = `
-<scale-input icon="icon">
+<scale-input class="hydrated" icon="icon">
   <!---->
   <div class="input input--type-select input--variant-static">
     <label class="input__label" for="input-1"></label>
@@ -47,7 +47,7 @@ exports[`Input > snapshots > should match snapshot with slot 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="checkbox" 1`] = `
-<scale-input type="checkbox">
+<scale-input class="hydrated" type="checkbox">
   <!---->
   <div class="input input--type-checkbox input--variant-static">
     <input aria-describedby="helper-message-2" id="input-2" type="checkbox" value="">
@@ -60,7 +60,7 @@ exports[`Input > snapshots > should match snapshot with type="checkbox" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="email" 1`] = `
-<scale-input type="email">
+<scale-input class="hydrated" type="email">
   <!---->
   <div class="input input--type-email input--variant-static">
     <label class="input__label" for="input-6"></label>
@@ -70,7 +70,7 @@ exports[`Input > snapshots > should match snapshot with type="email" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="hidden" 1`] = `
-<scale-input type="hidden">
+<scale-input class="hydrated" type="hidden">
   <!---->
   <div class="input input--type-hidden input--variant-static">
     <label class="input__label" for="input-7"></label>
@@ -80,7 +80,7 @@ exports[`Input > snapshots > should match snapshot with type="hidden" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="input" 1`] = `
-<scale-input type="input">
+<scale-input class="hydrated" type="input">
   <!---->
   <div class="input input--type-input input--variant-static">
     <label class="input__label" for="input-5"></label>
@@ -90,7 +90,7 @@ exports[`Input > snapshots > should match snapshot with type="input" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="number" 1`] = `
-<scale-input type="number">
+<scale-input class="hydrated" type="number">
   <!---->
   <div class="input input--type-number input--variant-static">
     <label class="input__label" for="input-8"></label>
@@ -100,7 +100,7 @@ exports[`Input > snapshots > should match snapshot with type="number" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="password" 1`] = `
-<scale-input type="password">
+<scale-input class="hydrated" type="password">
   <!---->
   <div class="input input--type-password input--variant-static">
     <label class="input__label" for="input-9"></label>
@@ -110,7 +110,7 @@ exports[`Input > snapshots > should match snapshot with type="password" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="radio" 1`] = `
-<scale-input type="radio">
+<scale-input class="hydrated" type="radio">
   <!---->
   <div class="input input--type-radio input--variant-static">
     <input aria-describedby="helper-message-3" id="input-3" type="radio" value="">
@@ -120,7 +120,7 @@ exports[`Input > snapshots > should match snapshot with type="radio" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="tel" 1`] = `
-<scale-input type="tel">
+<scale-input class="hydrated" type="tel">
   <!---->
   <div class="input input--type-tel input--variant-static">
     <label class="input__label" for="input-10"></label>
@@ -130,7 +130,7 @@ exports[`Input > snapshots > should match snapshot with type="tel" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="textarea" 1`] = `
-<scale-input type="textarea">
+<scale-input class="hydrated" type="textarea">
   <!---->
   <div class="input input--type-textarea input--variant-static">
     <label class="input__label" for="input-4"></label><textarea aria-describedby="helper-message-4" class="input__textarea" id="input-4" type="textarea" value=""></textarea>
@@ -139,7 +139,7 @@ exports[`Input > snapshots > should match snapshot with type="textarea" 1`] = `
 `;
 
 exports[`Input > snapshots > should match snapshot with type="url" 1`] = `
-<scale-input type="url">
+<scale-input class="hydrated" type="url">
   <!---->
   <div class="input input--type-url input--variant-static">
     <label class="input__label" for="input-11"></label>

@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`SidebarNavCollapsible > emitter > exit handleKeydown if event metaKey 1`] = `
-<scale-sidebar-nav-collapsible>
+<scale-sidebar-nav-collapsible class="hydrated">
   <template shadowrootmode="open">
     <li class="sidebar-nav-collapsible" part="sidebar-nav-collapsible" role="listitem">
       <div class="sidebar-nav-collapsible__wrapper" part="wrapper">
@@ -18,7 +18,7 @@ exports[`SidebarNavCollapsible > emitter > exit handleKeydown if event metaKey 1
 `;
 
 exports[`SidebarNavCollapsible > snapshots > smoke test 1`] = `
-<scale-sidebar-nav-collapsible>
+<scale-sidebar-nav-collapsible class="hydrated">
   <template shadowrootmode="open">
     <li class="sidebar-nav-collapsible" part="sidebar-nav-collapsible" role="listitem">
       <div class="sidebar-nav-collapsible__wrapper" part="wrapper">

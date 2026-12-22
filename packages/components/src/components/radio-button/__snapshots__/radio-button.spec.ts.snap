@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`RadioButton > should handle change of checked 1`] = `
-<scale-radio-button inputid="testing">
+<scale-radio-button class="hydrated" inputid="testing">
   <div class="radio-button">
     <input id="input-1" type="radio" value="">
     <label for="input-1"></label>
@@ -10,7 +10,7 @@ exports[`RadioButton > should handle change of checked 1`] = `
 `;
 
 exports[`RadioButton > should match snapshot 1`] = `
-<scale-radio-button>
+<scale-radio-button class="hydrated">
   <div class="radio-button">
     <input id="input-0" type="radio" value="">
     <label for="input-0"></label>

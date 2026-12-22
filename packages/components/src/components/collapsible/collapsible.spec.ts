@@ -10,23 +10,20 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { Collapsible } from './collapsible';
+import { render } from '@stencil/vitest';
+import './collapsible';
 
 describe('TextField', () => {
   let page;
   beforeEach(async () => {
-    page = await newSpecPage({
-      components: [Collapsible],
-      html: `<scale-collapsible></scale-collapsible>`,
-    });
+    page = await render<any>(`<scale-collapsible></scale-collapsible>`);
   });
   it('should match snapshot', async () => {
     expect(page.root).toMatchSnapshot();
   });
   it('should emit on click', async () => {
     const clickSpy = vi.fn();
-    page.doc.addEventListener('scale-expand', clickSpy);
+    document.addEventListener('scale-expand', clickSpy);
     const buttonElement = page.root.shadowRoot.querySelector('button');
     buttonElement.click();
     await page.waitForChanges();

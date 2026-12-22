@@ -10,21 +10,19 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
-import { Button } from './button';
+import { render, type RenderResult } from '@stencil/vitest';
+import type { Button } from './button';
+import './button';
 
 describe('Button', () => {
   let element;
 
   beforeEach(async () => {
-    element = new Button();
+    element = document.createElement('scale-button') as unknown as Button;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Button],
-      html: `<scale-button>Label</scale-button>`,
-    });
+    const page = await render<any>(`<scale-button>Label</scale-button>`);
     expect(page.root).toMatchSnapshot();
   });
 
@@ -37,39 +35,30 @@ describe('Button', () => {
   });
 
   it('should handle icon before', async () => {
-    const page = await newSpecPage({
-      components: [Button],
-      html: `    
+    const page = await render<any>(`    
       <scale-button>
       <scale-icon-action-search></scale-icon-action-search>Label
       </scale-button>
-      `,
-    });
-    expect(page.rootInstance.iconPosition).toBe('before');
+      `);
+    expect(page.instance.iconPosition).toBe('before');
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle icon after', async () => {
-    const page = await newSpecPage({
-      components: [Button],
-      html: `    
+    const page = await render<any>(`    
       <scale-button>
         Label<scale-icon-action-search></scale-icon-action-search>
       </scale-button>
-      `,
-    });
-    expect(page.rootInstance.iconPosition).toBe('after');
+      `);
+    expect(page.instance.iconPosition).toBe('after');
     expect(page.root).toMatchSnapshot();
   });
 
   it('should handle click', async () => {
-    const page = await newSpecPage({
-      components: [Button],
-      html: `
+    const page = await render<any>(`
       <scale-button>
       Label
-      </scale-button>`,
-    });
+      </scale-button>`);
     expect(page.root).toMatchSnapshot();
     simulateMouseEvent(
       page,
@@ -88,7 +77,7 @@ describe('Button', () => {
  * @param callBack = Testing function
  */
 async function simulateMouseEvent(
-  page: SpecPage,
+  page: RenderResult<any>,
   eventType: string,
   element: string,
   callBack: any

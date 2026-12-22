@@ -10,28 +10,25 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newSpecPage } from '@stencil/core/testing';
-import { Divider } from './divider';
+import { render } from '@stencil/vitest';
+import type { Divider } from './divider';
+import './divider';
 
 describe('Divider', () => {
   let element;
   beforeEach(async () => {
-    element = new Divider();
+    element = document.createElement('scale-divider') as unknown as Divider;
   });
 
   it('should match snapshot', async () => {
-    const page = await newSpecPage({
-      components: [Divider],
-      html: `<scale-divider></scale-divider>`,
-    });
+    const page = await render<any>(`<scale-divider></scale-divider>`);
     expect(page.root).toMatchSnapshot();
   });
 
   it('should match snapshot when horizontal false', async () => {
-    const page = await newSpecPage({
-      components: [Divider],
-      html: `<scale-divider vertical=true></scale-divider>`,
-    });
+    const page = await render<any>(
+      `<scale-divider vertical=true></scale-divider>`
+    );
     expect(page.root.shadowRoot).toBeTruthy();
     expect(page.root).toMatchSnapshot();
   });
@@ -42,10 +39,9 @@ describe('Divider', () => {
   });
 
   it('should handle style', async () => {
-    const page = await newSpecPage({
-      components: [Divider],
-      html: `<scale-divider styles="color:blue;"></scale-divider>`,
-    });
+    const page = await render<any>(
+      `<scale-divider styles="color:blue;"></scale-divider>`
+    );
     expect(page.root).toMatchSnapshot();
   });
 });
