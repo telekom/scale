@@ -214,3 +214,75 @@ describe('DataGrid', () => {
     expect(icons[1].getAttribute('accessibility-title')).toBe('Status');
   });
 });
+
+describe('DataGrid pagination', () => {
+  beforeEach(() => {
+    (globalThis as any).ResizeObserver = ResizeObserverMock;
+  });
+
+  const makeRows = (count: number) =>
+    Array.from({ length: count }, (_, i) => [`Row ${i + 1}`]);
+
+  const renderGrid = async (pageSize: number, rowCount: number) => {
+    const page = await render<any>('<scale-data-grid></scale-data-grid>');
+    page.root.pageSize = pageSize;
+    page.root.fields = [{ type: 'text', label: 'Name', width: 100 }];
+    page.root.rows = makeRows(rowCount);
+    await page.waitForChanges();
+    return page;
+  };
+
+  const renderedRows = (page: any) =>
+    page.root.shadowRoot.querySelectorAll('.tbody__row').length;
+  const firstRow = (page: any) =>
+    page.root.shadowRoot.querySelector('.tbody__row').textContent;
+  const pagination = (page: any) =>
+    page.root.shadowRoot.querySelector('scale-pagination');
+
+  it('shows the pagination when pageSize drops below the row count', async () => {
+    const page = await renderGrid(50, 30);
+    expect(renderedRows(page)).toBe(30);
+    expect(pagination(page)).toBeNull();
+
+    page.root.pageSize = 10;
+    await page.waitForChanges();
+
+    expect(renderedRows(page)).toBe(10);
+    expect(pagination(page)).not.toBeNull();
+  });
+
+  it('hides the pagination and shows all rows when pageSize grows past the row count', async () => {
+    const page = await renderGrid(10, 30);
+    pagination(page).dispatchEvent(
+      new CustomEvent('scale-pagination', {
+        detail: { startElement: 20, direction: 'LAST' },
+      })
+    );
+    await page.waitForChanges();
+    expect(firstRow(page)).toMatch(/Row 21$/);
+
+    page.root.pageSize = 50;
+    await page.waitForChanges();
+
+    expect(pagination(page)).toBeNull();
+    expect(renderedRows(page)).toBe(30);
+    expect(firstRow(page)).toMatch(/Row 1$/);
+  });
+
+  it('keeps the current page aligned when pageSize changes', async () => {
+    const page = await renderGrid(10, 30);
+    pagination(page).dispatchEvent(
+      new CustomEvent('scale-pagination', {
+        detail: { startElement: 20, direction: 'LAST' },
+      })
+    );
+    await page.waitForChanges();
+
+    page.root.pageSize = 15;
+    await page.waitForChanges();
+
+    // Row 21 was the first row on screen; it is on the second page of 15.
+    expect(firstRow(page)).toMatch(/Row 16$/);
+    expect(renderedRows(page)).toBe(15);
+  });
+});
