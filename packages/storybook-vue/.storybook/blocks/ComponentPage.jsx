@@ -18,65 +18,32 @@ const BADGES = {
   deprecated: { src: 'assets/deprecated.png', alt: 'Deprecated Component' },
 };
 
-const NAV = {
-  en: { examples: 'Examples', usage: 'Usage' },
-  de: { examples: 'Beispiele', usage: 'Verwendung' },
-};
+const EXAMPLES = { en: 'Examples', de: 'Beispiele' };
 
 /**
- * Title of a component page with optional badge and an in-page navigation.
+ * Title of a component page with an optional badge.
  * <ComponentHeader title="Button" badge="aa" />
+ * The link to the usage section is the "Usage" button in the toolbar.
  */
-export const ComponentHeader = ({
-  title,
-  badge,
-  sections = ['examples', 'usage'],
-}) => {
-  const locale = useLocale();
+export const ComponentHeader = ({ title, badge }) => {
   const badgeImage = badge && BADGES[badge];
   return (
-    <>
-      <div
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          width: '100%',
-        }}
-      >
-        <h1>{title}</h1>
-        {badgeImage && <img src={badgeImage.src} alt={badgeImage.alt} />}
-      </div>
-      <nav className="scale-docs-nav" aria-label={title}>
-        {sections.map((section, index) => (
-          <React.Fragment key={section}>
-            {index > 0 && ' · '}
-            <a
-              href={`#${section}`}
-              onClick={(event) => {
-                const target = document.getElementById(section);
-                if (!target) return;
-                event.preventDefault();
-                // Move focus too, so keyboard and screen reader users
-                // continue from the section they picked.
-                if (!target.hasAttribute('tabindex')) {
-                  target.setAttribute('tabindex', '-1');
-                }
-                target.scrollIntoView();
-                target.focus({ preventScroll: true });
-              }}
-            >
-              {NAV[locale][section]}
-            </a>
-          </React.Fragment>
-        ))}
-      </nav>
-    </>
+    <div
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        width: '100%',
+      }}
+    >
+      <h1>{title}</h1>
+      {badgeImage && <img src={badgeImage.src} alt={badgeImage.alt} />}
+    </div>
   );
 };
 
 /** Heading of the example list: <ExamplesHeading /> */
 export const ExamplesHeading = () => {
   const locale = useLocale();
-  return <h2 id="examples">{NAV[locale].examples}</h2>;
+  return <h2 id="examples">{EXAMPLES[locale]}</h2>;
 };

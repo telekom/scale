@@ -10,8 +10,9 @@
  */
 
 import React from 'react';
-import { Markdown } from '@storybook/blocks';
+import { DocsContext, Markdown } from '@storybook/blocks';
 import { useLocale } from './globals.jsx';
+import { SHOW_USAGE, USAGE_AVAILABLE } from '../addons/usage-events.js';
 
 // The usage markdown starts with the same title block as the docs page:
 // <div ...><h1>Name</h1><img .../></div>. Remove it inside the docs page.
@@ -54,11 +55,40 @@ export const Localized = ({ en, de }) => {
  */
 export const Usage = ({ en, de }) => {
   const locale = useLocale();
+  const context = React.useContext(DocsContext);
+  const sectionRef = React.useRef(null);
   const text = demoteHeadings(
     stripTitle((locale === 'de' ? de : en) || en || '')
   );
+
+  // Show the "Usage" button in the toolbar while this section is on the
+  // page, and scroll to the section when the user clicks the button.
+  React.useEffect(() => {
+    const channel = context && context.channel;
+    if (!channel) return undefined;
+    const show = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+      section.scrollIntoView();
+      // Move focus too, so keyboard and screen reader users continue from
+      // the usage section.
+      section.focus({ preventScroll: true });
+    };
+    channel.on(SHOW_USAGE, show);
+    channel.emit(USAGE_AVAILABLE, { available: true });
+    return () => {
+      channel.off(SHOW_USAGE, show);
+      channel.emit(USAGE_AVAILABLE, { available: false });
+    };
+  }, [context]);
+
   return (
-    <section className="scale-docs-section scale-docs-usage" id="usage">
+    <section
+      className="scale-docs-section scale-docs-usage"
+      id="usage"
+      tabIndex={-1}
+      ref={sectionRef}
+    >
       <h2>{locale === 'de' ? 'Verwendung' : 'Usage'}</h2>
       <div className="scale-docs-usage-content">
         <Markdown>{text}</Markdown>

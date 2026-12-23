@@ -11,6 +11,7 @@
 
 // Toolbar switches for the documentation language (English / Deutsch) and the
 // color mode (Light / Dark). Both choices persist in localStorage, as before.
+// On a docs page with a usage section, a "Usage" button scrolls to it.
 
 import React from 'react';
 import {
@@ -21,6 +22,7 @@ import {
 } from '@storybook/manager-api';
 import { IconButton, Separator } from '@storybook/components';
 import translations from '../../translations.json';
+import { SHOW_USAGE, USAGE_AVAILABLE } from './usage-events.js';
 
 const LOCALE_KEY = 'persistedLocale';
 const COLOR_MODE_KEY = 'persistedColorMode';
@@ -153,8 +155,42 @@ const ColorModeTool = () => {
   );
 };
 
+// Small store: does the current docs page have a usage section?
+// The <Usage> block of the preview reports it (see usage-events.js).
+let usageAvailable = false;
+const usageListeners = new Set();
+const setUsageAvailable = (available) => {
+  usageAvailable = available;
+  usageListeners.forEach((listener) => listener());
+};
+const subscribeUsage = (listener) => {
+  usageListeners.add(listener);
+  return () => usageListeners.delete(listener);
+};
+
+const UsageTool = () => {
+  const api = useStorybookApi();
+  const [globals] = useGlobals();
+  const available = React.useSyncExternalStore(
+    subscribeUsage,
+    () => usageAvailable
+  );
+  if (!available) return null;
+  const label = globals.locale === 'de' ? 'Verwendung' : 'Usage';
+  return (
+    <>
+      <Separator />
+      <IconButton title={label} onClick={() => api.emit(SHOW_USAGE)}>
+        {label}
+      </IconButton>
+    </>
+  );
+};
+
 export const registerToolbar = () => {
-  addons.register('@telekom/scale-toolbar', () => {
+  addons.register('@telekom/scale-toolbar', (api) => {
+    api.on(USAGE_AVAILABLE, ({ available }) => setUsageAvailable(available));
+
     addons.add('@telekom/scale-toolbar/color-mode', {
       type: types.TOOL,
       title: 'Color mode',
@@ -176,6 +212,12 @@ export const registerToolbar = () => {
           <LanguageTool />
         </>
       ),
+    });
+    addons.add('@telekom/scale-toolbar/usage', {
+      type: types.TOOL,
+      title: 'Usage',
+      match: ({ viewMode }) => viewMode === 'docs',
+      render: () => <UsageTool />,
     });
   });
 };
