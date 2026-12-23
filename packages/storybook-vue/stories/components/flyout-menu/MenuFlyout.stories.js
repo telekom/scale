@@ -22,37 +22,6 @@ export default {
     'scale-menu-flyout-item': 'scale-menu-flyout-item',
     'scale-menu-flyout-divider': 'scale-menu-flyout-divider',
   },
-  argTypes: {
-    direction: {
-      control: {
-        type: 'select',
-        options: [
-          'bottom-right',
-          'bottom-left',
-          'top-right',
-          'top-left',
-          'right',
-          'left',
-        ],
-      },
-      description:
-        'Set preference for where the menu appears, space permitting',
-    },
-    closeOnSelect: {
-      control: {
-        type: 'boolean',
-      },
-      description:
-        'Determines whether the dropdown should close when a menu item is selected',
-    },
-    triggerHasPopup: {
-      control: {
-        type: 'boolean',
-      },
-      description:
-        'Determines whether the flyout trigger should get the aria-haspopup attribute ',
-    },
-  },
 };
 
 export const Standard = {

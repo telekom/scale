@@ -18,26 +18,9 @@ export default {
   title: 'Components/Button',
   component: ScaleButton,
   argTypes: {
-    size: {
-      control: { type: 'select', options: ['large', 'small'] },
-    },
     variant: {
-      control: { type: 'select', options: ['primary', 'secondary', 'ghost'] },
-    },
-    type: {
-      control: { type: 'select', options: ['reset', 'submit', 'button'] },
-    },
-    label: {
-      control: { type: 'text' },
-    },
-    disabled: {
-      control: { type: 'boolean' },
-    },
-    download: {
-      control: { type: 'text' },
-    },
-    innerAriaLabel: {
-      control: { type: 'text' },
+      control: 'select',
+      options: ['primary', 'secondary', 'secondary-white', 'ghost'],
     },
   },
   args: { label: 'Label' },

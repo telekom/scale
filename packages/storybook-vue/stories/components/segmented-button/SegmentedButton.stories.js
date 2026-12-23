@@ -20,19 +20,6 @@ export default {
   subcomponents: {
     'scale-segment': 'scale-segment',
   },
-  argTypes: {
-    size: {
-      control: { type: 'select', options: ['small', 'medium', 'large'] },
-    },
-    ariaLabelTranslation: {
-      description:
-        '(optional) aria-label attribute needed for icon-only buttons',
-    },
-    'scale-change': {
-      description:
-        'Emitted when button is clicked. Not emitted in case of programmatic state changes (e.g. the `selected` state is set by the skript).',
-    },
-  },
 };
 
 // Vue 2 resolved `<scale-segmented-button>` to the registered wrapper

@@ -23,33 +23,6 @@ const ScaleLogo = stencilComponent('scale-logo', {
 export default {
   title: 'Components/Logo',
   component: ScaleLogo,
-  argTypes: {
-    variant: {
-      control: {
-        type: 'select',
-        options: ['magenta', 'white'],
-      },
-    },
-    language: {
-      control: {
-        type: 'select',
-        options: [
-          'de',
-          'en',
-          'cz',
-          'hr',
-          'hu',
-          'me',
-          'mk_kyr',
-          'mk_lat',
-          'ro',
-          'sk',
-          '',
-        ],
-      },
-      description: `DEPRECATED - localized brand claim is not shown anymore.`,
-    },
-  },
 };
 
 const Template = (args, { argTypes }) => ({

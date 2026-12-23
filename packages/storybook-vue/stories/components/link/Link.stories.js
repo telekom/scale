@@ -24,46 +24,7 @@ export default {
   title: 'Components/Link',
   component: ScaleLink,
   argTypes: {
-    label: {
-      control: { type: 'text' },
-    },
-    omitUnderline: {
-      type: 'boolean',
-    },
-    withIcon: {
-      control: { type: 'boolean' },
-    },
-    iconPosition: {
-      options: ['after', 'before'],
-      control: { type: 'radio' },
-    },
-    download: {
-      type: 'boolean',
-    },
-    href: {
-      control: { type: 'text' },
-    },
-    hreflang: {
-      type: 'string',
-    },
-    ping: {
-      type: 'string',
-    },
-    referrerpolicy: {
-      type: 'string',
-    },
-    rel: {
-      type: 'string',
-    },
-    target: {
-      type: 'string',
-    },
-    type: {
-      type: 'string',
-    },
-    styles: {
-      control: { disable: true },
-    },
+    styles: { control: false },
   },
 };
 

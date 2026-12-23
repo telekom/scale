@@ -17,64 +17,6 @@ const ScaleTextField = stencilComponent('scale-text-field');
 export default {
   title: 'Components/Text Field',
   component: ScaleTextField,
-  argTypes: {
-    resize: {
-      control: {
-        type: 'select',
-        options: ['unset', 'none', 'vertical', 'horizontal'],
-      },
-    },
-    type: {
-      control: {
-        type: 'select',
-        options: [
-          'email',
-          'hidden',
-          'number',
-          'password',
-          'tel',
-          'text',
-          'date',
-          'month',
-          'week',
-          'time',
-          'datetime-local',
-        ],
-      },
-    },
-    inputModeType: {
-      control: {
-        type: 'select',
-        options: [
-          'none',
-          'text',
-          'decimal',
-          'numeric',
-          'tel',
-          'search',
-          'email',
-          'url',
-        ],
-      },
-    },
-    size: {
-      table: {
-        type: { summary: 'string' },
-      },
-      description: `(optional) DEPRECATED - css overwrite should replace size`,
-      control: { type: null },
-    },
-    ariaDetailedId: {
-      table: {
-        type: { summary: 'string' },
-      },
-      description: `(optional) Id of the element with additional information, will be used as aria-details. In case helperText is not provided, will be used as aria-describedBy`,
-      control: { type: null },
-    },
-    status: {
-      description: 'DEPRECATED - invalid should replace status ',
-    },
-  },
 };
 
 const ICON =

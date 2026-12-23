@@ -17,11 +17,6 @@ const ScaleBreadcrumb = stencilComponent('scale-breadcrumb');
 export default {
   title: 'Components/Breadcrumb',
   component: ScaleBreadcrumb,
-  argTypes: {
-    separator: {
-      control: { type: 'text' },
-    },
-  },
 };
 
 const Template = (args, { argTypes }) => ({

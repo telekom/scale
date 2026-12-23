@@ -18,38 +18,7 @@ export default {
   title: 'Components/Tag',
   component: ScaleTag,
   argTypes: {
-    size: {
-      control: { type: 'select', options: ['default', 'small'] },
-    },
-    label: {
-      control: { type: 'text' },
-    },
-    color: {
-      control: {
-        type: 'select',
-        options: [
-          'cyan',
-          'yellow',
-          'green',
-          'orange',
-          'red',
-          'violet',
-          'brown',
-          'olive',
-          'teal',
-          'standard',
-        ],
-      },
-    },
-    type: {
-      control: {
-        type: 'select',
-        options: ['strong', 'standard'],
-      },
-    },
-    styles: {
-      control: { disable: true },
-    },
+    styles: { control: false },
   },
 };
 

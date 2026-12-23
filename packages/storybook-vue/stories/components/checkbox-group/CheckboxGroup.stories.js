@@ -18,22 +18,7 @@ export default {
   title: 'Components/Checkbox Group',
   component: ScaleCheckboxGroup,
   argTypes: {
-    ariaLabelCheckboxGroup: {
-      control: { type: 'text' },
-    },
-    selectText: {
-      control: { type: 'text' },
-    },
-    unselectText: {
-      control: { type: 'text' },
-    },
-    styles: {
-      control: { type: null },
-    },
-    status: {
-      description: 'DEPRECATED - invalid should replace status',
-      control: { type: null },
-    },
+    styles: { control: false },
   },
 };
 

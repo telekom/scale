@@ -32,12 +32,7 @@ export default {
     'scale-telekom-footer-data-back-compat':
       'scale-telekom-footer-data-back-compat',
   },
-  argTypes: {
-    type: {
-      control: { type: 'select' },
-      options: ['minimal', 'standard'],
-    },
-  },
+
   args: { type: 'standard' },
 };
 

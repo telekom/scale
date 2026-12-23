@@ -25,27 +25,7 @@ export default {
     'scale-tab-panel': 'scale-tab-panel',
   },
   argTypes: {
-    styles: {
-      table: {
-        type: { summary: 'string' },
-      },
-      description: `(optional) Injected styles`,
-      control: { type: null },
-    },
-    size: {
-      table: {
-        type: { summary: 'string' },
-      },
-      description: `(optional) size`,
-      control: { type: 'select', options: ['large', 'small'] },
-    },
-    small: {
-      table: {
-        type: { summary: 'Boolean' },
-      },
-      description: `(optional) DEPRECATED - size should replace small`,
-      control: { type: null },
-    },
+    styles: { control: false },
   },
 };
 

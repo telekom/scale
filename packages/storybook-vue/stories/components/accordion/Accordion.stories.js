@@ -20,14 +20,7 @@ export default {
   subcomponents: {
     'scale-collapsible': 'scale-collapsible',
   },
-  argTypes: {
-    dependent: {
-      control: { type: 'boolean' },
-    },
-    expanded: {
-      control: { type: 'boolean' },
-    },
-  },
+
   args: { dependent: false, expanded: false },
 };
 

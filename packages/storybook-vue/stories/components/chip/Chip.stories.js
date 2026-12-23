@@ -23,12 +23,6 @@ export default {
   title: 'Components/Chip',
   component: ScaleChip,
   argTypes: {
-    variant: {
-      control: {
-        type: 'select',
-        options: ['standard', 'outline'],
-      },
-    },
     type: {
       description: `"persistent" (default) — Chip is toggleable: clicking or pressing Space toggles selected and emits the change event (scale-change).
                     "dynamic" — Chip is dismissable: clicking the chip does not toggle selection (selection must be managed externally). When selected, a close/dismiss button is shown; clicking that button emits the close event (scale-close).`,
@@ -37,20 +31,7 @@ export default {
         options: ['dynamic', 'persistent'],
       },
     },
-    disabled: {
-      description: `only valid for persistent type`,
-    },
-    checkmarkAccessibilityTitle: {
-      description: '(optional) Checkmark icon accessibility title',
-    },
-    checkmarkDecorative: {
-      description:
-        '(optional) If true, hide the checkmark icon from screen readers',
-    },
-    ariaCheckedState: {
-      description:
-        ' DEPRECATED - (optional) chip aria-checked - should be derived from selected state attribute',
-    },
+    disabled: { description: 'only valid for persistent type' },
   },
 };
 

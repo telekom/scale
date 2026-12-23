@@ -50,22 +50,7 @@ export default {
       'scale-telekom-header-data-back-compat',
   },
   argTypes: {
-    appNameLink: {
-      control: {
-        type: 'text',
-      },
-    },
-    appName: {
-      control: {
-        type: 'text',
-      },
-    },
-    appNameClick: {
-      control: {
-        type: 'disabled',
-      },
-      description: 'app name click event handler custom function',
-    },
+    appNameClick: { control: false },
     storyName: {
       table: {
         disable: true,

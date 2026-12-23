@@ -17,15 +17,6 @@ const ScaleTable = stencilComponent('scale-table');
 export default {
   title: 'Components/Table',
   component: ScaleTable,
-  argTypes: {
-    size: {
-      table: {
-        type: 'select',
-      },
-      description: `(optional) DEPRECATED - css overwrite should replace size`,
-      control: { type: null },
-    },
-  },
 };
 
 const ICON =

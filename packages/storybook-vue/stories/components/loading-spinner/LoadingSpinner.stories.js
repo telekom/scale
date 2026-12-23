@@ -17,27 +17,6 @@ const ScaleLoadingSpinner = stencilComponent('scale-loading-spinner');
 export default {
   title: 'Components/Loading-Spinner',
   component: ScaleLoadingSpinner,
-  argTypes: {
-    variant: {
-      control: { type: 'select', options: ['primary', 'white'] },
-    },
-    size: {
-      control: { type: 'select', options: ['small', 'large', 'button'] },
-    },
-    alignment: {
-      control: { type: 'select', options: ['vertical', 'horizontal'] },
-    },
-    accessibilityTitle: {
-      control: {
-        type: 'text',
-      },
-    },
-    text: {
-      control: {
-        type: 'text',
-      },
-    },
-  },
 };
 
 const Template = () => ({

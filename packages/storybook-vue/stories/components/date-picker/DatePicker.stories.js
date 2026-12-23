@@ -17,22 +17,6 @@ export default {
   title: 'Components/Date Picker',
   // The API tables come from the Stencil docs-json of this tag.
   component: stencilComponent('scale-date-picker'),
-  argTypes: {
-    size: {
-      table: {
-        type: { summary: 'string' },
-      },
-      description: `(optional) DEPRECATED - css overwrite should replace size`,
-      control: { type: null },
-    },
-    popupTitle: {
-      description:
-        'DEPRECATED - in v3 in favor of localization.calendarHeading',
-    },
-    status: {
-      description: 'DEPRECATED - invalid should replace status',
-    },
-  },
 };
 
 const Template = (args, { argTypes }) => ({

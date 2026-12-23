@@ -17,15 +17,6 @@ const ScaleDropDown = stencilComponent('scale-dropdown');
 export default {
   title: 'Deprecated Components/Dropdown',
   component: ScaleDropDown,
-  argTypes: {
-    size: {
-      table: {
-        type: { summary: 'string' },
-      },
-      description: `(optional) DEPRECATED - css overwrite should replace size`,
-      control: { type: null },
-    },
-  },
 };
 
 const Template = (args, { argTypes }) => ({

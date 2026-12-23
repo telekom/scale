@@ -22,12 +22,7 @@ export default {
     'scale-list-item': 'scale-list-item',
   },
   argTypes: {
-    ordered: {
-      control: { type: 'boolean' },
-    },
-    styles: {
-      control: { type: 'string', disable: true },
-    },
+    styles: { control: false },
   },
 };
 

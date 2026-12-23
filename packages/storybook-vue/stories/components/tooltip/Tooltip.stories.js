@@ -17,46 +17,7 @@ export default {
   title: 'Components/Tooltip',
   // The API tables come from the Stencil docs-json of this tag.
   component: stencilComponent('scale-tooltip'),
-  argTypes: {
-    content: {
-      control: { type: 'text' },
-    },
-    placement: {
-      control: {
-        defaultValue: 'top',
-        type: 'select',
-        options: [
-          'top',
-          'top-start',
-          'top-end',
-          'right',
-          'right-start',
-          'right-end',
-          'bottom',
-          'bottom-start',
-          'bottom-end',
-          'left',
-          'left-start',
-          'left-end',
-        ],
-      },
-    },
-    disabled: {
-      control: { type: 'boolean' },
-    },
-    distance: {
-      control: { type: 'text' },
-    },
-    opened: {
-      control: { type: 'boolean' },
-    },
-    trigger: {
-      control: { type: 'text' },
-    },
-    flip: {
-      control: { type: 'boolean' },
-    },
-  },
+
   args: { disabled: false, opened: false, trigger: 'hover focus', flip: true },
 };
 

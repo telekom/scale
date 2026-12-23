@@ -30,31 +30,6 @@ export default {
         type: 'select',
       },
     },
-    rotation: {
-      control: {
-        type: 'number',
-      },
-    },
-    top: {
-      control: {
-        type: 'text',
-      },
-    },
-    right: {
-      control: {
-        type: 'text',
-      },
-    },
-    bottom: {
-      control: {
-        type: 'text',
-      },
-    },
-    left: {
-      control: {
-        type: 'text',
-      },
-    },
   },
   args: { variant: 'standard', rotation: 0 },
 };

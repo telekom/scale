@@ -34,29 +34,14 @@ export default {
       },
     },
     name: {
-      control: {
-        type: 'radio',
-        options: ['profile', 'search', 'shopping-bag', 'menu'],
-      },
+      control: 'radio',
+      options: ['profile', 'search', 'shopping-bag', 'menu'],
     },
-    path: {
-      control: {
-        type: 'select',
-        options: ['', PATH],
-      },
-    },
+    path: { control: 'select', options: ['', PATH] },
     fill: {
       control: {
         type: 'color',
       },
-    },
-    stroke: {
-      control: {
-        type: 'text',
-      },
-    },
-    styles: {
-      control: { disable: true },
     },
   },
 };

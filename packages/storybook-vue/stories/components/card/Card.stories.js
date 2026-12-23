@@ -23,12 +23,7 @@ export default {
   title: 'Components/Card',
   component: ScaleCard,
   argTypes: {
-    label: {
-      control: { type: 'text' },
-    },
-    styles: {
-      control: { type: String },
-    },
+    styles: { control: false },
   },
 };
 

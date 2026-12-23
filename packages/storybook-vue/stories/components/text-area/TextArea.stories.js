@@ -17,14 +17,6 @@ const ScaleTextArea = stencilComponent('scale-textarea');
 export default {
   title: 'Components/Text Area',
   component: ScaleTextArea,
-  argTypes: {
-    resize: {
-      control: {
-        type: 'select',
-        options: ['unset', 'none', 'vertical', 'horizontal'],
-      },
-    },
-  },
 };
 
 const Template = (args, { argTypes }) => ({

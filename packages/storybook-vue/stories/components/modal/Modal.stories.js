@@ -23,23 +23,8 @@ export default {
   title: 'Components/Modal',
   component: ScaleModal,
   argTypes: {
-    size: {
-      control: {
-        type: 'select',
-        options: ['small', 'default', 'large'],
-      },
-    },
-    alignActions: {
-      control: {
-        type: 'select',
-        options: ['right', 'left'],
-      },
-    },
-    opened: {
-      control: {
-        disable: true,
-      },
-    },
+    size: { control: 'select', options: ['small', 'default', 'large'] },
+    opened: { control: false },
     showActions: {
       table: {
         disable: true,
@@ -54,10 +39,6 @@ export default {
       table: {
         disable: true,
       },
-    },
-    'scale-before-close': {
-      description:
-        'It fires on every close attempt. Those events can be one of the event.detail.trigger, such as CLOSE_BUTTON, ESCAPE_KEY or BACKDROP, depending on the action that triggered the event. Calling `event.preventDefault()` will prevent the modal from closing.',
     },
   },
 };

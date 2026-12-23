@@ -22,22 +22,7 @@ const ScaleCombobox = stencilComponent('scale-combobox', {
 export default {
   title: 'Components/Combobox',
   component: ScaleCombobox,
-  argTypes: {
-    disabled: {
-      control: { type: 'boolean' },
-    },
-    invalid: {
-      control: { type: 'boolean' },
-    },
-    allowCustom: {
-      control: { type: 'boolean' },
-    },
-    filterFunction: {
-      control: { type: null },
-      description:
-        'Custom filtering function with signature (option: string, query: string) => boolean',
-    },
-  },
+
   // Storybook 6 took these initial args from the prop defaults of
   // ScaleCombobox.vue (scale-combobox itself defaults allowCustom to false).
   args: { allowCustom: true, helperText: '' },
