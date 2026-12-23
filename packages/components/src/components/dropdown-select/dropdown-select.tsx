@@ -267,6 +267,8 @@ export class DropdownSelect {
   @Event({ eventName: 'scale-keydown' }) scaleKeydown!: EventEmitter<void>;
   @State() options?: string | { label: string; value: any }[] = '';
   @State() open: boolean = false;
+  // -1 while closed: `steal-focus` must not be set so the combobox keeps its
+  // focus outline. It is set to the selected option's index when the list opens.
   @State() currentIndex: number = -1;
   @State() queryString: string = '';
   @State() queryTimeout: any = null;
@@ -279,17 +281,18 @@ export class DropdownSelect {
 
   @Watch('value')
   valueChange(newValue) {
-    this.currentIndex = readOptions(this.hostElement).findIndex(
-      ({ value }) => value === newValue
-    );
-    this.updateInputHidden(newValue);
-  }
+    // Do not set currentIndex while the dropdown is closed. Doing so would add
+    // the `steal-focus` CSS part and suppress the focus outline.
+    // However, when the dropdown is already open, controlled/programmatic value
+    // updates must keep currentIndex in sync so the highlighted option and
+    // aria-activedescendant stay aligned with the selected value.
+    if (this.open) {
+      this.currentIndex = readOptions(this.hostElement).findIndex(
+        ({ value }) => value === newValue
+      );
+    }
 
-  connectedCallback() {
-    this.currentIndex =
-      readOptions(this.hostElement).findIndex(
-        ({ value }) => value === this.value
-      ) || -1;
+    this.updateInputHidden(newValue);
   }
 
   componentDidRender() {
@@ -380,6 +383,12 @@ export class DropdownSelect {
       this.comboEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       this.comboEl.focus();
       this.currentIndex = -1;
+    } else {
+      // Initialize currentIndex to the currently selected item so that keyboard
+      // navigation starts from the right position and the item is highlighted.
+      this.currentIndex = readOptions(this.hostElement).findIndex(
+        ({ value }) => value === this.value
+      );
     }
   }
 

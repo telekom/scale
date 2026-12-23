@@ -236,4 +236,67 @@ describe('DropdownSelect', function () {
       expect(changeSpy).not.toHaveBeenCalled();
     });
   });
+
+  describe('focus outline (issue #2428)', () => {
+    const html = (value: string) => `
+      <scale-dropdown-select value="${value}">
+        <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
+        <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
+        <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
+      </scale-dropdown-select>`;
+
+    async function setup(value: string) {
+      const page = await render<any>(html(value));
+      const selectEl = document.querySelector('scale-dropdown-select');
+      const baseEl = selectEl.shadowRoot.querySelector('[part~="select"]');
+      const comboboxEl: HTMLElement =
+        selectEl.shadowRoot.querySelector('[part="combobox"]');
+      comboboxEl.scrollIntoView = function () {};
+      comboboxEl.focus = function () {};
+      return { page, selectEl, baseEl, comboboxEl };
+    }
+
+    it.each(['caspar', 'cedric', 'cem'])(
+      'should not have the steal-focus part when "%s" is selected and the dropdown is closed',
+      async (value) => {
+        const { baseEl } = await setup(value);
+
+        expect(baseEl.getAttribute('part')).not.toContain('steal-focus');
+      }
+    );
+
+    it('should add the steal-focus part while open and remove it on close', async () => {
+      const { page, baseEl, comboboxEl } = await setup('cedric');
+
+      comboboxEl.click();
+      await page.waitForChanges();
+      expect(baseEl.getAttribute('part')).toContain('steal-focus');
+      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('cedric');
+
+      comboboxEl.click();
+      await page.waitForChanges();
+      expect(baseEl.getAttribute('part')).not.toContain('steal-focus');
+    });
+
+    it('should not add the steal-focus part when value changes while closed', async () => {
+      const { page, selectEl, baseEl } = await setup('caspar');
+
+      selectEl.value = 'cem';
+      await page.waitForChanges();
+
+      expect(baseEl.getAttribute('part')).not.toContain('steal-focus');
+    });
+
+    it('should keep the current option in sync when value changes while open', async () => {
+      const { page, selectEl, comboboxEl } = await setup('caspar');
+
+      comboboxEl.click();
+      await page.waitForChanges();
+      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('caspar');
+
+      selectEl.value = 'cem';
+      await page.waitForChanges();
+      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('cem');
+    });
+  });
 });
