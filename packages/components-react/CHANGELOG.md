@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0-beta.163](https://github.com/telekom/scale/compare/v3.0.0-beta.162...v3.0.0-beta.163) (2026-12-23)
+
+**Note:** Version bump only for package @telekom/scale-components-react
+
 # [3.0.0-beta.162](https://github.com/telekom/scale/compare/v3.0.0-beta.161...v3.0.0-beta.162) (2026-10-06)
 
 ### Bug Fixes

@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0-beta.163](https://github.com/telekom/scale/compare/v3.0.0-beta.162...v3.0.0-beta.163) (2026-12-23)
+
+### Bug Fixes
+
+- **a11y:** keep visually hidden input labels accessible ([#2564](https://github.com/telekom/scale/issues/2564)) ([e90165a](https://github.com/telekom/scale/commit/e90165a73ad4c2a0b439c513aa446fe8c83d0706))
+- **data-grid:** await nested shadow components before measuring ([#2554](https://github.com/telekom/scale/issues/2554)) ([b926a0f](https://github.com/telekom/scale/commit/b926a0f6964e42eacda39bbecebf066a825e17b8))
+- **data-grid:** update the pagination when pageSize changes ([#2582](https://github.com/telekom/scale/issues/2582)) ([46938d6](https://github.com/telekom/scale/commit/46938d6a2591847fc5938145bee8e9d60278f0fc))
+- **dropdown-select:** don't steal focus outline when dropdown is closed ([#2492](https://github.com/telekom/scale/issues/2492)) ([cf834c5](https://github.com/telekom/scale/commit/cf834c5ed2aa960ee4ff5a6b3222a332739726ba)), closes [#2428](https://github.com/telekom/scale/issues/2428)
+- **dropdown-select:** make readonly prevent opening and changing the value ([#2568](https://github.com/telekom/scale/issues/2568)) ([fd8da4b](https://github.com/telekom/scale/commit/fd8da4b1e2c2645132a9598aeec2f33c51c69b77))
+- **modal:** run the open logic when the modal is opened on first render ([#2574](https://github.com/telekom/scale/issues/2574)) ([817ad20](https://github.com/telekom/scale/commit/817ad203d28cb2ccb0f21e044833371c35ff8131)), closes [#2058](https://github.com/telekom/scale/issues/2058)
+- **slider:** snap dragged values to the step grid and fix step marks crash ([#2575](https://github.com/telekom/scale/issues/2575)) ([4a16f0e](https://github.com/telekom/scale/commit/4a16f0e05ffa87885af97cc058f234db2a1308ee))
+- **telekom-nav-item:** make a dropdown wrapper added after load a list item ([#2584](https://github.com/telekom/scale/issues/2584)) ([dcf3b83](https://github.com/telekom/scale/commit/dcf3b83ed2ac550d753a5b5a09d7a3ad6df70ff2))
+- **telekom-nav-list:** expose main navigation links as links, not menu items ([#2571](https://github.com/telekom/scale/issues/2571)) ([327b2e8](https://github.com/telekom/scale/commit/327b2e88ab5bf91a31a4a70e026b4e6d55b67b32)), closes [#2557](https://github.com/telekom/scale/issues/2557)
+- **tooltip:** measure the trigger only while open ([#2583](https://github.com/telekom/scale/issues/2583)) ([4a8568a](https://github.com/telekom/scale/commit/4a8568afa84ba7d3c640e8f7c81fb9e62008fc1f))
+
 # [3.0.0-beta.162](https://github.com/telekom/scale/compare/v3.0.0-beta.161...v3.0.0-beta.162) (2026-10-06)
 
 ### Bug Fixes

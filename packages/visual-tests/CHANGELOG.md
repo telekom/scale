@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0-beta.163](https://github.com/telekom/scale/compare/v3.0.0-beta.162...v3.0.0-beta.163) (2026-12-23)
+
+### Bug Fixes
+
+- **dropdown-select:** don't steal focus outline when dropdown is closed ([#2492](https://github.com/telekom/scale/issues/2492)) ([cf834c5](https://github.com/telekom/scale/commit/cf834c5ed2aa960ee4ff5a6b3222a332739726ba)), closes [#2428](https://github.com/telekom/scale/issues/2428)
+
 # [3.0.0-beta.162](https://github.com/telekom/scale/compare/v3.0.0-beta.161...v3.0.0-beta.162) (2026-10-06)
 
 **Note:** Version bump only for package @telekom/scale-visual-tests

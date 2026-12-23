@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0-beta.163](https://github.com/telekom/scale/compare/v3.0.0-beta.162...v3.0.0-beta.163) (2026-12-23)
+
+### Bug Fixes
+
+- **dropdown-select:** make readonly prevent opening and changing the value ([#2568](https://github.com/telekom/scale/issues/2568)) ([fd8da4b](https://github.com/telekom/scale/commit/fd8da4b1e2c2645132a9598aeec2f33c51c69b77))
+
 # [3.0.0-beta.162](https://github.com/telekom/scale/compare/v3.0.0-beta.161...v3.0.0-beta.162) (2026-10-06)
 
 ### Features

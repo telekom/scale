@@ -2,7 +2,7 @@
   "homepage": "https://telekom.github.io/scale",
   "name": "@telekom/scale-storybook-vue",
   "private": true,
-  "version": "3.0.0-beta.162",
+  "version": "3.0.0-beta.163",
   "main": "index.js",
   "license": "MPL-2.0",
   "devDependencies": {
@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@telekom/design-tokens": "^1.0.0-beta.12",
-    "@telekom/scale-components": "^3.0.0-beta.162"
+    "@telekom/scale-components": "^3.0.0-beta.163"
   },
   "scripts": {
     "prestart": "rm -rf node_modules/.cache/ && yes | cp -a ../components/dist/scale-components/fonts/* public/fonts/ && yes | cp -a ../components/dist/scale-components/scale-components.css public/",
