@@ -1,0 +1,1 @@
+scale-badge::part(label){display:none}@media screen and (min-width:1040px){scale-badge::part(label){display:flex}}.wrapper{margin:-1rem}scale-telekom-app-shell{--min-height: 200vh;--background: var(--telekom-color-background-surface-subtle)}

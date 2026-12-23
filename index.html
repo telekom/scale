@@ -1,43 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Webpack App</title><meta name="viewport" content="width=device-width,initial-scale=1"/><style>html, body {
-    overflow: hidden;
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-  }
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
 
-  * {
-    box-sizing: border-box;
-  }</style><script>/* globals window */
-  /* eslint-disable no-underscore-dangle */
-  try {
-    if (window.top !== window) {
-      window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = window.top.__REACT_DEVTOOLS_GLOBAL_HOOK__;
-    }
-  } catch (e) {
-    // eslint-disable-next-line no-console
-    console.warn('unable to connect to top frame for connecting dev tools');
-  }
+    <title>@storybook/core - Storybook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 
-  window.onerror = function onerror(message, source, line, column, err) {
-    if (window.CONFIG_TYPE !== 'DEVELOPMENT') return;
-    // eslint-disable-next-line no-var, vars-on-top
-    var xhr = new window.XMLHttpRequest();
-    xhr.open('POST', '/runtime-error');
-    xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
-    xhr.send(
-      JSON.stringify({
-        /* eslint-disable object-shorthand */
-        message: message,
-        source: source,
-        line: line,
-        column: column,
-        error: err && { message: err.message, name: err.name, stack: err.stack },
-        origin: 'manager',
-        /* eslint-enable object-shorthand */
-      })
-    );
-  };</script><link rel="stylesheet" href="fonts/scale-fonts-storybook-usage.css"/><link rel="stylesheet" href="scale-components.css"/><link rel="stylesheet" href="shared.css"/><link rel="apple-touch-icon" sizes="180x180" href="favicon_180x180.png"><link rel="apple-touch-icon" sizes="192x192" href="favicon_192x192.png"><link rel="apple-touch-icon" sizes="512x512" href="favicon_512x512.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon_192x192.png"><link rel="mask-icon" href="safari-pinned-tab.svg" color="#e20074"><link rel="manifest" href="manifest.json"><meta name="msapplication-TileColor" content="#ffffff"><meta name="msapplication-TileImage" content="favicon_180x180.png"><meta name="theme-color" content="#ffffff"><style>body {
+    
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    
+    <style>
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-regular.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-italic.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-bold.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: italic;
+        font-weight: 700;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-bold-italic.woff2') format('woff2');
+      }
+    </style>
+
+    <link href="./sb-manager/runtime.js" rel="modulepreload" />
+
+    
+    <link href="./sb-addons/storybook-core-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/essentials-controls-1/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/essentials-actions-2/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/essentials-docs-3/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/essentials-viewport-4/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/essentials-toolbars-5/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/links-6/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-7/manager-bundle.js" rel="modulepreload" />
+      <link rel="stylesheet" href="fonts/scale-fonts-storybook-usage.css" />
+<link rel="stylesheet" href="scale-components.css" />
+<link rel="stylesheet" href="shared.css" />
+<link rel="apple-touch-icon" sizes="180x180" href="favicon_180x180.png">
+<link rel="apple-touch-icon" sizes="192x192" href="favicon_192x192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="favicon_512x512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon_192x192.png">
+<link rel="mask-icon" href="safari-pinned-tab.svg" color="#e20074">
+<link rel="manifest" href="manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="favicon_180x180.png">
+<meta name="theme-color" content="#ffffff">
+<style>
+  body {
     border-top: 4px solid #e20074;
     font-family: "TeleNeoWeb", "TeleNeo", sans-serif;
   }
@@ -75,7 +112,11 @@
   #storybook-explorer-searchfield {
     background: white !important;
     font-size: 16px !important;
-  }</style><script>const content = document.getElementsByTagName('iframe') && document.getElementsByTagName('iframe')[0];
+  }
+</style>
+<!-- Matomo -->
+<script type="text/javascript">
+    const content = document.getElementsByTagName('iframe') && document.getElementsByTagName('iframe')[0];
     var _paq = window._paq = window._paq || [];
     _paq.push(['disableCookies']);
     _paq.push(['trackPageView']);
@@ -92,23 +133,109 @@
         _paq.push(['setSiteId', '3']);
         var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
         g.type='text/javascript'; g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-    })();</script><style>#root[hidden],
-      #docs-root[hidden] {
+    })();
+</script>
+<!-- End Matomo Code -->
+
+ 
+
+    <style>
+      #storybook-root[hidden] {
         display: none !important;
-      }</style></head><body><div id="root"></div><div id="docs-root"></div><script>window['CONFIG_TYPE'] = "PRODUCTION";
-          
+      }
+    </style>
+
+    
+  </head>
+  <body>
+    <div id="root"></div>
+
+    
+    <script>
       
-          
-            window['LOGLEVEL'] = "info";
-          
+        
+          window['FEATURES'] = {
+  "argTypeTargetsV7": true,
+  "legacyDecoratorFileOrder": false,
+  "disallowImplicitActionsInRenderV8": true
+};
+        
       
-          
-            window['FEATURES'] = {"postcss":true,"emotionAlias":true,"warnOnLegacyHierarchySeparator":true};
-          
+        
+          window['REFS'] = {};
+        
       
-          
+        
+          window['LOGLEVEL'] = "info";
+        
       
-          
+        
+          window['DOCS_OPTIONS'] = {
+  "defaultName": "Docs",
+  "autodocs": false
+};
+        
       
-          
-            window['DOCS_MODE'] = false;</script><script src="runtime~main.7a24339be59b41a726fe.manager.bundle.js"></script><script src="vendors~main.1a76e70b1ec1bc46253d.manager.bundle.js"></script><script src="main.970d0579458ebdd3c591.manager.bundle.js"></script></body></html>
+        
+          window['CONFIG_TYPE'] = "PRODUCTION";
+        
+      
+        
+      
+        
+      
+        
+          window['TAGS_OPTIONS'] = {
+  "dev-only": {
+    "excludeFromDocsStories": true
+  },
+  "docs-only": {
+    "excludeFromSidebar": true
+  },
+  "test-only": {
+    "excludeFromSidebar": true,
+    "excludeFromDocsStories": true
+  }
+};
+        
+      
+        
+          window['STORYBOOK_RENDERER'] = "vue3";
+        
+      
+        
+          window['STORYBOOK_BUILDER'] = "@storybook/builder-vite";
+        
+      
+        
+          window['STORYBOOK_FRAMEWORK'] = "@storybook/vue3-vite";
+        
+      
+    </script>
+    
+
+    <script type="module">
+      import './sb-manager/globals-runtime.js';
+      
+      
+        import './sb-addons/storybook-core-core-server-presets-0/common-manager-bundle.js';
+      
+        import './sb-addons/essentials-controls-1/manager-bundle.js';
+      
+        import './sb-addons/essentials-actions-2/manager-bundle.js';
+      
+        import './sb-addons/essentials-docs-3/manager-bundle.js';
+      
+        import './sb-addons/essentials-viewport-4/manager-bundle.js';
+      
+        import './sb-addons/essentials-toolbars-5/manager-bundle.js';
+      
+        import './sb-addons/links-6/manager-bundle.js';
+      
+        import './sb-addons/storybook-7/manager-bundle.js';
+      
+      
+      import './sb-manager/runtime.js';
+    </script>
+  </body>
+</html>
