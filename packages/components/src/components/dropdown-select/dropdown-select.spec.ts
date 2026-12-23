@@ -238,63 +238,65 @@ describe('DropdownSelect', function () {
   });
 
   describe('focus outline (issue #2428)', () => {
-    it('should NOT have steal-focus part when a non-first item is initially selected and dropdown is closed', async () => {
-      const page = await newSpecPage({
-        components: [DropdownSelect],
-        html: `
-          <scale-dropdown-select value="cedric">
-            <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
-            <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
-            <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
-          </scale-dropdown-select>`,
-      });
+    const html = (value: string) => `
+      <scale-dropdown-select value="${value}">
+        <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
+        <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
+        <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
+      </scale-dropdown-select>`;
 
-      const selectEl = page.doc.querySelector('scale-dropdown-select');
-      const baseEl = selectEl.shadowRoot.querySelector(
-        '[part~="select"]'
-      ) as HTMLElement;
+    async function setup(value: string) {
+      const page = await render<any>(html(value));
+      const selectEl = document.querySelector('scale-dropdown-select');
+      const baseEl = selectEl.shadowRoot.querySelector('[part~="select"]');
+      const comboboxEl: HTMLElement =
+        selectEl.shadowRoot.querySelector('[part="combobox"]');
+      comboboxEl.scrollIntoView = function () {};
+      comboboxEl.focus = function () {};
+      return { page, selectEl, baseEl, comboboxEl };
+    }
 
-      // The part attribute must NOT contain "steal-focus" while dropdown is closed,
-      // regardless of which item is initially selected.
+    it.each(['caspar', 'cedric', 'cem'])(
+      'should not have the steal-focus part when "%s" is selected and the dropdown is closed',
+      async (value) => {
+        const { baseEl } = await setup(value);
+
+        expect(baseEl.getAttribute('part')).not.toContain('steal-focus');
+      }
+    );
+
+    it('should add the steal-focus part while open and remove it on close', async () => {
+      const { page, baseEl, comboboxEl } = await setup('cedric');
+
+      comboboxEl.click();
+      await page.waitForChanges();
+      expect(baseEl.getAttribute('part')).toContain('steal-focus');
+      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('cedric');
+
+      comboboxEl.click();
+      await page.waitForChanges();
       expect(baseEl.getAttribute('part')).not.toContain('steal-focus');
     });
 
-    it('should NOT have steal-focus part when the last item is initially selected and dropdown is closed', async () => {
-      const page = await newSpecPage({
-        components: [DropdownSelect],
-        html: `
-          <scale-dropdown-select value="cem">
-            <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
-            <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
-            <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
-          </scale-dropdown-select>`,
-      });
+    it('should not add the steal-focus part when value changes while closed', async () => {
+      const { page, selectEl, baseEl } = await setup('caspar');
 
-      const selectEl = page.doc.querySelector('scale-dropdown-select');
-      const baseEl = selectEl.shadowRoot.querySelector(
-        '[part~="select"]'
-      ) as HTMLElement;
+      selectEl.value = 'cem';
+      await page.waitForChanges();
 
       expect(baseEl.getAttribute('part')).not.toContain('steal-focus');
     });
 
-    it('should NOT have steal-focus part when first item is initially selected and dropdown is closed', async () => {
-      const page = await newSpecPage({
-        components: [DropdownSelect],
-        html: `
-          <scale-dropdown-select value="caspar">
-            <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
-            <scale-dropdown-select-item value="cedric">Cedric</scale-dropdown-select-item>
-            <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
-          </scale-dropdown-select>`,
-      });
+    it('should keep the current option in sync when value changes while open', async () => {
+      const { page, selectEl, comboboxEl } = await setup('caspar');
 
-      const selectEl = page.doc.querySelector('scale-dropdown-select');
-      const baseEl = selectEl.shadowRoot.querySelector(
-        '[part~="select"]'
-      ) as HTMLElement;
+      comboboxEl.click();
+      await page.waitForChanges();
+      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('caspar');
 
-      expect(baseEl.getAttribute('part')).not.toContain('steal-focus');
+      selectEl.value = 'cem';
+      await page.waitForChanges();
+      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('cem');
     });
   });
 });
