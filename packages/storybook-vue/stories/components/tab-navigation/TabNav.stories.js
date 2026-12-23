@@ -11,12 +11,19 @@
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
 import ScaleTabNav from './ScaleTabNav.vue';
-import TabHeader from './TabHeader.vue';
-import TabPanel from './TabPanel.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const TabHeader = stencilComponent('scale-tab-header');
+const TabPanel = stencilComponent('scale-tab-panel');
 
 export default {
   title: 'Components/Tab Navigation',
-  component: ScaleTabNav,
+  // The API tables come from the Stencil docs-json of this tag.
+  component: stencilComponent('scale-tab-nav'),
+  subcomponents: {
+    'scale-tab-header': 'scale-tab-header',
+    'scale-tab-panel': 'scale-tab-panel',
+  },
   argTypes: {
     styles: {
       table: {

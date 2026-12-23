@@ -10,7 +10,14 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScalePagination from './ScalePagination.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScalePagination = stencilComponent('scale-pagination', {
+  props: {
+    // Story default that differs from the component default.
+    size: { type: String, default: 'large' },
+  },
+});
 
 export default {
   title: 'Components/Pagination',

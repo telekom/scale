@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleTextArea from './ScaleTextArea.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleTextArea = stencilComponent('scale-textarea');
 
 export default {
   title: 'Components/Text Area',

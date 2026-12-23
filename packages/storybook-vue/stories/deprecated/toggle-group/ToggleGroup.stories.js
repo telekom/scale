@@ -10,11 +10,16 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleToggleGroup from './ScaleToggleGroup.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleToggleGroup = stencilComponent('scale-toggle-group');
 
 export default {
   title: 'Deprecated Components/Toggle Group',
   component: ScaleToggleGroup,
+  subcomponents: {
+    'scale-toggle-button': 'scale-toggle-button',
+  },
   argTypes: {
     background: {
       control: { type: 'select', options: ['white', 'grey'] },

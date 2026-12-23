@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleProgressBar from './ScaleProgressBar.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleProgressBar = stencilComponent('scale-progress-bar');
 
 export default {
   title: 'Components/Progress Bar',

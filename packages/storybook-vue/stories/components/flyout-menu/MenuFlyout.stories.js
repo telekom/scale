@@ -10,11 +10,18 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleMenuFlyout from './ScaleMenuFlyout.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleMenuFlyout = stencilComponent('scale-menu-flyout');
 
 export default {
   title: 'Components/Flyout Menu',
   component: ScaleMenuFlyout,
+  subcomponents: {
+    'scale-menu-flyout-list': 'scale-menu-flyout-list',
+    'scale-menu-flyout-item': 'scale-menu-flyout-item',
+    'scale-menu-flyout-divider': 'scale-menu-flyout-divider',
+  },
   argTypes: {
     direction: {
       control: {

@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleNotificationMessage from './ScaleNotificationMessage.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleNotificationMessage = stencilComponent('scale-notification-message');
 
 export default {
   title: 'Deprecated Components/Notification Message',

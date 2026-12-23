@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleTextField from './ScaleTextField.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleTextField = stencilComponent('scale-text-field');
 
 export default {
   title: 'Components/Text Field',

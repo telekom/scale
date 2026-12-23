@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleDivider from './ScaleDivider.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleDivider = stencilComponent('scale-divider');
 
 export default {
   title: 'Components/Divider',

@@ -10,7 +10,14 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleCombobox from './ScaleCombobox.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleCombobox = stencilComponent('scale-combobox', {
+  props: {
+    // Story default that differs from the component default.
+    allowCustom: { type: Boolean, default: true },
+  },
+});
 
 export default {
   title: 'Components/Combobox',

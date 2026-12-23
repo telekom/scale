@@ -10,12 +10,23 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleDropdownSelect from './ScaleDropdownSelect.vue';
-import ScaleDropdownSelectItem from './ScaleDropdownSelectItem.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleDropdownSelect = stencilComponent('scale-dropdown-select', {
+  props: {
+    // Story-only props (not on the element).
+    size: { type: String },
+    readOnly: { type: Boolean },
+  },
+});
+const ScaleDropdownSelectItem = stencilComponent('scale-dropdown-select-item');
 
 export default {
   title: 'Components/Dropdown Select',
   component: ScaleDropdownSelect,
+  subcomponents: {
+    'scale-dropdown-select-item': 'scale-dropdown-select-item',
+  },
   argTypes: {
     hideLabelVisually: {
       description: '(optional) to hide the label.',

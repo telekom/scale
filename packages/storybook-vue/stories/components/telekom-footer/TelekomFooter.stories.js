@@ -11,13 +11,27 @@
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
 import TelekomFooter from './Footer.vue';
-import TelekomFooterDataBackCompat from './TelekomFooterDataBackCompat.vue';
 import { footerNavigation } from './fixtures';
-import FooterContent from './FooterContent.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const FooterContent = stencilComponent('scale-telekom-footer-content');
+const TelekomFooterDataBackCompat = stencilComponent(
+  'scale-telekom-footer-data-back-compat'
+);
 
 export default {
   title: 'Components/Telekom Footer',
-  component: TelekomFooter,
+  // The API tables come from the Stencil docs-json of this tag.
+  component: stencilComponent('scale-telekom-footer'),
+  subcomponents: {
+    'scale-telekom-footer-content': 'scale-telekom-footer-content',
+    'scale-telekom-footer-extended-navigation':
+      'scale-telekom-footer-extended-navigation',
+    'scale-telekom-footer-extended-navigation-column':
+      'scale-telekom-footer-extended-navigation-column',
+    'scale-telekom-footer-data-back-compat':
+      'scale-telekom-footer-data-back-compat',
+  },
   argTypes: {
     type: {
       control: { type: 'select' },

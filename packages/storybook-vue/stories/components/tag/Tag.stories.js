@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleTag from './ScaleTag.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleTag = stencilComponent('scale-tag');
 
 export default {
   title: 'Components/Tag',

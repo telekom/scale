@@ -10,7 +10,14 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleCallout from './ScaleCallout.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleCallout = stencilComponent('scale-callout', {
+  props: {
+    // Story default that differs from the component default.
+    variant: { type: String, default: '' },
+  },
+});
 
 export default {
   title: 'Components/Callout',

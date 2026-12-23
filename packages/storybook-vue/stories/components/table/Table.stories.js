@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleTable from './ScaleTable.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleTable = stencilComponent('scale-table');
 
 export default {
   title: 'Components/Table',

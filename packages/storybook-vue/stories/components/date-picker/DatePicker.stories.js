@@ -11,10 +11,12 @@
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
 import ScaleDatePicker from './ScaleDatePicker.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
 
 export default {
   title: 'Components/Date Picker',
-  component: ScaleDatePicker,
+  // The API tables come from the Stencil docs-json of this tag.
+  component: stencilComponent('scale-date-picker'),
   argTypes: {
     size: {
       table: {

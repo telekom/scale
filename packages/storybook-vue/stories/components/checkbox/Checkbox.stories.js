@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleCheckbox from './ScaleCheckbox.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleCheckbox = stencilComponent('scale-checkbox');
 
 export default {
   title: 'Components/Checkbox',

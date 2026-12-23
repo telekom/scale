@@ -11,6 +11,7 @@
 
 import { computed } from 'vue';
 import { action } from '@storybook/addon-actions';
+import { isApiRow } from './addons/stencil-docs/arg-types.js';
 
 // In Storybook 6 (Vue 2) a story component got its args as props, so story
 // templates use args directly: `<scale-button :size="size">`.
@@ -40,11 +41,14 @@ const adapt = (story, args, argTypes) => {
   const declared = Array.isArray(props)
     ? Object.fromEntries(props.map((name) => [name, undefined]))
     : props || {};
-  const names = new Set([
-    ...Object.keys(argTypes || {}),
-    ...Object.keys(args || {}),
-    ...Object.keys(declared),
-  ]);
+  // Events, methods, slots... of the Stencil API are table rows, not args.
+  const names = new Set(
+    [
+      ...Object.keys(argTypes || {}),
+      ...Object.keys(args || {}),
+      ...Object.keys(declared),
+    ].filter((name) => !isApiRow(name))
+  );
   return {
     ...options,
     inheritAttrs: false,

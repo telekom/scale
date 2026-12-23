@@ -10,12 +10,17 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleList from './ScaleList.vue';
-import ScaleListItem from './ScaleListItem.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleList = stencilComponent('scale-list');
+const ScaleListItem = stencilComponent('scale-list-item');
 
 export default {
   title: 'Components/List',
   component: ScaleList,
+  subcomponents: {
+    'scale-list-item': 'scale-list-item',
+  },
   argTypes: {
     ordered: {
       control: { type: 'boolean' },

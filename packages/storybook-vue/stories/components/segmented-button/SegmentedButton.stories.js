@@ -10,11 +10,16 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleSegmentedButton from './ScaleSegmentedButton.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleSegmentedButton = stencilComponent('scale-segmented-button');
 
 export default {
   title: 'Components/Segmented Button',
   component: ScaleSegmentedButton,
+  subcomponents: {
+    'scale-segment': 'scale-segment',
+  },
   argTypes: {
     size: {
       control: { type: 'select', options: ['small', 'medium', 'large'] },

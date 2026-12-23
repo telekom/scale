@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleDataGrid from './ScaleDataGrid.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleDataGrid = stencilComponent('scale-data-grid');
 
 export default {
   title: 'Components/Data Grid',

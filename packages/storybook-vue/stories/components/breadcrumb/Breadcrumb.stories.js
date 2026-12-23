@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleBreadcrumb from './ScaleBreadcrumb.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleBreadcrumb = stencilComponent('scale-breadcrumb');
 
 export default {
   title: 'Components/Breadcrumb',

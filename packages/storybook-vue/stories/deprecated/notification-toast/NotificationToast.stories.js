@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleNotificationToast from './ScaleNotificationToast.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleNotificationToast = stencilComponent('scale-notification-toast');
 
 export default {
   title: 'Deprecated Components/Notification Toast',

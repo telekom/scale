@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleLoadingSpinner from './ScaleLoadingSpinner.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleLoadingSpinner = stencilComponent('scale-loading-spinner');
 
 export default {
   title: 'Components/Loading-Spinner',

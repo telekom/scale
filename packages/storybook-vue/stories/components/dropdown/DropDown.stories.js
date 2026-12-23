@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleDropDown from './ScaleDropDown.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleDropDown = stencilComponent('scale-dropdown');
 
 export default {
   title: 'Deprecated Components/Dropdown',

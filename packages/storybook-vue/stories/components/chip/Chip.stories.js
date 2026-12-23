@@ -10,7 +10,14 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleChip from './ScaleChip.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleChip = stencilComponent('scale-chip', {
+  props: {
+    // Story default that differs from the component default.
+    styles: { type: String, default: 'switch' },
+  },
+});
 
 export default {
   title: 'Components/Chip',

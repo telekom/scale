@@ -14,28 +14,26 @@ import { useEffect } from '@storybook/preview-api';
 import { action } from '@storybook/addon-actions';
 import { INITIAL_VIEWPORTS } from '@storybook/addon-viewport';
 import { defineCustomElements } from '@telekom/scale-components/loader';
-import scaleApi from 'virtual:scale-api';
+import { allEventNames, stencilDocs } from './addons/stencil-docs/index.js';
+import { createStencilCompilerOptions } from './addons/stencil-docs/vue-compiler.js';
 import { ScaleDocsContainer } from './blocks/ScaleDocsContainer.jsx';
-import { scaleCompilerOptions } from './vue-scale-attrs.js';
 
 defineCustomElements(window);
 
-// Runtime-compiled story templates: treat scale-* as custom elements and keep
-// the Vue 2 attribute semantics the stories were written for.
+// Runtime-compiled story templates: treat scale-* as custom elements, keep
+// the Vue 2 attribute semantics the stories were written for, and set arrays
+// and objects as DOM properties (see addons/stencil-docs/vue-compiler.js).
+const compilerOptions = createStencilCompilerOptions(stencilDocs, {
+  isCustomElement: (tag) => tag.startsWith('scale-'),
+});
 setup((app) => {
-  Object.assign(app.config.compilerOptions, scaleCompilerOptions);
+  Object.assign(app.config.compilerOptions, compilerOptions);
 });
 
 // Every event that any Scale component emits (kebab-case and the deprecated
 // camelCase variants). They all bubble and are composed, so one listener on
 // the story root catches events from nested components too.
-const SCALE_EVENTS = [
-  ...new Set(
-    Object.values(scaleApi).flatMap((component) =>
-      component.events.map((e) => e.event)
-    )
-  ),
-];
+const SCALE_EVENTS = allEventNames();
 
 const withScaleActions = (storyFn, context) => {
   const { canvasElement, parameters } = context;

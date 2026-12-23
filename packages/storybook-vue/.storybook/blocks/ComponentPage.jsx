@@ -19,8 +19,8 @@ const BADGES = {
 };
 
 const NAV = {
-  en: { examples: 'Examples', api: 'API', usage: 'Usage' },
-  de: { examples: 'Beispiele', api: 'API', usage: 'Verwendung' },
+  en: { examples: 'Examples', usage: 'Usage' },
+  de: { examples: 'Beispiele', usage: 'Verwendung' },
 };
 
 /**
@@ -30,7 +30,7 @@ const NAV = {
 export const ComponentHeader = ({
   title,
   badge,
-  sections = ['examples', 'api', 'usage'],
+  sections = ['examples', 'usage'],
 }) => {
   const locale = useLocale();
   const badgeImage = badge && BADGES[badge];

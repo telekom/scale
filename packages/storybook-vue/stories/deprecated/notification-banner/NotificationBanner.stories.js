@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleNotificationBanner from './ScaleNotificationBanner.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleNotificationBanner = stencilComponent('scale-notification-banner');
 
 export default {
   title: 'Deprecated Components/Notification Banner',

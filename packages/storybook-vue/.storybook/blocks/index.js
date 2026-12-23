@@ -9,7 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-export { ComponentApi, hasApi } from './ComponentApi.jsx';
 export { ComponentHeader, ExamplesHeading } from './ComponentPage.jsx';
 export {
   LocalizedMarkdown,

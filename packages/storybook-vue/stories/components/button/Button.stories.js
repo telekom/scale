@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleButton from './ScaleButton.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleButton = stencilComponent('scale-button');
 
 export default {
   title: 'Components/Button',

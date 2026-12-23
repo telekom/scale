@@ -10,7 +10,14 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleRatingStars from './ScaleRatingStars.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleRatingStars = stencilComponent('scale-rating-stars', {
+  props: {
+    // Story default that differs from the component default.
+    rating: { type: Number, default: 3 },
+  },
+});
 
 export default {
   title: 'Components/Rating Stars',

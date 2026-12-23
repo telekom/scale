@@ -10,9 +10,6 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import TelekomHeader from './TelekomHeader.vue';
-import TelekomHeaderDataBackCompat from './TelekomHeaderDataBackCompat.vue';
-import TelekomProfileMenu from './TelekomProfileMenu.vue';
 import TelekomHeaderTemplate from './TelekomHeaderTemplate.vue';
 import {
   mainNavigation,
@@ -21,10 +18,37 @@ import {
   sectorNavigation,
   userNavigation,
 } from './fixtures';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const TelekomHeader = stencilComponent('scale-telekom-header');
+const TelekomHeaderDataBackCompat = stencilComponent(
+  'scale-telekom-header-data-back-compat',
+  {
+    props: {
+      // Story-only props (not on the element).
+      appNameTitle: String,
+    },
+  }
+);
+const TelekomProfileMenu = stencilComponent('scale-telekom-profile-menu');
 
 export default {
   title: 'Components/Telekom Brand Header & Navigation',
   component: TelekomHeader,
+  subcomponents: {
+    'scale-telekom-app-shell': 'scale-telekom-app-shell',
+    'scale-telekom-nav-list': 'scale-telekom-nav-list',
+    'scale-telekom-nav-item': 'scale-telekom-nav-item',
+    'scale-telekom-nav-flyout': 'scale-telekom-nav-flyout',
+    'scale-telekom-mega-menu': 'scale-telekom-mega-menu',
+    'scale-telekom-mega-menu-column': 'scale-telekom-mega-menu-column',
+    'scale-telekom-mobile-flyout-canvas': 'scale-telekom-mobile-flyout-canvas',
+    'scale-telekom-mobile-menu': 'scale-telekom-mobile-menu',
+    'scale-telekom-mobile-menu-item': 'scale-telekom-mobile-menu-item',
+    'scale-telekom-profile-menu': 'scale-telekom-profile-menu',
+    'scale-telekom-header-data-back-compat':
+      'scale-telekom-header-data-back-compat',
+  },
   argTypes: {
     appNameLink: {
       control: {

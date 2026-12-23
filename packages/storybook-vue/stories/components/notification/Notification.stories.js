@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleNotification from './ScaleNotification.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleNotification = stencilComponent('scale-notification');
 
 export default {
   title: 'Components/Notification',

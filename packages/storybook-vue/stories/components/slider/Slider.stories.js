@@ -10,7 +10,9 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleSlider from './ScaleSlider.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleSlider = stencilComponent('scale-slider');
 
 export default {
   title: 'Components/Slider',

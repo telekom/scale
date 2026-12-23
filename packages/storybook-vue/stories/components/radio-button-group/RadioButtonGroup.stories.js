@@ -10,12 +10,17 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleRadioButtonGroup from './ScaleRadioButtonGroup.vue';
-import ScaleRadioButton from './ScaleRadioButton.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleRadioButtonGroup = stencilComponent('scale-radio-button-group');
+const ScaleRadioButton = stencilComponent('scale-radio-button');
 
 export default {
   title: 'Components/Radio Button Group',
   component: ScaleRadioButtonGroup,
+  subcomponents: {
+    'scale-radio-button': 'scale-radio-button',
+  },
   argTypes: {
     status: {
       description: 'DEPRECATED - invalid should replace status',

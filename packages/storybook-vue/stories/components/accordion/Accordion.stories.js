@@ -10,11 +10,16 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleAccordion from './ScaleAccordion.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleAccordion = stencilComponent('scale-accordion');
 
 export default {
   title: 'Components/Accordion',
   component: ScaleAccordion,
+  subcomponents: {
+    'scale-collapsible': 'scale-collapsible',
+  },
   argTypes: {
     dependent: {
       control: { type: 'boolean' },

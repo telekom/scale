@@ -50,5 +50,11 @@ export const config: Config = {
         { src: '.npmignore', warn: true },
       ],
     },
+    {
+      // API of every component (props, events, methods, slots, parts, CSS
+      // custom properties). The Storybook docs and controls read this file.
+      type: 'docs-json',
+      file: './dist/scale-components.json',
+    },
   ],
 };

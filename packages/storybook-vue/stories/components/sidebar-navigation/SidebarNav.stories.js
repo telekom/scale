@@ -10,13 +10,27 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleSidebarNav from './SidebarNav.vue';
-import ScaleSidebarNavCollapsible from './SidebarNavCollapsible.vue';
-import ScaleSidebarNavItem from './SidebarNavItem.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleSidebarNav = stencilComponent('scale-sidebar-nav', {
+  props: {
+    // Story-only props (not on the element).
+    ariaLabelSiderbarNav: String,
+    collapsed: Boolean,
+  },
+});
+const ScaleSidebarNavCollapsible = stencilComponent(
+  'scale-sidebar-nav-collapsible'
+);
+const ScaleSidebarNavItem = stencilComponent('scale-sidebar-nav-item');
 
 export default {
   title: 'Components/Sidebar Navigation',
   component: ScaleSidebarNav,
+  subcomponents: {
+    'scale-sidebar-nav-collapsible': 'scale-sidebar-nav-collapsible',
+    'scale-sidebar-nav-item': 'scale-sidebar-nav-item',
+  },
   argTypes: {
     collapsible: {
       description:

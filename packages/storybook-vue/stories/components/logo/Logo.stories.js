@@ -10,7 +10,15 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleLogo from './ScaleLogo.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleLogo = stencilComponent('scale-logo', {
+  props: {
+    // Story defaults that differ from the component defaults.
+    focusable: { type: Boolean, default: false },
+    language: { type: String, default: 'de' },
+  },
+});
 
 export default {
   title: 'Components/Logo',

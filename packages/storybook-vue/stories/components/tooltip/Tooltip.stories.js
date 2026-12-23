@@ -11,10 +11,12 @@
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
 import ScaleTooltip from './ScaleTooltip.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
 
 export default {
   title: 'Components/Tooltip',
-  component: ScaleTooltip,
+  // The API tables come from the Stencil docs-json of this tag.
+  component: stencilComponent('scale-tooltip'),
   argTypes: {
     content: {
       control: { type: 'text' },

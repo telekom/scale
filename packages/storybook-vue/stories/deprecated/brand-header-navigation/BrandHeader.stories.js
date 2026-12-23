@@ -17,7 +17,9 @@ import {
   sectorNavigation,
   userNavigation,
 } from './fixtures';
-import AppShell from './AppShell.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const AppShell = stencilComponent('scale-app-shell');
 
 // Like the old Storybook 6 page: follow the color mode that the toolbar
 // persists in localStorage.
@@ -32,6 +34,13 @@ const setColorMode = () => {
 export default {
   title: 'Deprecated Components/Brand Header & Navigation',
   component: AppShell,
+  subcomponents: {
+    'scale-app-header': 'scale-app-header',
+    'scale-nav-main': 'scale-nav-main',
+    'scale-nav-icon': 'scale-nav-icon',
+    'scale-nav-segment': 'scale-nav-segment',
+    'scale-logo': 'scale-logo',
+  },
   argTypes: {
     activeRouteId: {
       control: {

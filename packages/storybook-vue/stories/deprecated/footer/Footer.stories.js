@@ -11,7 +11,14 @@
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
 import { footerNavigation } from '../brand-header-navigation/fixtures';
-import AppFooter from './AppFooter.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const AppFooter = stencilComponent('scale-app-footer', {
+  props: {
+    // Story-only props (not on the element).
+    claimLang: String,
+  },
+});
 
 // Like the old Storybook 6 page: follow the color mode that the toolbar
 // persists in localStorage.

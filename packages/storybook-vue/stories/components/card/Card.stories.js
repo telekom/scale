@@ -10,7 +10,14 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleCard from './ScaleCard.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleCard = stencilComponent('scale-card', {
+  props: {
+    // Story default that differs from the component default.
+    rel: { type: String, default: '_self' },
+  },
+});
 
 export default {
   title: 'Components/Card',

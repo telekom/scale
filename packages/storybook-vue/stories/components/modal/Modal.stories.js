@@ -10,7 +10,14 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleModal from './ScaleModal.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+
+const ScaleModal = stencilComponent('scale-modal', {
+  props: {
+    // Story default that differs from the component default.
+    heading: { type: String, default: 'Today is your lucky day' },
+  },
+});
 
 export default {
   title: 'Components/Modal',

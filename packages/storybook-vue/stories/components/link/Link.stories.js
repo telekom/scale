@@ -10,7 +10,15 @@
  */
 
 import { withArgs } from '../../../.storybook/story-helpers.js';
-import ScaleLink from './ScaleLink.vue';
+import { stencilComponent } from '../../../.storybook/addons/stencil-docs/vue.js';
+import './ScaleLink.css';
+
+const ScaleLink = stencilComponent('scale-link', {
+  props: {
+    // Story-only props (not on the element).
+    withIcon: { type: Boolean, default: false },
+  },
+});
 
 export default {
   title: 'Components/Link',
