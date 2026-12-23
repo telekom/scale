@@ -140,18 +140,11 @@ export class Tooltip {
     }
   }
 
-  componentDidUpdate() {
-    this.update();
-    if (this.opened) {
-      this.showTooltip();
-    }
-  }
-
   /**
    * @see https://floating-ui.com/docs/tutorial#arrow-middleware
    */
   update = async () => {
-    if (this.disabled || this.triggerEl == null) {
+    if (!this.opened || this.disabled || this.triggerEl == null) {
       return;
     }
 
@@ -212,7 +205,6 @@ export class Tooltip {
       return;
     }
     this.opened = true;
-    this.update();
   }
 
   @Method()
@@ -226,7 +218,6 @@ export class Tooltip {
       return;
     }
     this.opened = false;
-    this.update();
   }
 
   handleBlur = () => {
