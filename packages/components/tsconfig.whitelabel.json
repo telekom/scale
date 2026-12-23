@@ -7,6 +7,7 @@
     "lib": [
       "dom",
       "es2017",
+      "dom.iterable",
       "ESNext.Disposable"
     ],
     "moduleResolution": "node",
@@ -14,6 +15,7 @@
     "target": "es2017",
     "noUnusedLocals": true,
     "noUnusedParameters": true,
+    "skipLibCheck": true,
     "jsx": "react",
     "jsxFactory": "h"
   },
