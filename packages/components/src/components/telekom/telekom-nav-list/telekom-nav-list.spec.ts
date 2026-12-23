@@ -74,6 +74,23 @@ describe('scale-telekom-nav-list roles', () => {
     );
   });
 
+  it('makes a dropdown wrapper added after load the list item', async () => {
+    const page = await renderList('variant="main-nav"');
+    const list = document.body.querySelector('scale-telekom-nav-list');
+
+    const wrapper = document.createElement('scale-menu-flyout');
+    wrapper.innerHTML =
+      '<scale-telekom-nav-item slot="trigger"><button>Topic One</button></scale-telekom-nav-item>';
+    list.appendChild(wrapper);
+    await page.waitForChanges();
+
+    expect(wrapper.getAttribute('role')).toBe('listitem');
+    expect(
+      wrapper.querySelector('scale-telekom-nav-item').getAttribute('role')
+    ).toBe('none');
+    expect(wrapper.querySelector('button').hasAttribute('role')).toBe(false);
+  });
+
   it('respects a role set by the consumer', async () => {
     await renderList('variant="main-nav" role="menu"');
     const list = document.body.querySelector('scale-telekom-nav-list');

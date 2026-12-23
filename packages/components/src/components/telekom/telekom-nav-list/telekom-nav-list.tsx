@@ -25,7 +25,8 @@ export class TelekomNavList {
 
   /**
    * ARIA role of the list. Defaults to `list` for `variant="main-nav"`, so its links
-   * keep their native link role, and to `menu` for the other variants.
+   * keep their native link role, and to `menu` for the other variants. The default
+   * is set on the first render, so changing `variant` later does not change it.
    */
   @Prop() role?: string | null;
   @Prop({ reflect: true }) alignment: 'left' | 'center' | 'right' = 'left';
