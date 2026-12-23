@@ -16,15 +16,15 @@ Wir haben die Design Tokens in Farb-, Text- und Schattenstile für Sketch und Fi
 
 Als Entwickler*in bindest du die Tokens in Form von CSS-Variablen oder Javascript-Objekten ein. So kannst du die Stile, die du von den Designer*innen erhältst, leicht umsetzen. Für den Dark Mode ist keine zusätzliche Implementierung erforderlich. Wann immer ein Token aktualisiert werden muss, spielst du einfach die neuesten Updates von GitHub oder NPM ein und dein Code wird automatisch aktualisiert. Du findest die Core- und Semantik-Tokens im @telekom/design-tokens Repo (Ordner: src). Als Benutzer\*in von Scale oder dem Design-Token-Repository musst du dich nur um die semantischen Tokens kümmern.
 
-[Farben](.?path=/docs/guidelines-colors--page)
+[Farben](.?path=/docs/guidelines-colors--docs)
 
-[Schatten](./?path=/docs/guidelines-shadows--page)
+[Schatten](./?path=/docs/guidelines-shadows--docs)
 
 ## Light und Dark Mode
 
 Design Tokens bilden die Grundlage für einen intuitiven Light und Dark Mode. In dieser Guideline erfährst du mehr darüber, welche Vorteile der Dark Mode bietet und wie du diesen implementieren kannst.
 
-[Light and Dark Mode](./?path=/docs/guidelines-light-and-dark-mode--page)
+[Light and Dark Mode](./?path=/docs/guidelines-light-and-dark-mode--docs)
 
 ## Die Vorteile im Überblick
 

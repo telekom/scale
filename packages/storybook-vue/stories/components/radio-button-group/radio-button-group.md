@@ -71,6 +71,6 @@ Deactivate a radio button when:
 
 ## Related components
 
-[Radio Button, ](?path=/usage/components-radio-button)
-[Checkbox, ](?path=/usage/components-checkbox),
-[Checkbox Group](?path=/usage/components-checkbox-group)
+[Radio Button, ](?path=/docs/components-radio-button-group--docs)
+[Checkbox, ](?path=/docs/components-checkbox--docs),
+[Checkbox Group](?path=/docs/components-checkbox-group--docs)

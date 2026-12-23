@@ -121,9 +121,9 @@ The label describes individual choices and should be short and precise.
 
 ## Related components
 
-[Tab Navigation](?path=/usage/components-tab-navigation--text-icon),
-[Button](?path=/usage/components-button--standard),
-[Radio Button Group](?path=/usage/components-radio-button-group--standard),
-[Checkbox Group](?path=/usage/components-checkbox-group--standard),
-[Chip](?path=/usage/components-chip--standard),
-[Icon Button](?path=/usage/components-button--icon-only)
+[Tab Navigation](?path=/docs/components-tab-navigation--docs),
+[Button](?path=/docs/components-button--docs),
+[Radio Button Group](?path=/docs/components-radio-button-group--docs),
+[Checkbox Group](?path=/docs/components-checkbox-group--docs),
+[Chip](?path=/docs/components-chip--docs),
+[Icon Button](?path=/docs/components-button--docs)

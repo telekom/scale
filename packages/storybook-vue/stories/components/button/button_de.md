@@ -112,5 +112,5 @@ Icons erleichtern das Erfassen von Informationen, wenn sie an der richtigen Stel
 
 ## Verwandte Komponenten
 
-[Link, ](?path=/usage/components-link--standard)
-[Icon](?path=/usage/components-icon--standard)
+[Link, ](?path=/docs/components-link--docs)
+[Icon](?path=/docs/components-icon--docs)

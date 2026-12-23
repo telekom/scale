@@ -1,0 +1,161 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Notification.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './notification.md?raw';
+import usage_de from './notification_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Notification" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-notification
+  heading="Success notification with icon, title, copytext and close"
+  dismissible
+  opened
+>
+  <span slot="text">Lorem ipsum dolor sit amet, consetetur tempordede invidunt ut labore et dolore.</span>
+</scale-notification>
+```
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --width: 100%;
+  --width-toast: 25rem;
+  --radius: var(--telekom-radius-standard);
+  --spacing-y: var(--telekom-spacing-composition-space-06);
+  --spacing-y-inner: var(--telekom-spacing-composition-space-04);
+  --spacing-x-aside: var(--telekom-spacing-composition-space-14);
+
+  --duration-in: var(--telekom-motion-duration-transition);
+  --duration-out: var(--telekom-motion-duration-transition);
+  --easing-in: var(--telekom-motion-easing-enter);
+  --easing-out: var(--telekom-motion-easing-exit);
+  --translate-x: 0;
+  --translate-y: 0;
+  --translate-z: 0;
+}
+```
+
+### Types
+
+#### Inline (default)
+
+<Canvas of={Stories.Inline} />
+
+```html
+<scale-notification
+  heading="Info notification with icon, title and close"
+  opened
+></scale-notification>
+```
+
+#### Banner
+
+<Canvas of={Stories.Banner} />
+
+```html
+<scale-notification
+  heading="Success notification with icon, title and close"
+  type="banner"
+  variant="success"
+></scale-notification>
+```
+
+#### Toast
+
+<Canvas of={Stories.Toast} />
+
+```html
+<scale-notification
+  heading="Warning toast headline"
+  type="toast"
+  variant="warning"
+  dismissible
+  opened
+>
+  <span slot="text">Lorem ipsum dolor sit amet, consetetur tempordede invidunt ut labore et dolore.</span>
+</scale-notification>
+```
+
+##### Toast Stack
+
+In order to "toast" a notification, append it to a div with the `.scl-toast-stack` class. Listen to the `scale-close` event if you'd like to remove them from the DOM after being dismissed.
+
+<Canvas of={Stories.ToastStack} />
+
+```html
+<div class="scl-toast-stack">
+  <scale-notification
+    heading="Informational toast headline"
+    type="toast"
+    dismissible
+    delay="10000"
+    opened
+  >
+    <span slot="text">Lorem ipsum dolor sit amet, consetetur tempordede invidunt ut labore et dolore.</span>
+  </scale-notification>
+</div>
+```
+
+### Variants
+
+#### Success
+
+<Canvas of={Stories.Success} />
+
+```html
+<scale-notification
+  heading="Success notification with icon and title"
+  variant="success"
+  opened
+></scale-notification>
+```
+
+#### Informational (default)
+
+<Canvas of={Stories.Informational} />
+
+```html
+<scale-notification
+  heading="Informational notification with icon and title"
+  variant="informational"
+  opened
+></scale-notification>
+```
+
+#### Danger
+
+<Canvas of={Stories.Danger} />
+
+```html
+<scale-notification
+  heading="Danger notification with icon and title"
+  variant="danger"
+  opened
+></scale-notification>
+```
+
+#### Warning
+
+<Canvas of={Stories.Warning} />
+
+```html
+<scale-notification
+  heading="Warning notification with icon and title"
+  variant="warning"
+  opened
+></scale-notification>
+```
+
+<Usage en={usage_en} de={usage_de} />

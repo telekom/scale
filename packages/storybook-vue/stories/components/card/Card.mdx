@@ -1,0 +1,101 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Card.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './card.md?raw';
+import usage_de from './card_de.md?raw';
+
+<Meta of={Stories} />
+
+{/*
+  👀
+
+  We're missing two key things from Stencil's docs in the generated readme file:
+  - whether attributes are optional or required
+  - any description for those attributes
+  - plus, writing them again in the .vue file can be error-prone.
+
+  Other minor pain-points:
+  - writing the code-snippet manually, need to make sure attribute/values match
+  - declaring all props both in Template and the <template> of the .vue file
+
+  Two more thing to think about:
+  - in the end there's nothing Vue-specific in the stories, only for us devs, no?
+    al least until the code snippet in the Canvas works as expected and doesn't show `Template.bind()`
+  - we're not using the Vue output target package (it's not really useful in Storybook)
+*/}
+
+
+
+<ComponentHeader title="Card" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --background: var(--telekom-color-background-surface);
+  --transition: all var(--telekom-motion-duration-transition)
+    var(--telekom-motion-easing-standard);
+  --radius: var(--telekom-radius-large);
+  --box-shadow: var(--telekom-shadow-raised-standard);
+  --box-shadow-hover: var(--telekom-shadow-raised-hover);
+  --box-shadow-focus: 0 0 0 var(--telekom-line-weight-highlight)
+    var(--telekom-color-functional-focus-standard);
+  --box-shadow-active: var(--telekom-shadow-raised-pressed);
+
+  --spacing-body: var(--telekom-spacing-composition-space-08);
+
+  --spacing-body-slotted: 0;
+  --spacing-body-slotted-interactive: 0;
+
+  --font-body-slotted: var(--telekom-text-style-body);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+### With Link
+
+<Canvas of={Stories.WithLink} />
+
+```html
+<scale-card
+  to="https://example.com"
+  to="_blank"
+  target="_blank"
+  rel="noopener noreferrer"
+  label="Example Card"
+  >Lorem ipsur dolor sit amet</scale-card
+>
+```
+
+### With Image
+
+<Canvas of={Stories.WithImage} />
+
+```html
+<div style="max-width: 200px;">
+  <scale-card to="https://example.com" target="_blank">
+    <div style="margin: -24px;">
+      <img
+        style="margin-bottom: -4px; width:100%;"
+        src="assets/card-image"
+        alt="placeholder"
+      />
+      <div style="padding: 24px;"> 
+        <h4 style="margin: 0px 0 16px 0; font: var(--telekom-text-style-heading-4);">Blogpost Title </h4>
+        <span>Lorem ipsur dolor sit amet</span>
+      </div>
+    </div>
+  </scale-card>
+</div>
+```
+
+<Usage en={usage_en} de={usage_de} />

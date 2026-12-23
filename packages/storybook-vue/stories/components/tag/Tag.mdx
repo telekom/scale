@@ -1,0 +1,128 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Tag.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './tag.md?raw';
+import usage_de from './tag_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Tag" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --background: var(--telekom-color-ui-faint);
+  --color: var(--telekom-color-text-and-icon-standard);
+  --font: var(--telekom-text-style-caption-bold);
+  --radius: 2px;
+  --focus-outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-standard);
+
+  --icon-color: var(--telekom-color-text-and-icon-additional);
+  --icon-color-hover: var(--color);
+
+  --background-disabled: var(--telekom-color-ui-faint);
+  --color-disabled: var(--telekom-color-text-and-icon-disabled);
+
+  --spacing-dismissable: var(--telekom-spacing-composition-space-02)
+    var(--telekom-spacing-composition-space-02)
+    var(--telekom-spacing-composition-space-02)
+    var(--telekom-spacing-composition-space-03);
+  --spacing-dismissable-small: var(--telekom-spacing-composition-space-02)
+    var(--telekom-spacing-composition-space-02)
+    var(--telekom-spacing-composition-space-02)
+    var(--telekom-spacing-composition-space-03);
+
+  --height: 24px;
+  --height-small: 20px;
+
+  --border-button-dismissable-focus: 1px solid transparent;
+  --box-shadow-button-dismissable-focus: var(--box-shadow-focus);
+  --background-button-dismissable-hover: var(
+    --telekom-color-ui-state-fill-hovered
+  );
+  --background-button-standard-strong-dismissible-hover: var(
+    --telekom-color-ui-state-fill-hovered-inverted
+  );
+  --background-button-standard-dismissible-hover: var(
+    --telekom-color-ui-state-fill-hovered
+  );
+  --background-button-dismissable-active: var(
+    --telekom-color-ui-state-fill-pressed
+  );
+
+  --height-button-dismissable: 20px;
+  --width-button-dismissable: 20px;
+  --height-button-dismissable-small: 16px;
+  --width-button-dismissable-small: 16px;
+
+  --spacing-small: 0 var(--telekom-spacing-composition-space-04);
+  --font-size-small: var(--telekom-typography-font-size-small);
+  --line-height-small: var(--telekom-typography-line-spacing-loose);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+### Dismissable tag
+
+<Canvas of={Stories.DismissableTag} />
+
+```html
+<scale-tag dismissable>A dismissable tag</scale-tag>
+```
+
+### Small tag
+
+<Canvas of={Stories.SmallTag} />
+
+```html
+<scale-tag size="small">A small tag</scale-tag>
+```
+
+### Small dismissable tag
+
+<Canvas of={Stories.SmallDismissableTag} />
+
+```html
+<scale-tag size="small" dismissable>A small dismissable tag</scale-tag>
+```
+
+### Disabled dismissable tag
+
+<Canvas of={Stories.DisabledDismissableTag} />
+
+```html
+<scale-tag disabled dismissable>Disabled dismissable tag</scale-tag>
+```
+
+### Colors
+
+<Canvas of={Stories.Colors} />
+
+### Color standard tag
+
+<Canvas of={Stories.ColorStandardTag} />
+
+```html
+<scale-tag color="red" type="standard">Color tag</scale-tag>
+```
+
+### Color strong tag
+
+<Canvas of={Stories.ColorStrongTag} />
+
+```html
+<scale-tag color="red" type="strong">Color tag</scale-tag>
+```
+
+<Usage en={usage_en} de={usage_de} />

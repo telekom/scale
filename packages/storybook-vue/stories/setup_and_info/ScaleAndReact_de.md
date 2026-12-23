@@ -100,7 +100,7 @@ Aufgrund von Reacts [Synthetic Events](https://reactjs.org/docs/handling-events.
 
 ## Styles
 
-Die meisten Scale-Komponenten nutzen das Shadow-DOM. So kannst du Styles direkt von ausserhalb der Komponente anwenden. Unter [Anpassungen und Themes](./?path=/docs/guidelines-customization-and-themes--page) findest du mehr Informationen.
+Die meisten Scale-Komponenten nutzen das Shadow-DOM. So kannst du Styles direkt von ausserhalb der Komponente anwenden. Unter [Anpassungen und Themes](./?path=/docs/guidelines-customization-and-themes--docs) findest du mehr Informationen.
 
 Die `styled-components`-Techniken werden nicht funktionieren. Es ist möglich, Overwrites für Scoped Variables inline anzuwenden:
 

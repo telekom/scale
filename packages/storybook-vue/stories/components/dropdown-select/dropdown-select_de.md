@@ -65,7 +65,7 @@ Deaktiviere einen Dropdown-Select Item, wenn
 
 ## Verwandte Komponenten
 
-[Checkbox, ](?path=/usage/components-checkbox--standard)
-[Switch, ](?path=/usage/components-switch--standard)
-[Radio Button](?path=/usage/components-radio-button--standard)
-[Date Picker](?path=/usage/components-date-picker--standard)
+[Checkbox, ](?path=/docs/components-checkbox--docs)
+[Switch, ](?path=/docs/components-switch--docs)
+[Radio Button](?path=/docs/components-radio-button-group--docs)
+[Date Picker](?path=/docs/components-date-picker--docs)

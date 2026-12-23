@@ -1,0 +1,137 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './NotificationBanner.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './notification-banner.md?raw';
+import usage_de from './notification-banner_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Notification Banner" badge="deprecated" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-notification-banner opened
+  >Notification text goes here</scale-notification-banner
+>
+```
+
+### Scoped CSS variables
+
+```css
+:host {
+  --width: 100%;
+  --radius: var(--telekom-radius-standard);
+
+  --background-error: var(--telekom-color-functional-danger-subtle);
+  --background-warning: var(--telekom-color-functional-warning-subtle);
+  --background-informational: var(
+    --telekom-color-functional-informational-subtle
+  );
+  --background-success: var(--telekom-color-functional-success-subtle);
+}
+```
+
+### Variants
+
+#### Warning
+
+<Canvas of={Stories.Warning} />
+
+```html
+<scale-notification-banner variant="warning" opened>
+  Notification text goes here
+</scale-notification-banner>
+```
+
+#### Error
+
+<Canvas of={Stories.Error} />
+
+```html
+<scale-notification-banner variant="error" opened>
+  Notification text goes here
+</scale-notification-banner>
+```
+
+#### Success
+
+<Canvas of={Stories.Success} />
+
+```html
+<scale-notification-banner variant="success" opened>
+  Notification text goes here
+</scale-notification-banner>
+```
+
+#### Informational
+
+<Canvas of={Stories.Informational} />
+
+```html
+<scale-notification-banner variant="informational" opened>
+  Notification text goes here
+</scale-notification-banner>
+```
+
+### Dismissible
+
+<Canvas of={Stories.Dismissible} />
+
+```html
+<scale-notification-banner dismissible opened>
+  Notification text goes here
+</scale-notification-banner>
+```
+
+### Timeout
+
+<Canvas of={Stories.Timeout} />
+
+```html
+<scale-notification-banner auto-hide auto-hide-duration="4000" opened>
+  Notification text goes here
+</scale-notification-banner>
+```
+
+### With Text
+
+<Canvas of={Stories.WithText} />
+
+```html
+<scale-notification-banner opened>
+  Notification text goes here.
+  <p slot="text">Here you can add some more text.</p>
+</scale-notification-banner>
+```
+
+### With Link
+
+<Canvas of={Stories.WithLink} />
+
+```html
+<scale-notification-banner opened>
+  Notification text goes here.
+  <p slot="link">Link Text</p>
+</scale-notification-banner>
+```
+
+### With Link and Text
+
+<Canvas of={Stories.WithLinkAndText} />
+
+```html
+<scale-notification-banner opened>
+  Notification text goes here.
+  <p slot="text">Here you can add some more text.</p>
+  <p slot="link">Link Text</p>
+</scale-notification-banner>
+```
+
+<Usage en={usage_en} de={usage_de} />

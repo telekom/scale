@@ -42,7 +42,7 @@ In Monatskalender stehen die Tage des angezeigten Monats zur Auswahl.
 
 ## Verwandte Komponenten
 
-[Input, ](?path=/usage/components-text-field--standard)
-[Dropdown Select, ](?path=/usage/components-dropdown-select--standard)
-[Slider, ](?path=/usage/components-slider--standard)
-[Radio Button](?path=/usage/components-radio-button--standard)
+[Input, ](?path=/docs/components-text-field--docs)
+[Dropdown Select, ](?path=/docs/components-dropdown-select--docs)
+[Slider, ](?path=/docs/components-slider--docs)
+[Radio Button](?path=/docs/components-radio-button-group--docs)

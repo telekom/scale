@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './NotificationBadge.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './notification-badge.md?raw';
+import usage_de from './notification-badge_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Notification Badge" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-notification-badge>
+  <scale-icon-user-file-user> </scale-icon-user-file-user>
+</scale-notification-badge>
+```
+
+#### Scoped CSS variables
+
+```css
+:host {
+  /*after-badge-slot*/
+  --padding-type-text-after-badge-slot: 0 0 0 12px;
+  --padding-type-icon-after-badge-slot: 0 0 0 7px;
+
+  /*notification-badge circle*/
+  --background-color-circle: var(--telekom-color-primary-standard);
+  --color-circle: var(--telekom-color-text-and-icon-inverted-standard);
+  --font-size-circle: var(--telekom-typography-font-size-badge);
+  --font-weight-circle: bold;
+  --border-radius-circle: var(--telekom-radius-circle);
+
+  /*border*/
+  --color-notification-badge-border-focus: var(
+    --telekom-color-functional-focus-standard
+  );
+  --color-notification-badge-border-hover: var(
+    --telekom-color-text-and-icon-primary-hovered
+  );
+  --line-width-notification-badge-border-focus: 2px;
+  --padding-notification-badge-border: 8px 5px 0 5px;
+  --margin-notification-badge-border: -8px -5px 0 -5px;
+}
+```
+
+### Badge without Label
+
+#### Icon
+
+<Canvas of={Stories.Icon} />
+
+```html
+<scale-notification-badge type="icon">
+  <scale-icon-user-file-user></scale-icon-user-file-user>
+</scale-notification-badge>
+```
+
+#### Text
+
+<Canvas of={Stories.Text} />
+
+```html
+<scale-notification-badge type="text">
+  <b>Service</b>
+</scale-notification-badge>
+```
+
+### Badge with Label
+
+#### Icon
+
+<Canvas of={Stories.LabelIcon} />
+
+```html
+<scale-notification-badge label="1000000" type="icon">
+  <scale-icon-user-file-user></scale-icon-user-file-user>
+</scale-notification-badge>
+```
+
+#### Text
+
+<Canvas of={Stories.LabelText} />
+
+```html
+<scale-notification-badge label="10000" type="text">
+  <b>Service</b>
+</scale-notification-badge>
+```
+
+<Usage en={usage_en} de={usage_de} />

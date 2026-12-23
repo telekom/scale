@@ -20,7 +20,7 @@ Scale beinhaltet für Light und Dark Mode jeweils eine eigene Library. So kannst
 
 <scale-notification variant="warning" opened heading="Wir ziehen um!">
     <p slot="text">
-        Wir migrieren die Scale Design Libraries in unser Telekom Unternehmenskonto. Dateien, die sich außerhalb unseres Kontos befinden, werden dadurch die Verbindung zur Library verlieren. Alle Telekom Projekte, die extern gespeichert sind, müssen in den Telekom Account migriert werden. Sobald das geschehen ist, werden die Komponenten automatisch mit der Bibliothek verknüpft.<br/><a href="https://telekom.github.io/scale/?path=/docs/new-release-sketch-library-update--page#access">Mehr erfahren  </a>
+        Wir migrieren die Scale Design Libraries in unser Telekom Unternehmenskonto. Dateien, die sich außerhalb unseres Kontos befinden, werden dadurch die Verbindung zur Library verlieren. Alle Telekom Projekte, die extern gespeichert sind, müssen in den Telekom Account migriert werden. Sobald das geschehen ist, werden die Komponenten automatisch mit der Bibliothek verknüpft.<br/><a href="https://telekom.github.io/scale/?path=/docs/new-release-sketch-library-update--docs#access">Mehr erfahren  </a>
     </p>
 </scale-notification>
 

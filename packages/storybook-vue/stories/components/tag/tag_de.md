@@ -88,4 +88,4 @@ Per Klick/Tap auf das Icon blenden Nutzer\*innen den Tag aus.
 
 ## Verwandte Komponenten
 
-[Chip](?path=/usage/components-chip--standard),
+[Chip](?path=/docs/components-chip--docs),

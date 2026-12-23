@@ -22,7 +22,7 @@ Jede Farbe einer Komponente wird durch eine passende Farbe aus dem jeweils ander
 
 ## Optimierte Farbpalette
 
-Wir haben die Farbpalette angepasst, sodass sie für beide Modi ein konsistentes Erscheinungsbild bietet. Selbstverständlich sind alle Farben in unseren Komponenten auf Barrierefreiheit geprüft. Eine Übersicht der neuen Farbpalette mit Nutzungshinweisen findest du [hier](./?path=/docs/guidelines-colors--page).
+Wir haben die Farbpalette angepasst, sodass sie für beide Modi ein konsistentes Erscheinungsbild bietet. Selbstverständlich sind alle Farben in unseren Komponenten auf Barrierefreiheit geprüft. Eine Übersicht der neuen Farbpalette mit Nutzungshinweisen findest du [hier](./?path=/docs/guidelines-colors--docs).
 
 ![Dark mode example palette](assets/img_color.png)
 
@@ -38,7 +38,7 @@ Wenn du bereits eine ältere Version unserer Sketch Library nutzt, lese dir bitt
 
 ### Sketch
 
-- Gehe auf die Seite „<a href="./?path=/docs/setup-info-getting-started-for-designers--page">Erste Schritte für Designer\*innen</a>“ und importiere die Libraries für den hellen und dunklen Modus.
+- Gehe auf die Seite „<a href="./?path=/docs/setup-info-getting-started-for-designers--docs">Erste Schritte für Designer\*innen</a>“ und importiere die Libraries für den hellen und dunklen Modus.
 - Gestalte mit der Library deiner Wahl dein Interface.
 - Um den Modus zu wechseln, gehe in die „Preferences“ > „Libraries“ und wähle die andere Library aus. Dort wirst du gefragt, ob die zu Anfang genutzte Library ersetzt werden soll. Bitte bestätige das und schließe dann das Einstellungsfenster.
 - Klicke in Sketch auf das Benachrichtigungssymbol (Glocke) in der rechten oberen Ecke und wähle „Component Updates Available".
@@ -68,7 +68,7 @@ body {
 }
 ```
 
-Mehr Informationen zu weiteren Farb-Tokens findest du in der Guideline [Colors](./?path=/docs/guidelines-colors--page).
+Mehr Informationen zu weiteren Farb-Tokens findest du in der Guideline [Colors](./?path=/docs/guidelines-colors--docs).
 
 ### Deaktivieren der automatischen Umschaltung
 

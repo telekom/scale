@@ -65,4 +65,4 @@ Choose the size based on the body text you are using.
 
 ## Related components
 
-[Button](?path=/usage/components-button--standard)
+[Button](?path=/docs/components-button--docs)

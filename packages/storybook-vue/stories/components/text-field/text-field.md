@@ -78,4 +78,4 @@ Read-only text fields show prefilled text that users cannot edit or change. Howe
 
 ## Related components
 
-[Text Area](?path=/usage/components-text-area--standard)
+[Text Area](?path=/docs/components-text-area--docs)

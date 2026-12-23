@@ -1,0 +1,124 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Slider.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './slider.md?raw';
+import usage_de from './slider_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Slider" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --width: 368px;
+  --height-track: 6px;
+  --background-track: var(--telekom-color-ui-faint);
+  --radius-track: var(--telekom-radius-pill);
+  --spacing-track: var(--telekom-spacing-composition-space-07) 0
+    var(--telekom-spacing-composition-space-06);
+  --spacing-x-inner-track: 10px;
+  --background-bar: var(--telekom-color-primary-standard);
+  --radius-thumb: var(--telekom-radius-circle);
+  --size-thumb: 24px;
+  --border-color-thumb: rgba(0, 0, 0, 0.05);
+  --background-thumb: var(--telekom-color-ui-white);
+  --shadow-thumb: 0 0 2px 0 rgba(0, 0, 0, 0.24), 0 2px 4px 0 rgba(0, 0, 0, 0.24),
+    0 4px 12px 0 rgba(0, 0, 0, 0.26);
+  --color-focus: var(--telekom-color-functional-focus-standard);
+  --spacing-x-step-marks: 8px;
+  --color-step-mark: var(--telekom-color-text-and-icon-additional);
+  --radius-step-mark: var(--telekom-radius-circle);
+  --size-step-mark: 4px;
+  --font-label: var(--telekom-text-style-ui);
+  --font-helper-text: var(--telekom-text-style-small-bold);
+  --color-helper-text: var(--telekom-color-text-and-icon-additional);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+### Range
+
+<Canvas of={Stories.Range} />
+
+```html
+<scale-slider
+  label="Temperature"
+  range
+  valueFrom="100"
+  valueTo="300"
+  max="500"
+  unit="ºC">
+</scale-slider>
+```
+
+### Step Marks
+
+<Canvas of={Stories.StepMarks} />
+
+```html
+<scale-slider
+  label="Step Marks"
+  step="25"
+  show-step-marks
+  value="50"
+  max="200">
+</scale-slider>
+```
+
+### Helper Text
+
+<Canvas of={Stories.HelperText} />
+
+```html
+<scale-slider
+  label="Alpha"
+  value="0.66"
+  step="0.01"
+  max="1"
+  helper-text="Between 0 and 1">
+</scale-slider>
+```
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+```html
+<scale-slider
+  label="Disabled"
+  value="13"
+  disabled>
+</scale-slider>
+```
+
+### Platform iOS
+
+<Canvas of={Stories.PlatformIOs} />
+
+```html
+<scale-slider label="Apple" value="25" platform="ios"></scale-slider>
+```
+
+### Platform Android
+
+<Canvas of={Stories.PlatformAndroid} />
+
+```html
+<!-- attribute data-platform="android" in parent element works in Chrome -->
+<body data-platform="android">
+  <scale-slider label="Android" value="75"></scale-slider>
+</body>
+```
+
+<Usage en={usage_en} de={usage_de} />

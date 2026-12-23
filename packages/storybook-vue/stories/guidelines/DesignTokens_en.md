@@ -16,14 +16,14 @@ We have converted the design tokens into color, text, and shadow styles for Sket
 
 As a developer, you can include the tokens as CSS variables or Javascript objects. This way, you can easily implement the styles you receive from the designers. By using the correct tokens, no extra implementation is needed for dark mode. Whenever a token needs to update, all you have to do is pull in the latest changes from GitHub or npm, and your code will update automatically. You can find the core and semantics tokens in the @telekom/design-tokens repo (folder: src). By using Scale or the design tokens repository, you only need to take care of the semantic tokens.
 
-[Color Tokens](.?path=/docs/guidelines-colors--page)
+[Color Tokens](.?path=/docs/guidelines-colors--docs)
 
-[Shadows](./?path=/docs/guidelines-shadows--page)
+[Shadows](./?path=/docs/guidelines-shadows--docs)
 
 ## Light and dark mode
 
 Design tokens are the basis for an intuitive light and dark mode. In this guideline, you will learn more about the advantages of dark mode and how to implement it:
-[Light and dark mode](./?path=/docs/guidelines-light-and-dark-mode--page)
+[Light and dark mode](./?path=/docs/guidelines-light-and-dark-mode--docs)
 
 ## The advantages at a glance
 

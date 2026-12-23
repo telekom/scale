@@ -15,17 +15,6 @@ Sitz der Gesellschaft: Bonn<br>
 USt-IdNr. DE 123475223<br>
 WEEE-Reg.-Nr. DE50478376
 
-## Vertretungsberechtigt
-
-Timotheus Höttges<br>
-Adel Al-Saleh<br>
-Birgit Bohle<br>
-Srinivasan Gopalan<br>
-Dr. Christian P. Illek<br>
-Thorsten Langheim<br>
-Dominique Leroy<br>
-Claudia Nemat<br>
-
 ## Aufsichtsbehörde
 
 Bundesnetzagentur für Elektrizität, Gas, Telekommunikation, Post und Eisenbahnen

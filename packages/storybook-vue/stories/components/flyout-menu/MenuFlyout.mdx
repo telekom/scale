@@ -1,0 +1,239 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './MenuFlyout.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './menu-flyout.md?raw';
+import usage_de from './menu-flyout_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Flyout Menu" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-menu-flyout>
+  <scale-button slot="trigger" variant="secondary" icon-only>
+    <scale-icon-service-settings
+      accessibility-title="Open menu"
+    ></scale-icon-service-settings>
+  </scale-button>
+  <scale-menu-flyout-list>
+    <scale-menu-flyout-item>Menu Item 1</scale-menu-flyout-item>
+    <scale-menu-flyout-item>Menu Item 2</scale-menu-flyout-item>
+    <scale-menu-flyout-item>Menu Item 3</scale-menu-flyout-item>
+  </scale-menu-flyout-list>
+</scale-menu-flyout>
+```
+
+### Scoped CSS variables
+
+```css
+:host {
+  --spacing-y-list: 0;
+  --spacing-x-list: 0;
+}
+
+:host(menu-flyout-item) {
+  --focus-outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-standard);  
+}
+
+/* menu-flyout-divider */
+:host(scale-menu-flyout-divider) {
+  --color: var(--telekom-color-ui-faint);
+}
+```
+
+### Breaking Changes from `3.0.0-beta.22`
+
+#### Cascading has changed
+
+Before (you'd nest an entire `scale-menu-flyout` in place of an item):
+
+```html
+<scale-menu-flyout>
+  <scale-button slot="trigger" variant="secondary"> Menu </scale-button>
+  <scale-menu-flyout-list>
+    <scale-menu-flyout-item>Item 1</scale-menu-flyout-item>
+    <scale-menu-flyout-item>Item 2</scale-menu-flyout-item>
+    <scale-menu-flyout>
+      <scale-menu-flyout-item slot="trigger" cascade
+        >More Options</scale-menu-flyout-item
+      >
+      <scale-menu-flyout-list>
+        <scale-menu-flyout-item>Option 1</scale-menu-flyout-item>
+        <scale-menu-flyout-item>Option 2</scale-menu-flyout-item>
+        <scale-menu-flyout-item>Option 3</scale-menu-flyout-item>
+      </scale-menu-flyout-list>
+    </scale-menu-flyout>
+  </scale-menu-flyout-list>
+</scale-menu-flyout>
+```
+
+After (you place a `scale-menu-flyout-list` with `slot="sublist"` inside of a `scale-menu-flyout-item`):
+
+```html
+<scale-menu-flyout>
+  <scale-button slot="trigger" variant="secondary"> Menu </scale-button>
+  <scale-menu-flyout-list>
+    <scale-menu-flyout-item>Item 1</scale-menu-flyout-item>
+    <scale-menu-flyout-item>Item 2</scale-menu-flyout-item>
+    <scale-menu-flyout-item
+      >More Options
+      <scale-menu-flyout-list slot="sublist">
+        <scale-menu-flyout-item>Option 1</scale-menu-flyout-item>
+        <scale-menu-flyout-item>Option 2</scale-menu-flyout-item>
+        <scale-menu-flyout-item>Option 3</scale-menu-flyout-item>
+      </scale-menu-flyout-list>
+    </scale-menu-flyout-item>
+  </scale-menu-flyout-list>
+</scale-menu-flyout>
+```
+
+#### Checked toogles require a new `checkable` attribute
+
+With a value of either `checkbox` or `radio`. And then use `checked` has a truly boolean attribute to mark these items has checked.
+
+Before:
+
+```html
+<scale-menu-flyout-list>
+  <scale-menu-flyout-item checked="false"
+    >Toggle option 1</scale-menu-flyout-item
+  >
+  <scale-menu-flyout-item checked="true"
+    >Toggle option 2</scale-menu-flyout-item
+  >
+  <scale-menu-flyout-item checked="false"
+    >Toggle option 3</scale-menu-flyout-item
+  >
+  <scale-menu-flyout-item checked="false"
+    >Toggle option 4</scale-menu-flyout-item
+  >
+</scale-menu-flyout-list>
+```
+
+After:
+
+```html
+<scale-menu-flyout-list>
+  <scale-menu-flyout-item checkable="checkbox"
+    >Toggle option 1</scale-menu-flyout-item
+  >
+  <scale-menu-flyout-item checkable="checkbox" checked
+    >Toggle option 2</scale-menu-flyout-item
+  >
+  <scale-menu-flyout-item checkable="checkbox"
+    >Toggle option 3</scale-menu-flyout-item
+  >
+  <scale-menu-flyout-item checkable="checkbox"
+    >Toggle option 4</scale-menu-flyout-item
+  >
+</scale-menu-flyout-list>
+```
+
+#### Avoid listening for `click` events in items
+
+Use `scale-select` which will be triggered by both mouse and keyboard input.
+
+### Cascading Menu
+
+<Canvas of={Stories.CascadingMenu} />
+
+```html
+<scale-menu-flyout>
+  <scale-button slot="trigger" variant="secondary" icon-only>
+    <scale-icon-action-filter
+      accessibility-title="Open menu"
+    ></scale-icon-action-filter>
+  </scale-button>
+  <scale-menu-flyout-list>
+    <scale-menu-flyout-item>Item Title</scale-menu-flyout-item>
+    <scale-menu-flyout-item
+      >Really Quite Long Item Title</scale-menu-flyout-item
+    >
+    <scale-menu-flyout-divider></scale-menu-flyout-divider>
+    <scale-menu-flyout-item
+      >Item With Suffix 1<span slot="suffix">⌘F</span></scale-menu-flyout-item
+    >
+    <scale-menu-flyout-item
+      >Item With Suffix 2<span slot="suffix">⌘H</span></scale-menu-flyout-item
+    >
+    <scale-menu-flyout-divider></scale-menu-flyout-divider>
+    <scale-menu-flyout-item>
+      Other Options
+      <scale-menu-flyout-list slot="sublist">
+        <scale-menu-flyout-item>
+          <scale-icon-action-cut-paste
+            slot="prefix"
+          ></scale-icon-action-cut-paste
+          >Item With Prefix 1
+        </scale-menu-flyout-item>
+        <scale-menu-flyout-item>
+          <scale-icon-action-loop slot="prefix"></scale-icon-action-loop>Item
+          With Prefix 2
+          <scale-menu-flyout-list slot="sublist">
+            <scale-menu-flyout-item>Third Level Item 1</scale-menu-flyout-item>
+            <scale-menu-flyout-item>Third Level Item 2</scale-menu-flyout-item>
+            <scale-menu-flyout-item>Third Level Item 3</scale-menu-flyout-item>
+          </scale-menu-flyout-list>
+        </scale-menu-flyout-item>
+        <scale-menu-flyout-item>
+          <scale-icon-action-more slot="prefix"></scale-icon-action-more>Item
+          With Prefix 3
+        </scale-menu-flyout-item>
+      </scale-menu-flyout-list>
+    </scale-menu-flyout-item>
+  </scale-menu-flyout-list>
+</scale-menu-flyout>
+```
+
+#### Accessibility Notice
+
+There are two known issues with the JAWS2019 screen reader and Google Chrome, that may represent slight limitations. When nested submenus are present, (1) the focus will be placed on the second item of the menu, and (2) in submenus with submenus, the first item in the menu won't be read the first time it receives focus.
+
+### Checked Toggle
+
+<Canvas of={Stories.CheckedToggle} />
+
+```html
+<scale-menu-flyout close-on-select="false">
+  <scale-button slot="trigger" variant="secondary">
+    Options
+    <scale-icon-navigation-collapse-down
+      aria-hidden="true"
+    ></scale-icon-navigation-collapse-down>
+  </scale-button>
+  <scale-menu-flyout-list>
+    <scale-menu-flyout-item checkable="checkbox"
+      >Toggle option 1</scale-menu-flyout-item
+    >
+    <scale-menu-flyout-item checkable="checkbox" checked
+      >Toggle option 2</scale-menu-flyout-item
+    >
+    <scale-menu-flyout-item checkable="checkbox"
+      >Toggle option 3</scale-menu-flyout-item
+    >
+    <scale-menu-flyout-item checkable="checkbox"
+      >Toggle option 4</scale-menu-flyout-item
+    >
+  </scale-menu-flyout-list>
+</scale-menu-flyout>
+
+<script>
+  const list = document.querySelector('scale-menu-flyout-list');
+
+  list.addEventListener('scale-select', function (event) {
+    const item = event.target;
+    item.checked = !item.checked;
+  });
+</script>
+```
+
+<Usage en={usage_en} de={usage_de} />

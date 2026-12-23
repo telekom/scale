@@ -8,7 +8,7 @@ Hier findest du eine Liste mit häufig gestellten Fragen und nützlichen Antwort
 
 Alle Komponenten erfüllen sowohl die Anforderungen der Telekom an die Barrierefreiheit sowie die Kriterien der [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/TR/WCAG21/) Version 2.1, Stufe AA.
 
-[Erfahre mehr zum Thema Barrierefreiheit](./?path=/story/scale-for-developers-accessibility--page) und wie wir unsere Komponenten daraufhin prüfen.
+[Erfahre mehr zum Thema Barrierefreiheit](./?path=/docs/setup-info-accessibility--docs) und wie wir unsere Komponenten daraufhin prüfen.
 
 ## Kann ich Scale in ein laufendes Projekt integrieren?
 
@@ -25,17 +25,17 @@ In jedem anderen Fall kontaktiere uns bitte, damit wir dich über das beste Setu
 ## Wie erhalte ich Zugang zu Scale?
 
 Als Designer\*in findest du alles Wichtige für den Start mit Scale hier:
-[Scale für Designer](./?path=/docs/setup-info-getting-started-for-designers--page)
+[Scale für Designer](./?path=/docs/setup-info-getting-started-for-designers--docs)
 
 Bitte beachte: Du benötigst Sketch, um Scale nutzen zu können.
 
 Als Entwickler\*in erhältst du alle Informationen zur Nutzung von Scale hier:
-[Scale für Entwickler](./?path=/docs/setup-info-getting-started-for-developers--page)
+[Scale für Entwickler](./?path=/docs/setup-info-getting-started-for-developers--docs)
 
 ## Was ist der Entwicklungsstand von Scale?
 
 Scale ist derzeit eine Open Beta und entwickelt sich stetig weiter. Vor allem die Beiträge unserer Nutzer\*innen machen Scale zu einer so wertvollen Ressource.
-Wie du mitmachen kannst, [erfährst du hier](./?path=/story/contact-contributing-to-scale--page).
+Wie du mitmachen kannst, [erfährst du hier](./?path=/docs/contact-contributing-to-scale--docs).
 
 ## Ist Scale open-source?
 
@@ -53,8 +53,8 @@ Dann hast du einige Möglichkeiten:
 
 **Wenn eine Komponente zwar verfügbar ist, diese aber nicht deinen spezifischen Anforderungen entspricht, kannst du Folgendes tun:**
 
-- Entwickle eine eigene Komponente, die genau diesen Anforderungen entspricht. Du denkst, dass auch andere davon profitieren könnten? Prima, dann würden wir uns sehr freuen, wenn du uns deine [Komponente in der Scale Library zur Verfügung stellen](./?path=/story/contact-contributing-to-scale--page) würdest.
-- Benutze einfach eine bereits bestehende Komponente und verändere sie. Auch in diesem Fall freuen wir uns, wenn du [deine Version mit uns teilst](./?path=/story/contact-contributing-to-scale--page).
+- Entwickle eine eigene Komponente, die genau diesen Anforderungen entspricht. Du denkst, dass auch andere davon profitieren könnten? Prima, dann würden wir uns sehr freuen, wenn du uns deine [Komponente in der Scale Library zur Verfügung stellen](./?path=/docs/contact-contributing-to-scale--docs) würdest.
+- Benutze einfach eine bereits bestehende Komponente und verändere sie. Auch in diesem Fall freuen wir uns, wenn du [deine Version mit uns teilst](./?path=/docs/contact-contributing-to-scale--docs).
 - Oder kontaktiere uns, um deine genauen Spezifikationen sowie Umsetzungsideen mitzuteilen. Wir prüfen dann, ob wir dir die Komponenten ganz nach deinen Wünschen erstellen können.
 
 **Freundliche Erinnerung**
@@ -80,7 +80,7 @@ Scale ist "Single Source Of Truth" für Designer*innen und Entwickler*innen. Des
 
 Unser Ziel ist es, inklusive Produkte und Erlebnisse zu schaffen, die allen Menschen zugänglich sind. Daher erfüllen die Scale Komponenten bereits alle Anforderungen der Telekom für Barrierefreiheit sowie die Kriterien der Web Content Accessibility Guidelines (WCAG) Version 2.1, Stufe AA.
 
-Hier findest du [weitere Informationen zum Thema Barrierefreiheit](./?path=/docs/setup-info-accessibility--page)
+Hier findest du [weitere Informationen zum Thema Barrierefreiheit](./?path=/docs/setup-info-accessibility--docs)
 
 **Wirklich alle Anforderungen kennen**
 
@@ -96,7 +96,7 @@ Unser Ziel ist es, Scale so zugänglich wie möglich zu machen. Wenn du Ideen od
 **Wir setzen auf Evergreens**
 Alle unsere Komponenten funktionieren mit den gängigsten Internet-Browsern.
 
-Hier findest du die [komplette Liste](./?path=/docs/setup-info-browser-support--page)
+Hier findest du die [komplette Liste](./?path=/docs/setup-info-browser-support--docs)
 
 ## Wer steckt hinter Scale?
 

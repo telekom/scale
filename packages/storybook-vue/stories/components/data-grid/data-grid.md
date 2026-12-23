@@ -86,4 +86,4 @@ A row of data breaks to the next line on mobile screens and shows up as a separa
 
 ## Related components
 
-[Table](?path=/usage/components-table)
+[Table](?path=/docs/components-table--docs)

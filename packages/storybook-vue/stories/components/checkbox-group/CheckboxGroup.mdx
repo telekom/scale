@@ -1,0 +1,192 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './CheckboxGroup.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './checkbox-group.md?raw';
+import usage_de from './checkbox-group_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Checkbox Group" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+:host {
+  /* checkbox-group container */
+  --spacing-left-container: var(--telekom-spacing-composition-space-10);
+
+  /* checkbox-group checkbox */
+  --spacing-left-checkbox: var(--telekom-spacing-composition-space-04);
+
+  /* slotted item */
+  --spacing-top-slotted-item: var(--telekom-spacing-composition-space-05);
+}
+```
+
+```html
+<scale-checkbox-group label="Group Label" name="group" value="">
+  <scale-checkbox
+    label="Checkbox Item 1"
+    name="example"
+    value="1"
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 2"
+    name="example"
+    value="2"
+    checked
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 3"
+    name="example"
+    value="3"
+  ></scale-checkbox>
+</scale-checkbox-group>
+```
+
+### Checkbox Disabled
+
+<Canvas of={Stories.CheckboxDisabled} />
+
+```html
+<scale-checkbox-group label="Group Label" name="group" value="">
+  <scale-checkbox
+    label="Checkbox Item 1"
+    name="example"
+    value="1"
+    checked
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 2"
+    name="example"
+    value="2"
+    checked
+    disabled
+  ></scale-checkbox>
+</scale-checkbox-group>
+```
+
+{/* ## Group Disabled
+
+<Canvas of={Stories.GroupDisabled} />
+
+```html
+<scale-checkbox-group label="Group Label" name="group" value="" disabled>
+  <scale-checkbox
+    label="Checkbox Item 1"
+    name="example"
+    value="1"
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 2"
+    name="example"
+    value="2"
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 3"
+    name="example"
+    value="3"
+  ></scale-checkbox>
+</scale-checkbox-group>
+``` */}
+
+### Helper Text
+
+<Canvas of={Stories.HelperText} />
+
+```html
+<scale-checkbox-group
+  label="Group Label"
+  name="group"
+  value=""
+  helper-text="Some info regarding the group"
+>
+  <scale-checkbox
+    label="Checkbox Item 1"
+    name="example"
+    value="1"
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 2"
+    name="example"
+    value="2"
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 3"
+    name="example"
+    value="3"
+  ></scale-checkbox>
+</scale-checkbox-group>
+```
+
+### Checkbox Error
+
+<Canvas of={Stories.CheckboxError} />
+
+```html
+<scale-checkbox-group
+  label="Group Label"
+  name="group"
+  value=""
+  helper-text="Some info regarding the group"
+>
+  <scale-checkbox
+    invalid
+    label="Checkbox Item 1"
+    name="example"
+    value="1"
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 2"
+    name="example"
+    value="2"
+  ></scale-checkbox>
+  <scale-checkbox
+    invalid
+    checked
+    label="Checkbox Item 3"
+    name="example"
+    value="3"
+  ></scale-checkbox>
+</scale-checkbox-group>
+```
+
+### Group Error
+
+<Canvas of={Stories.GroupError} />
+
+```html
+<scale-checkbox-group
+  label="Group Label"
+  name="group"
+  value=""
+  helper-text="Some info regarding the group"
+  invalid
+>
+  <scale-checkbox
+    label="Checkbox Item 1"
+    name="example"
+    value="1"
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 2"
+    name="example"
+    value="2"
+  ></scale-checkbox>
+  <scale-checkbox
+    label="Checkbox Item 3"
+    name="example"
+    value="3"
+  ></scale-checkbox>
+</scale-checkbox-group>
+```
+
+<Usage en={usage_en} de={usage_de} />

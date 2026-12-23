@@ -5,7 +5,7 @@
 
 <div class="Notification">
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="currentColor"><g><path fill-rule="evenodd" d="M12 1c6.1 0 11 4.9 11 11s-4.9 11-11 11S1 18.1 1 12 5.9 1 12 1zm0 1.5c-5.25 0-9.5 4.25-9.5 9.5s4.25 9.5 9.5 9.5 9.5-4.25 9.5-9.5-4.25-9.5-9.5-9.5zm1 8V17h-2v-6.5h2zm-1-4A1.25 1.25 0 1112 9a1.25 1.25 0 010-2.5z"></path></g></g></svg>
-  <span>Der Brand Header ist in einer neuen Version verfügbar: <a href="?path=/docs/components-telekom-brand-header-navigation--standard-header">Telekom Brand Header & Navigation</a></span>
+  <span>Der Brand Header ist in einer neuen Version verfügbar: <a href="?path=/docs/components-telekom-brand-header-navigation--docs">Telekom Brand Header & Navigation</a></span>
 </div>
 
 Der Brand-Header vermittelt Absender und Angebot einer Webseite auf einen Blick. Er macht Telekom Webseiten für Nutzer\*innen wiedererkennbar und bietet ein einheitliches Erlebnis für alle unsere Produkte und Services.
@@ -128,7 +128,7 @@ Je nach Anzahl der Hierarchieebenen navigieren die Nutzer\*innen sich durch weit
 
 ## Verwandte Komponenten
 
-[Breadcrumb, ](?path=/usage/components-breadcrumb--standard)
-[Sidebar-Navigation, ](?path=/usage/components-sidebar-navigation--standard)
-[Tab-Navigation, ](?path=/usage/components-tab-navigation--text-icon)
-[Accordion](?path=/usage/components-accordion--standard)
+[Breadcrumb, ](?path=/docs/components-breadcrumb--docs)
+[Sidebar-Navigation, ](?path=/docs/components-sidebar-navigation--docs)
+[Tab-Navigation, ](?path=/docs/components-tab-navigation--docs)
+[Accordion](?path=/docs/components-accordion--docs)

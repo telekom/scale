@@ -45,5 +45,5 @@ You can add a simple body text or also insert headlines, split text into paragra
 
 ## Related components
 
-[Tab Navigation, ](?path=/usage/components-tab-navigation--text-icon)
-[Sidebar Navigation ](?path=/usage/components-sidebar-navigation--standard)
+[Tab Navigation, ](?path=/docs/components-tab-navigation--docs)
+[Sidebar Navigation ](?path=/docs/components-sidebar-navigation--docs)

@@ -16,5 +16,5 @@ Only use the logo for the brand header and footer.
 
 ## Related components
 
-[Brand Header & Navigation](?path=/usage/components-telekom-brand-header-navigation--standard-header)
-[Footer](?path=/usage/components-telekom-footer--standard)
+[Brand Header & Navigation](?path=/docs/components-telekom-brand-header-navigation--docs)
+[Footer](?path=/docs/components-telekom-footer--docs)

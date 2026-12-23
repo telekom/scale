@@ -38,4 +38,4 @@ Die Elemente dieser Liste sind gleichrangig. Die Liste gibt also keine Reihenfol
 
 ## Verwandte Komponenten
 
-[Table](?path=/usage/components-table--standard)
+[Table](?path=/docs/components-table--docs)

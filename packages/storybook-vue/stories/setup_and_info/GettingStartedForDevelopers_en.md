@@ -59,9 +59,9 @@ defineCustomElementScaleButton();
 
 ## Frameworks
 
-[Scale and Vue](./?path=/docs/setup-info-scale-and-vue--page)<br/>
-[Scale and Angular](./?path=/docs/setup-info-scale-and-angular--page)<br/>
-[Scale and React](./?path=/docs/setup-info-scale-and-react--page)
+[Scale and Vue](./?path=/docs/setup-info-scale-and-vue--docs)<br/>
+[Scale and Angular](./?path=/docs/setup-info-scale-and-angular--docs)<br/>
+[Scale and React](./?path=/docs/setup-info-scale-and-react--docs)
 
 ## Source Code on GitHub
 

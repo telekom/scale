@@ -92,4 +92,4 @@ By clicking/tapping on the icon, users remove the tag.
 
 ## Related components
 
-[Chip](?path=/usage/components-chip--standard),
+[Chip](?path=/docs/components-chip--docs),

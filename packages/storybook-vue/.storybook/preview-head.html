@@ -21,6 +21,15 @@
     max-width: 1108px !important;
   }
 
+  /* The docs canvas zoom wrapper sets `transform: matrix(1, 0, 0, 1, 0, 0)`
+     at scale 1. That makes it the containing block of absolutely positioned
+     content, so floating elements (scale-tooltip, popovers) are placed with a
+     wrong offset and overlap their trigger. An identity transform does
+     nothing, so remove it when the zoom is 1. */
+  .docs-story div[scale='1'] {
+    transform: none !important;
+  }
+
   .sr-only {
     position: absolute;
     left: -10000px;

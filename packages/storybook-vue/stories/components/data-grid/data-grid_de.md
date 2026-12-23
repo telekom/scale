@@ -79,4 +79,4 @@ Auf mobilen Bildschrimen bricht die Datenzeile um und wird als separates Item an
 
 ## Verwandte Komponenten
 
-<a href="?path=/usage/components-table--standard">Tabelle</a>
+<a href="?path=/docs/components-table--docs">Tabelle</a>

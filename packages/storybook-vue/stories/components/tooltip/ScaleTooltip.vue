@@ -22,7 +22,6 @@
 </template>
 
 <script>
-import { action } from "@storybook/addon-actions";
 export default {
   props: {
     content: { type: String },
@@ -36,21 +35,18 @@ export default {
     arrowPadding: { type: Number },
     styles: String,
   },
+  emits: ['scale-show', 'scale-before-show', 'scale-before-hide', 'scale-hide'],
   methods: {
     scaleShow($event) {
-      action('scale-show')($event);
       this.$emit('scale-show', $event);
     },
     scaleBeforeShow($event) {
-      action('scale-before-show')($event);
       this.$emit('scale-before-show', $event);
     },
     scaleBeforeHide($event) {
-      action('scale-before-hide')($event);
       this.$emit('scale-before-hide', $event);
     },
     scaleHide($event) {
-      action('scale-hide')($event);
       this.$emit('scale-hide', $event);
     },
   },

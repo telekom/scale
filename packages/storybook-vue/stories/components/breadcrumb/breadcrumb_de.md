@@ -39,4 +39,4 @@ Die aktuelle Seite ist immer der letzte Eintrag der Breadcrumb. Sie hat keine in
 
 ## Verwandte Komponenten
 
-[Brand Header & Navigation](?path=/usage/components-telekom-brand-header-navigation--standard-header)
+[Brand Header & Navigation](?path=/docs/components-telekom-brand-header-navigation--docs)

@@ -1,0 +1,178 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './ToggleGroup.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './toggle-group.md?raw';
+import usage_de from './toggle-group_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Toggle Group" badge="deprecated" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+```html
+<scale-toggle-group>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button selected>Label</scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Monochrome Variant
+
+<Canvas of={Stories.MonochromeVariant} />
+
+```html
+<!-- Deprecated: <scale-toggle-group color-scheme="monochrome"> -->
+<scale-toggle-group variant="monochrome">
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button selected>Label</scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Grey Background
+
+<Canvas of={Stories.GreyBackground} />
+
+```html
+<scale-toggle-group background="grey">
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button selected>Label</scale-toggle-button>
+</scale-toggle-group>
+```
+
+### No Border
+
+<Canvas of={Stories.NoBorder} />
+
+```html
+<scale-toggle-group hide-border>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button selected>Label</scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Small Size
+
+<Canvas of={Stories.SmallSize} />
+
+```html
+<scale-toggle-group size="small">
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button selected>Label</scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Full Width
+
+<Canvas of={Stories.FullWidth} />
+
+```html
+<scale-toggle-group full-width>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button selected>Label</scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Single Select
+
+<Canvas of={Stories.SingleSelect} />
+
+```html
+<scale-toggle-group single-select>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button selected>Label</scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+```html
+<scale-toggle-group disabled>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button>Label</scale-toggle-button>
+  <scale-toggle-button selected>Label</scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Accessibility German
+
+<Canvas of={Stories.AccessibilityGerman} />
+
+```html
+<scale-toggle-group
+  aria-label-translation="wechsel schalter gruppe mit $slottedButtons schaltern"
+>
+  <scale-toggle-button
+    aria-label-toggle-button="Drück mich"
+    aria-lang-selected="selektiert"
+    aria-lang-deselected="deselektiert"
+    >Label
+  </scale-toggle-button>
+  <scale-toggle-button
+    aria-label-toggle-button="Drück mich"
+    aria-lang-selected="selektiert"
+    aria-lang-deselected="deselektiert"
+    >Label
+  </scale-toggle-button>
+  <scale-toggle-button
+    aria-label-toggle-button="Drück mich"
+    aria-lang-selected="selektiert"
+    aria-lang-deselected="deselektiert"
+    selected
+    >Label
+  </scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Icon Before
+
+<Canvas of={Stories.IconBefore} />
+
+```html
+<scale-toggle-group>
+  <scale-toggle-button>
+    Label <scale-icon-action-search></scale-icon-action-search>
+  </scale-toggle-button>
+  <scale-toggle-button>
+    Label <scale-icon-action-search></scale-icon-action-search>
+  </scale-toggle-button>
+  <scale-toggle-button selected>
+    Label <scale-icon-action-search></scale-icon-action-search>
+  </scale-toggle-button>
+</scale-toggle-group>
+```
+
+### Icon Only
+
+<Canvas of={Stories.IconOnly} />
+
+```html
+<scale-toggle-group>
+  <scale-toggle-button icon-only aria-label-toggle-button="search">
+    <scale-icon-action-search></scale-icon-action-search>
+  </scale-toggle-button>
+  <scale-toggle-button icon-only aria-label-toggle-button="search">
+    <scale-icon-action-search></scale-icon-action-search>
+  </scale-toggle-button>
+  <scale-toggle-button icon-only aria-label-toggle-button="search" selected>
+    <scale-icon-action-search></scale-icon-action-search>
+  </scale-toggle-button>
+</scale-toggle-group>
+```
+
+<Usage en={usage_en} de={usage_de} />

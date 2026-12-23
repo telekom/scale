@@ -1,0 +1,85 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Icon.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import { IconGallery } from './IconGallery.jsx';
+import usage_en from './icon.md?raw';
+import usage_de from './icon_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Icon" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+scale-icon {
+  --display: inline-flex;
+  --transition: all var(--telekom-motion-duration-transition) var(
+      --telekom-motion-easing-standard
+    );
+}
+```
+
+### With Path Attribute
+
+<Canvas of={Stories.WithPathAttribute} />
+
+```html
+<scale-icon path="M12...75h8.7z"></scale-icon>
+```
+
+### With Name Attribute
+
+<Canvas of={Stories.WithNameAttribute} />
+
+```html
+<scale-icon name="shopping-bag" /></scale-icon>
+```
+
+When using the `name` attribute, the component assumes there is an object with a matching id defined elsewhere in the document:
+
+```html
+<svg>
+  <defs>
+    <g id="icon-shopping-bag">
+      <path
+        d="M11.84 1.5a4.5 4.5 0 014.495 4.288l.004.212v.749l4.45.001.883 12.794a3 3 0 01-2.993 3.206H5a3 3 0 01-2.992-3.206L2.89 6.75h4.45V6l.002-.133A4.5 4.5 0 0111.84 1.5zm7.549 6.75h-15.1l-.785 11.397A1.5 1.5 0 005 21.25h13.68l.088-.003a1.5 1.5 0 001.407-1.6L19.39 8.25zM8.089 9.5a1 1 0 11.002 1.999A1 1 0 018.089 9.5zm7.5 0a1 1 0 11.002 1.999 1 1 0 01-.002-1.999zM11.84 3a3 3 0 00-2.994 2.824L8.839 6v.75l6-.001V6l-.002-.112A3 3 0 0011.84 3z"
+        fill-rule="nonzero"
+      />
+    </g>
+  </defs>
+</svg>
+```
+
+### Icon Library
+
+### Example
+
+<Canvas of={Stories.IconLibrary} />
+
+```html
+<scale-icon-action-favorite
+  fill="#E20074"
+  size="24"
+  selected
+  accessibility-title="favorite"
+></scale-icon-action-favorite>
+```
+
+#### Full list, grouped by category
+
+<IconGallery />
+
+#### Full list of selected, grouped by category
+
+<IconGallery selected />
+
+<Usage en={usage_en} de={usage_de} />

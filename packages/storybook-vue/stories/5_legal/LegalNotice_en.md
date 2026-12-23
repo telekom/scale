@@ -13,17 +13,6 @@ Bonn District Court (Amtsgericht) HRB 6794,<br>
 Registered Office, Bonn,<br>
 VAT ID: DE 123475223, WEEE Reg. No. DE50478376
 
-## Authorized Representatives
-
-Timotheus Höttges<br>
-Adel Al-Saleh<br>
-Birgit Bohle<br>
-Srinivasan Gopalan<br>
-Dr. Christian P. Illek<br>
-Thorsten Langheim<br>
-Dominique Leroy<br>
-Claudia Nemat<br>
-
 ## Regulatory Authority
 
 Federal Network Agency for Electricity, Gas, Telecommunications, Post and Railway<br>

@@ -13,13 +13,13 @@ test.describe.skip('Deprecated ToggleGroup', () => {
     ['icon-only'],
   ]) {
     test(`${variant}`, async ({ story }) => {
-      await story.open(`deprecated-toggle-group--${variant}`);
+      await story.open(`deprecated-components-toggle-group--${variant}`);
       await story.screenshot('default.png');
     });
   }
   for (const [variant] of [['standard'], ['monochrome-variant']]) {
     test(`${variant} states`, async ({ page, story }) => {
-      await story.open(`deprecated-toggle-group--${variant}`);
+      await story.open(`deprecated-components-toggle-group--${variant}`);
       const buttonOne = page
         .locator(
           ":is(#root, #storybook-root) scale-toggle-group > scale-toggle-button[radius='left']"

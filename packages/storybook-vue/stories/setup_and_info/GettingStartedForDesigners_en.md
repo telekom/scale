@@ -20,7 +20,7 @@ Scale contains its own library for light and dark mode. This way, you can design
 
 <scale-notification variant="warning" opened heading="We are migrating">
     <p slot="text">
-        We will migrate the scale design libraries to our Telekom enterprise account. Files outside of our account, will get disconnected . All Telekom projects stored externally have to migrate to the Telekom account. Once that's done, the components will automatically link to the library.<br/><a href="https://telekom.github.io/scale/?path=/docs/new-release-sketch-library-update--page#access">learn more </a>
+        We will migrate the scale design libraries to our Telekom enterprise account. Files outside of our account, will get disconnected . All Telekom projects stored externally have to migrate to the Telekom account. Once that's done, the components will automatically link to the library.<br/><a href="https://telekom.github.io/scale/?path=/docs/new-release-sketch-library-update--docs#access">learn more </a>
     </p>
 </scale-notification>
 

@@ -1,0 +1,88 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as Stories from './Link.stories.js';
+import { ComponentHeader, ExamplesHeading, Usage } from '../../../.storybook/blocks';
+import usage_en from './link.md?raw';
+import usage_de from './link_de.md?raw';
+
+<Meta of={Stories} />
+
+<ComponentHeader title="Link" badge="aa" />
+
+<ExamplesHeading />
+
+### Standard
+
+<Canvas of={Stories.Standard} />
+
+<Controls of={Stories.Standard} />
+
+#### Scoped CSS variables
+
+```css
+:host {
+  --font-weight: ;
+  --spacing-x-icon: var(--telekom-spacing-composition-space-03);
+  --line-offset: 0.0625em;
+
+  /* initial */
+  --color: var(--telekom-color-text-and-icon-link-standard);
+  --color-line-initial: var(--telekom-color-functional-interaction-subtle);
+  --line-thickness-initial: var(--telekom-line-weight-standard);
+  /* visited */
+  --color-visited: var(--telekom-color-text-and-icon-link-visited);
+  --color-line-visited: currentColor;
+  --line-thickness-visited: var(--line-thickness-initial);
+  /* hover */
+  --color-hover: var(--telekom-color-text-and-icon-link-hovered);
+  --color-line-hover: currentColor;
+  --line-thickness-hover: var(--telekom-line-weight-highlight);
+  /* focus */
+  --color-focus-outline: var(--telekom-color-functional-focus-standard);
+  --color-focus: var(--telekom-color-text-and-icon-link-standard);
+  --color-line-focus: transparent;
+  --line-thickness-focus: 0;
+  /* active */
+  --color-active: var(--telekom-color-text-and-icon-link-active);
+  --color-line-active: currentColor;
+  --line-thickness-active: var(--telekom-line-weight-highlight);
+  /* disabled */
+  --color-disabled: var(--telekom-color-text-and-icon-disabled);
+  --color-line-disabled: transparent;
+  --line-thickness-disabled: var(--line-thickness-initial);
+}
+```
+
+For Shadow Parts, please inspect the element's #shadow.
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+```html
+<scale-link disabled href="#top">A link, disabled</scale-link>
+```
+
+### With Icon
+
+<Canvas of={Stories.WithIcon} />
+
+```html
+<scale-link target="_blank" href="#top">
+  A link, with an icon
+  <scale-icon-navigation-external-link
+    size="16"
+    accessibility-title="open link in new tab"
+    slot="icon"
+  ></scale-icon-navigation-external-link>
+</scale-link>
+```
+
+### No underline
+
+<Canvas of={Stories.NoUnderline} />
+
+```html
+<scale-link omit-underline> A link, without underline </scale-link>
+```
+
+<Usage en={usage_en} de={usage_de} />
