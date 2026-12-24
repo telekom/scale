@@ -33,7 +33,8 @@ test.describe('scale-chip', () => {
     const icon = page.locator('scale-chip > scale-icon-content-heart');
 
     await expect(icon).toHaveAttribute('size', '16');
-    await expect(icon).toHaveAttribute('selected', 'true');
+    // The icon reflects its boolean prop after it upgrades, so check the prop.
+    await expect.poll(() => icon.evaluate((el: any) => el.selected)).toBe(true);
     expect(errors).toEqual([]);
   });
 
@@ -48,7 +49,9 @@ test.describe('scale-chip', () => {
     await expect(page.locator('scale-chip')).toHaveClass(hydrated);
     const icon = page.locator('scale-chip scale-icon-content-heart');
     await expect(icon).toHaveAttribute('size', '16');
-    await expect(icon).toHaveAttribute('selected', 'false');
+    await expect
+      .poll(() => icon.evaluate((el: any) => el.selected))
+      .toBe(false);
   });
 
   test('shows the label prop when there is no slotted text', async ({
