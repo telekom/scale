@@ -52,6 +52,8 @@ export class TelekomProfileMenu {
   @Element() hostElement: HTMLElement;
 
   userMenuDesktopTrigger?: HTMLSpanElement;
+  userMenuMobileTrigger?: HTMLButtonElement;
+  userMenuMobileFlyout?: HTMLScaleTelekomNavFlyoutElement;
 
   @Prop() label: string;
   @Prop() accessibilityLabel?: string;
@@ -82,7 +84,12 @@ export class TelekomProfileMenu {
 
   @Prop() logoutLabel: string;
   @Prop() logoutUrl?: string;
-  @Prop() logoutHandler?: string;
+  /**
+   * Function called when the user clicks the logout button.
+   * Set it as a property, e.g. `profileMenu.logoutHandler = () => {}`.
+   * If it is not a function, the button goes to `logoutUrl`.
+   */
+  @Prop() logoutHandler?: string | ((event: Event) => void);
 
   @State()
   menuOpen = false;
@@ -104,6 +111,20 @@ export class TelekomProfileMenu {
     if (event.target.id === 'user-menu-desktop') {
       this.menuOpen = false;
     }
+  }
+
+  /**
+   * Close the mobile user menu and move the focus back to its trigger.
+   * Do not toggle with a trigger click: one key press can call this twice
+   * (keydown and the click that follows), which would open the menu again.
+   * Move the focus after the key event: if the trigger gets the focus during
+   * keydown, the browser sends the Enter key press to it and opens the menu.
+   */
+  closeMobileMenu() {
+    if (this.userMenuMobileFlyout) {
+      this.userMenuMobileFlyout.expanded = false;
+    }
+    setTimeout(() => this.userMenuMobileTrigger?.focus());
   }
 
   printSignInMenu() {
@@ -168,7 +189,10 @@ export class TelekomProfileMenu {
       name: this.logoutLabel || 'Logout',
       href: this.logoutUrl || LOGOUT_DEFAULT,
       variant: 'secondary',
-      onClick: this.logoutHandler,
+      onClick:
+        typeof this.logoutHandler === 'function'
+          ? this.logoutHandler
+          : undefined,
     };
   }
 
@@ -311,12 +335,15 @@ export class TelekomProfileMenu {
         </scale-telekom-nav-item>
 
         <scale-telekom-nav-item class="user-menu-mobile">
-          <button>
+          <button ref={(el) => (this.userMenuMobileTrigger = el)}>
             {this.printProfileTrigger()}
             {this.printLabel()}
           </button>
 
-          <scale-telekom-nav-flyout variant="mobile">
+          <scale-telekom-nav-flyout
+            variant="mobile"
+            ref={(el) => (this.userMenuMobileFlyout = el)}
+          >
             <scale-telekom-mobile-flyout-canvas
               appName={this.appName}
               closeButtonLabel={this.closeMenuAccessibilityLabel}
@@ -324,6 +351,7 @@ export class TelekomProfileMenu {
               {this.loggedIn && [
                 <app-navigation-user-menu
                   slot="mobile-main-nav"
+                  hide={() => this.closeMobileMenu()}
                   navigation={this.buildUserNavigation()}
                   styles={this.buildMobileMenuStyles()}
                 ></app-navigation-user-menu>,

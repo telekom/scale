@@ -7,30 +7,30 @@
 
 ## Properties
 
-| Property                      | Attribute                        | Description | Type      | Default     |
-| ----------------------------- | -------------------------------- | ----------- | --------- | ----------- |
-| `accessibilityLabel`          | `accessibility-label`            |             | `string`  | `undefined` |
-| `appName`                     | `app-name`                       |             | `string`  | `undefined` |
-| `closeMenuAccessibilityLabel` | `close-menu-accessibility-label` |             | `string`  | `undefined` |
-| `hideLoginSettings`           | `hide-login-settings`            |             | `boolean` | `undefined` |
-| `label`                       | `label`                          |             | `string`  | `undefined` |
-| `loggedIn`                    | `logged-in`                      |             | `boolean` | `undefined` |
-| `loginHelpLabel`              | `login-help-label`               |             | `string`  | `undefined` |
-| `loginHelpUrl`                | `login-help-url`                 |             | `string`  | `undefined` |
-| `loginLabel`                  | `login-label`                    |             | `string`  | `undefined` |
-| `loginSettingsLabel`          | `login-settings-label`           |             | `string`  | `undefined` |
-| `loginSettingsUrl`            | `login-settings-url`             |             | `string`  | `undefined` |
-| `loginUrl`                    | `login-url`                      |             | `string`  | `undefined` |
-| `logoutHandler`               | `logout-handler`                 |             | `string`  | `undefined` |
-| `logoutLabel`                 | `logout-label`                   |             | `string`  | `undefined` |
-| `logoutUrl`                   | `logout-url`                     |             | `string`  | `undefined` |
-| `registerHeadline`            | `register-headline`              |             | `string`  | `undefined` |
-| `registerLabel`               | `register-label`                 |             | `string`  | `undefined` |
-| `registerUrl`                 | `register-url`                   |             | `string`  | `undefined` |
-| `serviceDescription`          | `service-description`            |             | `string`  | `undefined` |
-| `serviceLinks`                | `service-links`                  |             | `any`     | `undefined` |
-| `serviceName`                 | `service-name`                   |             | `string`  | `undefined` |
-| `userInfo`                    | `user-info`                      |             | `any`     | `undefined` |
+| Property                      | Attribute                        | Description                                                                                                                                                                         | Type                                 | Default     |
+| ----------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------- |
+| `accessibilityLabel`          | `accessibility-label`            |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `appName`                     | `app-name`                       |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `closeMenuAccessibilityLabel` | `close-menu-accessibility-label` |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `hideLoginSettings`           | `hide-login-settings`            |                                                                                                                                                                                     | `boolean`                            | `undefined` |
+| `label`                       | `label`                          |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `loggedIn`                    | `logged-in`                      |                                                                                                                                                                                     | `boolean`                            | `undefined` |
+| `loginHelpLabel`              | `login-help-label`               |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `loginHelpUrl`                | `login-help-url`                 |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `loginLabel`                  | `login-label`                    |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `loginSettingsLabel`          | `login-settings-label`           |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `loginSettingsUrl`            | `login-settings-url`             |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `loginUrl`                    | `login-url`                      |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `logoutHandler`               | `logout-handler`                 | Function called when the user clicks the logout button. Set it as a property, e.g. `profileMenu.logoutHandler = () => {}`. If it is not a function, the button goes to `logoutUrl`. | `((event: Event) => void) \| string` | `undefined` |
+| `logoutLabel`                 | `logout-label`                   |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `logoutUrl`                   | `logout-url`                     |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `registerHeadline`            | `register-headline`              |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `registerLabel`               | `register-label`                 |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `registerUrl`                 | `register-url`                   |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `serviceDescription`          | `service-description`            |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `serviceLinks`                | `service-links`                  |                                                                                                                                                                                     | `any`                                | `undefined` |
+| `serviceName`                 | `service-name`                   |                                                                                                                                                                                     | `string`                             | `undefined` |
+| `userInfo`                    | `user-info`                      |                                                                                                                                                                                     | `any`                                | `undefined` |
 
 
 ## Dependencies

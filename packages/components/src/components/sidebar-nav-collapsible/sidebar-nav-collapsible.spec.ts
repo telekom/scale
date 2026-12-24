@@ -120,6 +120,25 @@ describe('SidebarNavCollapsible', () => {
         'sidebar-nav-collapsible--active'
       );
     });
+
+    it('has class sidebar-nav-collapsible--bold', () => {
+      const element = document.createElement(
+        'scale-sidebar-nav-collapsible'
+      ) as unknown as SidebarNavCollapsible;
+      element.bold = true;
+      expect(element.getCssClassMap()).toContain(
+        'sidebar-nav-collapsible--bold'
+      );
+    });
+
+    it('has no class sidebar-nav-collapsible--bold by default', () => {
+      const element = document.createElement(
+        'scale-sidebar-nav-collapsible'
+      ) as unknown as SidebarNavCollapsible;
+      expect(element.getCssClassMap()).not.toContain(
+        'sidebar-nav-collapsible--bold'
+      );
+    });
   });
 
   describe('has css classes -> getBasePartMap()', () => {
