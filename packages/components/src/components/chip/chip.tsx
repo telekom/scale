@@ -70,6 +70,10 @@ export class Chip {
 
   connectedCallback() {
     this.updateHasLabelContent();
+    // The hydrate (SSR) build has no MutationObserver.
+    if (typeof MutationObserver === 'undefined') {
+      return;
+    }
     // slotchange does not fire when only the text of a slotted node changes
     this.contentObserver = new MutationObserver(this.updateHasLabelContent);
     this.contentObserver.observe(this.hostElement, {
