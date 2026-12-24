@@ -28,8 +28,8 @@
     var(--telekom-color-functional-focus-standard);
 }
 
-[star-size='small'],
-[size='small'] {
+:host([star-size='small']),
+:host([size='small']) {
   --stars-size: 16px;
 }
 
