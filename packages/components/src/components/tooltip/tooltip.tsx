@@ -36,6 +36,9 @@ import statusNote from '../../utils/status-note';
 
 let id = 0;
 
+/** Marks an `aria-description` that a tooltip set (also in SSR markup) */
+const DESCRIPTION_OWNER_ATTR = 'data-scale-tooltip-description';
+
 @Component({
   tag: 'scale-tooltip',
   styleUrl: 'tooltip.css',
@@ -70,7 +73,7 @@ export class Tooltip {
   @Prop() arrowOffset?: number = -4;
   /** (optional) Padding between the arrow and the edges of the tooltip */
   @Prop() arrowPadding?: number = 8;
-  /** (optional) Set the tooltip to opened by default (will still be closed on closing events) */
+  /** (optional) Set the tooltip to opened by default (will still be closed on closing events). Setting it emits `scale-show` or `scale-hide`, but not `scale-before-show` or `scale-before-hide` */
   @Prop({ mutable: true, reflect: true }) opened? = false;
   /** (optional) Set custom trigger event (hover, focus, click) */
   @Prop() trigger?: string = 'hover focus';
@@ -95,8 +98,6 @@ export class Tooltip {
   private triggerEl: HTMLElement;
   /** The element that has the `aria-description` set by this tooltip */
   private describedEl: HTMLElement | null = null;
-  /** The `aria-description` value set by this tooltip */
-  private description: string | null = null;
 
   @Watch('opened')
   handleOpenChange() {
@@ -322,7 +323,9 @@ export class Tooltip {
    * `aria-describedby` cannot point from the trigger into the shadow root
    * of the tooltip. Set the tooltip text as `aria-description` on the
    * element that receives focus, so that screen readers announce it.
-   * A description that the author set on that element is kept.
+   * A description that the author set on that element is kept. The
+   * `data-scale-tooltip-description` attribute marks a description that a
+   * tooltip set, so that also server-rendered markup is recognized.
    */
   syncDescription = () => {
     if (this.triggerEl == null) {
@@ -333,12 +336,14 @@ export class Tooltip {
       this.removeDescription();
     }
     const current = target.getAttribute('aria-description');
+    const isOwned = target.hasAttribute(DESCRIPTION_OWNER_ATTR);
     if (
       target.hasAttribute('aria-describedby') ||
-      (current !== null && current !== this.description)
+      (current !== null && !isOwned)
     ) {
       return;
     }
+    this.describedEl = target;
     const text = this.disabled ? '' : this.getDescriptionText();
     if (text === '') {
       this.removeDescription();
@@ -347,19 +352,18 @@ export class Tooltip {
     if (current !== text) {
       target.setAttribute('aria-description', text);
     }
-    this.describedEl = target;
-    this.description = text;
+    if (!isOwned) {
+      target.setAttribute(DESCRIPTION_OWNER_ATTR, '');
+    }
   };
 
   removeDescription() {
-    if (
-      this.describedEl != null &&
-      this.describedEl.getAttribute('aria-description') === this.description
-    ) {
-      this.describedEl.removeAttribute('aria-description');
+    const el = this.describedEl;
+    if (el != null && el.hasAttribute(DESCRIPTION_OWNER_ATTR)) {
+      el.removeAttribute('aria-description');
+      el.removeAttribute(DESCRIPTION_OWNER_ATTR);
     }
     this.describedEl = null;
-    this.description = null;
   }
 
   render() {

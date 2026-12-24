@@ -258,4 +258,52 @@ test.describe('scale-tooltip', () => {
     expect(show).toHaveReceivedEventTimes(0);
     await expect(tooltip).not.toHaveAttribute('opened');
   });
+  test('updates a description from server-rendered markup', async ({
+    page,
+  }) => {
+    // SSR output already has the description that the tooltip set
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button aria-description="Details" data-scale-tooltip-description>
+          More
+        </button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    const tooltip = page.locator('scale-tooltip');
+    await tooltip.evaluate((el) => el.setAttribute('content', 'Updated'));
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('Updated');
+
+    await tooltip.evaluate(
+      (el: HTMLScaleTooltipElement) => (el.disabled = true)
+    );
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('');
+    await expect(button).not.toHaveAttribute('aria-description');
+    await expect(button).not.toHaveAttribute('data-scale-tooltip-description');
+  });
+
+  test('keeps an aria-description that the author set on the trigger', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button aria-description="Own">More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    const tooltip = page.locator('scale-tooltip');
+    await tooltip.evaluate((el) => el.setAttribute('content', 'Updated'));
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('Own');
+    await page.evaluate(() => {
+      const host = document.querySelector('scale-tooltip');
+      document.body.append(host.querySelector('button'));
+      host.remove();
+    });
+    await expect(button).toHaveAttribute('aria-description', 'Own');
+  });
 });
