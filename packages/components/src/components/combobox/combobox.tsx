@@ -318,16 +318,38 @@ export class Combobox {
   };
 
   private commitCustomValue = () => {
-    if (!this.allowCustom) {
-      return;
-    }
-
     if (this.value === this.inputValue) {
       return;
     }
 
-    this.value = this.inputValue;
-    emitEvent(this, 'scale-change', { value: this.inputValue });
+    if (this.allowCustom) {
+      this.value = this.inputValue;
+      emitEvent(this, 'scale-change', { value: this.inputValue });
+      return;
+    }
+
+    // Custom values are not allowed: the text in the input must not differ
+    // from `value`. Accept an empty text (clears the value) or the text of an
+    // option, otherwise show the current value again.
+    const text = this.inputValue ?? '';
+    const option =
+      text === ''
+        ? ''
+        : (this.options.find((item) => item === text) ??
+          this.options.find(
+            (item) => item.toLowerCase() === text.toLowerCase()
+          ));
+
+    if (option === undefined) {
+      this.inputValue = this.value ?? '';
+      return;
+    }
+
+    this.inputValue = option;
+    if (option !== (this.value ?? '')) {
+      this.value = option;
+      emitEvent(this, 'scale-change', { value: option });
+    }
   };
 
   private handleOptionClick = (option: string, event: MouseEvent) => {

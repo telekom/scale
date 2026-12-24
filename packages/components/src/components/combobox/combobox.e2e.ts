@@ -155,6 +155,57 @@ test.describe('scale-combobox', () => {
     await expect(scaleChangeEvent).not.toHaveReceivedEvent();
   });
 
+  test.describe('on blur with allow-custom="false"', () => {
+    const setup = async (page, attributes = '') => {
+      await page.setContent(`
+        ${withOptions("['React', 'Vue']", attributes)}
+        <button id="outside">outside</button>`);
+      const combobox = page.locator('scale-combobox');
+      await expect(combobox).toHaveClass(/(^|\s)hydrated(\s|$)/);
+      return {
+        combobox,
+        input: page.locator('scale-combobox .combobox-input'),
+        scaleChange: await page.spyOnEvent('scale-change'),
+      };
+    };
+
+    test('restores the selected value when the text is not an option', async ({
+      page,
+    }) => {
+      const { combobox, input, scaleChange } = await setup(page, 'value="Vue"');
+      await input.focus();
+      await input.fill('Custom Value');
+      await page.locator('#outside').focus();
+
+      await expect(input).toHaveValue('Vue');
+      await expect(combobox).toHaveJSProperty('value', 'Vue');
+      await expect(scaleChange).not.toHaveReceivedEvent();
+    });
+
+    test('selects the option when the text matches one', async ({ page }) => {
+      const { combobox, input, scaleChange } = await setup(page);
+      await input.focus();
+      await input.fill('react');
+      await page.locator('#outside').focus();
+
+      await expect(input).toHaveValue('React');
+      await expect(combobox).toHaveJSProperty('value', 'React');
+      await expect(scaleChange).toHaveReceivedEventTimes(1);
+      await expect(scaleChange).toHaveReceivedEventDetail({ value: 'React' });
+    });
+
+    test('clears the value when the text is removed', async ({ page }) => {
+      const { combobox, input, scaleChange } = await setup(page, 'value="Vue"');
+      await input.focus();
+      await input.fill('');
+      await page.locator('#outside').focus();
+
+      await expect(combobox).toHaveJSProperty('value', '');
+      await expect(input).toHaveValue('');
+      await expect(scaleChange).toHaveReceivedEventDetail({ value: '' });
+    });
+  });
+
   test('respects custom filter function', async ({ page }) => {
     await page.setContent(`
       <scale-combobox></scale-combobox>
