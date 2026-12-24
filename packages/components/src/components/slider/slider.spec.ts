@@ -109,10 +109,52 @@ describe('Slider', () => {
     const page = await render<any>(`<scale-slider></scale-slider>`);
     const inputSpy = vi.fn();
     document.addEventListener('scale-input', inputSpy);
-    const element = page.root.shadowRoot.querySelector('[part="thumb"]');
-    element.dispatchEvent(new Event('keydown'));
+    simulateKeyboardEvent(page, 'keydown', '[part="thumb"]', 'ArrowRight');
     await page.waitForChanges();
     expect(inputSpy).toHaveBeenCalled();
+  });
+
+  it('does not emit events for keys that do not change the value', async () => {
+    const page = await render<any>(`<scale-slider value="50"></scale-slider>`);
+    const changeSpy = vi.fn();
+    const inputSpy = vi.fn();
+    page.root.addEventListener('scale-change', changeSpy);
+    page.root.addEventListener('scale-input', inputSpy);
+    simulateKeyboardEvent(page, 'keydown', '[part="thumb"]', 'Tab');
+    simulateKeyboardEvent(page, 'keydown', '[part="thumb"]', 'Shift');
+    await page.waitForChanges();
+    expect(page.instance.value).toBe(50);
+    expect(changeSpy).not.toHaveBeenCalled();
+    expect(inputSpy).not.toHaveBeenCalled();
+  });
+
+  it('ignores the keyboard when disabled', async () => {
+    const page = await render<any>(
+      `<scale-slider value="50" disabled></scale-slider>`
+    );
+    const changeSpy = vi.fn();
+    page.root.addEventListener('scale-change', changeSpy);
+    simulateKeyboardEvent(page, 'keydown', '[part="thumb"]', 'ArrowRight');
+    simulateKeyboardEvent(page, 'keydown', '[part="thumb"]', 'ArrowUp');
+    await page.waitForChanges();
+    expect(page.instance.value).toBe(50);
+    expect(changeSpy).not.toHaveBeenCalled();
+  });
+
+  it('sets numeric aria-valuenow on both range thumbs', async () => {
+    const page = await render<any>(
+      `<scale-slider range value-from="20" value-to="70" inner-aria-value-text="from $from until $to"></scale-slider>`
+    );
+    const from = page.root.shadowRoot.querySelector('[id$="-from"]');
+    const to = page.root.shadowRoot.querySelector('[id$="-to"]');
+    expect(from.getAttribute('aria-valuenow')).toBe('20');
+    expect(to.getAttribute('aria-valuenow')).toBe('70');
+    expect(from.getAttribute('aria-valuetext')).toBe('from 20 until 70');
+    expect(to.getAttribute('aria-valuetext')).toBe('from 20 until 70');
+
+    page.root.valueTo = 80;
+    await page.waitForChanges();
+    expect(to.getAttribute('aria-valuenow')).toBe('80');
   });
 
   it('keydown [part="thumb"] with ArrowUp', async () => {
