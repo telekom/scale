@@ -190,6 +190,8 @@ export class DatePicker {
 
   private mo: MutationObserver;
 
+  private dayTable: Element;
+
   /**
    * Public methods API
    */
@@ -319,29 +321,21 @@ export class DatePicker {
       input.addEventListener('keyup', this.handleKeyPress);
     }
 
-    if (input && (this.helperText || this.ariaDetailsId)) {
-      const describedBy = this.helperText
-        ? `helper-message-${this.internalId}`
-        : this.ariaDetailsId;
-      input.setAttribute('aria-describedby', describedBy);
-    }
-
-    if (input && this.ariaDetailsId) {
-      input.setAttribute('aria-details', this.ariaDetailsId);
-    }
-
     if (input && this.placeholder) {
       input.setAttribute('placeholder', this.placeholder);
     }
 
-    if (input && (this.status === 'error' || this.invalid)) {
-      input.setAttribute('aria-invalid', 'true');
-    }
+    this.syncInputAria();
 
     this.adjustButtonsLabelsForA11y();
 
     // Initialize all localized bits
     this.updateDomOnLocalizationChange();
+  }
+
+  componentDidUpdate() {
+    // `invalid`, `status`, `helperText` and `ariaDetailsId` can change after load
+    this.syncInputAria();
   }
 
   componentDidRender() {
@@ -376,23 +370,61 @@ export class DatePicker {
       setTimeout(this.adjustButtonsLabelsForA11y);
       return;
     }
-    const options = { subtree: true, childList: true, attributes: true };
-    const callback = () => {
-      this.mo.disconnect(); // avoid a feedback loop
-      const buttons = Array.from(
-        this.hostElement.querySelectorAll('.duet-date__day')
-      );
-      buttons.forEach((button) => {
-        const span = button.querySelector('.duet-date__vhidden');
-        const text = span.textContent;
-        button.setAttribute('aria-label', text);
-        span.setAttribute('hidden', 'hidden');
-      });
-      this.mo.observe(table, options);
-    };
-    this.mo = new MutationObserver(callback);
-    callback();
+    this.dayTable = table;
+    this.mo = new MutationObserver(this.updateDayLabels);
+    this.updateDayLabels();
   };
+
+  /**
+   * Copy the visually hidden date text of each day button to its `aria-label`.
+   * The "today" text is added to the label only, so the text that Duet renders
+   * is not changed (Duet reuses the day buttons when the month changes).
+   */
+  private updateDayLabels = () => {
+    if (!this.mo || !this.dayTable) {
+      return;
+    }
+    this.mo.disconnect(); // avoid a feedback loop
+    const todayText = this.localization?.today || 'today';
+    const buttons = Array.from(
+      this.hostElement.querySelectorAll('.duet-date__day')
+    );
+    buttons.forEach((button) => {
+      const span = button.querySelector('.duet-date__vhidden');
+      const text = button.classList.contains('is-today')
+        ? `${span.textContent}, ${todayText}`
+        : span.textContent;
+      button.setAttribute('aria-label', text);
+      span.setAttribute('hidden', 'hidden');
+    });
+    this.mo.observe(this.dayTable, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+    });
+  };
+
+  /**
+   * Set the ARIA attributes of the Duet input from the current props.
+   */
+  private syncInputAria() {
+    const input = this.duetInput?.querySelector('.duet-date__input');
+    if (!input) {
+      return;
+    }
+    const setOrRemove = (name: string, value?: string) =>
+      value ? input.setAttribute(name, value) : input.removeAttribute(name);
+
+    setOrRemove(
+      'aria-describedby',
+      this.helperText ? `helper-message-${this.internalId}` : this.ariaDetailsId
+    );
+    setOrRemove('aria-details', this.ariaDetailsId);
+    setOrRemove(
+      'aria-invalid',
+      this.status === 'error' || this.invalid ? 'true' : undefined
+    );
+  }
 
   disconnectedCallback() {
     if (this.duetInput) {
@@ -462,6 +494,7 @@ export class DatePicker {
           ></duet-date-picker>
           {this.helperText && (
             <scale-helper-text
+              id={`helper-message-${this.internalId}`}
               helperText={this.helperText}
               variant={this.invalid ? 'danger' : this.variant}
             ></scale-helper-text>
@@ -542,14 +575,7 @@ export class DatePicker {
       el.textContent = label ? label[0] : (el.textContent || '').slice(0, 1);
     });
 
-    // "today" visually hidden text
-    const today = this.hostElement.querySelector(
-      '.duet-date__day.is-today span.duet-date__vhidden'
-    );
-    if (today) {
-      today.innerHTML = `${today.innerHTML}, ${
-        this.localization?.today || 'today'
-      }`;
-    }
+    // "today" text in the label of the current day
+    this.updateDayLabels();
   };
 }
