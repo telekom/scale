@@ -46,6 +46,21 @@ export class NotificationBadge {
     }
   }
 
+  hasClickHandler() {
+    return typeof this.clickHandler === 'function';
+  }
+
+  handleKeyDown = (event: KeyboardEvent) => {
+    // Keys from focusable slotted content (for example a link) keep their own action
+    if (!this.hasClickHandler() || event.target !== event.currentTarget) {
+      return;
+    }
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.clickHandler(event);
+    }
+  };
+
   getRender() {
     return (
       <div class={this.getCssClassMap()}>
@@ -65,7 +80,9 @@ export class NotificationBadge {
           <div
             class="notification-badge-border"
             tabIndex={0}
+            role={this.hasClickHandler() ? 'button' : undefined}
             onClick={this.clickHandler}
+            onKeyDown={this.handleKeyDown}
           >
             {this.getRender()}
           </div>
