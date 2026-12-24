@@ -50,6 +50,8 @@
   align-items: center;
   border-radius: 50%;
   justify-content: center;
+  padding: 0;
+  font: inherit;
 }
 
 .carousel__arrow--left {
@@ -88,6 +90,13 @@
 
 .carousel__indicator--active {
   opacity: 1;
+}
+
+.carousel__arrow:focus-visible,
+.carousel__indicator:focus-visible {
+  outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-standard);
+  outline-offset: var(--telekom-spacing-composition-space-01);
 }
 
 .carousel--vertical .carousel__container {

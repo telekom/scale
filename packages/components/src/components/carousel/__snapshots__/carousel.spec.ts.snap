@@ -5,12 +5,12 @@ exports[`Carousel > should match snapshot 1`] = `
   <template shadowrootmode="open">
     <div class="carousel">
       <div class="carousel__container">
-        <div class="carousel__arrow carousel__arrow--left">
+        <button aria-label="Previous slide" class="carousel__arrow carousel__arrow--left" type="button">
           <slot name="arrow-left"></slot>
-        </div>
-        <div class="carousel__arrow carousel__arrow--right">
+        </button>
+        <button aria-label="Next slide" class="carousel__arrow carousel__arrow--right" type="button">
           <slot name="arrow-right"></slot>
-        </div>
+        </button>
       </div>
       <ul class="carousel__indicators"></ul>
     </div>

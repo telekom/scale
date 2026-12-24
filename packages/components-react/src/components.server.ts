@@ -728,7 +728,10 @@ export const ScaleCarousel: StencilReactComponent<ScaleCarouselElement, ScaleCar
     tagName: 'scale-carousel',
     properties: {
         vertical: 'vertical',
-        styles: 'styles'
+        styles: 'styles',
+        ariaLabelPrevious: 'aria-label-previous',
+        ariaLabelNext: 'aria-label-next',
+        ariaLabelSlide: 'aria-label-slide'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@telekom/scale-components/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.ScaleCarousel as StencilReactComponent<ScaleCarouselElement, ScaleCarouselEvents, Components.ScaleCarousel>,
