@@ -202,12 +202,9 @@ export class Dropdown {
     }
   };
 
+  // Only forward the event: the value is set (or kept, when `controlled`)
+  // and `scale-change` is emitted by `handleSelectChange`.
   handleInput = (event: Event) => {
-    const target = event.target as HTMLInputElement | null;
-    if (target) {
-      this.value = target.value || '';
-      this.emitChange();
-    }
     emitEvent(this, 'scale-input', event as KeyboardEvent);
   };
 
@@ -252,6 +249,7 @@ export class Dropdown {
               // @ts-ignore
               value={this.value}
               onChange={this.handleSelectChange}
+              onInput={this.handleInput}
               onFocus={this.handleFocus}
               onBlur={this.handleBlur}
               onKeyDown={this.handleKeyDown}
