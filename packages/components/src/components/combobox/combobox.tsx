@@ -86,6 +86,7 @@ export class Combobox {
   private comboEl: HTMLInputElement;
   private listboxPadEl: HTMLElement;
   private scrollTimeout: ReturnType<typeof setTimeout> | null = null;
+  private blurTimer: ReturnType<typeof setTimeout> | null = null;
 
   @Watch('value')
   valueChanged(newValue: string) {
@@ -300,6 +301,8 @@ export class Combobox {
   };
 
   private handleInputFocus = () => {
+    // A refocus cancels the pending blur handling of the last blur.
+    clearTimeout(this.blurTimer);
     this.isOpen = true;
     this.hasFocus = true;
     this.filterOptions(this.inputValue);
@@ -307,13 +310,11 @@ export class Combobox {
 
   private handleInputBlur = () => {
     this.hasFocus = false;
+    // Only the latest blur may commit: cancel a pending one first.
+    clearTimeout(this.blurTimer);
     // Delay to allow click on option to register
     // Only close if still open (in case option click already closed it)
-    setTimeout(() => {
-      // The input got the focus again: keep the text the user types now.
-      if (this.hasFocus) {
-        return;
-      }
+    this.blurTimer = setTimeout(() => {
       this.commitCustomValue();
       if (this.isOpen) {
         this.isOpen = false;

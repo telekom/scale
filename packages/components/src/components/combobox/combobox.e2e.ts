@@ -211,6 +211,31 @@ test.describe('scale-combobox', () => {
       await expect(combobox).toHaveJSProperty('value', 'Vue');
     });
 
+    test('only the latest blur commits the text', async ({ page }) => {
+      const { combobox, input } = await setup(page, 'value="Vue"');
+      await input.focus();
+      await input.fill('react');
+
+      // blur and focus again, then blur a second time: the first blur must not
+      // commit before the delay of the second blur has passed (100 ms each)
+      const result = await input.evaluate(
+        (el: HTMLInputElement) =>
+          new Promise<{ early: string; late: string }>((resolve) => {
+            const host = el.getRootNode()['host'] as any;
+            el.blur();
+            el.focus();
+            setTimeout(() => el.blur(), 80);
+            let early: string;
+            setTimeout(() => (early = host.value), 140);
+            setTimeout(() => resolve({ early, late: host.value }), 400);
+          })
+      );
+
+      expect(result.early).toBe('Vue');
+      expect(result.late).toBe('React');
+      await expect(combobox).toHaveJSProperty('value', 'React');
+    });
+
     test('keeps a keyboard selection after blur', async ({ page }) => {
       const { combobox, input, scaleChange } = await setup(page);
       await input.focus();
