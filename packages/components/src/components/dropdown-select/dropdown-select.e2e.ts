@@ -116,6 +116,97 @@ test.describe('DropdownSelect', () => {
     });
   });
 
+  test('aria-activedescendant should point to the active option for any value', async ({
+    page,
+  }) => {
+    // Values that are not valid ids: empty, with spaces, and one equal to
+    // the id of the combobox itself.
+    await page.setContent(`
+      <scale-dropdown-select label="City">
+        <scale-dropdown-select-item value="">Please select</scale-dropdown-select-item>
+        <scale-dropdown-select-item value="new york">New York</scale-dropdown-select-item>
+        <scale-dropdown-select-item value="combobox">Combobox</scale-dropdown-select-item>
+      </scale-dropdown-select>`);
+    await expect(page.locator('scale-dropdown-select')).toHaveClass(hydrated);
+
+    const readActive = () =>
+      page.evaluate(() => {
+        const root = document.querySelector('scale-dropdown-select').shadowRoot;
+        const combobox = root.querySelector('[part="combobox"]');
+        const id = combobox.getAttribute('aria-activedescendant');
+        const matches = root.querySelectorAll(`[id="${id}"]`);
+        return {
+          id,
+          matches: matches.length,
+          role: matches[0]?.getAttribute('role'),
+          text: matches[0]?.textContent.trim(),
+        };
+      });
+
+    await pressKeys(page, ['Tab', 'Enter', 'Home']);
+    const first = await readActive();
+    expect(first.id).toMatch(/^\S+$/);
+    expect(first).toMatchObject({
+      matches: 1,
+      role: 'option',
+      text: 'Please select',
+    });
+
+    await pressKeys(page, ['ArrowDown']);
+    const second = await readActive();
+    expect(second.id).toMatch(/^\S+$/);
+    expect(second).toMatchObject({ matches: 1, role: 'option' });
+
+    await pressKeys(page, ['ArrowDown']);
+    const third = await readActive();
+    expect(third).toMatchObject({ matches: 1, role: 'option' });
+  });
+
+  test('should keep the helper text id stable between renders', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-dropdown-select label="Name" helper-text="Some help">
+        <scale-dropdown-select-item value="caspar">Caspar</scale-dropdown-select-item>
+        <scale-dropdown-select-item value="cem">Cem</scale-dropdown-select-item>
+      </scale-dropdown-select>`);
+    await expect(page.locator('scale-dropdown-select')).toHaveClass(hydrated);
+    const combobox = page.locator('scale-dropdown-select [part="combobox"]');
+    const before = await combobox.getAttribute('aria-describedby');
+
+    // Open the list and move the active option: each step renders again.
+    await pressKeys(page, ['Tab', 'Enter', 'ArrowDown']);
+
+    await expect(combobox).toHaveAttribute('aria-describedby', before);
+    await expect(
+      page.locator('scale-dropdown-select scale-helper-text')
+    ).toHaveAttribute('id', before);
+  });
+
+  test('should not submit "undefined" in a form', async ({ page }) => {
+    await page.setContent(`
+      <form>
+        <scale-dropdown-select name="city">
+          <scale-dropdown-select-item value="bonn">Bonn</scale-dropdown-select-item>
+        </scale-dropdown-select>
+        <scale-dropdown-select>
+          <scale-dropdown-select-item value="koeln">Koeln</scale-dropdown-select-item>
+        </scale-dropdown-select>
+      </form>`);
+    await expect(page.locator('scale-dropdown-select').first()).toHaveClass(
+      hydrated
+    );
+
+    const entries = await page.evaluate(() =>
+      Array.from(new FormData(document.querySelector('form')).entries())
+    );
+    // No value selected yet: the named field is empty, the unnamed one is not sent.
+    expect(entries).toEqual([['city', '']]);
+    await expect(
+      page.locator('scale-dropdown-select input[type="hidden"]').nth(1)
+    ).not.toHaveAttribute('id', 'undefined');
+  });
+
   test.describe('when ALL options are disabled', () => {
     test.beforeEach(async ({ page }) => {
       await page.setContent(`

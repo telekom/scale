@@ -278,6 +278,8 @@ export class DropdownSelect {
   private scrollContainer: HTMLElement;
   private listboxPadEl: HTMLElement;
   private hiddenInput: HTMLInputElement;
+  // Created once, so `aria-describedby` does not change on each render.
+  private readonly helperTextId = `helper-message-${generateUniqueId()}`;
 
   @Watch('value')
   valueChange(newValue) {
@@ -323,9 +325,13 @@ export class DropdownSelect {
 
   appendInputHidden(): void {
     const input = document.createElement('input');
-    input.name = this.name;
-    input.id = this.name;
-    input.value = this.value;
+    // Without a name, the hidden input must not be sent with the form
+    // (a `name` of `undefined` would send the field "undefined").
+    if (this.name) {
+      input.name = this.name;
+      input.id = this.name;
+    }
+    input.value = this.value ?? '';
     input.type = 'hidden';
     this.hostElement.appendChild(input);
     this.hiddenInput = input;
@@ -335,7 +341,15 @@ export class DropdownSelect {
     if (!this.hiddenInput) {
       return;
     }
-    this.hiddenInput.value = value;
+    this.hiddenInput.value = value ?? '';
+  }
+
+  /**
+   * Option ids are not derived from the option value: a value can be empty,
+   * contain spaces or match another id, which breaks `aria-activedescendant`.
+   */
+  getOptionId(index: number) {
+    return `${this.comboboxId}-option-${index}`;
   }
 
   selectOption = (index) => {
@@ -512,7 +526,7 @@ export class DropdownSelect {
 
     const ValueElement = element.ItemElement;
     const hasEmptyValueElement = element.value === '';
-    const helperTextId = `helper-message-${generateUniqueId()}`;
+    const helperTextId = this.helperTextId;
     const describedBy = [
       this.helperText ? helperTextId : null,
       this.ariaDetailsId,
@@ -543,12 +557,11 @@ export class DropdownSelect {
               onFocus={this.handleFocus}
               onClick={this.handleClick}
               onKeyDown={this.handleKeyDown}
-              {...(this.open
+              {...(this.open && readOptions(this.hostElement)[this.currentIndex]
                 ? {
-                    'aria-activedescendant': (
-                      readOptions(this.hostElement)[this.currentIndex] ||
-                      ({} as any)
-                    ).value,
+                    'aria-activedescendant': this.getOptionId(
+                      this.currentIndex
+                    ),
                   }
                 : {})}
               {...(describedBy ? ariaDescribedByAttr : {})}
@@ -579,7 +592,7 @@ export class DropdownSelect {
                       <div
                         role="option"
                         part={this.getOptionPartMap(index, disabled)}
-                        id={value}
+                        id={this.getOptionId(index)}
                         onClick={(event) => {
                           this.handleOptionClick(event, index);
                         }}
