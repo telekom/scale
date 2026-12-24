@@ -79,6 +79,24 @@ test.describe('scale-toast', () => {
     await expect(base).toHaveCSS('animation-name', 'fadeOut');
   });
 
+  test('a closed toast is hidden and its close button can not get focus', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-toast opened fade-duration="0">Toast message</scale-toast>'
+    );
+    const toast = page.locator('scale-toast');
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(toast).not.toHaveAttribute('opened');
+    await expect(page.locator('scale-toast .toast')).toHaveCSS(
+      'visibility',
+      'hidden'
+    );
+    await page.locator('body').focus();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('scale-toast .toast__close')).not.toBeFocused();
+  });
+
   test('a closed toast shows again when opened is set as a property', async ({
     page,
   }) => {

@@ -193,10 +193,12 @@ export class Toast {
       from {
         opacity: 1;
         top: ${this.positionTop}px;
+        visibility: visible;
       }
       to {
         opacity: 0;
         top: -${offset}px;
+        visibility: visible;
       }
     }
   `;
@@ -214,6 +216,7 @@ export class Toast {
         animation: fadeOut ${this.fadeDuration / 1000}s ease-in-out;
         top: -${offset}px;
         opacity: 0;
+        visibility: hidden;
       }
     `;
   };
