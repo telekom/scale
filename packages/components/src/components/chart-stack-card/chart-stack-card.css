@@ -9,12 +9,9 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-:host {
-  --scl-chart-stack-card-color: var(--telekom-color-additional-blue-600);
-}
+/* Set --scl-chart-stack-card-color on the host (or an ancestor) to change the color */
 .chart-stack-card {
   color: var(--color-text);
-  --scl-chart-stack-card-color: var(--telekom-color-additional-blue-600);
 }
 .chart-stack-card .header {
   height: var(--telekom-spacing-composition-space-08);
@@ -31,7 +28,10 @@
 }
 
 .chart-stack-card .bar__item {
-  background-color: var(--scl-chart-stack-card-color);
+  background-color: var(
+    --scl-chart-stack-card-color,
+    var(--telekom-color-additional-blue-600)
+  );
   height: var(--telekom-spacing-composition-space-10);
   flex: 1;
 }
@@ -69,7 +69,10 @@
 .chart-stack-card .legend .legend__item {
   height: 10px;
   width: 10px;
-  background-color: var(--scl-chart-stack-card-color);
+  background-color: var(
+    --scl-chart-stack-card-color,
+    var(--telekom-color-additional-blue-600)
+  );
   border-radius: 100%;
   align-self: center;
   margin-right: var(--telekom-spacing-composition-space-03);
