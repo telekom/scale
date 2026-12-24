@@ -207,6 +207,37 @@ test.describe('DropdownSelect', () => {
     ).not.toHaveAttribute('id', 'undefined');
   });
 
+  test('should keep the form field name in sync with the name prop', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <form>
+        <scale-dropdown-select value="bonn">
+          <scale-dropdown-select-item value="bonn">Bonn</scale-dropdown-select-item>
+        </scale-dropdown-select>
+      </form>`);
+    const select = page.locator('scale-dropdown-select');
+    await expect(select).toHaveClass(hydrated);
+    const entries = () =>
+      page.evaluate(() =>
+        Array.from(new FormData(document.querySelector('form')).entries())
+      );
+
+    expect(await entries()).toEqual([]);
+
+    await select.evaluate((el: any) => (el.name = 'city'));
+    await page.waitForChanges();
+    expect(await entries()).toEqual([['city', 'bonn']]);
+
+    await select.evaluate((el: any) => (el.name = 'town'));
+    await page.waitForChanges();
+    expect(await entries()).toEqual([['town', 'bonn']]);
+
+    await select.evaluate((el: any) => (el.name = undefined));
+    await page.waitForChanges();
+    expect(await entries()).toEqual([]);
+  });
+
   test.describe('when ALL options are disabled', () => {
     test.beforeEach(async ({ page }) => {
       await page.setContent(`

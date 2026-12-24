@@ -297,6 +297,11 @@ export class DropdownSelect {
     this.updateInputHidden(newValue);
   }
 
+  @Watch('name')
+  nameChange() {
+    this.updateInputHiddenName();
+  }
+
   componentDidRender() {
     if (!this.open) {
       return;
@@ -325,16 +330,28 @@ export class DropdownSelect {
 
   appendInputHidden(): void {
     const input = document.createElement('input');
-    // Without a name, the hidden input must not be sent with the form
-    // (a `name` of `undefined` would send the field "undefined").
-    if (this.name) {
-      input.name = this.name;
-      input.id = this.name;
-    }
     input.value = this.value ?? '';
     input.type = 'hidden';
     this.hostElement.appendChild(input);
     this.hiddenInput = input;
+    this.updateInputHiddenName();
+  }
+
+  /**
+   * Without a name, the hidden input must not be sent with the form
+   * (a `name` of `undefined` would send the field "undefined").
+   */
+  updateInputHiddenName(): void {
+    if (!this.hiddenInput) {
+      return;
+    }
+    if (this.name) {
+      this.hiddenInput.name = this.name;
+      this.hiddenInput.id = this.name;
+    } else {
+      this.hiddenInput.removeAttribute('name');
+      this.hiddenInput.removeAttribute('id');
+    }
   }
 
   updateInputHidden(value: string = this.value): void {
