@@ -61,6 +61,45 @@ test.describe('scale-chip', () => {
     );
   });
 
+  test('shows the label prop next to a slotted icon (whitespace only text)', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-chip label="From prop">
+        <scale-icon-content-heart slot="chip-icon"></scale-icon-content-heart>
+      </scale-chip>`);
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+    const label = page.locator('scale-chip .chip-label');
+    await expect(label).toBeVisible();
+    const width = await label.evaluate(
+      (el) => el.getBoundingClientRect().width
+    );
+    expect(width).toBeGreaterThan(20);
+  });
+
+  test('shows the label prop when slotted text is removed', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-chip label="From prop">From slot</scale-chip>'
+    );
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+    const label = page.locator('scale-chip .chip-label');
+    const widthWithText = await label.evaluate(
+      (el) => el.getBoundingClientRect().width
+    );
+
+    await page.locator('scale-chip').evaluate((el) => (el.textContent = ' '));
+    await page.waitForChanges();
+
+    await expect(label).toBeVisible();
+    const width = await label.evaluate(
+      (el) => el.getBoundingClientRect().width
+    );
+    expect(width).toBeGreaterThan(20);
+    expect(width).not.toBe(widthWithText);
+  });
+
   test('slotted text wins over the label prop', async ({ page }) => {
     await page.setContent(
       '<scale-chip label="From prop">From slot</scale-chip>'

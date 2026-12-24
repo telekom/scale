@@ -17,6 +17,7 @@ import {
   h,
   Host,
   Prop,
+  State,
 } from '@stencil/core';
 import classNames from 'classnames';
 import { emitEvent } from '../../utils/utils';
@@ -62,6 +63,22 @@ export class Chip {
   /** (optional) Close icon click event */
   @Event({ eventName: 'scale-close' }) scaleClose: EventEmitter<MouseEvent>;
 
+  /** `true` if the default slot has text or element content */
+  @State() hasLabelContent = false;
+
+  private contentObserver: MutationObserver;
+
+  connectedCallback() {
+    this.updateHasLabelContent();
+    // slotchange does not fire when only the text of a slotted node changes
+    this.contentObserver = new MutationObserver(this.updateHasLabelContent);
+    this.contentObserver.observe(this.hostElement, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+  }
+
   componentDidRender() {
     // handle no setted icon size attribute
     const defaultIconSize = 24;
@@ -83,7 +100,23 @@ export class Chip {
       }
     }
   }
-  disconnectedCallback() {}
+  disconnectedCallback() {
+    this.contentObserver?.disconnect();
+  }
+
+  /**
+   * Whitespace-only text nodes are also assigned to the default slot, so the
+   * slot fallback cannot be used to show `label`. Elements with a `slot`
+   * attribute (e.g. `chip-icon`) are not default slot content.
+   */
+  updateHasLabelContent = () => {
+    this.hasLabelContent = Array.from(this.hostElement.childNodes).some(
+      (node) =>
+        (node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '') ||
+        (node.nodeType === Node.ELEMENT_NODE &&
+          !(node as Element).hasAttribute('slot'))
+    );
+  };
 
   handleClose = (event: MouseEvent) => {
     event.preventDefault();
@@ -162,7 +195,8 @@ export class Chip {
         >
           <slot name="chip-icon"></slot>
           <span class="chip-label">
-            <slot>{this.label}</slot>
+            <slot />
+            {!this.hasLabelContent && this.label}
           </span>
           {this.selected ? this.getIcon() : null}
         </span>
