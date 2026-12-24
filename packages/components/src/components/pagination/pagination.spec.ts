@@ -109,4 +109,32 @@ describe('pagination', () => {
     expect(paginationInfoElement.textContent).toEqual('0-0 / 0');
     expect(buttonPrev.hasAttribute('disabled')).toBe(true);
   });
+  it.each([
+    ['first', 20, 'FIRST', 1],
+    ['prev', 10, 'PREVIOUS', 1],
+    ['next', 10, 'NEXT', 3],
+    ['last', 0, 'LAST', 5],
+  ])(
+    'should send startElement and currentPage when %s is clicked',
+    async (button, startElement, direction, currentPage) => {
+      const specPage = await render<any>(`<scale-pagination
+                page-size="10"
+                start-element="${startElement}"
+                total-elements="45">
+              </scale-pagination>`);
+      const spy = vi.fn();
+      specPage.root.addEventListener('scale-pagination', spy);
+      const buttonElement = specPage.root.shadowRoot.querySelector(
+        `.pagination__${button}-prompt`
+      ) as HTMLElement;
+      buttonElement.click();
+      await specPage.waitForChanges();
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(spy.mock.calls[0][0].detail).toEqual({
+        startElement: (currentPage - 1) * 10,
+        currentPage,
+        direction,
+      });
+    }
+  );
 });

@@ -38,7 +38,9 @@ import { emitEvent } from '../../utils/utils';
 export type PaginationEventDirection = 'FIRST' | 'PREVIOUS' | 'NEXT' | 'LAST';
 
 export interface PaginationEventDetail {
+  /** Index (0-based) of the first element on the new page */
   startElement?: number;
+  /** Number (1-based) of the new page */
   currentPage?: number;
   direction: PaginationEventDirection;
 }
@@ -164,8 +166,12 @@ export class Pagination {
   }
 
   emitUpdate(direction: PaginationEventDirection) {
-    const data = {
+    const data: PaginationEventDetail = {
       startElement: this.startElement,
+      currentPage:
+        this.pageSize > 0
+          ? Math.floor(this.startElement / this.pageSize) + 1
+          : 1,
       direction,
     };
     emitEvent(this, 'scale-pagination', data);
