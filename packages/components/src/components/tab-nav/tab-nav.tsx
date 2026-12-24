@@ -152,12 +152,18 @@ export class TabNav {
     const panels = this.getAllPanels();
     // Each panel can come directly after its header. Else (e.g. all headers
     // come before all panels) link headers and panels by their position.
-    const isInterleaved = tabs.every(
-      (tab) => tab.nextElementSibling?.tagName === 'SCALE-TAB-PANEL'
+    const isInterleaved = panels.every(
+      (panel) => panel.previousElementSibling?.tagName === 'SCALE-TAB-HEADER'
     );
     tabs.forEach((tab, index) => {
-      const panel = isInterleaved ? tab.nextElementSibling : panels[index];
+      const sibling = tab.nextElementSibling;
+      const panel = isInterleaved
+        ? sibling?.tagName === 'SCALE-TAB-PANEL'
+          ? sibling
+          : null
+        : panels[index];
       if (panel == null) {
+        tab.removeAttribute('aria-controls');
         return;
       }
       tab.setAttribute('aria-controls', panel.id);

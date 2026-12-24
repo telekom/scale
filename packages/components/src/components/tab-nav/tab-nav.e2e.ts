@@ -63,4 +63,28 @@ test.describe('scale-tab-nav', () => {
     await expect(page.getByRole('tabpanel')).toHaveText('Panel three');
     await expect(page.locator('scale-tab-header[hidden]')).toHaveCount(0);
   });
+  test('keeps sibling pairing when one header has no panel', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tab-nav>
+        <scale-tab-header slot="tab">One</scale-tab-header>
+        <scale-tab-panel slot="panel">Panel one</scale-tab-panel>
+        <scale-tab-header slot="tab">Two</scale-tab-header>
+        <scale-tab-header slot="tab">Three</scale-tab-header>
+        <scale-tab-panel slot="panel">Panel three</scale-tab-panel>
+      </scale-tab-nav>
+    `);
+    await page.waitForChanges();
+    await expect(page.getByRole('tabpanel')).toHaveText('Panel one');
+    await page.getByRole('tab', { name: 'Three' }).click();
+    await page.waitForChanges();
+    await expect(page.getByRole('tabpanel')).toHaveText('Panel three');
+    await page.getByRole('tab', { name: 'Two' }).click();
+    await page.waitForChanges();
+    await expect(page.getByRole('tabpanel')).toHaveCount(0);
+    await expect(page.locator('scale-tab-header').nth(1)).not.toHaveAttribute(
+      'aria-controls'
+    );
+  });
 });
