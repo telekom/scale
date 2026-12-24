@@ -17,6 +17,7 @@ import {
   State,
   Element,
   Host,
+  Watch,
 } from '@stencil/core';
 import classNames from 'classnames';
 import { formatDistance, subSeconds } from 'date-fns';
@@ -36,6 +37,14 @@ export class Toast {
   @Prop() variant?: string = '';
   /** (optional) Toast opened */
   @Prop({ reflect: true }) opened?: boolean;
+
+  @Watch('opened')
+  openedChanged(newValue: boolean) {
+    if (newValue) {
+      this.resetToast();
+    }
+  }
+
   /** (optional) Toast autohide time in milliseconds, `true` hides the toast after 3000 ms */
   @Prop() autoHide?: boolean | number = false;
   /** (optional) Animated toast */
@@ -63,6 +72,7 @@ export class Toast {
   @Element() element: HTMLElement;
 
   timerId = null;
+  fadeTimeoutId = null;
 
   connectedCallback() {
     statusNote({ source: this.element, type: 'warn' });
@@ -80,7 +90,9 @@ export class Toast {
   close = () => {
     clearInterval(this.timerId);
     this.hideToast = true;
-    setTimeout(() => {
+    clearTimeout(this.fadeTimeoutId);
+    this.fadeTimeoutId = setTimeout(() => {
+      this.fadeTimeoutId = null;
       this.timerId = null;
       this.opened = false;
       this.progress = 0;
@@ -105,9 +117,23 @@ export class Toast {
     }
   };
 
+  /** Stops a running fade-out and auto hide, so that the toast shows again */
+  resetToast() {
+    clearInterval(this.timerId);
+    this.timerId = null;
+    clearTimeout(this.fadeTimeoutId);
+    this.fadeTimeoutId = null;
+    this.progress = 0;
+    this.hideToast = false;
+  }
+
   /** Toast method: open() */
   @Method()
   async open() {
+    // While the toast fades out, `opened` is still true, so the watcher does not run
+    if (this.hideToast) {
+      this.resetToast();
+    }
     this.opened = true;
     this.hideToast = false;
   }

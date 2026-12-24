@@ -78,4 +78,35 @@ test.describe('scale-toast', () => {
     await expect(base).toHaveClass(/toast--hide/);
     await expect(base).toHaveCSS('animation-name', 'fadeOut');
   });
+
+  test('a closed toast shows again when opened is set as a property', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-toast opened fade-duration="0">Toast message</scale-toast>'
+    );
+    const toast = page.locator('scale-toast');
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(toast).not.toHaveAttribute('opened');
+    await toast.evaluate((el: any) => {
+      el.opened = true;
+    });
+    const base = page.locator('scale-toast .toast');
+    await expect(base).toHaveClass(/toast--show/);
+    await expect(base).not.toHaveClass(/toast--hide/);
+    await expect(base).toHaveCSS('visibility', 'visible');
+  });
+
+  test('open() during the fade-out keeps the toast open', async ({ page }) => {
+    await page.setContent(
+      '<scale-toast opened fade-duration="600">Toast message</scale-toast>'
+    );
+    const toast = page.locator('scale-toast');
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.waitForTimeout(100);
+    await toast.evaluate((el: any) => el.open());
+    await page.waitForTimeout(900);
+    await expect(toast).toHaveAttribute('opened');
+    await expect(page.locator('scale-toast .toast')).toHaveClass(/toast--show/);
+  });
 });
