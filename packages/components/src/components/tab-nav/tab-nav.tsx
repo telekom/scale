@@ -149,8 +149,17 @@ export class TabNav {
 
   linkPanelsAndSelectTab() {
     const tabs = this.getAllTabs();
-    tabs.forEach((tab) => {
-      const panel = tab.nextElementSibling;
+    const panels = this.getAllPanels();
+    // Each panel can come directly after its header. Else (e.g. all headers
+    // come before all panels) link headers and panels by their position.
+    const isInterleaved = tabs.every(
+      (tab) => tab.nextElementSibling?.tagName === 'SCALE-TAB-PANEL'
+    );
+    tabs.forEach((tab, index) => {
+      const panel = isInterleaved ? tab.nextElementSibling : panels[index];
+      if (panel == null) {
+        return;
+      }
       tab.setAttribute('aria-controls', panel.id);
       panel.setAttribute('aria-labelledby', tab.id);
     });
@@ -188,7 +197,9 @@ export class TabNav {
       nextTab.selected = true;
     }
     const nextPanel = this.findPanelForTab(nextTab);
-    nextPanel.hidden = false;
+    if (nextPanel != null) {
+      nextPanel.hidden = false;
+    }
   }
 
   /**
