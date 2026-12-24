@@ -53,6 +53,7 @@ export class TelekomProfileMenu {
 
   userMenuDesktopTrigger?: HTMLSpanElement;
   userMenuMobileTrigger?: HTMLButtonElement;
+  userMenuMobileFlyout?: HTMLScaleTelekomNavFlyoutElement;
 
   @Prop() label: string;
   @Prop() accessibilityLabel?: string;
@@ -110,6 +111,20 @@ export class TelekomProfileMenu {
     if (event.target.id === 'user-menu-desktop') {
       this.menuOpen = false;
     }
+  }
+
+  /**
+   * Close the mobile user menu and move the focus back to its trigger.
+   * Do not toggle with a trigger click: one key press can call this twice
+   * (keydown and the click that follows), which would open the menu again.
+   * Move the focus after the key event: if the trigger gets the focus during
+   * keydown, the browser sends the Enter key press to it and opens the menu.
+   */
+  closeMobileMenu() {
+    if (this.userMenuMobileFlyout) {
+      this.userMenuMobileFlyout.expanded = false;
+    }
+    setTimeout(() => this.userMenuMobileTrigger?.focus());
   }
 
   printSignInMenu() {
@@ -325,7 +340,10 @@ export class TelekomProfileMenu {
             {this.printLabel()}
           </button>
 
-          <scale-telekom-nav-flyout variant="mobile">
+          <scale-telekom-nav-flyout
+            variant="mobile"
+            ref={(el) => (this.userMenuMobileFlyout = el)}
+          >
             <scale-telekom-mobile-flyout-canvas
               appName={this.appName}
               closeButtonLabel={this.closeMenuAccessibilityLabel}
@@ -333,10 +351,7 @@ export class TelekomProfileMenu {
               {this.loggedIn && [
                 <app-navigation-user-menu
                   slot="mobile-main-nav"
-                  hide={() => {
-                    this.userMenuMobileTrigger.click();
-                    this.userMenuMobileTrigger.focus();
-                  }}
+                  hide={() => this.closeMobileMenu()}
                   navigation={this.buildUserNavigation()}
                   styles={this.buildMobileMenuStyles()}
                 ></app-navigation-user-menu>,

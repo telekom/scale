@@ -69,6 +69,59 @@ test.describe('scale-telekom-profile-menu', () => {
       expect(errors).toEqual([]);
       await expect(flyout).not.toHaveAttribute('expanded', '');
     });
+
+    const openMobileMenu = async (page) => {
+      await page.setContent(profileMenu());
+      await page.waitForChanges();
+      const trigger = page.locator(
+        'scale-telekom-profile-menu .user-menu-mobile > button'
+      );
+      const flyout = page.locator(
+        'scale-telekom-profile-menu .user-menu-mobile scale-telekom-nav-flyout'
+      );
+      await trigger.click();
+      await expect(flyout).toHaveAttribute('expanded', '');
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      return { trigger, flyout };
+    };
+
+    test('keeps the mobile user menu closed when an item is chosen with Enter', async ({
+      page,
+    }) => {
+      const { trigger, flyout } = await openMobileMenu(page);
+      // Enter calls hide() on keydown and again on the click that follows
+      await page.locator(userMenuControl('a[part="item"]')).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+
+      await expect(flyout).not.toHaveAttribute('expanded', '');
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+      await expect(trigger).toBeFocused();
+    });
+
+    test('keeps the mobile user menu closed when an item is chosen with Space', async ({
+      page,
+    }) => {
+      const { trigger, flyout } = await openMobileMenu(page);
+      await page.locator(userMenuControl('a[part="item"]')).focus();
+      await page.keyboard.press(' ');
+      await page.waitForChanges();
+
+      await expect(flyout).not.toHaveAttribute('expanded', '');
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+      await expect(trigger).toBeFocused();
+    });
+
+    test('keeps the mobile user menu closed after a double click on an item', async ({
+      page,
+    }) => {
+      const { trigger, flyout } = await openMobileMenu(page);
+      await page.locator(userMenuControl('a[part="item"]')).dblclick();
+      await page.waitForChanges();
+
+      await expect(flyout).not.toHaveAttribute('expanded', '');
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    });
   });
 
   test.describe('logout handler', () => {
