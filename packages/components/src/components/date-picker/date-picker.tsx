@@ -253,6 +253,24 @@ export class DatePicker {
     this.updateDomOnLocalizationChange();
   }
 
+  connectedCallback() {
+    // Only on a reconnect (e.g. the element was moved to another parent):
+    // restore what disconnectedCallback removed. On the first connect,
+    // componentDidLoad sets this up.
+    if (!this.duetInput) {
+      return;
+    }
+    const input = this.duetInput.querySelector('.duet-date__input');
+    if (input) {
+      input.addEventListener('keyup', this.handleKeyPress);
+    }
+    if (this.mo) {
+      this.dayTable =
+        this.hostElement.querySelector('.duet-date__table') || this.dayTable;
+      this.updateDayLabels();
+    }
+  }
+
   componentWillLoad() {
     if (this.popupTitle !== 'Pick a date') {
       statusNote({
@@ -401,6 +419,7 @@ export class DatePicker {
       subtree: true,
       childList: true,
       attributes: true,
+      characterData: true,
     });
   };
 

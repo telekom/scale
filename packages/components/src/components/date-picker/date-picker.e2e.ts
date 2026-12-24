@@ -185,4 +185,48 @@ test.describe('scale-date-picker', () => {
       expect(label.endsWith(', today')).toBe(today);
     }
   });
+
+  test('keeps day labels and the value listener after it is moved', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<div id="a"><scale-date-picker label="Start date"></scale-date-picker></div><div id="b"></div>'
+    );
+    const host = page.locator('scale-date-picker');
+    const input = page.locator('scale-date-picker .duet-date__input');
+    await expect(input).toBeAttached();
+    await expect(
+      page.locator('scale-date-picker .duet-date__day.is-today')
+    ).toHaveCount(1);
+
+    await page.evaluate(() => {
+      const el = document.querySelector('scale-date-picker');
+      el.remove();
+      document.querySelector('#b').append(el);
+    });
+    await page.waitForChanges();
+
+    await page
+      .locator('scale-date-picker .duet-date__next')
+      .evaluate((el: HTMLButtonElement) => el.click());
+    await page.waitForChanges();
+
+    const labels = await page
+      .locator('scale-date-picker .duet-date__day')
+      .evaluateAll((buttons) =>
+        buttons.map((b) => ({
+          label: b.getAttribute('aria-label'),
+          text: b.querySelector('.duet-date__vhidden').textContent,
+        }))
+      );
+    for (const { label, text } of labels) {
+      expect(label.startsWith(text)).toBe(true);
+    }
+
+    // "1" is not a full date, so only the keyup listener sets hasValue
+    await input.focus();
+    await input.press('1');
+    await page.waitForChanges();
+    await expect(host.locator('.scale-date-picker')).toHaveClass(/animated/);
+  });
 });
