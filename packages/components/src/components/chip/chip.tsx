@@ -68,16 +68,18 @@ export class Chip {
     const iconSlot = this.hostElement.querySelector(
       '[slot="chip-icon"]'
     ) as HTMLElement;
-    if (iconSlot !== null) {
-      if (
-        iconSlot.children[0].getAttribute('size') === String(defaultIconSize)
-      ) {
-        iconSlot.children[0].setAttribute('size', String(16));
+    // The icon can be slotted directly or inside a wrapper element.
+    const icon = iconSlot?.tagName.startsWith('SCALE-ICON')
+      ? iconSlot
+      : iconSlot?.children[0];
+    if (icon) {
+      if (icon.getAttribute('size') === String(defaultIconSize)) {
+        icon.setAttribute('size', String(16));
       }
       if (this.selected) {
-        iconSlot.children[0].setAttribute('selected', String(true));
+        icon.setAttribute('selected', String(true));
       } else {
-        iconSlot.children[0].setAttribute('selected', String(false));
+        icon.setAttribute('selected', String(false));
       }
     }
   }
@@ -160,7 +162,7 @@ export class Chip {
         >
           <slot name="chip-icon"></slot>
           <span class="chip-label">
-            <slot />
+            <slot>{this.label}</slot>
           </span>
           {this.selected ? this.getIcon() : null}
         </span>

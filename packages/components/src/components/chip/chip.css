@@ -173,7 +173,8 @@ disabled
   border: 1px solid var(--telekom-color-ui-border-disabled);
 }
 
-.chip--selected:not(.chip--variant-outlined):not(
+/* `outlined` is kept for pages that use this (undocumented) value */
+.chip--selected:not(.chip--variant-outline):not(.chip--variant-outlined):not(
     .chip--type-dynamic
   ).chip--disabled {
   background: var(--telekom-color-ui-disabled);
@@ -181,6 +182,7 @@ disabled
   border: none;
 }
 
+.chip--variant-outline.chip--selected.chip--disabled:not(.chip--type-dynamic),
 .chip--variant-outlined.chip--selected.chip--disabled:not(.chip--type-dynamic) {
   background-color: var(--telekom-color-text-and-icon-inverted-standard);
   color: var(--telekom-color-text-and-icon-disabled);

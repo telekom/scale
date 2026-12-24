@@ -1,0 +1,130 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
+
+const hydrated = /(^|\s)hydrated(\s|$)/;
+
+test.describe('scale-chip', () => {
+  test('accepts an icon slotted directly into chip-icon', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') {
+        errors.push(message.text());
+      }
+    });
+
+    await page.setContent(`
+      <scale-chip selected>
+        <scale-icon-content-heart slot="chip-icon" size="24"></scale-icon-content-heart>
+        Label
+      </scale-chip>`);
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+    const icon = page.locator('scale-chip > scale-icon-content-heart');
+
+    await expect(icon).toHaveAttribute('size', '16');
+    await expect(icon).toHaveAttribute('selected', 'true');
+    expect(errors).toEqual([]);
+  });
+
+  test('still supports an icon wrapped in a chip-icon element', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-chip>
+        <div slot="chip-icon"><scale-icon-content-heart size="24"></scale-icon-content-heart></div>
+        Label
+      </scale-chip>`);
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+    const icon = page.locator('scale-chip scale-icon-content-heart');
+    await expect(icon).toHaveAttribute('size', '16');
+    await expect(icon).toHaveAttribute('selected', 'false');
+  });
+
+  test('shows the label prop when there is no slotted text', async ({
+    page,
+  }) => {
+    await page.setContent('<scale-chip label="From prop"></scale-chip>');
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+    await expect(page.locator('scale-chip .chip-label')).toHaveText(
+      'From prop'
+    );
+  });
+
+  test('slotted text wins over the label prop', async ({ page }) => {
+    await page.setContent(
+      '<scale-chip label="From prop">From slot</scale-chip>'
+    );
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+    // The label is only fallback content: with slotted text the chip looks
+    // the same as a chip without the label prop.
+    const widths = await page.evaluate(async () => {
+      const make = (html: string) => {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = html;
+        document.body.appendChild(wrapper);
+        return wrapper.firstElementChild as HTMLElement & {
+          componentOnReady: () => Promise<unknown>;
+        };
+      };
+      const withLabel = make(
+        '<scale-chip label="From prop">From slot</scale-chip>'
+      );
+      const withoutLabel = make('<scale-chip>From slot</scale-chip>');
+      await Promise.all([
+        withLabel.componentOnReady(),
+        withoutLabel.componentOnReady(),
+      ]);
+      const slot = withLabel.shadowRoot.querySelector(
+        '.chip-label slot'
+      ) as HTMLSlotElement;
+      return {
+        assigned: slot.assignedNodes().length,
+        withLabel: withLabel.getBoundingClientRect().width,
+        withoutLabel: withoutLabel.getBoundingClientRect().width,
+      };
+    });
+    expect(widths.assigned).toBeGreaterThan(0);
+    expect(widths.withLabel).toBe(widths.withoutLabel);
+  });
+
+  test('selected disabled outline chip keeps the outline style', async ({
+    page,
+  }) => {
+    // The design tokens are needed for the computed border and background.
+    await page.setContent(`
+      <link rel="stylesheet" href="/build/scale-components.css" />
+      <scale-chip variant="outline" selected disabled>Outline</scale-chip>
+      <scale-chip variant="standard" selected disabled>Standard</scale-chip>`);
+    await expect(page.locator('scale-chip').first()).toHaveClass(hydrated);
+
+    const style = (index: number) =>
+      page
+        .locator('scale-chip')
+        .nth(index)
+        .evaluate((el) => {
+          const base = el.shadowRoot.querySelector('[part~="base"]');
+          const cs = getComputedStyle(base);
+          return {
+            borderStyle: cs.borderTopStyle,
+            background: cs.backgroundColor,
+          };
+        });
+
+    const outline = await style(0);
+    const standard = await style(1);
+    expect(outline.borderStyle).toBe('solid');
+    expect(standard.borderStyle).toBe('none');
+    expect(outline.background).not.toBe(standard.background);
+  });
+});
