@@ -39,6 +39,7 @@ export const NumberCell: Cell = {
       groupSymbol = '',
       prefix = '',
       suffix = '',
+      textAlign = NumberCell.defaults.textAlign,
     } = field;
 
     // Input component doesn't expand with content, so need to return a fake element that simulates width
@@ -107,7 +108,7 @@ export const NumberCell: Cell = {
     }
 
     return (
-      <p class={`scl-body`} style={{ textAlign: 'right' }}>
+      <p class={`scl-body`} style={{ textAlign }}>
         {value}
       </p>
     );
