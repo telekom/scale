@@ -74,4 +74,22 @@ test.describe('scale-carousel', () => {
     await expect(page.getByRole('button', { name: 'Weiter' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Folie 2' })).toHaveCount(1);
   });
+
+  test('falls back to the default slide label when the prop is unset or blank', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-carousel>
+        <div><div>One</div><div>Two</div></div>
+      </scale-carousel>
+    `);
+    await page.waitForChanges();
+    const carousel = page.locator('scale-carousel');
+    await carousel.evaluate((el: any) => (el.ariaLabelSlide = '  '));
+    await page.waitForChanges();
+    await expect(page.getByRole('button', { name: 'Slide 2' })).toHaveCount(1);
+    await carousel.evaluate((el: any) => (el.ariaLabelSlide = undefined));
+    await page.waitForChanges();
+    await expect(page.getByRole('button', { name: 'Slide 2' })).toHaveCount(1);
+  });
 });

@@ -91,6 +91,14 @@ export class Carousel {
     return '';
   };
 
+  /** The label of an indicator. An unset or blank prop uses the default. */
+  getSlideLabel(index: number): string {
+    const template = this.ariaLabelSlide?.trim()
+      ? this.ariaLabelSlide
+      : 'Slide $index';
+    return template.replace('$index', `${index + 1}`);
+  }
+
   render() {
     return (
       <Host>
@@ -101,7 +109,7 @@ export class Carousel {
             <button
               type="button"
               class="carousel__arrow carousel__arrow--left"
-              aria-label={this.ariaLabelPrevious}
+              aria-label={this.ariaLabelPrevious || 'Previous slide'}
               onClick={() => this.handleSlideChange('prev')}
             >
               <slot name="arrow-left" />
@@ -117,7 +125,7 @@ export class Carousel {
             <button
               type="button"
               class="carousel__arrow carousel__arrow--right"
-              aria-label={this.ariaLabelNext}
+              aria-label={this.ariaLabelNext || 'Next slide'}
               onClick={() => this.handleSlideChange('next')}
             >
               <slot name="arrow-right" />
@@ -129,10 +137,7 @@ export class Carousel {
                 <button
                   type="button"
                   class={`carousel__indicator ${this.setActiveCssClass(index)}`}
-                  aria-label={this.ariaLabelSlide.replace(
-                    '$index',
-                    `${index + 1}`
-                  )}
+                  aria-label={this.getSlideLabel(index)}
                   aria-current={
                     this.setActiveCssClass(index) !== '' ? 'true' : undefined
                   }
