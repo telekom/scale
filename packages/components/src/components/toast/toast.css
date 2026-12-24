@@ -26,6 +26,8 @@
   width: var(--width);
   display: flex;
   opacity: 0;
+  /* Only a shown toast is visible, a hidden toast has no focusable close button */
+  visibility: hidden;
   z-index: 1;
   position: fixed;
   background: var(--background);
@@ -34,6 +36,9 @@
   border-radius: var(--radius);
   flex-direction: column;
   justify-content: space-between;
+}
+.toast--show {
+  visibility: visible;
 }
 .toast__body {
   padding: var(--spacing);
@@ -46,7 +51,13 @@
   justify-content: space-between;
   font: var(--font-size-header);
 }
-.toast__header a {
+.toast__header .toast__close {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
 }
 .toast__header small {

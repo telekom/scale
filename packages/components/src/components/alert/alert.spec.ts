@@ -92,6 +92,24 @@ describe('Alert', () => {
     expect(setTimeoutSpy).toHaveBeenLastCalledWith(expect.any(Function), 500);
   });
 
+  it('should start the timeout when the alert opens, not on each render', async () => {
+    // The timeout must run in real time, together with the render cycle.
+    vi.useRealTimers();
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const { root, waitForChanges } = await render<any>(
+      `<scale-alert>Notifications</scale-alert>`
+    );
+    root.timeout = 200;
+    await waitForChanges();
+    await wait(150);
+    await root.open();
+    await waitForChanges();
+    await wait(100);
+    expect(root.opened).toBe(true);
+    await wait(250);
+    expect(root.opened).toBe(false);
+  });
+
   it('should handle css classes', () => {
     element.size = 'small';
     expect(element.getCssClassMap()).toContain('alert--size-small');

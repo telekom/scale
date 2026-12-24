@@ -19,10 +19,12 @@ exports[`Toast > should match snapshot 1`] = `
       from {
         opacity: 1;
         top: 12px;
+        visibility: visible;
       }
       to {
         opacity: 0;
         top: -0px;
+        visibility: visible;
       }
     }
     </style>
@@ -32,23 +34,24 @@ exports[`Toast > should match snapshot 1`] = `
         animation: fadeIn 0.5s ease-in-out;
         top: 12px;
         opacity: 1;
-      },
-      .toast--show {
+      }
+      .toast--hide {
         right: 12px;
         animation: fadeOut 0.5s ease-in-out;
         top: -0px;
         opacity: 0;
+        visibility: hidden;
       }
     </style>
-    <div class="toast toast--show" part="base --show">
+    <div class="toast" part="base">
       <div class="toast__header" part="header">
         <slot name="header"></slot>
         <small></small>
-        <a>
+        <button aria-label="Close" class="toast__close" type="button">
           <span aria-hidden="true">
             ×
           </span>
-        </a>
+        </button>
       </div>
       <div class="toast__body" part="body">
         <slot></slot>
@@ -78,10 +81,12 @@ exports[`Toast > should match snapshot when opened 1`] = `
       from {
         opacity: 1;
         top: 12px;
+        visibility: visible;
       }
       to {
         opacity: 0;
         top: -0px;
+        visibility: visible;
       }
     }
     </style>
@@ -91,23 +96,24 @@ exports[`Toast > should match snapshot when opened 1`] = `
         animation: fadeIn 0.5s ease-in-out;
         top: 12px;
         opacity: 1;
-      },
-      .toast--show {
+      }
+      .toast--hide {
         right: 12px;
         animation: fadeOut 0.5s ease-in-out;
         top: -0px;
         opacity: 0;
+        visibility: hidden;
       }
     </style>
     <div class="toast toast--opened toast--show" part="base --opened --show">
       <div class="toast__header" part="header">
         <slot name="header"></slot>
         <small></small>
-        <a>
+        <button aria-label="Close" class="toast__close" type="button">
           <span aria-hidden="true">
             ×
           </span>
-        </a>
+        </button>
       </div>
       <div class="toast__body" part="body">
         <slot></slot>
