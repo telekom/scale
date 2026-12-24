@@ -1,10 +1,10 @@
 @import url('../../../global/custom-media.css');
 
-[part~='telekom-footer-extended-navigation-column'] {
-  --heading-color: var(--telekom-color-text-and-icon-standard);
-  --heading-weight: var(--telekom-typography-font-weight-bold);
-  --link-color: var(--telekom-color-text-and-icon-standard);
-}
+/*
+ * `--heading-color`, `--heading-weight` and `--link-color` are inherited from
+ * `scale-telekom-footer-extended-navigation` or from the host. Do not declare
+ * them again in the shadow tree, or values set by the user have no effect.
+ */
 
 [part~='links-hidden'] {
   display: none;
@@ -25,8 +25,11 @@
   font-size: var(--telekom-typography-font-size-body);
   line-height: 140%;
   margin: 0;
-  color: var(--heading-color);
-  font-weight: var(--heading-weight);
+  color: var(--heading-color, var(--telekom-color-text-and-icon-standard));
+  font-weight: var(
+    --heading-weight,
+    var(--telekom-typography-font-weight-bold)
+  );
   background: none;
   border: none;
 }
