@@ -9,7 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render } from '@stencil/vitest';
 import './data-grid';
 import { HTMLCell } from './cell-handlers/html-cell';
@@ -284,5 +284,79 @@ describe('DataGrid pagination', () => {
     // Row 21 was the first row on screen; it is on the second page of 15.
     expect(firstRow(page)).toMatch(/Row 16$/);
     expect(renderedRows(page)).toBe(15);
+  });
+});
+
+describe('DataGrid textAlign', () => {
+  beforeEach(() => {
+    (globalThis as any).ResizeObserver = ResizeObserverMock;
+  });
+
+  const renderGrid = async (fields) => {
+    const page = await render<any>('<scale-data-grid></scale-data-grid>');
+    page.root.fields = fields;
+    page.root.rows = [['Alice', 12, 'Bob']];
+    await page.waitForChanges();
+    const cells = Array.from(
+      page.root.shadowRoot.querySelectorAll('.tbody .tbody__cell')
+    ) as HTMLElement[];
+    const headers = Array.from(
+      page.root.shadowRoot.querySelectorAll('.thead__cell')
+    ) as HTMLElement[];
+    return { cells, headers };
+  };
+
+  it('applies the textAlign of the field to the body cells', async () => {
+    const { cells, headers } = await renderGrid([
+      { type: 'text', label: 'Name', width: 100, textAlign: 'center' },
+      { type: 'number', label: 'Age', width: 100, textAlign: 'left' },
+      { type: 'text', label: 'Other', width: 100, textAlign: 'right' },
+    ]);
+    expect(headers.map((th) => th.style.justifyContent)).toEqual([
+      'center',
+      'left',
+      'right',
+    ]);
+    expect(cells.map((td) => td.style.textAlign)).toEqual([
+      'center',
+      'left',
+      'right',
+    ]);
+    expect(cells[1].querySelector('p').style.textAlign).toBe('left');
+  });
+
+  it('keeps the default alignment of the cell types', async () => {
+    const { cells } = await renderGrid([
+      { type: 'text', label: 'Name', width: 100 },
+      { type: 'number', label: 'Age', width: 100 },
+      { type: 'text', label: 'Other', width: 100 },
+    ]);
+    expect(cells.map((td) => td.style.textAlign)).toEqual(['', '', '']);
+    expect(cells[1].querySelector('p').style.textAlign).toBe('right');
+  });
+});
+
+describe('DataGrid sort event', () => {
+  beforeEach(() => {
+    (globalThis as any).ResizeObserver = ResizeObserverMock;
+  });
+
+  it('sends the field type of the sorted column', async () => {
+    const page = await render<any>('<scale-data-grid></scale-data-grid>');
+    page.root.fields = [
+      { type: 'date', label: 'Date', width: 100, sortable: true },
+    ];
+    page.root.rows = [['01.02.2024'], ['01.01.2024']];
+    await page.waitForChanges();
+    const spy = vi.fn();
+    page.root.addEventListener('scale-sort', spy);
+    (page.root.shadowRoot.querySelector('.thead__cell') as HTMLElement).click();
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0][0].detail).toMatchObject({
+      type: 'date',
+      sortDirection: 'ascending',
+      columnIndex: 0,
+    });
   });
 });

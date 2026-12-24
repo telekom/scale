@@ -49,7 +49,20 @@ export interface DataGridEditEventDetail {
 
 export interface DataGridSortedEventDetail {
   rows: any;
-  type: 'text' | 'number';
+  /** The `type` of the sorted field (column) */
+  type:
+    | 'actions'
+    | 'checkbox'
+    | 'date'
+    | 'email'
+    | 'graph'
+    | 'html'
+    | 'link'
+    | 'number'
+    | 'select'
+    | 'tags'
+    | 'telephone'
+    | 'text';
   sortDirection: 'ascending' | 'descending' | 'none';
   columnIndex: number;
 }
@@ -1340,6 +1353,7 @@ export class DataGrid {
       width = cell.defaults.width || CELL_DEFAULTS.width,
       stretchWidth = 0,
       mobileTitle, // For text cells
+      textAlign, // Only set when given in the field options
     } = field;
 
     return (
@@ -1347,7 +1361,10 @@ export class DataGrid {
         class={`tbody__cell${
           mobileTitle ? ` tbody__cell--used-as-mobile-title` : ``
         }`}
-        style={{ width: `calc(${width}px + ${stretchWidth}px)` }}
+        style={{
+          width: `calc(${width}px + ${stretchWidth}px)`,
+          ...(textAlign ? { textAlign } : {}),
+        }}
       >
         <div class={`tbody__mobile-label`}>{label}</div>
         {cell.render({

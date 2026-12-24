@@ -52,7 +52,9 @@ export class LogoSvg {
   }
 
   getColor() {
-    return this.color === 'magenta' || 'white'
+    // 'magenta' and 'white' are names of brand colors; any other value
+    // (for example `currentColor` or `#000`) is used as it is.
+    return Object.prototype.hasOwnProperty.call(colors, this.color)
       ? colors[this.color]
       : this.color;
   }

@@ -10,10 +10,9 @@
  */
 
 import { Component, h, Host, Element, Prop } from '@stencil/core';
-import { SetProp } from './grid.interfaces';
 import {
-  createCssString,
   createBreakpointValuedProp,
+  createCssVariables,
 } from './valuesTransformation';
 
 @Component({
@@ -38,25 +37,18 @@ export class Grid {
   /** (optioanl) Set max-width to contaier */
   @Prop() maxWidth?: string;
 
-  componentWillLoad() {
-    const sizedProps: SetProp[] = [
+  render() {
+    const style = createCssVariables([
       createBreakpointValuedProp('columns', this.columns),
       createBreakpointValuedProp('gutter-y', this.gutterY),
       createBreakpointValuedProp('gutter-x', this.gutterX),
       createBreakpointValuedProp('spacing', this.spacing),
-    ].filter((sizeProp) => sizeProp);
-    const sizableCssStrings: string[] = sizedProps.map((sizedProp: SetProp) =>
-      createCssString(sizedProp)
-    );
-    const maxWidthCssStirng = this.maxWidth
-      ? `--max-width:${this.maxWidth};`
-      : '';
-    const styleString = sizableCssStrings.join('') + maxWidthCssStirng;
-    this.hostElement.setAttribute('style', styleString);
-  }
-  render() {
+    ]);
+    if (this.maxWidth) {
+      style['--max-width'] = this.maxWidth;
+    }
     return (
-      <Host>
+      <Host style={style}>
         <slot />
       </Host>
     );

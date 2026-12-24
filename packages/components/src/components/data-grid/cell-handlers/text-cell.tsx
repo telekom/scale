@@ -10,7 +10,7 @@
  */
 
 import { h } from '@stencil/core';
-import { Cell } from './cell-interface';
+import { Cell, getFlexAlignment } from './cell-interface';
 
 // Expected content: unformated string 'this is a string'
 
@@ -43,6 +43,7 @@ export const TextCell: Cell = {
       iconSuffixAccessibilityTitle,
       label,
       textFieldProps = {},
+      textAlign,
     } = field;
 
     // Input component doesn't expand with content, so need to return a fake element that simulates width
@@ -81,7 +82,12 @@ export const TextCell: Cell = {
       }
 
       return (
-        <div class={`tbody__text-cell`}>
+        <div
+          class={`tbody__text-cell`}
+          style={
+            textAlign ? { justifyContent: getFlexAlignment(textAlign) } : {}
+          }
+        >
           {iconPrefix && (
             <span class={`tbody__text-cell-prefix`}>
               {h(`scale-icon-${iconPrefix}`, {
