@@ -47,6 +47,17 @@ export class Toast {
 
   /** (optional) Toast autohide time in milliseconds, `true` hides the toast after 3000 ms */
   @Prop() autoHide?: boolean | number = false;
+
+  @Watch('autoHide')
+  autoHideChanged() {
+    // A running interval must stop when auto hide is turned off
+    if (this.timerId && this.getAutoHide() === 0) {
+      clearInterval(this.timerId);
+      this.timerId = null;
+      this.progress = 0;
+    }
+  }
+
   /** (optional) Animated toast */
   @Prop() animated?: boolean = true;
   /** (optional) Toast time */
@@ -255,7 +266,7 @@ export class Toast {
       this.size && `${prefix}--size-${this.size}`,
       this.variant && `${prefix}--variant-${this.variant}`,
       !!this.opened && `${prefix}--opened`,
-      !!!this.hideToast && `${prefix}--show`,
+      !!this.opened && !this.hideToast && `${prefix}--show`,
       !!this.hideToast && `${prefix}--hide`
     );
   }

@@ -127,4 +127,47 @@ test.describe('scale-toast', () => {
     await expect(toast).toHaveAttribute('opened');
     await expect(page.locator('scale-toast .toast')).toHaveClass(/toast--show/);
   });
+
+  test('a toast that was never opened is hidden and its close button can not get focus', async ({
+    page,
+  }) => {
+    await page.setContent('<scale-toast>Toast message</scale-toast>');
+    const base = page.locator('scale-toast .toast');
+    await expect(page.locator('scale-toast')).toHaveClass(/hydrated/);
+    await expect(base).toHaveCSS('visibility', 'hidden');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('scale-toast .toast__close')).not.toBeFocused();
+  });
+
+  test('setting opened to false hides an open toast', async ({ page }) => {
+    await page.setContent(
+      '<scale-toast opened fade-duration="0">Toast message</scale-toast>'
+    );
+    const base = page.locator('scale-toast .toast');
+    await expect(base).toHaveCSS('visibility', 'visible');
+    await page.locator('scale-toast').evaluate((el: any) => {
+      el.opened = false;
+    });
+    await expect(base).toHaveCSS('visibility', 'hidden');
+  });
+
+  test('setting auto-hide to false while it runs keeps the toast open', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-toast opened auto-hide="1000" fade-duration="0">Toast message</scale-toast>'
+    );
+    const toast = page.locator('scale-toast');
+    await expect(toast).toHaveClass(/hydrated/);
+    await page.waitForTimeout(200);
+    await toast.evaluate((el: any) => {
+      el.autoHide = 'false';
+    });
+    await page.waitForTimeout(1500);
+    await expect(toast).toHaveAttribute('opened');
+    await expect(page.locator('scale-toast .toast')).toHaveCSS(
+      'visibility',
+      'visible'
+    );
+  });
 });

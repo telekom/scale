@@ -43,7 +43,7 @@ exports[`Toast > should match snapshot 1`] = `
         visibility: hidden;
       }
     </style>
-    <div class="toast toast--show" part="base --show">
+    <div class="toast" part="base">
       <div class="toast__header" part="header">
         <slot name="header"></slot>
         <small></small>
