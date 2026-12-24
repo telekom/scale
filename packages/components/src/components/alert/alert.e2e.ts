@@ -18,4 +18,42 @@ test.describe('scale-alert', () => {
     const element = page.locator('scale-alert');
     await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
+
+  test('the close control is a button that works with the keyboard', async ({
+    page,
+  }) => {
+    await page.setContent('<scale-alert opened>Notification</scale-alert>');
+    const close = page.getByRole('button', { name: 'Close', exact: true });
+    await expect(close).toHaveCount(1);
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('scale-alert')).not.toHaveAttribute('opened');
+  });
+
+  test('the warning variant has a style', async ({ page }) => {
+    await page.setContent(
+      '<scale-alert opened variant="warning">Notification</scale-alert>'
+    );
+    await expect(page.locator('scale-alert .alert')).toHaveCSS(
+      'background-color',
+      'rgb(255, 165, 0)'
+    );
+  });
+
+  test('timeout="false" does not close the alert', async ({ page }) => {
+    await page.setContent(
+      '<scale-alert opened timeout="false">Notification</scale-alert>'
+    );
+    await page.waitForTimeout(2500);
+    await expect(page.locator('scale-alert')).toHaveAttribute('opened');
+  });
+
+  test('a timeout attribute uses the given time', async ({ page }) => {
+    await page.setContent(
+      '<scale-alert opened timeout="3500">Notification</scale-alert>'
+    );
+    await page.waitForTimeout(2500);
+    await expect(page.locator('scale-alert')).toHaveAttribute('opened');
+  });
 });

@@ -18,9 +18,9 @@ exports[`Alert > should match snapshot when opened 1`] = `
           <slot></slot>
         </div>
       </div>
-      <a class="alert__close">
+      <button aria-label="Close" class="alert__close" type="button">
         x
-      </a>
+      </button>
     </div>
   </template>
   Notifications
@@ -38,11 +38,11 @@ exports[`Alert > should match snapshot with hasSlotClose 1`] = `
           <slot></slot>
         </div>
       </div>
-      <a class="alert__close">
+      <button aria-label="Close" class="alert__close" type="button">
         <div class="alert__close-icon">
           <slot name="close"></slot>
         </div>
-      </a>
+      </button>
     </div>
   </template>
   Notifications

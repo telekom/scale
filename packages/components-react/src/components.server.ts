@@ -550,7 +550,8 @@ export const ScaleAlert: StencilReactComponent<ScaleAlertElement, ScaleAlertEven
         opened: 'opened',
         timeout: 'timeout',
         icon: 'icon',
-        styles: 'styles'
+        styles: 'styles',
+        closeButtonLabel: 'close-button-label'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@telekom/scale-components/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.ScaleAlert as StencilReactComponent<ScaleAlertElement, ScaleAlertEvents, Components.ScaleAlert>,

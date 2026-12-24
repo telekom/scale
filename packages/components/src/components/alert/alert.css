@@ -40,6 +40,13 @@
 }
 .alert__close {
   height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
   opacity: 0.5;
   cursor: pointer;
 }
@@ -54,6 +61,8 @@
   background: #eee;
   color: #333;
 }
+.alert--variant-warning,
+/* kept for compatibility, it was the only selector for the warning variant */
 .alert--variant-variant-warning {
   background: orange;
   color: #fff;
