@@ -18,7 +18,7 @@ describe('DropdownSelect', function () {
 
     expect(optionsEls).toHaveLength(optionsEls.length);
 
-    expect(id).toBe('caspar');
+    expect(id).toBe('combobox-option-0');
     expect(textContent).toBe('Caspar');
   });
 
@@ -256,6 +256,17 @@ describe('DropdownSelect', function () {
       return { page, selectEl, baseEl, comboboxEl };
     }
 
+    // Text of the option that `aria-activedescendant` points to.
+    const activeOptionText = (baseEl: Element, comboboxEl: HTMLElement) => {
+      const id = comboboxEl.getAttribute('aria-activedescendant');
+      const options = Array.from(baseEl.querySelectorAll('[role="option"]'));
+      const matches = options.filter((option) => option.id === id);
+      // the first child holds the option label (without the sr-only text)
+      return matches.length === 1
+        ? matches[0].firstElementChild.textContent.trim()
+        : null;
+    };
+
     it.each(['caspar', 'cedric', 'cem'])(
       'should not have the steal-focus part when "%s" is selected and the dropdown is closed',
       async (value) => {
@@ -271,7 +282,7 @@ describe('DropdownSelect', function () {
       comboboxEl.click();
       await page.waitForChanges();
       expect(baseEl.getAttribute('part')).toContain('steal-focus');
-      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('cedric');
+      expect(activeOptionText(baseEl, comboboxEl)).toBe('Cedric');
 
       comboboxEl.click();
       await page.waitForChanges();
@@ -288,15 +299,15 @@ describe('DropdownSelect', function () {
     });
 
     it('should keep the current option in sync when value changes while open', async () => {
-      const { page, selectEl, comboboxEl } = await setup('caspar');
+      const { page, selectEl, baseEl, comboboxEl } = await setup('caspar');
 
       comboboxEl.click();
       await page.waitForChanges();
-      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('caspar');
+      expect(activeOptionText(baseEl, comboboxEl)).toBe('Caspar');
 
       selectEl.value = 'cem';
       await page.waitForChanges();
-      expect(comboboxEl.getAttribute('aria-activedescendant')).toBe('cem');
+      expect(activeOptionText(baseEl, comboboxEl)).toBe('Cem');
     });
   });
 });

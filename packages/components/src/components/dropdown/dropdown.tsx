@@ -76,8 +76,8 @@ export class Dropdown {
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
-  /** Emitted when a keyboard input occurred. */
-  @Event({ eventName: 'scale-input' }) scaleInput!: EventEmitter<KeyboardEvent>;
+  /** Emitted when the user changes the selection (native `input` event). */
+  @Event({ eventName: 'scale-input' }) scaleInput!: EventEmitter<Event>;
 
   /** Emitted when the value has changed. */
   @Event({ eventName: 'scale-change' })
@@ -202,13 +202,10 @@ export class Dropdown {
     }
   };
 
+  // Only forward the event: the value is set (or kept, when `controlled`)
+  // and `scale-change` is emitted by `handleSelectChange`.
   handleInput = (event: Event) => {
-    const target = event.target as HTMLInputElement | null;
-    if (target) {
-      this.value = target.value || '';
-      this.emitChange();
-    }
-    emitEvent(this, 'scale-input', event as KeyboardEvent);
+    emitEvent(this, 'scale-input', event);
   };
 
   handleChange = (event: Event) => {
@@ -252,6 +249,7 @@ export class Dropdown {
               // @ts-ignore
               value={this.value}
               onChange={this.handleSelectChange}
+              onInput={this.handleInput}
               onFocus={this.handleFocus}
               onBlur={this.handleBlur}
               onKeyDown={this.handleKeyDown}

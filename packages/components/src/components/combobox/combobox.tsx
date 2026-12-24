@@ -86,6 +86,7 @@ export class Combobox {
   private comboEl: HTMLInputElement;
   private listboxPadEl: HTMLElement;
   private scrollTimeout: ReturnType<typeof setTimeout> | null = null;
+  private blurTimer: ReturnType<typeof setTimeout> | null = null;
 
   @Watch('value')
   valueChanged(newValue: string) {
@@ -300,6 +301,8 @@ export class Combobox {
   };
 
   private handleInputFocus = () => {
+    // A refocus cancels the pending blur handling of the last blur.
+    clearTimeout(this.blurTimer);
     this.isOpen = true;
     this.hasFocus = true;
     this.filterOptions(this.inputValue);
@@ -307,9 +310,11 @@ export class Combobox {
 
   private handleInputBlur = () => {
     this.hasFocus = false;
+    // Only the latest blur may commit: cancel a pending one first.
+    clearTimeout(this.blurTimer);
     // Delay to allow click on option to register
     // Only close if still open (in case option click already closed it)
-    setTimeout(() => {
+    this.blurTimer = setTimeout(() => {
       this.commitCustomValue();
       if (this.isOpen) {
         this.isOpen = false;
@@ -318,16 +323,38 @@ export class Combobox {
   };
 
   private commitCustomValue = () => {
-    if (!this.allowCustom) {
-      return;
-    }
-
     if (this.value === this.inputValue) {
       return;
     }
 
-    this.value = this.inputValue;
-    emitEvent(this, 'scale-change', { value: this.inputValue });
+    if (this.allowCustom) {
+      this.value = this.inputValue;
+      emitEvent(this, 'scale-change', { value: this.inputValue });
+      return;
+    }
+
+    // Custom values are not allowed: the text in the input must not differ
+    // from `value`. Accept an empty text (clears the value) or the text of an
+    // option, otherwise show the current value again.
+    const text = this.inputValue ?? '';
+    const option =
+      text === ''
+        ? ''
+        : (this.options.find((item) => item === text) ??
+          this.options.find(
+            (item) => item.toLowerCase() === text.toLowerCase()
+          ));
+
+    if (option === undefined) {
+      this.inputValue = this.value ?? '';
+      return;
+    }
+
+    this.inputValue = option;
+    if (option !== (this.value ?? '')) {
+      this.value = option;
+      emitEvent(this, 'scale-change', { value: option });
+    }
   };
 
   private handleOptionClick = (option: string, event: MouseEvent) => {

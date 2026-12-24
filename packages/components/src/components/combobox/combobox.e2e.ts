@@ -155,6 +155,112 @@ test.describe('scale-combobox', () => {
     await expect(scaleChangeEvent).not.toHaveReceivedEvent();
   });
 
+  test.describe('on blur with allow-custom="false"', () => {
+    const setup = async (page, attributes = '') => {
+      await page.setContent(`
+        ${withOptions("['React', 'Vue']", attributes)}
+        <button id="outside">outside</button>`);
+      const combobox = page.locator('scale-combobox');
+      await expect(combobox).toHaveClass(/(^|\s)hydrated(\s|$)/);
+      return {
+        combobox,
+        input: page.locator('scale-combobox .combobox-input'),
+        scaleChange: await page.spyOnEvent('scale-change'),
+      };
+    };
+
+    test('restores the selected value when the text is not an option', async ({
+      page,
+    }) => {
+      const { combobox, input, scaleChange } = await setup(page, 'value="Vue"');
+      await input.focus();
+      await input.fill('Custom Value');
+      await page.locator('#outside').focus();
+
+      await expect(input).toHaveValue('Vue');
+      await expect(combobox).toHaveJSProperty('value', 'Vue');
+      await expect(scaleChange).not.toHaveReceivedEvent();
+    });
+
+    test('selects the option when the text matches one', async ({ page }) => {
+      const { combobox, input, scaleChange } = await setup(page);
+      await input.focus();
+      await input.fill('react');
+      await page.locator('#outside').focus();
+
+      await expect(input).toHaveValue('React');
+      await expect(combobox).toHaveJSProperty('value', 'React');
+      await expect(scaleChange).toHaveReceivedEventTimes(1);
+      await expect(scaleChange).toHaveReceivedEventDetail({ value: 'React' });
+    });
+
+    test('keeps text typed after a quick refocus', async ({ page }) => {
+      const { combobox, input } = await setup(page, 'value="Vue"');
+      await input.focus();
+      // blur and focus again before the delayed blur handling (100 ms) runs
+      await input.evaluate((el: HTMLInputElement) => {
+        el.blur();
+        el.focus();
+      });
+      await input.press('End');
+      await input.pressSequentially('xx');
+      await page.waitForTimeout(300);
+
+      await expect(input).toBeFocused();
+      await expect(input).toHaveValue('Vuexx');
+      await expect(combobox).toHaveJSProperty('value', 'Vue');
+    });
+
+    test('only the latest blur commits the text', async ({ page }) => {
+      const { combobox, input } = await setup(page, 'value="Vue"');
+      await input.focus();
+      await input.fill('react');
+
+      // blur and focus again, then blur a second time: the first blur must not
+      // commit before the delay of the second blur has passed (100 ms each)
+      const result = await input.evaluate(
+        (el: HTMLInputElement) =>
+          new Promise<{ early: string; late: string }>((resolve) => {
+            const host = el.getRootNode()['host'] as any;
+            el.blur();
+            el.focus();
+            setTimeout(() => el.blur(), 80);
+            let early: string;
+            setTimeout(() => (early = host.value), 140);
+            setTimeout(() => resolve({ early, late: host.value }), 400);
+          })
+      );
+
+      expect(result.early).toBe('Vue');
+      expect(result.late).toBe('React');
+      await expect(combobox).toHaveJSProperty('value', 'React');
+    });
+
+    test('keeps a keyboard selection after blur', async ({ page }) => {
+      const { combobox, input, scaleChange } = await setup(page);
+      await input.focus();
+      await input.press('ArrowDown');
+      await input.press('Enter');
+      await page.locator('#outside').focus();
+      await page.waitForTimeout(300);
+
+      await expect(input).toHaveValue('React');
+      await expect(combobox).toHaveJSProperty('value', 'React');
+      await expect(scaleChange).toHaveReceivedEventTimes(1);
+    });
+
+    test('clears the value when the text is removed', async ({ page }) => {
+      const { combobox, input, scaleChange } = await setup(page, 'value="Vue"');
+      await input.focus();
+      await input.fill('');
+      await page.locator('#outside').focus();
+
+      await expect(combobox).toHaveJSProperty('value', '');
+      await expect(input).toHaveValue('');
+      await expect(scaleChange).toHaveReceivedEventDetail({ value: '' });
+    });
+  });
+
   test('respects custom filter function', async ({ page }) => {
     await page.setContent(`
       <scale-combobox></scale-combobox>

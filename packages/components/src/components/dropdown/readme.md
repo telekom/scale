@@ -31,13 +31,13 @@
 
 ## Events
 
-| Event           | Description                             | Type                                  |
-| --------------- | --------------------------------------- | ------------------------------------- |
-| `scale-blur`    | Emitted when the input loses focus.     | `CustomEvent<void>`                   |
-| `scale-change`  | Emitted when the value has changed.     | `CustomEvent<InputChangeEventDetail>` |
-| `scale-focus`   | Emitted when the input has focus.       | `CustomEvent<void>`                   |
-| `scale-input`   | Emitted when a keyboard input occurred. | `CustomEvent<KeyboardEvent>`          |
-| `scale-keydown` | Emitted on keydown.                     | `CustomEvent<KeyboardEvent>`          |
+| Event           | Description                                                         | Type                                  |
+| --------------- | ------------------------------------------------------------------- | ------------------------------------- |
+| `scale-blur`    | Emitted when the input loses focus.                                 | `CustomEvent<void>`                   |
+| `scale-change`  | Emitted when the value has changed.                                 | `CustomEvent<InputChangeEventDetail>` |
+| `scale-focus`   | Emitted when the input has focus.                                   | `CustomEvent<void>`                   |
+| `scale-input`   | Emitted when the user changes the selection (native `input` event). | `CustomEvent<Event>`                  |
+| `scale-keydown` | Emitted on keydown.                                                 | `CustomEvent<KeyboardEvent>`          |
 
 
 ## Slots
