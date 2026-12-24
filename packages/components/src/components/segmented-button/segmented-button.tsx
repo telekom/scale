@@ -105,9 +105,43 @@ export class SegmentedButton {
 
   @Watch('disabled')
   @Watch('size')
-  @Watch('selectedIndex')
   handlePropsChange() {
     this.propagatePropsToChildren();
+  }
+
+  @Watch('selectedIndex')
+  selectedIndexChanged(newValue: number) {
+    // The component also sets `selectedIndex` itself (see `setState`), then
+    // the segment at this index is already selected and nothing changes.
+    const tempState = this.getStateForSelectedIndex(newValue);
+    if (tempState) {
+      this.setState(tempState, false);
+    }
+    this.propagatePropsToChildren();
+  }
+
+  /**
+   * Returns the state with only the segment at `index` selected, or `null`
+   * if `index` does not select a segment that is not selected yet.
+   * Only used in single-select mode.
+   */
+  getStateForSelectedIndex(index: number): SegmentStatus[] | null {
+    const segments = this.getAllSegments();
+    const value = Number(index);
+    if (
+      this.multiSelect ||
+      index == null ||
+      !Number.isInteger(value) ||
+      value < 0 ||
+      value >= segments.length ||
+      segments[value].selected === true
+    ) {
+      return null;
+    }
+    return segments.map((segment, i) => ({
+      id: segment.segmentId,
+      selected: i === value,
+    }));
   }
 
   /**
@@ -135,7 +169,11 @@ export class SegmentedButton {
       segment.position = i;
       segment.ariaDescriptionTranslation = '$position $selected';
     });
-    this.setState(tempState, false);
+    // A `selectedIndex` set by the user selects that segment.
+    this.setState(
+      this.getStateForSelectedIndex(this.selectedIndex) ?? tempState,
+      false
+    );
     this.showHelperText = this.shouldShowHelperText();
   }
   componentDidLoad() {
