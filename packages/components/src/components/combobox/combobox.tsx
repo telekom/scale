@@ -310,6 +310,10 @@ export class Combobox {
     // Delay to allow click on option to register
     // Only close if still open (in case option click already closed it)
     setTimeout(() => {
+      // The input got the focus again: keep the text the user types now.
+      if (this.hasFocus) {
+        return;
+      }
       this.commitCustomValue();
       if (this.isOpen) {
         this.isOpen = false;
