@@ -170,7 +170,12 @@ scale-switch {
   box-shadow: var(--telekom-shadow-raised-standard);
 }
 
-.switch--size-large {
+/*
+  Set the size on the host, not on the inner element, so
+  --width and --height set by the user on the host are used.
+  :where() keeps the specificity of the base `scale-switch` rule.
+*/
+scale-switch:where([size='large']) {
   --width: 56px;
   --height: 32px;
 }

@@ -179,14 +179,19 @@ export class Slider {
   };
 
   onKeyDown = (event: KeyboardEvent) => {
-    let steps = 0;
-    this.setActiveRangeThumbFromEvent(event);
+    if (this.disabled) {
+      return;
+    }
+    let steps: number;
     if (['ArrowRight', 'ArrowLeft'].includes(event.key)) {
       steps = event.key === 'ArrowRight' ? this.step : -this.step;
-    }
-    if (['ArrowUp', 'ArrowDown'].includes(event.key)) {
+    } else if (['ArrowUp', 'ArrowDown'].includes(event.key)) {
       steps = event.key === 'ArrowUp' ? this.step * 10 : -this.step * 10;
+    } else {
+      // Other keys (e.g. Tab) do not change the value
+      return;
     }
+    this.setActiveRangeThumbFromEvent(event);
     const valueKey = this.getKeyFor('value');
     this.setValue(this[valueKey] + steps, valueKey);
     emitEvent(
@@ -424,9 +429,9 @@ export class Slider {
                         role="slider"
                         id={this.sliderId + '-from'}
                         aria-valuemin={this.min}
-                        aria-valuenow={`${this.valueFrom} to ${this.valueTo}`}
+                        aria-valuenow={this.valueFrom}
                         aria-valuemax={this.max}
-                        aria-valuetext={`${this.valueFrom} to ${this.valueTo}`}
+                        aria-valuetext={this.getRangeAriaValueText()}
                         aria-labelledby={`${this.sliderId}-label`}
                         aria-orientation="horizontal"
                         aria-disabled={this.disabled}
@@ -449,7 +454,7 @@ export class Slider {
                         role="slider"
                         id={this.sliderId + '-to'}
                         aria-valuemin={this.min}
-                        aria-valuenow={this.value}
+                        aria-valuenow={this.valueTo}
                         aria-valuemax={this.max}
                         aria-valuetext={this.getRangeAriaValueText()}
                         aria-labelledby={`${this.sliderId}-label`}

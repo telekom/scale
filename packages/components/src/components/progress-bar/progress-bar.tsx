@@ -65,8 +65,8 @@ export class ProgressBar {
       statusNote({
         tag: 'deprecated',
         message: `Property "customColor" is deprecated. 
-          Please use css variable "--background" to set the progress bar background color;
-          e.g. <scale-progress-bar percentage="20" style="--background: green"></scale-progress-bar>`,
+          Please use css variable "--bar-color" to set the progress bar color;
+          e.g. <scale-progress-bar percentage="20" style="--bar-color: green"></scale-progress-bar>`,
         type: 'warn',
         source: this.hostElement,
       });
@@ -86,7 +86,7 @@ export class ProgressBar {
 
   progressStyle = () => {
     const customColor = this.customColor
-      ? { '--background': this.customColor }
+      ? { '--bar-color': this.customColor }
       : {};
     return {
       '--progress': this.disabled ? '100%' : `${this.percentage}%`,

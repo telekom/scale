@@ -37,7 +37,8 @@ export class Switch {
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
-  @Prop() size?: 'small' | 'large' = 'large';
+  /** (optional) Size of the switch */
+  @Prop({ reflect: true }) size?: 'small' | 'large' = 'large';
 
   /** (optional) data-qa attribute for e2e testing */
   @Prop() dataQa?: string;

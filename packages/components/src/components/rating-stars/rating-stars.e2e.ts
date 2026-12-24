@@ -70,3 +70,21 @@ test.describe('rating-stars', () => {
     await expect(component).toHaveJSProperty('rating', 0);
   });
 });
+
+test.describe('rating-stars size', () => {
+  test('uses the small star size for the range input', async ({ page }) => {
+    await page.setContent(
+      `<scale-rating-stars size="small"></scale-rating-stars>
+       <scale-rating-stars star-size="small"></scale-rating-stars>
+       <scale-rating-stars></scale-rating-stars>`
+    );
+    const containers = page.locator('scale-rating-stars [part="container"]');
+    await expect(containers).toHaveCount(3);
+    const sizes = await containers.evaluateAll((els) =>
+      els.map((el) =>
+        getComputedStyle(el).getPropertyValue('--stars-size').trim()
+      )
+    );
+    expect(sizes).toEqual(['16px', '16px', '24px']);
+  });
+});
