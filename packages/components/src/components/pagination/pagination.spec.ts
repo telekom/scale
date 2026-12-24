@@ -137,4 +137,22 @@ describe('pagination', () => {
       });
     }
   );
+  it.each([
+    ['page-size="10" start-element="0" total-elements="0"', 'last'],
+    ['page-size="0" start-element="0" total-elements="5"', 'next'],
+  ])(
+    'should send currentPage 1 or more for edge cases (%s)',
+    async (attributes, button) => {
+      const specPage = await render<any>(
+        `<scale-pagination ${attributes}></scale-pagination>`
+      );
+      const spy = vi.fn();
+      specPage.root.addEventListener('scale-pagination', spy);
+      specPage.instance[button === 'last' ? 'goLastPage' : 'goNextPage'].call(
+        specPage.instance
+      );
+      await specPage.waitForChanges();
+      expect(spy.mock.calls[0][0].detail.currentPage).toBeGreaterThanOrEqual(1);
+    }
+  );
 });

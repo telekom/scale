@@ -170,7 +170,7 @@ export class Pagination {
       startElement: this.startElement,
       currentPage:
         this.pageSize > 0
-          ? Math.floor(this.startElement / this.pageSize) + 1
+          ? Math.max(1, Math.floor(this.startElement / this.pageSize) + 1)
           : 1,
       direction,
     };
