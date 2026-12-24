@@ -52,6 +52,7 @@ export class TelekomProfileMenu {
   @Element() hostElement: HTMLElement;
 
   userMenuDesktopTrigger?: HTMLSpanElement;
+  userMenuMobileTrigger?: HTMLButtonElement;
 
   @Prop() label: string;
   @Prop() accessibilityLabel?: string;
@@ -82,7 +83,12 @@ export class TelekomProfileMenu {
 
   @Prop() logoutLabel: string;
   @Prop() logoutUrl?: string;
-  @Prop() logoutHandler?: string;
+  /**
+   * Function called when the user clicks the logout button.
+   * Set it as a property, e.g. `profileMenu.logoutHandler = () => {}`.
+   * If it is not a function, the button goes to `logoutUrl`.
+   */
+  @Prop() logoutHandler?: string | ((event: Event) => void);
 
   @State()
   menuOpen = false;
@@ -168,7 +174,10 @@ export class TelekomProfileMenu {
       name: this.logoutLabel || 'Logout',
       href: this.logoutUrl || LOGOUT_DEFAULT,
       variant: 'secondary',
-      onClick: this.logoutHandler,
+      onClick:
+        typeof this.logoutHandler === 'function'
+          ? this.logoutHandler
+          : undefined,
     };
   }
 
@@ -311,7 +320,7 @@ export class TelekomProfileMenu {
         </scale-telekom-nav-item>
 
         <scale-telekom-nav-item class="user-menu-mobile">
-          <button>
+          <button ref={(el) => (this.userMenuMobileTrigger = el)}>
             {this.printProfileTrigger()}
             {this.printLabel()}
           </button>
@@ -324,6 +333,10 @@ export class TelekomProfileMenu {
               {this.loggedIn && [
                 <app-navigation-user-menu
                   slot="mobile-main-nav"
+                  hide={() => {
+                    this.userMenuMobileTrigger.click();
+                    this.userMenuMobileTrigger.focus();
+                  }}
                   navigation={this.buildUserNavigation()}
                   styles={this.buildMobileMenuStyles()}
                 ></app-navigation-user-menu>,
