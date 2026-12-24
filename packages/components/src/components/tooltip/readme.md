@@ -23,12 +23,12 @@
 
 ## Events
 
-| Event               | Description | Type               |
-| ------------------- | ----------- | ------------------ |
-| `scale-before-hide` |             | `CustomEvent<any>` |
-| `scale-before-show` |             | `CustomEvent<any>` |
-| `scale-hide`        |             | `CustomEvent<any>` |
-| `scale-show`        |             | `CustomEvent<any>` |
+| Event               | Description                                                                      | Type               |
+| ------------------- | -------------------------------------------------------------------------------- | ------------------ |
+| `scale-before-hide` | Fires before the tooltip closes. Calling `event.preventDefault()` keeps it open  | `CustomEvent<any>` |
+| `scale-before-show` | Fires before the tooltip opens. Calling `event.preventDefault()` keeps it closed | `CustomEvent<any>` |
+| `scale-hide`        | Fires when the tooltip has been closed                                           | `CustomEvent<any>` |
+| `scale-show`        | Fires when the tooltip has been opened                                           | `CustomEvent<any>` |
 
 
 ## Methods

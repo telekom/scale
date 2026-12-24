@@ -81,18 +81,26 @@ export class Tooltip {
 
   @State() mouseOverTooltip: boolean = false;
 
+  /** Fires before the tooltip opens. Calling `event.preventDefault()` keeps it closed */
   @Event({ eventName: 'scale-before-show' }) tooltipBeforeShow: EventEmitter;
+  /** Fires when the tooltip has been opened */
   @Event({ eventName: 'scale-show' }) tooltipShow: EventEmitter;
+  /** Fires before the tooltip closes. Calling `event.preventDefault()` keeps it open */
   @Event({ eventName: 'scale-before-hide' }) tooltipBeforeHide: EventEmitter;
+  /** Fires when the tooltip has been closed */
   @Event({ eventName: 'scale-hide' }) tooltipHide: EventEmitter;
 
   private tooltipEl: HTMLElement;
   private arrowEl: HTMLElement;
   private triggerEl: HTMLElement;
+  /** The element that has the `aria-description` set by this tooltip */
+  private describedEl: HTMLElement | null = null;
+  /** The `aria-description` value set by this tooltip */
+  private description: string | null = null;
 
   @Watch('opened')
   handleOpenChange() {
-    this.opened ? this.showTooltip() : this.hideTooltip();
+    this.opened ? this.tooltipShow.emit() : this.tooltipHide.emit();
   }
 
   connectedCallback() {
@@ -123,9 +131,11 @@ export class Tooltip {
     this.triggerEl.addEventListener('focus', this.handleFocus, true);
     this.triggerEl.addEventListener('mouseover', this.handleMouseOver, true);
     this.triggerEl.addEventListener('mouseout', this.handleMouseOut, true);
+    this.syncDescription();
   }
 
   disconnectedCallback() {
+    this.removeDescription();
     this.triggerEl.removeEventListener('blur', this.handleBlur, true);
     this.triggerEl.removeEventListener('click', this.handleClick, true);
     this.triggerEl.removeEventListener('focus', this.handleFocus, true);
@@ -191,6 +201,7 @@ export class Tooltip {
   };
 
   componentDidRender() {
+    this.syncDescription();
     this.update();
   }
 
@@ -235,6 +246,8 @@ export class Tooltip {
   };
 
   handleFocus = () => {
+    // The focusable element of a custom element trigger can change
+    this.syncDescription();
     if (this.hasTrigger('focus')) {
       this.showTooltip();
     }
@@ -275,6 +288,80 @@ export class Tooltip {
     return triggers.includes(triggerType);
   };
 
+  /**
+   * The text of the tooltip, from the `content` slot or the `content` prop.
+   */
+  getDescriptionText(): string {
+    const slotted = Array.from(this.hostElement.children).filter(
+      (x) => x.slot === 'content'
+    );
+    const text =
+      slotted.length > 0
+        ? slotted.map((x) => x.textContent).join(' ')
+        : this.content;
+    return (text || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /**
+   * The element that receives focus: the trigger, or the first focusable
+   * element in the shadow root of a custom element trigger (e.g. the
+   * `<button>` of `scale-button`).
+   */
+  getDescriptionTarget(): HTMLElement {
+    const trigger = this.triggerEl;
+    if (trigger.shadowRoot == null || trigger.tabIndex >= 0) {
+      return trigger;
+    }
+    const inner = trigger.shadowRoot.querySelector(
+      'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    ) as HTMLElement | null;
+    return inner || trigger;
+  }
+
+  /**
+   * `aria-describedby` cannot point from the trigger into the shadow root
+   * of the tooltip. Set the tooltip text as `aria-description` on the
+   * element that receives focus, so that screen readers announce it.
+   * A description that the author set on that element is kept.
+   */
+  syncDescription = () => {
+    if (this.triggerEl == null) {
+      return;
+    }
+    const target = this.getDescriptionTarget();
+    if (target !== this.describedEl) {
+      this.removeDescription();
+    }
+    const current = target.getAttribute('aria-description');
+    if (
+      target.hasAttribute('aria-describedby') ||
+      (current !== null && current !== this.description)
+    ) {
+      return;
+    }
+    const text = this.disabled ? '' : this.getDescriptionText();
+    if (text === '') {
+      this.removeDescription();
+      return;
+    }
+    if (current !== text) {
+      target.setAttribute('aria-description', text);
+    }
+    this.describedEl = target;
+    this.description = text;
+  };
+
+  removeDescription() {
+    if (
+      this.describedEl != null &&
+      this.describedEl.getAttribute('aria-description') === this.description
+    ) {
+      this.describedEl.removeAttribute('aria-description');
+    }
+    this.describedEl = null;
+    this.description = null;
+  }
+
   render() {
     return (
       <Host onKeyDown={this.handleKeyDown}>
@@ -294,7 +381,9 @@ export class Tooltip {
             onMouseOver={this.handleTooltipMouseOver}
             onMouseLeave={this.handleTooltipBlur}
           >
-            <slot name="content">{this.content}</slot>
+            <slot name="content" onSlotchange={this.syncDescription}>
+              {this.content}
+            </slot>
             <div
               aria-hidden="true"
               part="arrow"
