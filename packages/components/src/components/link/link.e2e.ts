@@ -26,4 +26,28 @@ test.describe('scale-link', () => {
     const element = page.locator('scale-link a');
     await expect(element).toHaveAttribute('tabindex', '5');
   });
+  test('uses --color-line-initial for the initial underline', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-link href="#" style="--color-line-initial: rgb(255, 0, 0)">default</scale-link>'
+    );
+    const anchor = page.locator('scale-link a');
+    await expect(anchor).toHaveCSS('text-decoration-color', 'rgb(255, 0, 0)');
+  });
+
+  test('draws the initial underline in the text color by default', async ({
+    page,
+  }) => {
+    await page.setContent('<scale-link href="#">default</scale-link>');
+    await expect(page.locator('scale-link')).toHaveClass(
+      /(^|\s)hydrated(\s|$)/
+    );
+    const anchor = page.locator('scale-link a');
+    const [color, lineColor] = await anchor.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return [style.color, style.textDecorationColor];
+    });
+    expect(lineColor).toBe(color);
+  });
 });

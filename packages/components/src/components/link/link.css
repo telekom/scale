@@ -22,7 +22,7 @@
 
   /* initial */
   --color: var(--telekom-color-text-and-icon-link-standard);
-  --color-line-initial: var(--telekom-color-functional-interaction-subtle);
+  --color-line-initial: currentColor;
   --line-thickness-initial: var(--telekom-line-weight-standard);
   /* visited */
   --color-visited: var(--telekom-color-text-and-icon-link-visited);
@@ -67,7 +67,7 @@
     var(--line-thickness-initial)
   );
   /*FIXME:TOKEN color decoration should have 0.75 opacity*/
-  text-decoration-color: var(--line-color);
+  text-decoration-color: var(--line-color, var(--color-line-initial));
 }
 
 [part='anchor'] {
