@@ -7549,7 +7549,7 @@ export const ScaleMenuFlyoutDivider: StencilReactComponent<ScaleMenuFlyoutDivide
     serializeShadowRoot
 });
 
-export type ScaleMenuFlyoutItemEvents = { onScaleSelect: EventName<ScaleMenuFlyoutItemCustomEvent<{ item: HTMLElement; }>> };
+export type ScaleMenuFlyoutItemEvents = { onScaleSelect: EventName<ScaleMenuFlyoutItemCustomEvent<{ item: HTMLElement; eventType: string; key?: string; closeOnSelect: boolean; originalEvent: KeyboardEvent | MouseEvent; }>> };
 
 export const ScaleMenuFlyoutItem: StencilReactComponent<ScaleMenuFlyoutItemElement, ScaleMenuFlyoutItemEvents, Components.ScaleMenuFlyoutItem> = /*@__PURE__*/ createComponent<ScaleMenuFlyoutItemElement, ScaleMenuFlyoutItemEvents, Components.ScaleMenuFlyoutItem>({
     tagName: 'scale-menu-flyout-item',

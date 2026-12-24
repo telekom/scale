@@ -20,9 +20,9 @@
 
 ## Events
 
-| Event          | Description                             | Type                                  |
-| -------------- | --------------------------------------- | ------------------------------------- |
-| `scale-select` | Event triggered when menu item selected | `CustomEvent<{ item: HTMLElement; }>` |
+| Event          | Description                             | Type                                                                                                                                       |
+| -------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `scale-select` | Event triggered when menu item selected | `CustomEvent<{ item: HTMLElement; eventType: string; key?: string; closeOnSelect: boolean; originalEvent: MouseEvent \| KeyboardEvent; }>` |
 
 
 ## Methods

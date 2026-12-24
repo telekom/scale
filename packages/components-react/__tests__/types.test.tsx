@@ -23,6 +23,7 @@ import {
   ScaleRatingStars,
   ScaleTelekomHeader,
   ScaleTelekomNavItem,
+  ScaleMenuFlyoutItem,
 } from '../dist/index';
 import React from 'react';
 
@@ -132,6 +133,22 @@ expectValidJSX(
   <ScaleTelekomNavItem active>
     <a href="/">Home</a>
   </ScaleTelekomNavItem>
+);
+
+// --- ScaleMenuFlyoutItem: all keys of the `scale-select` detail are typed ---
+expectValidJSX(
+  <ScaleMenuFlyoutItem
+    onScaleSelect={(event) => {
+      const item: HTMLElement = event.detail.item;
+      const eventType: string = event.detail.eventType;
+      const key: string | undefined = event.detail.key;
+      const closeOnSelect: boolean = event.detail.closeOnSelect;
+      const originalEvent: KeyboardEvent | MouseEvent =
+        event.detail.originalEvent;
+    }}
+  >
+    Item
+  </ScaleMenuFlyoutItem>
 );
 
 // --- Negative tests: unknown props should NOT compile ---
