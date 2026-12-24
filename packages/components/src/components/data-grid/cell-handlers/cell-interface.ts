@@ -35,3 +35,17 @@ export interface Cell {
     localization,
   }): HTMLElement;
 }
+
+const FLEX_ALIGNMENT = {
+  left: 'flex-start',
+  center: 'center',
+  right: 'flex-end',
+};
+
+/**
+ * Maps the `textAlign` field option to a flex alignment value, for cell
+ * content that is laid out with flexbox (where `text-align` has no effect).
+ * Returns `undefined` when the option is not set, so the default layout stays.
+ */
+export const getFlexAlignment = (textAlign?: string): string | undefined =>
+  FLEX_ALIGNMENT[textAlign];

@@ -10,7 +10,7 @@
  */
 
 import { h } from '@stencil/core';
-import { Cell } from './cell-interface';
+import { Cell, getFlexAlignment } from './cell-interface';
 
 // Expected content: boolean, eg `true`
 
@@ -27,7 +27,7 @@ export const CheckboxCell: Cell = {
     return rows[0][columnIndex];
   },
   render: ({ field, content, component, rowIndex, columnIndex }) => {
-    const { style = 'checkbox', editable = false, label } = field;
+    const { style = 'checkbox', editable = false, label, textAlign } = field;
 
     const props = {
       checked: content,
@@ -50,7 +50,13 @@ export const CheckboxCell: Cell = {
         return <scale-switch size="small" {...props}></scale-switch>;
       default:
         // 'checkbox'
-        return <scale-checkbox {...props}></scale-checkbox>;
+        // scale-checkbox is a flex column, so text-align does not move it
+        return (
+          <scale-checkbox
+            {...props}
+            style={textAlign ? { alignItems: getFlexAlignment(textAlign) } : {}}
+          ></scale-checkbox>
+        );
     }
   },
 };
