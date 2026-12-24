@@ -87,4 +87,61 @@ test.describe('scale-modal', () => {
       )
     ).toBe('');
   });
+  for (const opener of ['button', 'scale-button']) {
+    test(`moves focus back to the ${opener} that opened it`, async ({
+      page,
+    }) => {
+      await page.setContent(`
+        <${opener} id="opener">Open</${opener}>
+        <scale-modal heading="Hello">
+          <p>Content</p>
+        </scale-modal>
+      `);
+      await page.waitForChanges();
+      await page.evaluate(() => {
+        document.querySelector('#opener').addEventListener('click', () => {
+          (document.querySelector('scale-modal') as any).opened = true;
+        });
+      });
+      const open = await page.spyOnEvent('scale-open');
+      const close = await page.spyOnEvent('scale-close');
+      const openerButton = page.getByRole('button', { name: 'Open' });
+
+      await openerButton.focus();
+      await page.keyboard.press('Enter');
+      await open.next();
+      // focus is in the modal
+      await expect(page.getByRole('button', { name: 'Close' })).toBeFocused();
+
+      await page.keyboard.press('Escape');
+      await close.next();
+      await expect(openerButton).toBeFocused();
+    });
+  }
+
+  test('does not take focus away when it was moved out of the modal', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <button id="opener">Open</button>
+      <input id="other" aria-label="Other" />
+      <scale-modal heading="Hello">
+        <p>Content</p>
+      </scale-modal>
+    `);
+    await page.waitForChanges();
+    const open = await page.spyOnEvent('scale-open');
+    const close = await page.spyOnEvent('scale-close');
+    await page.locator('#opener').focus();
+    await page
+      .locator('scale-modal')
+      .evaluate((el: HTMLScaleModalElement) => (el.opened = true));
+    await open.next();
+    await page.evaluate(() => {
+      (document.querySelector('#other') as HTMLElement).focus();
+      (document.querySelector('scale-modal') as any).opened = false;
+    });
+    await close.next();
+    await expect(page.locator('#other')).toBeFocused();
+  });
 });
