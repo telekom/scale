@@ -95,6 +95,8 @@ export class Modal {
   private focusableElements: HTMLElement[] = [];
   /** The element that had focus before the modal opened */
   private previouslyFocused: HTMLElement | null = null;
+  /** The running fade-out, so that a reopen can cancel it */
+  private closeAnimation: Animation | null = null;
   // @ts-ignore
   private resizeObserver: ResizeObserver;
 
@@ -231,7 +233,13 @@ export class Modal {
       if (node === this.hostElement) {
         return true;
       }
-      node = node.parentNode || (node as ShadowRoot).host || null;
+      // Follow the slot first: content forwarded through the slot of a
+      // wrapper component is in the modal, but not in its DOM parents
+      node =
+        (node as Element).assignedSlot ||
+        node.parentNode ||
+        (node as ShadowRoot).host ||
+        null;
     }
     return false;
   }
@@ -263,6 +271,11 @@ export class Modal {
   }
 
   open() {
+    // A fade-out that is still running must not close the modal again
+    if (this.closeAnimation != null) {
+      this.closeAnimation.cancel();
+      this.closeAnimation = null;
+    }
     this.saveFocus();
     this.isOpen = true;
     try {
@@ -288,7 +301,13 @@ export class Modal {
       const anim = animateTo(this.modalContainer, KEYFRAMES.fadeOut, {
         duration: this.duration,
       });
+      this.closeAnimation = anim;
       anim.addEventListener('finish', () => {
+        if (this.closeAnimation !== anim) {
+          // the modal was opened again during the fade-out
+          return;
+        }
+        this.closeAnimation = null;
         this.isOpen = false;
         this.restoreFocus();
         emitEvent(this, 'scale-close');

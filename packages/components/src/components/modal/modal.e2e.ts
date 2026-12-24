@@ -144,4 +144,72 @@ test.describe('scale-modal', () => {
     await close.next();
     await expect(page.locator('#other')).toBeFocused();
   });
+
+  test('does not close again when it is opened during the fade-out', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-modal heading="Hello">
+        <p>Content</p>
+      </scale-modal>
+    `);
+    await page.waitForChanges();
+    const open = await page.spyOnEvent('scale-open');
+    const close = await page.spyOnEvent('scale-close');
+    const modal = page.locator('scale-modal');
+    await modal.evaluate((el: HTMLScaleModalElement) => (el.opened = true));
+    await open.next();
+    await modal.evaluate((el: HTMLScaleModalElement) => {
+      el.opened = false;
+      el.opened = true;
+    });
+    await open.next();
+    expect(close).toHaveReceivedEventTimes(0);
+    await expect(modal.locator('[part~="open"]')).toHaveCount(1);
+  });
+
+  test('moves focus back when the focused element is slotted through a wrapper', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <button id="opener">Open</button>
+      <div id="host"></div>
+    `);
+    await page.waitForChanges();
+    await page.evaluate(() => {
+      customElements.define(
+        'x-wrap',
+        class extends HTMLElement {
+          constructor() {
+            super();
+            this.attachShadow({ mode: 'open' }).innerHTML =
+              '<scale-modal heading="Hello"><slot></slot></scale-modal>';
+          }
+        }
+      );
+      const wrap = document.createElement('x-wrap');
+      wrap.innerHTML = '<button id="inner">Inside</button>';
+      document.getElementById('host').append(wrap);
+    });
+    await page.waitForChanges();
+    const open = await page.spyOnEvent('scale-open');
+    const close = await page.spyOnEvent('scale-close');
+    await page.locator('#opener').focus();
+    await page.evaluate(() => {
+      const modal = document
+        .querySelector('x-wrap')
+        .shadowRoot.querySelector('scale-modal') as HTMLScaleModalElement;
+      modal.opened = true;
+    });
+    await open.next();
+    await page.locator('#inner').focus();
+    await page.evaluate(() => {
+      const modal = document
+        .querySelector('x-wrap')
+        .shadowRoot.querySelector('scale-modal') as HTMLScaleModalElement;
+      modal.opened = false;
+    });
+    await close.next();
+    await expect(page.locator('#opener')).toBeFocused();
+  });
 });
