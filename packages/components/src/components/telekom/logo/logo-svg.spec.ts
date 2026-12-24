@@ -68,4 +68,15 @@ describe('testing colors', () => {
     await page.waitForChanges();
     expect(component.color).toBe(setColor);
   });
+  it.each([
+    ['magenta', '#e20074'],
+    ['white', '#ffffff'],
+    ['black', 'black'],
+    ['#00ff00', '#00ff00'],
+    ['currentColor', 'currentColor'],
+  ])('sets the svg fill for color "%s" to "%s"', async (setColor, fill) => {
+    component.color = setColor;
+    await page.waitForChanges();
+    expect(component.querySelector('svg').getAttribute('fill')).toBe(fill);
+  });
 });
