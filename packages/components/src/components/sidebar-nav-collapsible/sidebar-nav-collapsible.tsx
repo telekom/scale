@@ -122,6 +122,7 @@ export class SidebarNavCollapsible {
 
     return classNames(
       component,
+      this.bold && `${prefix}bold`,
       this.condensed && `${prefix}condensed`,
       this.active && `${prefix}active`
     );

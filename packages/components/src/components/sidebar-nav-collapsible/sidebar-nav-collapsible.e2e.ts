@@ -18,4 +18,27 @@ test.describe('scale-sidebar-nav-collapsible', () => {
     const element = page.locator('scale-sidebar-nav-collapsible');
     await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
+
+  test('makes the label bold when bold is set', async ({ page }) => {
+    // The design tokens are not loaded in the test page, so set the one we need
+    await page.setContent(`
+      <style>:root { --telekom-typography-font-weight-bold: 700; }</style>
+      <scale-sidebar-nav-collapsible id="normal" label="Normal" nesting-level="2"></scale-sidebar-nav-collapsible>
+      <scale-sidebar-nav-collapsible id="bold" label="Bold" nesting-level="2" bold></scale-sidebar-nav-collapsible>
+    `);
+    await page.waitForChanges();
+    const fontWeight = (id: string) =>
+      page.evaluate(
+        (selector) =>
+          getComputedStyle(
+            document
+              .querySelector(selector)
+              .shadowRoot.querySelector('.sidebar-nav-collapsible__button')
+          ).fontWeight,
+        `#${id}`
+      );
+    const normal = Number(await fontWeight('normal'));
+    const bold = Number(await fontWeight('bold'));
+    expect(bold).toBeGreaterThan(normal);
+  });
 });
