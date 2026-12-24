@@ -71,11 +71,15 @@ test.describe('scale-alert', () => {
         .getElementById('b')
         .appendChild(document.querySelector('scale-alert'))
     );
+    // The timer closes the alert at 400 ms. Check the prop with a short
+    // timeout, so a timer that does not run fails the test.
     await expect
-      // The timer sets the prop; in parallel dev-server runs the re-render after a move was not reliable
       .poll(() => alert.evaluate((el: any) => el.opened), {
         timeout: 1200,
       })
       .toBe(false);
+    // Headless Chromium can run the first animation frame after an idle
+    // period late on a cold dev server, so the render gets more time.
+    await expect(alert).not.toHaveAttribute('opened', { timeout: 5000 });
   });
 });
