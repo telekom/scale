@@ -98,6 +98,10 @@ export class Tooltip {
   private triggerEl: HTMLElement;
   /** The element that has the `aria-description` set by this tooltip */
   private describedEl: HTMLElement | null = null;
+  /** The `aria-description` value that this tooltip wrote last */
+  private describedValue: string | null = null;
+  /** Watches text and child changes of the host, e.g. of the slotted content */
+  private contentObserver: MutationObserver | null = null;
 
   @Watch('opened')
   handleOpenChange() {
@@ -133,9 +137,22 @@ export class Tooltip {
     this.triggerEl.addEventListener('mouseover', this.handleMouseOver, true);
     this.triggerEl.addEventListener('mouseout', this.handleMouseOut, true);
     this.syncDescription();
+    // `slotchange` does not fire when only the text of the slotted content
+    // changes, so watch the host for text and child changes.
+    this.contentObserver?.disconnect();
+    if (typeof MutationObserver !== 'undefined') {
+      this.contentObserver = new MutationObserver(this.syncDescription);
+      this.contentObserver.observe(this.hostElement, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    }
   }
 
   disconnectedCallback() {
+    this.contentObserver?.disconnect();
+    this.contentObserver = null;
     this.removeDescription();
     this.triggerEl.removeEventListener('blur', this.handleBlur, true);
     this.triggerEl.removeEventListener('click', this.handleClick, true);
@@ -208,7 +225,8 @@ export class Tooltip {
 
   @Method()
   async showTooltip() {
-    if (this.opened) {
+    // A disabled tooltip renders nothing, so it cannot open
+    if (this.opened || this.disabled) {
       return;
     }
     const scaleShow = this.tooltipBeforeShow.emit();
@@ -313,8 +331,20 @@ export class Tooltip {
     if (trigger.shadowRoot == null || trigger.tabIndex >= 0) {
       return trigger;
     }
+    // Prefer the element that has focus right now
+    const focused = trigger.shadowRoot.activeElement as HTMLElement | null;
+    if (focused != null) {
+      return focused;
+    }
     const inner = trigger.shadowRoot.querySelector(
-      'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      [
+        'button:not([disabled])',
+        'a[href]',
+        'input:not([type="hidden"]):not([disabled])',
+        'select:not([disabled])',
+        'textarea:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])',
+      ].join(', ')
     ) as HTMLElement | null;
     return inner || trigger;
   }
@@ -337,13 +367,24 @@ export class Tooltip {
     }
     const current = target.getAttribute('aria-description');
     const isOwned = target.hasAttribute(DESCRIPTION_OWNER_ATTR);
-    if (
-      target.hasAttribute('aria-describedby') ||
-      (current !== null && !isOwned)
-    ) {
+    if (target.hasAttribute('aria-describedby')) {
       return;
     }
-    this.describedEl = target;
+    if (target !== this.describedEl) {
+      // A new target. Keep a description of the author. Take over a
+      // description that a tooltip wrote before (server-rendered markup).
+      if (current !== null && !isOwned) {
+        return;
+      }
+      this.describedEl = target;
+      this.describedValue = current;
+    } else if (current !== null && current !== this.describedValue) {
+      // The author changed the description after the tooltip wrote it
+      target.removeAttribute(DESCRIPTION_OWNER_ATTR);
+      this.describedEl = null;
+      this.describedValue = null;
+      return;
+    }
     const text = this.disabled ? '' : this.getDescriptionText();
     if (text === '') {
       this.removeDescription();
@@ -355,15 +396,20 @@ export class Tooltip {
     if (!isOwned) {
       target.setAttribute(DESCRIPTION_OWNER_ATTR, '');
     }
+    this.describedValue = text;
   };
 
   removeDescription() {
     const el = this.describedEl;
     if (el != null && el.hasAttribute(DESCRIPTION_OWNER_ATTR)) {
-      el.removeAttribute('aria-description');
+      // Only remove the description while it is still the one of this tooltip
+      if (el.getAttribute('aria-description') === this.describedValue) {
+        el.removeAttribute('aria-description');
+      }
       el.removeAttribute(DESCRIPTION_OWNER_ATTR);
     }
     this.describedEl = null;
+    this.describedValue = null;
   }
 
   render() {
