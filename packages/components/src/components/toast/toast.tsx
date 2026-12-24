@@ -22,6 +22,8 @@ import classNames from 'classnames';
 import { formatDistance, subSeconds } from 'date-fns';
 import statusNote from '../../utils/status-note';
 
+const DEFAULT_AUTO_HIDE = 3000;
+
 @Component({
   tag: 'scale-toast',
   styleUrl: './toast.css',
@@ -34,7 +36,7 @@ export class Toast {
   @Prop() variant?: string = '';
   /** (optional) Toast opened */
   @Prop({ reflect: true }) opened?: boolean;
-  /** (optional) Toast autohide time */
+  /** (optional) Toast autohide time in milliseconds, `true` hides the toast after 3000 ms */
   @Prop() autoHide?: boolean | number = false;
   /** (optional) Animated toast */
   @Prop() animated?: boolean = true;
@@ -48,15 +50,18 @@ export class Toast {
   @Prop() fadeDuration?: number = 500;
   /** (optional) Injected CSS styles */
   @Prop({ reflect: true }) styles?: string;
+  /** (optional) Label for close button */
+  @Prop() closeButtonLabel?: string = 'Close';
 
   /** (optional) Toast state progress */
   @State() progress: number = 0;
   /** (optional) Toast state height with offset */
   @State() toastHeightWithOffset: number = 0;
+  /** (optional) Toast state hide, set while the toast fades out */
+  @State() hideToast: boolean = false;
 
   @Element() element: HTMLElement;
 
-  hideToast: boolean = false;
   timerId = null;
 
   connectedCallback() {
@@ -90,7 +95,7 @@ export class Toast {
   };
 
   setToastTimeout = () => {
-    if (this.opened && this.autoHide !== false && !this.timerId) {
+    if (this.opened && this.getAutoHide() > 0 && !this.timerId) {
       this.timerId = setInterval(() => {
         this.progress += 1 / (this.getAutoHide() / 1000);
         if (this.progress >= 100) {
@@ -120,11 +125,16 @@ export class Toast {
             <slot name="header" />
 
             <small>{this.getTime()}</small>
-            <a onClick={this.close}>
+            <button
+              type="button"
+              class="toast__close"
+              aria-label={this.closeButtonLabel}
+              onClick={this.close}
+            >
               <span aria-hidden="true">&times;</span>
-            </a>
+            </button>
           </div>
-          {this.autoHide && (
+          {this.getAutoHide() > 0 && (
             <div
               part="progress"
               class="toast__progress"
@@ -172,8 +182,8 @@ export class Toast {
         animation: fadeIn ${this.fadeDuration / 1000}s ease-in-out;
         top: ${this.positionTop}px;
         opacity: 1;
-      },
-      .toast--show {
+      }
+      .toast--hide {
         right: ${this.positionRight}px;
         animation: fadeOut ${this.fadeDuration / 1000}s ease-in-out;
         top: -${offset}px;
@@ -188,15 +198,15 @@ export class Toast {
     this.toastHeightWithOffset = toastHeight + this.positionTop;
   }
 
+  /** Auto hide time in milliseconds, 0 means no auto hide */
   getAutoHide() {
-    if (
-      typeof this.autoHide === 'number' ||
-      typeof this.autoHide === 'string'
-    ) {
-      return Number(this.autoHide);
-    } else {
-      return 0;
+    // `boolean | number` props are not parsed, attribute values stay strings
+    const autoHide = this.autoHide as boolean | number | string;
+    if (autoHide === true || autoHide === '' || autoHide === 'true') {
+      return DEFAULT_AUTO_HIDE;
     }
+    const time = Number(autoHide);
+    return Number.isFinite(time) && time > 0 ? time : 0;
   }
 
   getBasePartMap() {

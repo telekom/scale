@@ -18,4 +18,64 @@ test.describe('scale-toast', () => {
     const element = page.locator('scale-toast');
     await expect(element).toHaveClass(/(^|\s)hydrated(\s|$)/);
   });
+
+  test('the close control is a button that works with the keyboard', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-toast opened fade-duration="0">Toast message</scale-toast>'
+    );
+    const close = page.getByRole('button', { name: 'Close', exact: true });
+    await expect(close).toHaveCount(1);
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('scale-toast')).not.toHaveAttribute('opened');
+  });
+
+  test('auto-hide set to true does not close the toast at once', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-toast opened fade-duration="0">Toast message</scale-toast>'
+    );
+    await page.locator('scale-toast').evaluate((el: any) => {
+      el.autoHide = true;
+    });
+    await page.waitForTimeout(500);
+    await expect(page.locator('scale-toast')).toHaveAttribute('opened');
+  });
+
+  test('auto-hide="true" closes the toast after the default time', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-toast opened auto-hide="true" fade-duration="0">Toast message</scale-toast>'
+    );
+    const toast = page.locator('scale-toast');
+    await page.waitForTimeout(1000);
+    await expect(toast).toHaveAttribute('opened');
+    await expect(toast).not.toHaveAttribute('opened', { timeout: 5000 });
+  });
+
+  test('auto-hide with a number closes the toast after that time', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-toast opened auto-hide="300" fade-duration="0">Toast message</scale-toast>'
+    );
+    await expect(page.locator('scale-toast')).not.toHaveAttribute('opened', {
+      timeout: 2000,
+    });
+  });
+
+  test('the hidden toast gets the fade-out animation', async ({ page }) => {
+    await page.setContent(
+      '<scale-toast opened fade-duration="5000">Toast message</scale-toast>'
+    );
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    const base = page.locator('scale-toast .toast');
+    await expect(base).toHaveClass(/toast--hide/);
+    await expect(base).toHaveCSS('animation-name', 'fadeOut');
+  });
 });

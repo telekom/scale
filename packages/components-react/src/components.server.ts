@@ -8504,7 +8504,8 @@ export const ScaleToast: StencilReactComponent<ScaleToastElement, ScaleToastEven
         positionTop: 'position-top',
         positionRight: 'position-right',
         fadeDuration: 'fade-duration',
-        styles: 'styles'
+        styles: 'styles',
+        closeButtonLabel: 'close-button-label'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@telekom/scale-components/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.ScaleToast as StencilReactComponent<ScaleToastElement, ScaleToastEvents, Components.ScaleToast>,

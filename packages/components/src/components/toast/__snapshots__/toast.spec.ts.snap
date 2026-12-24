@@ -32,8 +32,8 @@ exports[`Toast > should match snapshot 1`] = `
         animation: fadeIn 0.5s ease-in-out;
         top: 12px;
         opacity: 1;
-      },
-      .toast--show {
+      }
+      .toast--hide {
         right: 12px;
         animation: fadeOut 0.5s ease-in-out;
         top: -0px;
@@ -44,11 +44,11 @@ exports[`Toast > should match snapshot 1`] = `
       <div class="toast__header" part="header">
         <slot name="header"></slot>
         <small></small>
-        <a>
+        <button aria-label="Close" class="toast__close" type="button">
           <span aria-hidden="true">
             ×
           </span>
-        </a>
+        </button>
       </div>
       <div class="toast__body" part="body">
         <slot></slot>
@@ -91,8 +91,8 @@ exports[`Toast > should match snapshot when opened 1`] = `
         animation: fadeIn 0.5s ease-in-out;
         top: 12px;
         opacity: 1;
-      },
-      .toast--show {
+      }
+      .toast--hide {
         right: 12px;
         animation: fadeOut 0.5s ease-in-out;
         top: -0px;
@@ -103,11 +103,11 @@ exports[`Toast > should match snapshot when opened 1`] = `
       <div class="toast__header" part="header">
         <slot name="header"></slot>
         <small></small>
-        <a>
+        <button aria-label="Close" class="toast__close" type="button">
           <span aria-hidden="true">
             ×
           </span>
-        </a>
+        </button>
       </div>
       <div class="toast__body" part="body">
         <slot></slot>

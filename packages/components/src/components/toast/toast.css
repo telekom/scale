@@ -46,7 +46,13 @@
   justify-content: space-between;
   font: var(--font-size-header);
 }
-.toast__header a {
+.toast__header .toast__close {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
 }
 .toast__header small {
