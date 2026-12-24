@@ -36,6 +36,9 @@ import statusNote from '../../utils/status-note';
 
 let id = 0;
 
+/** Marks an `aria-description` that a tooltip set (also in SSR markup) */
+const DESCRIPTION_OWNER_ATTR = 'data-scale-tooltip-description';
+
 @Component({
   tag: 'scale-tooltip',
   styleUrl: 'tooltip.css',
@@ -70,7 +73,7 @@ export class Tooltip {
   @Prop() arrowOffset?: number = -4;
   /** (optional) Padding between the arrow and the edges of the tooltip */
   @Prop() arrowPadding?: number = 8;
-  /** (optional) Set the tooltip to opened by default (will still be closed on closing events) */
+  /** (optional) Set the tooltip to opened by default (will still be closed on closing events). Setting it emits `scale-show` or `scale-hide`, but not `scale-before-show` or `scale-before-hide` */
   @Prop({ mutable: true, reflect: true }) opened? = false;
   /** (optional) Set custom trigger event (hover, focus, click) */
   @Prop() trigger?: string = 'hover focus';
@@ -81,18 +84,28 @@ export class Tooltip {
 
   @State() mouseOverTooltip: boolean = false;
 
+  /** Fires before the tooltip opens. Calling `event.preventDefault()` keeps it closed */
   @Event({ eventName: 'scale-before-show' }) tooltipBeforeShow: EventEmitter;
+  /** Fires when the tooltip has been opened */
   @Event({ eventName: 'scale-show' }) tooltipShow: EventEmitter;
+  /** Fires before the tooltip closes. Calling `event.preventDefault()` keeps it open */
   @Event({ eventName: 'scale-before-hide' }) tooltipBeforeHide: EventEmitter;
+  /** Fires when the tooltip has been closed */
   @Event({ eventName: 'scale-hide' }) tooltipHide: EventEmitter;
 
   private tooltipEl: HTMLElement;
   private arrowEl: HTMLElement;
   private triggerEl: HTMLElement;
+  /** The element that has the `aria-description` set by this tooltip */
+  private describedEl: HTMLElement | null = null;
+  /** The `aria-description` value that this tooltip wrote last */
+  private describedValue: string | null = null;
+  /** Watches text and child changes of the host, e.g. of the slotted content */
+  private contentObserver: MutationObserver | null = null;
 
   @Watch('opened')
   handleOpenChange() {
-    this.opened ? this.showTooltip() : this.hideTooltip();
+    this.opened ? this.tooltipShow.emit() : this.tooltipHide.emit();
   }
 
   connectedCallback() {
@@ -123,9 +136,24 @@ export class Tooltip {
     this.triggerEl.addEventListener('focus', this.handleFocus, true);
     this.triggerEl.addEventListener('mouseover', this.handleMouseOver, true);
     this.triggerEl.addEventListener('mouseout', this.handleMouseOut, true);
+    this.syncDescription();
+    // `slotchange` does not fire when only the text of the slotted content
+    // changes, so watch the host for text and child changes.
+    this.contentObserver?.disconnect();
+    if (typeof MutationObserver !== 'undefined') {
+      this.contentObserver = new MutationObserver(this.syncDescription);
+      this.contentObserver.observe(this.hostElement, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    }
   }
 
   disconnectedCallback() {
+    this.contentObserver?.disconnect();
+    this.contentObserver = null;
+    this.removeDescription();
     this.triggerEl.removeEventListener('blur', this.handleBlur, true);
     this.triggerEl.removeEventListener('click', this.handleClick, true);
     this.triggerEl.removeEventListener('focus', this.handleFocus, true);
@@ -191,12 +219,14 @@ export class Tooltip {
   };
 
   componentDidRender() {
+    this.syncDescription();
     this.update();
   }
 
   @Method()
   async showTooltip() {
-    if (this.opened) {
+    // A disabled tooltip renders nothing, so it cannot open
+    if (this.opened || this.disabled) {
       return;
     }
     const scaleShow = this.tooltipBeforeShow.emit();
@@ -235,6 +265,8 @@ export class Tooltip {
   };
 
   handleFocus = () => {
+    // The focusable element of a custom element trigger can change
+    this.syncDescription();
     if (this.hasTrigger('focus')) {
       this.showTooltip();
     }
@@ -275,6 +307,111 @@ export class Tooltip {
     return triggers.includes(triggerType);
   };
 
+  /**
+   * The text of the tooltip, from the `content` slot or the `content` prop.
+   */
+  getDescriptionText(): string {
+    const slotted = Array.from(this.hostElement.children).filter(
+      (x) => x.slot === 'content'
+    );
+    const text =
+      slotted.length > 0
+        ? slotted.map((x) => x.textContent).join(' ')
+        : this.content;
+    return (text || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /**
+   * The element that receives focus: the trigger, or the first focusable
+   * element in the shadow root of a custom element trigger (e.g. the
+   * `<button>` of `scale-button`).
+   */
+  getDescriptionTarget(): HTMLElement {
+    const trigger = this.triggerEl;
+    if (trigger.shadowRoot == null || trigger.tabIndex >= 0) {
+      return trigger;
+    }
+    // Prefer the element that has focus right now
+    const focused = trigger.shadowRoot.activeElement as HTMLElement | null;
+    if (focused != null) {
+      return focused;
+    }
+    const inner = trigger.shadowRoot.querySelector(
+      [
+        'button:not([disabled])',
+        'a[href]',
+        'input:not([type="hidden"]):not([disabled])',
+        'select:not([disabled])',
+        'textarea:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])',
+      ].join(', ')
+    ) as HTMLElement | null;
+    return inner || trigger;
+  }
+
+  /**
+   * `aria-describedby` cannot point from the trigger into the shadow root
+   * of the tooltip. Set the tooltip text as `aria-description` on the
+   * element that receives focus, so that screen readers announce it.
+   * A description that the author set on that element is kept. The
+   * `data-scale-tooltip-description` attribute marks a description that a
+   * tooltip set, so that also server-rendered markup is recognized.
+   */
+  syncDescription = () => {
+    if (this.triggerEl == null) {
+      return;
+    }
+    const target = this.getDescriptionTarget();
+    if (target !== this.describedEl) {
+      this.removeDescription();
+    }
+    const current = target.getAttribute('aria-description');
+    const isOwned = target.hasAttribute(DESCRIPTION_OWNER_ATTR);
+    if (target.hasAttribute('aria-describedby')) {
+      return;
+    }
+    if (target !== this.describedEl) {
+      // A new target. Keep a description of the author. Take over a
+      // description that a tooltip wrote before (server-rendered markup).
+      if (current !== null && !isOwned) {
+        return;
+      }
+      this.describedEl = target;
+      this.describedValue = current;
+    } else if (current !== null && current !== this.describedValue) {
+      // The author changed the description after the tooltip wrote it
+      target.removeAttribute(DESCRIPTION_OWNER_ATTR);
+      this.describedEl = null;
+      this.describedValue = null;
+      return;
+    }
+    const text = this.disabled ? '' : this.getDescriptionText();
+    if (text === '') {
+      this.removeDescription();
+      return;
+    }
+    if (current !== text) {
+      target.setAttribute('aria-description', text);
+    }
+    if (!isOwned) {
+      target.setAttribute(DESCRIPTION_OWNER_ATTR, '');
+    }
+    this.describedValue = text;
+  };
+
+  removeDescription() {
+    const el = this.describedEl;
+    if (el != null && el.hasAttribute(DESCRIPTION_OWNER_ATTR)) {
+      // Only remove the description while it is still the one of this tooltip
+      if (el.getAttribute('aria-description') === this.describedValue) {
+        el.removeAttribute('aria-description');
+      }
+      el.removeAttribute(DESCRIPTION_OWNER_ATTR);
+    }
+    this.describedEl = null;
+    this.describedValue = null;
+  }
+
   render() {
     return (
       <Host onKeyDown={this.handleKeyDown}>
@@ -294,7 +431,9 @@ export class Tooltip {
             onMouseOver={this.handleTooltipMouseOver}
             onMouseLeave={this.handleTooltipBlur}
           >
-            <slot name="content">{this.content}</slot>
+            <slot name="content" onSlotchange={this.syncDescription}>
+              {this.content}
+            </slot>
             <div
               aria-hidden="true"
               part="arrow"

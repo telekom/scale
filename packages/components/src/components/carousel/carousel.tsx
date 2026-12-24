@@ -24,6 +24,12 @@ export class Carousel {
   @Prop() vertical?: boolean = false;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
+  /** (optional) Accessible label of the button that shows the previous slide */
+  @Prop() ariaLabelPrevious?: string = 'Previous slide';
+  /** (optional) Accessible label of the button that shows the next slide */
+  @Prop() ariaLabelNext?: string = 'Next slide';
+  /** (optional) Accessible label of the slide indicator buttons, `$index` is replaced with the slide number */
+  @Prop() ariaLabelSlide?: string = 'Slide $index';
 
   @State() slidesArray = [];
   @State() value = 0;
@@ -85,6 +91,14 @@ export class Carousel {
     return '';
   };
 
+  /** The label of an indicator. An unset or blank prop uses the default. */
+  getSlideLabel(index: number): string {
+    const template = this.ariaLabelSlide?.trim()
+      ? this.ariaLabelSlide
+      : 'Slide $index';
+    return template.replace('$index', `${index + 1}`);
+  }
+
   render() {
     return (
       <Host>
@@ -92,12 +106,14 @@ export class Carousel {
 
         <div class={this.getCssClassMap()}>
           <div class="carousel__container">
-            <div
+            <button
+              type="button"
               class="carousel__arrow carousel__arrow--left"
+              aria-label={this.ariaLabelPrevious || 'Previous slide'}
               onClick={() => this.handleSlideChange('prev')}
             >
               <slot name="arrow-left" />
-            </div>
+            </button>
             {this.slidesArray.map((element) => (
               <div
                 class="carousel__slide"
@@ -106,20 +122,28 @@ export class Carousel {
                 <div innerHTML={element.outerHTML}></div>
               </div>
             ))}
-            <div
+            <button
+              type="button"
               class="carousel__arrow carousel__arrow--right"
+              aria-label={this.ariaLabelNext || 'Next slide'}
               onClick={() => this.handleSlideChange('next')}
             >
               <slot name="arrow-right" />
-            </div>
+            </button>
           </div>
           <ul class="carousel__indicators">
             {Array.from(Array(this.slidesArray.length).keys()).map((index) => (
-              <li
-                key={index}
-                class={`carousel__indicator ${this.setActiveCssClass(index)}`}
-                onClick={() => this.setActiveSlide(index)}
-              ></li>
+              <li key={index}>
+                <button
+                  type="button"
+                  class={`carousel__indicator ${this.setActiveCssClass(index)}`}
+                  aria-label={this.getSlideLabel(index)}
+                  aria-current={
+                    this.setActiveCssClass(index) !== '' ? 'true' : undefined
+                  }
+                  onClick={() => this.setActiveSlide(index)}
+                ></button>
+              </li>
             ))}
           </ul>
         </div>

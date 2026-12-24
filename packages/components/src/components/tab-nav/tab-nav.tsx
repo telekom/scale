@@ -41,12 +41,18 @@ export class TabNav {
   @Listen('scale-select')
   handleSelect(event) {
     const nextTab = event.target as HTMLScaleTabHeaderElement;
-    // Act only if it's a direct child
+    // Act only for the headers of this navigation, not of a nested one
+    if (!this.isOwnChild(nextTab)) {
+      return;
+    }
     this.selectNextTab(nextTab);
   }
 
   @Listen('scale-disabled')
-  handleDisabledTabHeader() {
+  handleDisabledTabHeader(event: Event) {
+    if (!this.isOwnChild(event.target as Element)) {
+      return;
+    }
     this.selectNextTab();
   }
 
@@ -55,7 +61,7 @@ export class TabNav {
     const target = event.target as HTMLScaleTabHeaderElement;
     let nextTab;
 
-    if (target.getAttribute('role') !== 'tab') {
+    if (target.getAttribute('role') !== 'tab' || !this.isOwnChild(target)) {
       return;
     }
     // Do not handle modifier shortcuts typically used by assistive technology
@@ -109,20 +115,29 @@ export class TabNav {
     }
   }
 
+  /** Only the elements of this navigation, not of a nested one */
+  private isOwnChild(element: Element): boolean {
+    return element.closest('scale-tab-nav') === this.el;
+  }
+
   getAllTabs(): HTMLScaleTabHeaderElement[] {
-    return Array.from(this.el.querySelectorAll('scale-tab-header'));
+    return Array.from(
+      this.el.querySelectorAll<HTMLScaleTabHeaderElement>('scale-tab-header')
+    ).filter((tab) => this.isOwnChild(tab));
   }
 
   getAllEnabledTabs(): HTMLScaleTabHeaderElement[] {
     return Array.from(
-      this.el.querySelectorAll(
+      this.el.querySelectorAll<HTMLScaleTabHeaderElement>(
         'scale-tab-header:not([disabled]), scale-tab-header[disabled="false"]'
       )
-    );
+    ).filter((tab) => this.isOwnChild(tab));
   }
 
   getAllPanels() {
-    return Array.from(this.el.querySelectorAll('scale-tab-panel'));
+    return Array.from(this.el.querySelectorAll('scale-tab-panel')).filter(
+      (panel) => this.isOwnChild(panel)
+    );
   }
 
   getPreviousTab() {
@@ -149,8 +164,23 @@ export class TabNav {
 
   linkPanelsAndSelectTab() {
     const tabs = this.getAllTabs();
-    tabs.forEach((tab) => {
-      const panel = tab.nextElementSibling;
+    const panels = this.getAllPanels();
+    // Each panel can come directly after its header. Else (e.g. all headers
+    // come before all panels) link headers and panels by their position.
+    const isInterleaved = panels.every(
+      (panel) => panel.previousElementSibling?.tagName === 'SCALE-TAB-HEADER'
+    );
+    tabs.forEach((tab, index) => {
+      const sibling = tab.nextElementSibling;
+      const panel = isInterleaved
+        ? sibling?.tagName === 'SCALE-TAB-PANEL'
+          ? sibling
+          : null
+        : panels[index];
+      if (panel == null) {
+        tab.removeAttribute('aria-controls');
+        return;
+      }
       tab.setAttribute('aria-controls', panel.id);
       panel.setAttribute('aria-labelledby', tab.id);
     });
@@ -188,7 +218,9 @@ export class TabNav {
       nextTab.selected = true;
     }
     const nextPanel = this.findPanelForTab(nextTab);
-    nextPanel.hidden = false;
+    if (nextPanel != null) {
+      nextPanel.hidden = false;
+    }
   }
 
   /**

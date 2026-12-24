@@ -729,7 +729,10 @@ export const ScaleCarousel: StencilReactComponent<ScaleCarouselElement, ScaleCar
     tagName: 'scale-carousel',
     properties: {
         vertical: 'vertical',
-        styles: 'styles'
+        styles: 'styles',
+        ariaLabelPrevious: 'aria-label-previous',
+        ariaLabelNext: 'aria-label-next',
+        ariaLabelSlide: 'aria-label-slide'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@telekom/scale-components/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.ScaleCarousel as StencilReactComponent<ScaleCarouselElement, ScaleCarouselEvents, Components.ScaleCarousel>,
@@ -7547,7 +7550,7 @@ export const ScaleMenuFlyoutDivider: StencilReactComponent<ScaleMenuFlyoutDivide
     serializeShadowRoot
 });
 
-export type ScaleMenuFlyoutItemEvents = { onScaleSelect: EventName<ScaleMenuFlyoutItemCustomEvent<{ item: HTMLElement; }>> };
+export type ScaleMenuFlyoutItemEvents = { onScaleSelect: EventName<ScaleMenuFlyoutItemCustomEvent<{ item: HTMLElement; eventType: string; key?: string; closeOnSelect: boolean; originalEvent: KeyboardEvent | MouseEvent; }>> };
 
 export const ScaleMenuFlyoutItem: StencilReactComponent<ScaleMenuFlyoutItemElement, ScaleMenuFlyoutItemEvents, Components.ScaleMenuFlyoutItem> = /*@__PURE__*/ createComponent<ScaleMenuFlyoutItemElement, ScaleMenuFlyoutItemEvents, Components.ScaleMenuFlyoutItem>({
     tagName: 'scale-menu-flyout-item',

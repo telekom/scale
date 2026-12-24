@@ -48,6 +48,10 @@ export class MenuFlyoutItem {
   /** Event triggered when menu item selected */
   @Event({ eventName: 'scale-select' }) scaleSelect: EventEmitter<{
     item: HTMLElement;
+    eventType: string;
+    key?: string;
+    closeOnSelect: boolean;
+    originalEvent: KeyboardEvent | MouseEvent;
   }>;
 
   private hasSlotSublist: boolean = false;

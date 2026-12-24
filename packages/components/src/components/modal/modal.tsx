@@ -36,7 +36,6 @@ export interface BeforeCloseEventDetail {
 /*
   TODO
   ====
-  - [ ] save focus of last element previous to opening the modal
   - [ ] put animations in tokens
  */
 
@@ -94,6 +93,10 @@ export class Modal {
   private modalWindow: HTMLElement;
   private modalBody: HTMLElement;
   private focusableElements: HTMLElement[] = [];
+  /** The element that had focus before the modal opened */
+  private previouslyFocused: HTMLElement | null = null;
+  /** The running fade-out, so that a reopen can cancel it */
+  private closeAnimation: Animation | null = null;
   // @ts-ignore
   private resizeObserver: ResizeObserver;
 
@@ -212,7 +215,68 @@ export class Modal {
     }
   }
 
+  /**
+   * The focused element, also inside shadow roots (e.g. the `<button>`
+   * of `scale-button`).
+   */
+  getDeepActiveElement(): HTMLElement | null {
+    let active = document.activeElement as HTMLElement | null;
+    while (active?.shadowRoot?.activeElement != null) {
+      active = active.shadowRoot.activeElement as HTMLElement;
+    }
+    return active;
+  }
+
+  /** True if `node` is the modal or is in it, also across shadow roots */
+  isInModal(node: Node | null): boolean {
+    while (node != null) {
+      if (node === this.hostElement) {
+        return true;
+      }
+      // Follow the slot first: content forwarded through the slot of a
+      // wrapper component is in the modal, but not in its DOM parents
+      node =
+        (node as Element).assignedSlot ||
+        node.parentNode ||
+        (node as ShadowRoot).host ||
+        null;
+    }
+    return false;
+  }
+
+  /** Remember the focused element (the opener) to restore focus on close */
+  saveFocus() {
+    const active = this.getDeepActiveElement();
+    if (active == null || active === document.body || this.isInModal(active)) {
+      return;
+    }
+    this.previouslyFocused = active;
+  }
+
+  /**
+   * Move focus back to the opener. Only do this when focus is still in the
+   * modal (or was lost to the body), so that focus moved somewhere else
+   * on purpose is not taken away.
+   */
+  restoreFocus() {
+    const target = this.previouslyFocused;
+    this.previouslyFocused = null;
+    if (target == null || !target.isConnected) {
+      return;
+    }
+    const active = this.getDeepActiveElement();
+    if (active == null || active === document.body || this.isInModal(active)) {
+      target.focus();
+    }
+  }
+
   open() {
+    // A fade-out that is still running must not close the modal again
+    if (this.closeAnimation != null) {
+      this.closeAnimation.cancel();
+      this.closeAnimation = null;
+    }
+    this.saveFocus();
     this.isOpen = true;
     try {
       animateTo(this.modalWindow, KEYFRAMES.fadeInTop, {
@@ -237,13 +301,21 @@ export class Modal {
       const anim = animateTo(this.modalContainer, KEYFRAMES.fadeOut, {
         duration: this.duration,
       });
+      this.closeAnimation = anim;
       anim.addEventListener('finish', () => {
+        if (this.closeAnimation !== anim) {
+          // the modal was opened again during the fade-out
+          return;
+        }
+        this.closeAnimation = null;
         this.isOpen = false;
+        this.restoreFocus();
         emitEvent(this, 'scale-close');
       });
       this.hostElement.removeEventListener('keydown', this.handleKeypress);
     } catch (err) {
       this.isOpen = false;
+      this.restoreFocus();
       emitEvent(this, 'scale-close');
     }
   }

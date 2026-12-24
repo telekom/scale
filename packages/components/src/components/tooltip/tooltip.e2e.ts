@@ -123,4 +123,270 @@ test.describe('scale-tooltip', () => {
     expect(geometry.gap).toBe(10);
     expect(Math.abs(geometry.centerDelta)).toBeLessThanOrEqual(1);
   });
+  test('describes a native trigger with the tooltip content', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button>More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    await expect(button).toHaveAccessibleDescription('Details');
+
+    await page
+      .locator('scale-tooltip')
+      .evaluate((el) => el.setAttribute('content', 'Updated'));
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('Updated');
+
+    await page
+      .locator('scale-tooltip')
+      .evaluate((el: HTMLScaleTooltipElement) => (el.disabled = true));
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('');
+  });
+
+  test('describes the focusable element of a scale-button trigger', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <scale-button>More</scale-button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    await expect(button).toHaveAccessibleDescription('Details');
+    // Keyboard focus lands on the described element
+    await page.keyboard.press('Tab');
+    await expect(button).toBeFocused();
+
+    // The browser itself exposes the description to assistive technology
+    const cdp = await page.context().newCDPSession(page);
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const node = nodes.find(
+      (x) => x.role?.value === 'button' && x.name?.value === 'More'
+    );
+    expect(node?.description?.value).toBe('Details');
+  });
+
+  test('describes the trigger with the slotted content', async ({ page }) => {
+    await page.setContent(`
+      <scale-tooltip trigger="click">
+        <button>More</button>
+        <span slot="content">Rich <b>text</b></span>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    await expect(
+      page.getByRole('button', { name: 'More' })
+    ).toHaveAccessibleDescription('Rich text');
+  });
+
+  test('keeps a description that the author set on the trigger', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <p id="own">Own description</p>
+      <scale-tooltip content="Details">
+        <button aria-describedby="own">More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    await expect(button).toHaveAccessibleDescription('Own description');
+    await expect(button).not.toHaveAttribute('aria-description');
+  });
+
+  test('removes its description when it is removed', async ({ page }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button>More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    await page.evaluate(() => {
+      const tooltip = document.querySelector('scale-tooltip');
+      document.body.append(tooltip.querySelector('button'));
+      tooltip.remove();
+    });
+    await expect(
+      page.getByRole('button', { name: 'More' })
+    ).toHaveAccessibleDescription('');
+  });
+
+  test('emits scale-show and scale-hide', async ({ page }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button>More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const show = await page.spyOnEvent('scale-show');
+    const hide = await page.spyOnEvent('scale-hide');
+    const tooltip = page.locator('scale-tooltip');
+
+    await tooltip.evaluate((el: HTMLScaleTooltipElement) => el.showTooltip());
+    await page.waitForChanges();
+    expect(show).toHaveReceivedEventTimes(1);
+    expect(hide).toHaveReceivedEventTimes(0);
+
+    await tooltip.evaluate((el: HTMLScaleTooltipElement) => el.hideTooltip());
+    await page.waitForChanges();
+    expect(show).toHaveReceivedEventTimes(1);
+    expect(hide).toHaveReceivedEventTimes(1);
+  });
+
+  test('does not emit scale-show when scale-before-show is prevented', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button>More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const show = await page.spyOnEvent('scale-show');
+    const tooltip = page.locator('scale-tooltip');
+    await tooltip.evaluate((el: HTMLScaleTooltipElement) => {
+      el.addEventListener('scale-before-show', (e) => e.preventDefault());
+      return el.showTooltip();
+    });
+    await page.waitForChanges();
+    expect(show).toHaveReceivedEventTimes(0);
+    await expect(tooltip).not.toHaveAttribute('opened');
+  });
+  test('updates a description from server-rendered markup', async ({
+    page,
+  }) => {
+    // SSR output already has the description that the tooltip set
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button aria-description="Details" data-scale-tooltip-description>
+          More
+        </button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    const tooltip = page.locator('scale-tooltip');
+    await tooltip.evaluate((el) => el.setAttribute('content', 'Updated'));
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('Updated');
+
+    await tooltip.evaluate(
+      (el: HTMLScaleTooltipElement) => (el.disabled = true)
+    );
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('');
+    await expect(button).not.toHaveAttribute('aria-description');
+    await expect(button).not.toHaveAttribute('data-scale-tooltip-description');
+  });
+
+  test('keeps an aria-description that the author set on the trigger', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button aria-description="Own">More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    const tooltip = page.locator('scale-tooltip');
+    await tooltip.evaluate((el) => el.setAttribute('content', 'Updated'));
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('Own');
+    await page.evaluate(() => {
+      const host = document.querySelector('scale-tooltip');
+      document.body.append(host.querySelector('button'));
+      host.remove();
+    });
+    await expect(button).toHaveAttribute('aria-description', 'Own');
+  });
+
+  test('does not emit scale-show for a disabled tooltip', async ({ page }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details" disabled>
+        <button>More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const show = await page.spyOnEvent('scale-show');
+    await page.getByRole('button', { name: 'More' }).focus();
+    await page.waitForChanges();
+    expect(show).toHaveReceivedEventTimes(0);
+    await expect(page.locator('scale-tooltip')).not.toHaveAttribute('opened');
+  });
+
+  test('describes a focusable control, not a hidden input, of a custom trigger', async ({
+    page,
+  }) => {
+    await page.setContent('<div id="host"></div>');
+    await page.waitForChanges();
+    await page.evaluate(() => {
+      customElements.define(
+        'x-trigger',
+        class extends HTMLElement {
+          constructor() {
+            super();
+            this.attachShadow({ mode: 'open' }).innerHTML =
+              '<input type="hidden"><button>Go</button>';
+          }
+        }
+      );
+      const tooltip = document.createElement('scale-tooltip');
+      tooltip.setAttribute('content', 'Details');
+      tooltip.innerHTML = '<x-trigger></x-trigger>';
+      document.getElementById('host').append(tooltip);
+    });
+    await page.waitForChanges();
+    await expect(
+      page.getByRole('button', { name: 'Go' })
+    ).toHaveAccessibleDescription('Details');
+  });
+
+  test('updates the description when the text of the slotted content changes', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tooltip trigger="click">
+        <button>More</button>
+        <span slot="content">Old</span>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    await expect(button).toHaveAccessibleDescription('Old');
+    await page
+      .locator('span[slot="content"]')
+      .evaluate((el) => (el.textContent = 'New'));
+    await expect(button).toHaveAccessibleDescription('New');
+  });
+
+  test('keeps a description that the author set after the tooltip wrote its own', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tooltip content="Details">
+        <button>More</button>
+      </scale-tooltip>
+    `);
+    await page.waitForChanges();
+    const button = page.getByRole('button', { name: 'More' });
+    await expect(button).toHaveAccessibleDescription('Details');
+    await button.evaluate((el) => el.setAttribute('aria-description', 'Own'));
+    const tooltip = page.locator('scale-tooltip');
+    await tooltip.evaluate((el) => el.setAttribute('content', 'Updated'));
+    await page.waitForChanges();
+    await expect(button).toHaveAccessibleDescription('Own');
+    await page.evaluate(() => {
+      const host = document.querySelector('scale-tooltip');
+      document.body.append(host.querySelector('button'));
+      host.remove();
+    });
+    await expect(button).toHaveAttribute('aria-description', 'Own');
+  });
 });
