@@ -10,10 +10,9 @@
  */
 
 import { Component, Prop, h, Host, Element } from '@stencil/core';
-import { SetProp } from '../grid/grid.interfaces';
 import {
   createBreakpointValuedProp,
-  createCssString,
+  createCssVariables,
 } from '../grid/valuesTransformation';
 
 @Component({
@@ -29,19 +28,13 @@ export class GridItem {
   /** (optional) Set starting column */
   @Prop() offset?: string;
 
-  componentWillLoad() {
-    const setProps: SetProp[] = [
+  render() {
+    const style = createCssVariables([
       createBreakpointValuedProp('size', this.size),
       createBreakpointValuedProp('offset', this.offset),
-    ].filter((setProp) => setProp);
-    const cssStrings: string[] = setProps.map((setProp: SetProp) =>
-      createCssString(setProp)
-    );
-    this.hostElement.setAttribute('style', cssStrings.join(''));
-  }
-  render() {
+    ]);
     return (
-      <Host>
+      <Host style={style}>
         <slot />
       </Host>
     );

@@ -1,15 +1,25 @@
 import { settableProps, SetProp, BreakpointValue } from './grid.interfaces';
 
-export function createCssString(setProp: SetProp): string {
-  const values = setProp.breakpointValues;
-  if (!isBreakpointValuesEmpty(values)) {
-    const filledArray = fillEmptyBreakpointValues(values);
-    const valuesObj = transformBreakpointValuesData(filledArray);
-    const stringSizesArray = Object.entries(valuesObj).map(
-      ([key, value]) => `--${setProp.propName}-${key}:${value}`
-    );
-    return stringSizesArray.join(';') + ';';
+/**
+ * Returns the CSS custom properties for the given props as an object,
+ * e.g. `{ '--columns-sm': '4', '--columns-md': '8' }`. Use it as the
+ * `style` of `<Host>`: Stencil sets each property one by one, so other
+ * inline styles on the host stay as they are.
+ */
+export function createCssVariables(
+  setProps: SetProp[]
+): Record<string, string> {
+  const cssVariables: Record<string, string> = {};
+  for (const setProp of setProps) {
+    if (!setProp || isBreakpointValuesEmpty(setProp.breakpointValues)) {
+      continue;
+    }
+    const filledArray = fillEmptyBreakpointValues(setProp.breakpointValues);
+    for (const { breakpointName, value } of filledArray) {
+      cssVariables[`--${setProp.propName}-${breakpointName}`] = value;
+    }
   }
+  return cssVariables;
 }
 
 export function isBreakpointValuesEmpty(values: BreakpointValue[]): boolean {
@@ -34,16 +44,6 @@ export function fillEmptyBreakpointValues(
   }
 
   return filledArray;
-}
-
-export function transformBreakpointValuesData(values: BreakpointValue[]) {
-  return values.reduce(
-    (a, v) => ({
-      ...a,
-      ...{ [v.breakpointName]: v.value },
-    }),
-    {}
-  );
 }
 
 export function propsToBreakpointValuesArray(
