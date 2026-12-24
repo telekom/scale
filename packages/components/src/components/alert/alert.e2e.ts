@@ -41,6 +41,22 @@ test.describe('scale-alert', () => {
     );
   });
 
+  test('the warning variant text has enough contrast on orange', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-alert opened variant="warning" headline="Heads up">Notification</scale-alert>'
+    );
+    await expect(page.locator('scale-alert .alert')).toHaveCSS(
+      'color',
+      'rgb(0, 0, 0)'
+    );
+    await expect(page.locator('scale-alert .alert__headline')).toHaveCSS(
+      'color',
+      'rgb(0, 0, 0)'
+    );
+  });
+
   test('timeout="false" does not close the alert', async ({ page }) => {
     await page.setContent(
       '<scale-alert opened timeout="false">Notification</scale-alert>'
