@@ -68,6 +68,23 @@ test.describe('scale-segmented-button selectedIndex', () => {
     await expect(scaleChange).toHaveReceivedEventTimes(1);
   });
 
+  test('selected-index wins when more than one segment is selected', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-segmented-button selected-index="1">
+        <scale-segment selected>One</scale-segment>
+        <scale-segment selected>Two</scale-segment>
+        <scale-segment>Three</scale-segment>
+      </scale-segmented-button>`);
+    const group = page.locator('scale-segmented-button');
+    await expect(group).toHaveClass(hydrated);
+
+    await expect(segments(page).nth(0)).toHaveJSProperty('selected', false);
+    await expect(segments(page).nth(1)).toHaveJSProperty('selected', true);
+    await expect(group).toHaveJSProperty('selectedIndex', 1);
+  });
+
   test('without selected-index the selected segment sets selectedIndex', async ({
     page,
   }) => {

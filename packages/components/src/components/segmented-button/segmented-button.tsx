@@ -122,7 +122,7 @@ export class SegmentedButton {
 
   /**
    * Returns the state with only the segment at `index` selected, or `null`
-   * if `index` does not select a segment that is not selected yet.
+   * if `index` is invalid or that segment is already the only selected one.
    * Only used in single-select mode.
    */
   getStateForSelectedIndex(index: number): SegmentStatus[] | null {
@@ -134,7 +134,8 @@ export class SegmentedButton {
       !Number.isInteger(value) ||
       value < 0 ||
       value >= segments.length ||
-      segments[value].selected === true
+      (segments[value].selected === true &&
+        segments.filter((segment) => segment.selected).length === 1)
     ) {
       return null;
     }
