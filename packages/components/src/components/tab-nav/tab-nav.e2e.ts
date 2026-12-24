@@ -87,4 +87,45 @@ test.describe('scale-tab-nav', () => {
       'aria-controls'
     );
   });
+
+  test('does not link headers to the panels of a nested tab navigation', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <scale-tab-nav>
+        <scale-tab-header slot="tab">One</scale-tab-header>
+        <scale-tab-header slot="tab">Two</scale-tab-header>
+        <scale-tab-panel slot="panel">
+          Panel one
+          <scale-tab-nav>
+            <scale-tab-header slot="tab">Inner A</scale-tab-header>
+            <scale-tab-header slot="tab">Inner B</scale-tab-header>
+            <scale-tab-panel slot="panel">Inner panel A</scale-tab-panel>
+            <scale-tab-panel slot="panel">Inner panel B</scale-tab-panel>
+          </scale-tab-nav>
+        </scale-tab-panel>
+        <scale-tab-panel slot="panel">Panel two</scale-tab-panel>
+      </scale-tab-nav>
+    `);
+    await page.waitForChanges();
+    const outer = page.locator('scale-tab-nav').first();
+    const secondPanel = outer.locator(':scope > scale-tab-panel').nth(1);
+    await expect(
+      outer.locator(':scope > scale-tab-header').nth(1)
+    ).toHaveAttribute(
+      'aria-controls',
+      (await secondPanel.getAttribute('id')) as string
+    );
+    await page.getByRole('tab', { name: 'Two' }).click();
+    await page.waitForChanges();
+    await expect(secondPanel).toBeVisible();
+    await page.getByRole('tab', { name: 'One' }).click();
+    await page.waitForChanges();
+    await page.getByRole('tab', { name: 'Inner B' }).click();
+    await page.waitForChanges();
+    await expect(page.getByText('Inner panel B')).toBeVisible();
+    await expect(page.getByText('Inner panel A')).toBeHidden();
+    // the outer navigation keeps its own selection
+    await expect(page.getByText('Panel one')).toBeVisible();
+  });
 });
