@@ -15,7 +15,7 @@
 | `inputId`  | `input-id` | (optional) Input id                          | `string`             | `undefined` |
 | `label`    | `label`    | (optional) switch label                      | `string`             | `undefined` |
 | `name`     | `name`     | (optional) Input name                        | `string`             | `undefined` |
-| `size`     | `size`     |                                              | `"large" \| "small"` | `'large'`   |
+| `size`     | `size`     | (optional) Size of the switch                | `"large" \| "small"` | `'large'`   |
 | `styles`   | `styles`   | (optional) Injected CSS styles               | `string`             | `undefined` |
 
 
