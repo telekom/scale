@@ -73,15 +73,16 @@ export class Alert {
 
   connectedCallback() {
     statusNote({ source: this.hostElement, type: 'warn' });
+    // Also on reconnect (the element moved in the DOM), the timer was stopped on disconnect
+    if (this.opened) {
+      this.onCloseAlertWithTimeout();
+    }
   }
 
   disconnectedCallback() {
-    this.clearCloseTimeout();
-  }
-
-  componentDidLoad() {
-    if (this.opened) {
-      this.onCloseAlertWithTimeout();
+    // On a move, the lazy build can call this after connectedCallback
+    if (!this.hostElement.isConnected) {
+      this.clearCloseTimeout();
     }
   }
 

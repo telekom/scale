@@ -56,4 +56,26 @@ test.describe('scale-alert', () => {
     await page.waitForTimeout(2500);
     await expect(page.locator('scale-alert')).toHaveAttribute('opened');
   });
+
+  test('an open alert that moves in the DOM still closes after the timeout', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<div id="a"><scale-alert opened timeout="400">Notification</scale-alert></div><div id="b"></div>'
+    );
+    const alert = page.locator('scale-alert');
+    await expect(alert).toHaveClass(/hydrated/);
+    await page.waitForTimeout(100);
+    await page.evaluate(() =>
+      document
+        .getElementById('b')
+        .appendChild(document.querySelector('scale-alert'))
+    );
+    await expect
+      // The timer sets the prop; in parallel dev-server runs the re-render after a move was not reliable
+      .poll(() => alert.evaluate((el: any) => el.opened), {
+        timeout: 1200,
+      })
+      .toBe(false);
+  });
 });
