@@ -74,16 +74,31 @@ export class Chip {
     if (typeof MutationObserver === 'undefined') {
       return;
     }
-    // slotchange does not fire when only the text of a slotted node changes
+    // slotchange does not fire when only the text of a slotted node changes,
+    // or when a child moves to another slot with its `slot` attribute
     this.contentObserver = new MutationObserver(this.updateHasLabelContent);
     this.contentObserver.observe(this.hostElement, {
       childList: true,
       characterData: true,
       subtree: true,
+      attributes: true,
+      attributeFilter: ['slot'],
     });
   }
 
   componentDidRender() {
+    this.syncIcon();
+  }
+
+  disconnectedCallback() {
+    this.contentObserver?.disconnect();
+  }
+
+  /**
+   * Gives the slotted icon the chip size and selected state.
+   * Runs after each render and when the content of `chip-icon` changes.
+   */
+  private syncIcon = () => {
     // handle no setted icon size attribute
     const defaultIconSize = 24;
     const iconSlot = this.hostElement.querySelector(
@@ -103,22 +118,20 @@ export class Chip {
         icon.setAttribute('selected', String(false));
       }
     }
-  }
-  disconnectedCallback() {
-    this.contentObserver?.disconnect();
-  }
+  };
 
   /**
    * Whitespace-only text nodes are also assigned to the default slot, so the
-   * slot fallback cannot be used to show `label`. Elements with a `slot`
-   * attribute (e.g. `chip-icon`) are not default slot content.
+   * slot fallback cannot be used to show `label`. Elements with a named slot
+   * (e.g. `chip-icon`) are not default slot content. An empty `slot=""` is the
+   * default slot.
    */
   updateHasLabelContent = () => {
     this.hasLabelContent = Array.from(this.hostElement.childNodes).some(
       (node) =>
         (node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '') ||
         (node.nodeType === Node.ELEMENT_NODE &&
-          !(node as Element).hasAttribute('slot'))
+          !(node as Element).getAttribute('slot'))
     );
   };
 
@@ -197,7 +210,7 @@ export class Chip {
           onClick={this.handleClick}
           onKeyDown={this.handleKeyDown}
         >
-          <slot name="chip-icon"></slot>
+          <slot name="chip-icon" onSlotchange={this.syncIcon}></slot>
           <span class="chip-label">
             <slot />
             {!this.hasLabelContent && this.label}

@@ -169,4 +169,62 @@ test.describe('scale-chip', () => {
     expect(standard.borderStyle).toBe('none');
     expect(outline.background).not.toBe(standard.background);
   });
+
+  // The text that the label prop renders next to the default slot.
+  const fallbackText = (page) =>
+    page.locator('scale-chip').evaluate((el) => {
+      let text = '';
+      el.shadowRoot.querySelector('.chip-label').childNodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          text += node.textContent;
+        }
+      });
+      return text;
+    });
+
+  test('treats an empty slot attribute as the default slot', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-chip label="Fallback"><span slot="">Label</span></scale-chip>'
+    );
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+    expect(await fallbackText(page)).toBe('');
+  });
+
+  test('shows the label prop when a child moves to another slot', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-chip label="Fallback"><span id="content">Label</span></scale-chip>'
+    );
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+    expect(await fallbackText(page)).toBe('');
+
+    await page
+      .locator('#content')
+      .evaluate((el) => el.setAttribute('slot', 'chip-icon'));
+    await page.waitForChanges();
+
+    expect(await fallbackText(page)).toBe('Fallback');
+  });
+
+  test('sets the size and selected state of an icon added later', async ({
+    page,
+  }) => {
+    await page.setContent('<scale-chip selected>Label</scale-chip>');
+    await expect(page.locator('scale-chip')).toHaveClass(hydrated);
+
+    await page.locator('scale-chip').evaluate((el) => {
+      const heart = document.createElement('scale-icon-content-heart');
+      heart.setAttribute('slot', 'chip-icon');
+      heart.setAttribute('size', '24');
+      el.appendChild(heart);
+    });
+    await page.waitForChanges();
+
+    const icon = page.locator('scale-chip > scale-icon-content-heart');
+    await expect(icon).toHaveAttribute('size', '16');
+    await expect.poll(() => icon.evaluate((el: any) => el.selected)).toBe(true);
+  });
 });
