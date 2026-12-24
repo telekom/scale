@@ -1,5 +1,16 @@
 @import url('../../../global/custom-media.css');
 
+/*
+ * Zero specificity, so that any user selector (e.g. the tag name) can set
+ * these custom properties. The defaults also reset values set higher up on
+ * the page.
+ */
+:where([part~='telekom-footer-extended-navigation']) {
+  --heading-color: var(--telekom-color-text-and-icon-standard);
+  --heading-weight: var(--telekom-typography-font-weight-bold);
+  --link-color: var(--telekom-color-text-and-icon-standard);
+}
+
 [part~='telekom-footer-extended-navigation'] {
   --extended-navigation-background: var(
     --telekom-color-background-surface-subtle
@@ -7,10 +18,6 @@
   --_max-width-container: var(--scl-grid-max-width, 1680px);
   --spacing-x: var(--telekom-spacing-composition-space-08);
   --column-gap: var(--telekom-spacing-composition-space-10);
-
-  --heading-color: var(--telekom-color-text-and-icon-standard);
-  --heading-weight: var(--telekom-typography-font-weight-bold);
-  --link-color: var(--telekom-color-text-and-icon-standard);
 
   width: 100%;
   display: flex;

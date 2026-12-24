@@ -69,6 +69,58 @@ test.describe('scale-telekom-footer-extended-navigation', () => {
     expect(await linkColor(page, 'from-column')).toBe('rgb(255, 0, 0)');
   });
 
+  test('uses the custom properties set in a stylesheet with the tag name', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <style>
+        scale-telekom-footer-extended-navigation {
+          --heading-color: rgb(0, 128, 0);
+          --heading-weight: 300;
+          --link-color: rgb(0, 0, 255);
+        }
+      </style>
+      <scale-telekom-footer-extended-navigation>
+        <scale-telekom-footer-extended-navigation-column id="from-stylesheet" heading="Footer">
+          <ul><li><a href="#">Link</a></li></ul>
+        </scale-telekom-footer-extended-navigation-column>
+      </scale-telekom-footer-extended-navigation>
+    `);
+    await page.waitForChanges();
+
+    expect(await headingStyle(page, 'from-stylesheet')).toEqual({
+      color: 'rgb(0, 128, 0)',
+      fontWeight: '300',
+    });
+    expect(await linkColor(page, 'from-stylesheet')).toBe('rgb(0, 0, 255)');
+  });
+
+  test('does not use custom properties set higher up on the page', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <style>
+        :root {
+          --telekom-color-text-and-icon-standard: rgb(1, 2, 3);
+          --telekom-typography-font-weight-bold: 700;
+        }
+        body { --heading-color: rgb(255, 0, 0); --heading-weight: 100; --link-color: rgb(255, 0, 0); }
+      </style>
+      <scale-telekom-footer-extended-navigation>
+        <scale-telekom-footer-extended-navigation-column id="page-vars" heading="Footer">
+          <ul><li><a href="#">Link</a></li></ul>
+        </scale-telekom-footer-extended-navigation-column>
+      </scale-telekom-footer-extended-navigation>
+    `);
+    await page.waitForChanges();
+
+    expect(await headingStyle(page, 'page-vars')).toEqual({
+      color: 'rgb(1, 2, 3)',
+      fontWeight: '700',
+    });
+    expect(await linkColor(page, 'page-vars')).toBe('rgb(1, 2, 3)');
+  });
+
   test('keeps the default heading style', async ({ page }) => {
     // The design tokens are not loaded in the test page, so set the ones we need
     await page.setContent(`
