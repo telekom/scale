@@ -33,19 +33,19 @@ It is a native checkbox with the switch style. The component has no shadow DOM.
 
 ## CSS Custom Properties
 
-| Name                    | Description                                                                                                |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `--color-label`         | Color of the label.                                                                                        |
-| `--font-io-text`        | Font of the I/0 text in the track (`small` size).                                                          |
-| `--font-label`          | Font of the label.                                                                                         |
-| `--height`              | Height of the switch. The `large` size sets its own value, so this override works only for `size="small"`. |
-| `--offset`              | Space between the thumb and the edge of the track.                                                         |
-| `--radius`              | Corner radius of the track.                                                                                |
-| `--shadow-thumb`        | Shadow of the thumb.                                                                                       |
-| `--spacing-x-label`     | Space between the switch and the label.                                                                    |
-| `--transition-duration` | Duration of the transition of the track and the thumb.                                                     |
-| `--transition-easing`   | Easing of the transition of the track and the thumb.                                                       |
-| `--width`               | Width of the switch. The `large` size sets its own value, so this override works only for `size="small"`.  |
+| Name                    | Description                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `--color-label`         | Color of the label.                                                                    |
+| `--font-io-text`        | Font of the I/0 text in the track (`small` size).                                      |
+| `--font-label`          | Font of the label.                                                                     |
+| `--height`              | Height of the switch. Set it on the `scale-switch` tag or inline. Works for all sizes. |
+| `--offset`              | Space between the thumb and the edge of the track.                                     |
+| `--radius`              | Corner radius of the track.                                                            |
+| `--shadow-thumb`        | Shadow of the thumb.                                                                   |
+| `--spacing-x-label`     | Space between the switch and the label.                                                |
+| `--transition-duration` | Duration of the transition of the track and the thumb.                                 |
+| `--transition-easing`   | Easing of the transition of the track and the thumb.                                   |
+| `--width`               | Width of the switch. Set it on the `scale-switch` tag or inline. Works for all sizes.  |
 
 
 ## Dependencies

@@ -11,7 +11,7 @@ Grid is a responsive CSS grid container for page layout. Put `scale-grid-item` e
 The default grid has 4 columns (sm), 8 (md, from 640px) and 16 (lg and up, from 1040px).
 The responsive props take a comma-separated list of values for the breakpoints `sm,md,lg,xl,xxl`, for example `columns="4,8,12"`. An empty or missing value takes the value of the previous breakpoint.
 The grid styles come from the global Scale CSS. The component has no shadow DOM.
-The component reads the props only once, when it loads, and writes them to its `style` attribute.
+The component writes the props as CSS custom properties to its `style` attribute. When a prop changes, the layout updates.
 
 ## Properties
 

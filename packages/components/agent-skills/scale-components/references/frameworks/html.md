@@ -40,7 +40,7 @@ Use one of these methods in an app, not both.
 
 ## Attributes, properties, events
 
-- Strings, numbers, booleans: kebab-case attributes (`helper-text`, `icon-only`). A boolean attribute is `true` when it is present.
+- Strings, numbers, booleans: kebab-case attributes (`helper-text`, `icon-only`). A boolean attribute is `true` when it is present, except for the value `"false"` (`disabled="false"` is `false`). If the attribute is not there, the prop has its default value.
 - Objects and arrays: camelCase JS properties.
 - Methods return a Promise. Wait until the element is defined.
 

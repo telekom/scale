@@ -22,10 +22,10 @@ Use `@telekom/scale-components` directly. There is no Vue wrapper package.
 
 ## Bindings, events, slots
 
-Vue sets a DOM property when the element has it, so objects and arrays work. `.prop` forces a property.
+Use `.prop` for objects and arrays. Vue 2 sets attributes (strings) unless you add `.prop`. Vue 3 sets a DOM property when the element has it, and `.prop` also works there.
 
 ```html
-<scale-data-grid :fields="fields" :rows="rows"></scale-data-grid>
+<scale-data-grid :fields.prop="fields" :rows.prop="rows"></scale-data-grid>
 <scale-slider @scale-input="onInput"></scale-slider>
 
 <scale-modal heading="Delete file" :opened="open">

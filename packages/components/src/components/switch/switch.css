@@ -11,8 +11,8 @@
 
 scale-switch {
   /**
-   * @prop --width: Width of the switch. The `large` size sets its own value, so this override works only for `size="small"`.
-   * @prop --height: Height of the switch. The `large` size sets its own value, so this override works only for `size="small"`.
+   * @prop --width: Width of the switch. Set it on the `scale-switch` tag or inline. Works for all sizes.
+   * @prop --height: Height of the switch. Set it on the `scale-switch` tag or inline. Works for all sizes.
    * @prop --offset: Space between the thumb and the edge of the track.
    * @prop --radius: Corner radius of the track.
    * @prop --transition-duration: Duration of the transition of the track and the thumb.

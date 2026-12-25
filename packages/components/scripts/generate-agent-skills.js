@@ -454,10 +454,16 @@ function componentPage(c, ctx) {
 }
 
 function cssPage(c) {
+  // Some components declare their properties on an inner element. Their
+  // JSDoc then names the selector to use ("use the selector `a b`").
+  const selector = (c.docs.match(/use the selector `([^`]+)`/i) || [])[1];
+  const where = selector
+    ? `Set them with the selector \`${selector}\`. The component declares them on an inner element, so a value on \`${c.tag}\` itself has no effect.`
+    : `Set them on the tag, on a class or inline (\`style="--name: value"\`).`;
   return [
     `# ${c.tag}: CSS custom properties`,
     '',
-    `Set them on the tag, on a class or inline (\`style="--name: value"\`). Use \`--telekom-*\` tokens as values.`,
+    `${where} Use \`--telekom-*\` tokens as values.`,
     '',
     table(
       ['Property', 'Description'],

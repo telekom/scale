@@ -18,7 +18,7 @@ import {
 /**
  * Grid item is one cell of a `scale-grid`. Use it only as a direct child of `scale-grid`.
  * The responsive props take a comma-separated list of values for the breakpoints `sm,md,lg,xl,xxl`, for example `size="4,4,8"`. An empty or missing value takes the value of the previous breakpoint.
- * The component has no shadow DOM. It reads the props only once, when it loads.
+ * The component has no shadow DOM. When `size` or `offset` changes, the layout updates.
  *
  * @slot - The content of the grid cell.
  */

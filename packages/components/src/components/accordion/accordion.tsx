@@ -40,7 +40,7 @@ export class Accordion {
   @Prop() dependent: boolean = false;
   /** If `true`, all `scale-collapsible` children are open when the accordion loads. Has no effect when `dependent` is `true`. */
   @Prop() expanded: boolean = false;
-  /** Heading level (`aria-level`) that the accordion sets on all `scale-collapsible` children. Set it so the headings fit the heading structure of the page. If `null`, each child keeps its own `heading-level`. */
+  /** Heading level (`aria-level`) that the accordion sets on all `scale-collapsible` children. Set it so the headings fit the heading structure of the page. If `null` and `icon-location` is `left`, each child keeps its own `heading-level`. If `icon-location` is `right`, or when it changes, the accordion sets this value (also `null`) on all children, so set a heading level in that case. */
   @Prop() headingLevel: number | null = null;
   /** (optional) Position of the expand/collapse icon in the heading of each `scale-collapsible` child: `left` or `right`. The accordion sets this value on all children. */
   @Prop() iconLocation?: 'left' | 'right' = 'left';

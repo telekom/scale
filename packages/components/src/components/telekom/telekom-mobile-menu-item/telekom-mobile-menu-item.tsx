@@ -17,7 +17,9 @@ import { emitEvent } from '../../../utils/utils';
 /**
  * One item in a `scale-telekom-mobile-menu`. Put one `a` element inside it.
  * For a lower level, put more `scale-telekom-mobile-menu-item` elements inside it with `slot="children"`.
- * A click on an item with children opens the next level and does not follow the link. A click on an item without children follows the link and closes the mobile menu.
+ * A click on an item without children follows the link and closes the mobile menu.
+ * A click on a closed item with children opens the next level and does not follow the link. A click on an open item with children follows the link and closes the menu.
+ * A link with `href="javascript:void(0)"` never navigates.
  *
  * @slot - The link of the item (one `a` element).
  * @slot children - The `scale-telekom-mobile-menu-item` elements of the next level.
