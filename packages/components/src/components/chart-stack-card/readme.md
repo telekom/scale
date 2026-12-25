@@ -21,9 +21,9 @@ The component is a work in progress (it logs a WIP note in the console). It has 
 
 ## CSS Custom Properties
 
-| Name                           | Description                                                                                                                                                                                     |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--scl-chart-stack-card-color` | Color of the bar segments and the legend dots. The inner `.chart-stack-card` element sets it again, so set it on that element (for example `scale-chart-stack-card .chart-stack-card { ... }`). |
+| Name                           | Description                                                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `--scl-chart-stack-card-color` | Color of the bar segments and the legend dots. Set it on the host or on an ancestor. Default: `--telekom-color-additional-blue-600`. |
 
 
 ## Dependencies

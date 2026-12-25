@@ -44,7 +44,7 @@ export interface BeforeCloseEventDetail {
  * Use it for short tasks or decisions, for example to confirm a delete action.
  * Set `opened` to open and close it. The modal traps the keyboard focus while it is open.
  * The user can close it with the close button, the Escape key or a click on the backdrop; listen to `scale-before-close` to stop this.
- * The modal does not move the focus back to the opener on close. Do it in your `scale-close` handler.
+ * On close, the modal moves the focus back to the element that had it before the modal opened.
  *
  * @slot - The content of the modal body.
  * @slot action - Action buttons in the footer, for example `scale-button` elements. Put the main action last.
