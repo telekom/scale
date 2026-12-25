@@ -38,6 +38,8 @@
   justify-content: space-between;
 }
 .toast--show {
+  /* Here, not only in the injected styles: an adopted stylesheet comes after them */
+  opacity: 1;
   visibility: visible;
 }
 .toast__body {

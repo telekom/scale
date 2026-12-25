@@ -170,4 +170,30 @@ test.describe('scale-toast', () => {
       'visible'
     );
   });
+
+  test('a shown toast is opaque when the component styles are an adopted stylesheet', async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<scale-toast opened fade-duration="100">Toast message</scale-toast>'
+    );
+    const base = page.locator('scale-toast .toast');
+    await expect(base).toHaveClass(/toast--show/);
+    // The production build adds the component styles as an adopted stylesheet.
+    // These come after the injected style elements in the cascade. The dev
+    // server uses a style element instead, so this moves the styles to the
+    // production order.
+    await page.locator('scale-toast').evaluate((el: any) => {
+      const style = Array.from(el.shadowRoot.querySelectorAll('style')).find(
+        (s: HTMLStyleElement) => s.textContent.includes('.toast__body')
+      ) as HTMLStyleElement;
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(style.textContent);
+      el.shadowRoot.adoptedStyleSheets = [sheet];
+      style.remove();
+    });
+    // The fade-in animation ends after 100 ms, then the rule for the class applies
+    await page.waitForTimeout(300);
+    await expect(base).toHaveCSS('opacity', '1');
+  });
 });
