@@ -4,11 +4,11 @@ KI-Coding-Agenten (zum Beispiel Claude Code, GitHub Copilot, Cursor oder Codex) 
 
 ## Inhalt des Pakets
 
-| Datei                           | Inhalt                                                                                                                                     |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `dist/skills/scale-components/` | Agent Skill: Regeln, Framework-Setup, Komponenten-Index, eine Seite pro Komponente (Einsatz, API), Design-Guidelines, Design-Tokens, Icons |
-| `dist/custom-elements.json`     | [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest) aller Komponenten                                    |
-| `dist/scale-components.json`    | Stencil-Docs-JSON aller Komponenten                                                                                                        |
+| Datei                           | Inhalt                                                                                                                                                                                                                           |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dist/skills/scale-components/` | Agent Skill: Regeln, Design-Regeln, Komponentenauswahl, Muster (Formular, Dialog, Feedback, Seitenrahmen), Framework-Setup, Komponenten-Index, eine Seite pro Komponente (Einsatz, API), Design-Guidelines, Design-Tokens, Icons |
+| `dist/custom-elements.json`     | [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest) aller Komponenten                                                                                                                          |
+| `dist/scale-components.json`    | Stencil-Docs-JSON aller Komponenten                                                                                                                                                                                              |
 
 Der Skill wird beim Build aus dem Quellcode der Komponenten und dieser Dokumentation erzeugt. Er passt immer zur installierten Version.
 
@@ -37,6 +37,8 @@ Agenten ohne Skill-Unterstützung können die Dateien direkt lesen. Füge diesen
   and the page of the component in references/components/<tag>.md.
 - Use only documented properties, slots and events. Events are kebab-case: scale-change.
 - Give each form control a label. Icon-only buttons need icon-only and inner-aria-label.
+- Do not add deprecated or work-in-progress tags (marked in the index of SKILL.md).
+- Use max. one primary scale-button per view. Show a field error with invalid and helper-text.
 - Style only with component properties, CSS custom properties, ::part() and
   --telekom-\* design tokens.
 ```

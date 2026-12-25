@@ -29,6 +29,7 @@ export interface InputChangeEventDetail {
 }
 
 /**
+ * Deprecated: use `scale-dropdown-select` for new projects.
  * A native `<select>` with the Scale style and a floating label. Put `<option>` elements in the default slot.
  * The component has no shadow DOM.
  *

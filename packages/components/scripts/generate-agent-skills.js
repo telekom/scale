@@ -188,11 +188,37 @@ function statusOf(c) {
 /** Class JSDoc without the "Deprecated." / "Internal." prefix. */
 const docsText = (c) => (c.docs || '').trim().replace(STATUS_PREFIX, '');
 
+/**
+ * Index note for a public component whose JSDoc says "work in progress":
+ * the sentence with "prefer" names the tag to use.
+ */
+function wipNote(c) {
+  const text = docsText(c).replace(/\s+/g, ' ');
+  if (!/work in progress/i.test(text)) return '';
+  const prefer = (text.match(/[^.]*\bprefer\b[^.]*\./i) || [''])[0].trim();
+  return ' **Work in progress, do not add.**' + (prefer ? ' ' + prefer : '');
+}
+
 // ------------------------------------------------------------- guidelines
 
 const words = (name) => name.replace(/^scale-/, '').split('-');
 
-/** Storybook folders that have an English guideline (.md, not _de.md). */
+/** True if a story file of the folder has a title under "Deprecated Components/". */
+const isDeprecatedStory = (dir) =>
+  fs
+    .readdirSync(dir)
+    .filter((f) => /\.stories\.(js|ts|mdx)$/.test(f))
+    .some((f) =>
+      /title:\s*['"]Deprecated Components\//.test(
+        fs.readFileSync(path.join(dir, f), 'utf8')
+      )
+    );
+
+/**
+ * Storybook folders that have an English guideline (.md, not _de.md).
+ * `deprecated`: the story is in "Deprecated Components". Its tag must then be
+ * deprecated in JSDoc too (checked below), and it gets no guideline.
+ */
 if (!fs.existsSync(STORIES_DIR))
   errors.push(`guideline folder not found: ${STORIES_DIR}`);
 const GUIDELINE_FOLDERS = fs.existsSync(STORIES_DIR)
@@ -205,6 +231,7 @@ const GUIDELINE_FOLDERS = fs.existsSync(STORIES_DIR)
           .readdirSync(path.join(STORIES_DIR, d.name))
           .filter((f) => f.endsWith('.md') && !f.endsWith('_de.md'))
           .map((f) => path.join(STORIES_DIR, d.name, f))[0],
+        deprecated: isDeprecatedStory(path.join(STORIES_DIR, d.name)),
       }))
       .filter((f) => f.file)
   : [];
@@ -232,7 +259,7 @@ function matchRank(tag, folder) {
 /** tag -> guideline file. Each folder goes to the tag with the best rank. */
 function assignGuidelines(tags) {
   const result = {};
-  for (const folder of GUIDELINE_FOLDERS) {
+  for (const folder of GUIDELINE_FOLDERS.filter((f) => !f.deprecated)) {
     const ranked = tags
       .map((tag) => ({ tag, rank: matchRank(tag, folder.name) }))
       .filter((r) => r.rank > 0)
@@ -691,8 +718,9 @@ const index = [
   ...roots.map(
     (tag) =>
       `- \`${tag}\`: ${cell(summaries[tag])}` +
+      wipNote(components.find((c) => c.tag === tag)) +
       (children[tag]
-        ? ` Parts: ${children[tag].map((t) => '`' + t + '`').join(', ')}.`
+        ? ` Child tags: ${children[tag].map((t) => '`' + t + '`').join(', ')}.`
         : '')
   ),
   '',
@@ -723,6 +751,18 @@ for (const c of deprecated) {
   for (const r of replacements)
     if (!publicTags.includes(r))
       errors.push(`${c.tag}: replacement ${r} is not a public component`);
+}
+
+// A story in "Deprecated Components" must belong to a deprecated tag.
+for (const folder of GUIDELINE_FOLDERS.filter((f) => f.deprecated)) {
+  const best = components
+    .map((c) => ({ c, rank: matchRank(c.tag, folder.name) }))
+    .filter((r) => r.rank > 0)
+    .sort((a, b) => a.rank - b.rank)[0];
+  if (best && statusOf(best.c).kind !== 'deprecated')
+    errors.push(
+      `${best.c.tag}: its story is in "Deprecated Components", but its JSDoc does not start with "Deprecated."`
+    );
 }
 
 if (errors.length) {

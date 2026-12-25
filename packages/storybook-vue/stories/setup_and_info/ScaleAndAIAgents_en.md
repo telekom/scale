@@ -4,11 +4,11 @@ AI coding agents (for example Claude Code, GitHub Copilot, Cursor or Codex) can 
 
 ## What the package contains
 
-| File                            | Content                                                                                                                           |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `dist/skills/scale-components/` | Agent Skill: rules, framework setup, component index, one page per component (when to use, API), design guidelines, tokens, icons |
-| `dist/custom-elements.json`     | [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest) of all components                           |
-| `dist/scale-components.json`    | Stencil docs JSON of all components                                                                                               |
+| File                            | Content                                                                                                                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dist/skills/scale-components/` | Agent Skill: rules, design rules, component choice, patterns (form, dialog, feedback, page frame), framework setup, component index, one page per component (when to use, API), design guidelines, tokens, icons |
+| `dist/custom-elements.json`     | [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest) of all components                                                                                                          |
+| `dist/scale-components.json`    | Stencil docs JSON of all components                                                                                                                                                                              |
 
 The skill is generated from the component source and these docs at build time. It always matches the installed version.
 
@@ -37,6 +37,8 @@ Agents that do not support skills can read the files directly. Add this block to
   and the page of the component in references/components/<tag>.md.
 - Use only documented properties, slots and events. Events are kebab-case: scale-change.
 - Give each form control a label. Icon-only buttons need icon-only and inner-aria-label.
+- Do not add deprecated or work-in-progress tags (marked in the index of SKILL.md).
+- Use max. one primary scale-button per view. Show a field error with invalid and helper-text.
 - Style only with component properties, CSS custom properties, ::part() and
   --telekom-\* design tokens.
 ```
