@@ -22,7 +22,7 @@ npx skills add ./node_modules/@telekom/scale-components/dist/skills/scale-compon
 
 The command asks which agents you use and copies the skill into their skill folder in your project (for example `.claude/skills/` for Claude Code). The copy does not update itself. Run the command again after you update Scale.
 
-Without npm (for example with the CDN): download `telekom-scale-components-skill-<version>.zip` from the [GitHub release](https://github.com/telekom/scale/releases) of your Scale version. Unzip it into the skill folder of your agent, for example to `.claude/skills/scale-components/`. Use the zip of the version that your app loads.
+Without npm (for example with the CDN): download `telekom-scale-components-skill-<version>.zip` from the [GitHub release](https://github.com/telekom/scale/releases) of your Scale version. The zip contains the folder `scale-components/`. Unzip it into the skill folder of your agent, for example into `.claude/skills/`. Use the zip of the version that your app loads. Older releases do not have this zip. For them, use the npm package.
 
 The skill loads only what the task needs: the rules and the component index first, then the framework guide and the pages of the components that the agent uses.
 
