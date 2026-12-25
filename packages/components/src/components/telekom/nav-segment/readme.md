@@ -5,13 +5,17 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. Internal part of `scale-app-header` (sector navigation item). Use `scale-telekom-header`.
+
 ## Properties
 
-| Property   | Attribute   | Description                       | Type      | Default                 |
-| ---------- | ----------- | --------------------------------- | --------- | ----------------------- |
-| `active`   | `active`    |                                   | `boolean` | `undefined`             |
-| `href`     | `href`      | (optional) href value             | `string`  | `'javascript:void(0);'` |
-| `isActive` | `is-active` | (optional) if this item is active | `boolean` | `undefined`             |
+| Property   | Attribute   | Description                                                             | Type      | Default                 |
+| ---------- | ----------- | ----------------------------------------------------------------------- | --------- | ----------------------- |
+| `active`   | `active`    | (optional) if this item is active                                       | `boolean` | `undefined`             |
+| `href`     | `href`      | (optional) href value                                                   | `string`  | `'javascript:void(0);'` |
+| `isActive` | `is-active` | <span style="color:red">**[DEPRECATED]**</span> Use `active`.<br/><br/> | `boolean` | `undefined`             |
 
 
 ## Slots

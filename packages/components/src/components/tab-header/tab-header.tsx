@@ -29,6 +29,17 @@ const PER_SPEC_ICON_SIZE = 20;
 
 let i = 0;
 
+/**
+ * A tab header is one tab in a `scale-tab-nav`. Use it with `slot="tab"`, and put its `scale-tab-panel` directly after it.
+ * It has `role="tab"`. The text and an optional `scale-icon-*` element go in the default slot.
+ *
+ * @slot - The tab label: text and an optional `scale-icon-*` element before it. The component sets the icon size to 20 and the `selected` state of the icon.
+ * @part tab-header - The container of the label.
+ * @part selected - Set on the container together with `tab-header` when `selected` is `true`.
+ * @part large - Set on the container together with `tab-header` when `size` is `large`.
+ * @part has-focus - Set on the container together with `tab-header` when the tab has focus.
+ * @part disabled - Set on the container together with `tab-header` when `disabled` is `true`.
+ */
 @Component({
   tag: 'scale-tab-header',
   styleUrl: './tab-header.css',
@@ -39,23 +50,22 @@ export class TabHeader {
 
   @Element() hostElement: HTMLElement;
 
-  /** True for a disabled Tabnavigation */
+  /** (optional) Set to `true` to disable the tab. A disabled tab is not selectable and not in the keyboard sequence. If the selected tab becomes disabled, the parent `scale-tab-nav` selects the first enabled tab. */
   @Prop({ reflect: true }) disabled?: boolean = false;
-  /** True for smaller height and font size */
-  /** @deprecated - size should replace small */
+  /** @deprecated Use `size` on `scale-tab-nav`. */
   @Prop() small?: boolean = false;
-  /** (optional) size  */
+  /** (optional) Size of the tab: `small` (default) or `large`. The parent `scale-tab-nav` sets it from its own `size`. */
   @Prop() size?: 'small' | 'large' = 'small';
-  /** (optional) Whether the tab is selected */
+  /** (optional) Set to `true` to select the tab and show its panel. Use it to preselect a tab. The component changes it when the user selects a tab. */
   @Prop({ mutable: true }) selected?: boolean;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
   @State() hasFocus: boolean = false;
 
-  /** Emitted on header select */
+  /** Fires when the tab becomes selected (by click, keyboard or the `selected` prop). It has no `detail`. The parent `scale-tab-nav` listens to it. */
   @Event({ eventName: 'scale-select' }) scaleSelect: EventEmitter;
-  /** Emitted when currently selected tab got disabled */
+  /** Fires when the tab becomes disabled. It has no `detail`. The parent `scale-tab-nav` then selects another tab. */
   @Event({ eventName: 'scale-disabled' }) scaleDisabled: EventEmitter;
 
   @Listen('click')

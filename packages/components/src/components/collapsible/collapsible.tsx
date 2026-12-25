@@ -29,6 +29,20 @@ const DEFAULT_ICON_SIZE = 24;
 
 let i = 0;
 
+/**
+ * Collapsible is a section with a heading button that shows or hides its content.
+ * Use it alone, or put several in a `scale-accordion`.
+ * The heading button has `aria-expanded`, and the content is a `region` labelled by the heading.
+ *
+ * @slot heading - The heading text. It is placed inside the heading button.
+ * @slot - The content that shows when the collapsible is expanded.
+ * @part base - The wrapper of the collapsible. It also gets the part name `expanded` when open.
+ * @part heading - The heading element (`h2` with `aria-level` from `heading-level`).
+ * @part button - The button that toggles the content.
+ * @part icon - The expand/collapse icon. It also gets the part name `expanded` when open.
+ * @part button-text - The wrapper of the heading text.
+ * @part content - The wrapper of the content.
+ */
 @Component({
   tag: 'scale-collapsible',
   styleUrl: './collapsible.css',
@@ -41,15 +55,16 @@ export class Collapsible {
 
   @Element() hostElement: HTMLElement;
 
-  /** Set to `true` to expand */
+  /** If `true`, the content is visible. The value changes when the user clicks the heading button. */
   @Prop({ mutable: true, reflect: true }) expanded: boolean;
-  /** Default aria-level for heading */
+  /** Heading level (`aria-level`) of the heading, from 1 to 6. Set it so the heading fits the heading structure of the page. A parent `scale-accordion` can set it. */
   @Prop() headingLevel: number = 2;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
+  /** (optional) Position of the expand/collapse icon in the heading button: `left` or `right`. A parent `scale-accordion` can set it. */
   @Prop() iconLocation?: 'left' | 'right' = 'left';
 
-  /** Emitted so parent <scale-accordion> knows about it */
+  /** Fires when the user clicks the heading button and the state changes. `detail.expanded` is the new state. A parent `scale-accordion` listens to it. */
   @Event({ eventName: 'scale-expand' })
   scaleExpand: EventEmitter<CollapsibleEventDetail>;
 

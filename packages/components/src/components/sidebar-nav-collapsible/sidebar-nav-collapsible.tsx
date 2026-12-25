@@ -12,6 +12,20 @@
 import { Component, h, Prop, Host, Element, Watch } from '@stencil/core';
 import classNames from 'classnames';
 
+/**
+ * A collapsible group in a `scale-sidebar-nav`. It shows a label with a chevron. A click or the Space key opens and closes the nested list.
+ * Put `scale-sidebar-nav-item` or other `scale-sidebar-nav-collapsible` elements inside it.
+ *
+ * @slot - The nested entries: `scale-sidebar-nav-item` or `scale-sidebar-nav-collapsible` elements.
+ * @part sidebar-nav-collapsible - The wrapper element (see `tag`).
+ * @part condensed - Set on the wrapper together with `sidebar-nav-collapsible` when `condensed` is `true`.
+ * @part active - Set on the wrapper together with `sidebar-nav-collapsible` when `active` is `true`.
+ * @part wrapper - The container of the toggle link.
+ * @part button - The toggle link (`a` with `role="button"`).
+ * @part button-active - Set on the toggle link together with `button` when `active` is `true`.
+ * @part icon - The chevron icon.
+ * @part list - The `ul` element that contains the nested entries.
+ */
 @Component({
   tag: 'scale-sidebar-nav-collapsible',
   styleUrl: 'sidebar-nav-collapsible.css',
@@ -20,23 +34,23 @@ import classNames from 'classnames';
 export class SidebarNavCollapsible {
   @Element() el: HTMLElement;
 
-  /** The parent wrapper */
+  /** (optional) HTML tag of the wrapper element. Default is `li`. */
   @Prop() tag?: string = 'li';
-  /** The text for the button */
+  /** Text of the toggle link. */
   @Prop() label: string;
-  /** The URL where the link should point to */
+  /** (optional) `href` of the toggle link. A click does not open the URL; it only opens or closes the group. */
   @Prop() href: string = '#';
-  /** Set this to `true` to expand */
+  /** (optional) Set to `true` to show the nested list. The component changes it when the user toggles the group. */
   @Prop({ mutable: true, reflect: true }) expanded: boolean;
-  /** Label and icon get the active color */
+  /** (optional) Set to `true` when the current page is in this group. The label and icon get the primary color and a vertical bar on the left side. */
   @Prop() active?: boolean = false;
-  /** Bold label and icon */
+  /** (optional) Set to `true` to show the chevron icon in its bold (selected) style. The component sets it to `true` on the first nesting level. The label is bold on the first nesting level. */
   @Prop() bold: boolean = false;
-  /** Used normally for third level items */
+  /** (optional) Set to `true` for a compact style with a bottom border and an indented list. The parent `scale-sidebar-nav` sets it on the second nesting level. */
   @Prop() condensed: boolean = false;
-  /** Nesting level within the <scale-sidebar-nav> parent, gets set automatically */
+  /** Nesting level in the parent `scale-sidebar-nav` (1, 2 or 3). The parent sets it. Do not set it yourself. */
   @Prop() nestingLevel: number;
-  /** (optional) Extra styles */
+  /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
   @Watch('nestingLevel')

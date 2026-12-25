@@ -14,6 +14,13 @@ import statusNote from '../../utils/status-note';
 
 let i = 0;
 
+/**
+ * A tab panel is the content of one tab in a `scale-tab-nav`. Use it with `slot="panel"`, directly after its `scale-tab-header`.
+ * It has `role="tabpanel"`. The parent `scale-tab-nav` shows the panel of the selected tab and hides the others.
+ *
+ * @slot - The content of the panel.
+ * @part tab-panel - The container of the content.
+ */
 @Component({
   tag: 'scale-tab-panel',
   styleUrl: './tab-panel.css',
@@ -23,13 +30,11 @@ export class TabPanel {
   generatedId: number = i++;
 
   @Element() el: HTMLElement;
-  /** True for smaller height and font size */
-  /** @deprecated - no more size difference */
+  /** @deprecated The panel has no size variants. Do not use it. */
   @Prop() small?: boolean = false;
-  /** (optional) size  */
-  /** @deprecated  - no more size difference */
+  /** @deprecated The panel has no size variants. Do not use it. */
   @Prop() size: 'small' | 'large' = 'small';
-  /** (optional) adds tab-index="0" to the panel, set to false to exclude the tab-panel from the tab sequence, e.g. if the first element in the panel is a focusable button */
+  /** (optional) By default the panel has `tabindex="0"`, so keyboard users can move focus to it. Set to `false` to remove the panel from the tab sequence, for example when the first element in the panel is focusable. */
   @Prop() tabbablePanel?: boolean = true;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

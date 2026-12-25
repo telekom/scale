@@ -20,6 +20,9 @@ import {
 } from '@stencil/core';
 import { renderIcon } from '../../../utils/render-icon';
 
+/**
+ * Internal. Renders the user menu content of `scale-telekom-profile-menu` (and of the deprecated `scale-app-header`). Do not use it directly; use `scale-telekom-profile-menu`.
+ */
 @Component({
   tag: 'app-navigation-user-menu',
   styleUrl: 'app-navigation-user-menu.css',

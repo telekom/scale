@@ -14,6 +14,30 @@
 */
 
 duet-date-picker {
+  /**
+   * @prop --duet-color-primary: Primary color of the calendar (Duet variable).
+   * @prop --duet-color-text: Text color of the calendar (Duet variable).
+   * @prop --duet-color-overlay: Color of the overlay behind the calendar on small screens (Duet variable).
+   * @prop --duet-font: Font family (Duet variable).
+   * @prop --duet-font-normal: Regular font weight (Duet variable).
+   * @prop --duet-font-bold: Bold font weight (Duet variable).
+   * @prop --duet-color-placeholder: Placeholder color (Duet variable).
+   * @prop --duet-radius: Corner radius of the input, calendar and buttons (Duet variable).
+   * @prop --duet-radius-toggle-focus: Corner radius of the calendar toggle button.
+   * @prop --duet-color-text-active: Text color of the selected day (Duet variable).
+   * @prop --duet-color-button: Background of the buttons in the calendar (Duet variable).
+   * @prop --duet-color-surface: Background of the calendar (Duet variable).
+   * @prop --duet-z-index: `z-index` of the calendar popup (Duet variable).
+   * @prop --duet-z-index-toggle: `z-index` of the calendar toggle button.
+   * @prop --spacing-x: Left padding of the input text.
+   * @prop --spacing-heading: Padding of the calendar heading.
+   * @prop --font-size-heading: Font size of the calendar heading.
+   * @prop --radius-day: Corner radius of a day in the calendar.
+   * @prop --font-size-day: Font size of a day in the calendar.
+   * @prop --font-size-table-header: Font size of the weekday names.
+   * @prop --font-weight-table-header: Font weight of the weekday names.
+   * @prop --focus-outline: Focus outline of the input and the calendar controls.
+   */
   --duet-color-primary: var(--telekom-color-primary-standard);
   --duet-color-text: var(--telekom-color-text-and-icon-standard);
   --duet-color-overlay: var(--telekom-color-background-surface);

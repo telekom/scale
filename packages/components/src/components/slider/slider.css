@@ -10,6 +10,27 @@
  */
 
 :host {
+  /**
+   * @prop --width: Width of the slider. Default: `368px`.
+   * @prop --height-track: Height of the track.
+   * @prop --background-track: Background of the track.
+   * @prop --radius-track: Corner radius of the track and the bar.
+   * @prop --spacing-track: Margin around the track.
+   * @prop --spacing-x-inner-track: Horizontal inset of the area in which the thumbs move.
+   * @prop --background-bar: Color of the filled bar. Use it in place of the deprecated `customColor`.
+   * @prop --radius-thumb: Corner radius of the thumb.
+   * @prop --size-thumb: Width and height of the thumb.
+   * @prop --border-color-thumb: Border color of the thumb.
+   * @prop --background-thumb: Background of the thumb.
+   * @prop --shadow-thumb: Shadow of the thumb.
+   * @prop --color-focus: Color of the focus outline of the thumb.
+   * @prop --spacing-x-step-marks: Horizontal padding of the step marks.
+   * @prop --color-step-mark: Color of the step marks.
+   * @prop --size-step-mark: Width and height of a step mark.
+   * @prop --font-label: Font of the label and the value text.
+   * @prop --font-helper-text: Font of the helper text.
+   * @prop --color-helper-text: Color of the helper text.
+   */
   --width: 368px;
   --height-track: 6px;
   --background-track: var(--telekom-color-ui-faint);

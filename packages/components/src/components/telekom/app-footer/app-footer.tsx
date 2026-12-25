@@ -24,6 +24,9 @@ const readData = (data) => {
   return parsedData;
 };
 
+/**
+ * Deprecated. The old Telekom footer. Use `scale-telekom-footer` with `scale-telekom-footer-content`.
+ */
 @Component({
   tag: 'scale-app-footer',
   styleUrl: 'app-footer.css',

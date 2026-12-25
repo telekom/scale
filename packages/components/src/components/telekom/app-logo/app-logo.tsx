@@ -13,6 +13,9 @@ import { Component, Element, h, Prop } from '@stencil/core';
 import statusNote from '../../../utils/status-note';
 import { HTMLStencilElement } from '@stencil/core/internal';
 
+/**
+ * Deprecated. The old logo. Use `scale-logo`.
+ */
 @Component({
   tag: 'app-logo',
   styleUrl: 'app-logo.css',

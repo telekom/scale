@@ -10,6 +10,26 @@
  */
 
 scale-table {
+  /**
+   * @prop --radius: Corner radius of the table.
+   * @prop --background: Background of the table.
+   * @prop --color: Text color of the table and of the active sort arrow.
+   * @prop --color-hover: Color of the sort arrow on hover.
+   * @prop --color-active: Color of the sort arrow while the header cell is pressed.
+   * @prop --font-size: Font size of the header cells.
+   * @prop --font-weight: Font weight of the footer cells.
+   * @prop --border-bottom-tbody-td: Bottom border of the body cells.
+   * @prop --background-tbody: Background of the `tbody`.
+   * @prop --background-tbody-tr-hover: Background of a body row on hover.
+   * @prop --background-tfoot: Background of the `tfoot`.
+   * @prop --border-bottom-tfoot-td: Bottom border of the footer cells.
+   * @prop --spacing-th-sortable: Padding of sortable header cells (with `show-sort`).
+   * @prop --background-th-sortable-hover: Background of a sortable header cell on hover.
+   * @prop --background-th-sortable-active: Background of a sortable header cell while it is pressed.
+   * @prop --box-shadow-th-sortable-focus: Box shadow (focus ring) of a sortable header cell that has focus.
+   * @prop --background-tr-striped: Background of every second row when `striped` is `true`.
+   * @prop --padding: Padding of the header cells.
+   */
   --radius: var(--telekom-radius-standard) var(--telekom-radius-standard) 0 0;
   --background: var(--telekom-color-ui-state-fill-standard);
   --color: var(--telekom-color-text-and-icon-standard);

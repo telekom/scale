@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. The old page layout with `scale-app-header`. Use `scale-telekom-app-shell`.
+
 ## Properties
 
 | Property              | Attribute                | Description                    | Type      | Default     |

@@ -1,4 +1,15 @@
 :host {
+  /**
+   * @prop --position: CSS `position` of the callout. Default: `absolute`.
+   * @prop --background: Background color of the callout. The `variant` prop sets it.
+   * @prop --color: Text color of the callout. The `variant` prop sets it.
+   * @prop --spacing: Inner padding of the callout.
+   * @prop --min-width: Minimum width and height of the callout.
+   * @prop --aspect-ratio: Aspect ratio of the callout. Default: `1 / 1` (circle).
+   * @prop --font-small: Font of children with the class `scl-callout-text-small`.
+   * @prop --font-medium: Default font of the content.
+   * @prop --font-large: Font of children with the class `scl-callout-text-large`.
+   */
   --position: absolute;
   --background: var(--telekom-color-ui-extra-strong);
   --color: var(--telekom-color-text-and-icon-inverted-standard);

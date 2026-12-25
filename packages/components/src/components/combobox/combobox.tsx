@@ -17,6 +17,19 @@ export interface ComboboxChangeEventDetail {
   value: string;
 }
 
+/**
+ * A text input with a list of options that filters while the user types.
+ * Use it when the user can select one value from a long list of strings, or type a
+ * custom value (set `allowCustom`). Set the options with the `options` property (array of strings).
+ * The list opens on focus and on arrow keys. Enter selects the highlighted option, Escape closes the list.
+ *
+ * @part combobox-container - the outer wrapper of the component
+ * @part label - the `<label>`. It shows only when `label` is set.
+ * @part combobox - the native `<input>` with `role="combobox"`
+ * @part listbox-pad - the positioned wrapper of the option list. It shows only when the list is open and has options.
+ * @part listbox - the option list with `role="listbox"`
+ * @part option - one option in the list
+ */
 @Component({
   tag: 'scale-combobox',
   styleUrl: 'combobox.css',
@@ -28,46 +41,46 @@ export class Combobox {
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
-  /** Combobox label */
+  /** (optional) Visible label text. The label floats above the value when the input has focus or a value. */
   @Prop() label?: string = '';
 
-  /** Accessible name when no visible label is provided */
+  /** (optional) Accessible name of the input (`aria-label`). Use it when there is no visible `label`. */
   @Prop() inputAriaLabel?: string;
 
-  /** ID reference(s) for an external label element */
+  /** (optional) `id` or space-separated `id`s of external elements that label the input (`aria-labelledby`). */
   @Prop() inputAriaLabelledBy?: string;
 
-  /** (optional) Input element id */
+  /** (optional) `id` of the native input. If not set, the component makes a unique id. */
   @Prop() inputId?: string = `combobox-input-${generateUniqueId()}`;
 
   /** (optional) data-qa attribute for automated testing */
   @Prop() dataQa?: string;
 
-  /** Combobox placeholder */
+  /** (optional) Placeholder text of the input. */
   @Prop() placeholder?: string = '';
 
-  /** Available options for the combobox */
+  /** Options of the list, as an array of strings. Set it as a JavaScript property, not as an HTML attribute. */
   @Prop() options: string[] = [];
 
-  /** Current selected value */
+  /** (optional) Selected value. It changes when the user selects an option, or commits a custom value when `allowCustom` is true. */
   @Prop({ mutable: true }) value?: string = '';
 
-  /** Whether the combobox is disabled */
+  /** (optional) If `true`, the user can not use the combobox. */
   @Prop() disabled?: boolean = false;
 
-  /** Whether to allow custom values not in the options list (default: false) */
+  /** (optional) If `true`, the user can enter a value that is not in `options`. The value is set on Enter or on blur. Default: `false`. */
   @Prop() allowCustom?: boolean = false;
 
-  /** Helper text shown below the combobox */
+  /** (optional) Text that shows below the combobox. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string = '';
 
-  /** Invalid state */
+  /** (optional) If `true`, the combobox shows the invalid (error) state and sets `aria-invalid`. The helper text uses the `danger` variant. */
   @Prop() invalid?: boolean = false;
 
-  /** Required state */
+  /** (optional) If `true`, the native input is required for form validation. */
   @Prop() required?: boolean = false;
 
-  /** Custom filtering function */
+  /** (optional) Function that decides if an option shows for the typed text: `(option: string, query: string) => boolean`. If not set, the component shows options that contain the text (case-insensitive). Set it as a JavaScript property. */
   @Prop() filterFunction?: (option: string, query: string) => boolean;
 
   @State() isOpen = false;
@@ -76,7 +89,7 @@ export class Combobox {
   @State() inputValue = '';
   @State() hasFocus = false;
 
-  /** Emitted when the value changes */
+  /** Emitted when the value changes: when the user selects an option, or commits a custom value. `detail`: `{ value: string }`. */
   @Event({ eventName: 'scale-change' })
   scaleChange: EventEmitter<ComboboxChangeEventDetail>;
 

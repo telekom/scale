@@ -39,6 +39,26 @@ export interface BeforeCloseEventDetail {
   - [ ] put animations in tokens
  */
 
+/**
+ * Modal is a dialog window over the page. The user must react to it before going back to the page.
+ * Use it for short tasks or decisions, for example to confirm a delete action.
+ * Set `opened` to open and close it. The modal traps the keyboard focus while it is open.
+ * The user can close it with the close button, the Escape key or a click on the backdrop; listen to `scale-before-close` to stop this.
+ * On close, the modal moves the focus back to the element that had it before the modal opened.
+ *
+ * @slot - The content of the modal body.
+ * @slot action - Action buttons in the footer, for example `scale-button` elements. Put the main action last.
+ * @slot close-icon - The icon of the close button. Default: `scale-icon-action-circle-close`.
+ * @part base - The outer container (backdrop and window). It also gets the part name `open` when open.
+ * @part backdrop - The backdrop behind the window. A click on it closes the modal.
+ * @part window - The dialog window (`role="dialog"`). It also gets the part name `size-<size>`.
+ * @part header - The header with heading and close button. It also gets the part name `has-scroll` when the body scrolls.
+ * @part heading - The heading (`h2`).
+ * @part close-button - The close button.
+ * @part body-wrapper - The scrollable wrapper of the body. It also gets the part name `has-body` when the default slot has content.
+ * @part body - The wrapper of the default slot. It also gets the part name `has-body` when the slot has content.
+ * @part actions - The footer with the `action` slot. It also gets the part names `align-<align-actions>`, `has-actions` and `has-scroll`.
+ */
 @Component({
   tag: 'scale-modal',
   styleUrl: './modal.css',
@@ -46,25 +66,25 @@ export interface BeforeCloseEventDetail {
 })
 export class Modal {
   @Element() hostElement: HTMLElement;
-  /** Modal heading */
+  /** Heading text of the modal. It is also the accessible name of the dialog. Always set it. */
   @Prop() heading: string;
-  /** (optional) Modal size */
+  /** (optional) Maximum width of the window: `small` (6 columns), `default` (8 columns) or `large` (12 columns). */
   @Prop() size?: string = 'default';
-  /** (optional) If `true`, the Modal is open. */
+  /** (optional) If `true`, the modal is open. Set it to open or close the modal. The modal sets it to `false` when the user closes it. */
   @Prop({ reflect: true, mutable: true }) opened?: boolean = false;
-  /** (optional) Transition duration */
+  /** (optional) Duration of the open and close animation, in milliseconds. */
   @Prop() duration?: number = 200;
-  /** (optional) Label for close button */
+  /** (optional) Accessible name (`aria-label`) of the close button. Translate it for your language. */
   @Prop() closeButtonLabel?: string = 'Close';
-  /** (optional) title for close button */
+  /** (optional) Tooltip text (`title`) of the close button. Translate it for your language. */
   @Prop() closeButtonTitle?: string = 'Close';
-  /** (optional) hide close button */
+  /** (optional) If `true`, the modal has no close button. Then give the user another way to close it, for example a button in the `action` slot. */
   @Prop() omitCloseButton?: boolean = false;
-  /** (optional) Alignment of action buttons */
+  /** (optional) Alignment of the buttons in the `action` slot: `right` or `left`. */
   @Prop() alignActions?: 'right' | 'left' = 'right';
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** (optional) allow to inject css style {overflow: hidden} to body when modal is open */
+  /** (optional) If `true`, the modal sets `overflow: hidden` on `document.body` while it is open, so the page does not scroll. The modal restores the old value when it closes. */
   @Prop() allowInjectingStyleToBody: boolean = false;
 
   /** What actually triggers opening/closing the modal */
@@ -78,14 +98,14 @@ export class Modal {
   /** store document body original overflow style if applicable, this is useful when modal opens and inject overflow style to body */
   @State() bodyOverflowValue: string = '';
 
-  /** Fires when the modal has been opened */
+  /** Fires when the modal is open and the open animation is complete. `detail` is empty. */
   @Event({ eventName: 'scale-open' }) scaleOpen: EventEmitter<void>;
 
-  /** Fires on every close attempt. Calling `event.preventDefault()` will prevent the modal from closing */
+  /** Fires when the user tries to close the modal. `detail.trigger` is `CLOSE_BUTTON`, `ESCAPE_KEY` or `BACKDROP`. Call `event.preventDefault()` to keep the modal open. It does not fire when you set `opened` to `false`. */
   @Event({ eventName: 'scale-before-close' })
   scaleBeforeClose: EventEmitter<BeforeCloseEventDetail>;
 
-  /** Fires when the modal has been closed */
+  /** Fires when the modal is closed and the close animation is complete. `detail` is empty. */
   @Event({ eventName: 'scale-close' }) scaleClose: EventEmitter<void>;
 
   private closeButton: HTMLButtonElement | HTMLScaleButtonElement;

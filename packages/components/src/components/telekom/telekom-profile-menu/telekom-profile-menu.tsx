@@ -43,6 +43,13 @@ const readData = (data) => {
   return parsedData;
 };
 
+/**
+ * The profile (user) menu for the `functions` slot of `scale-telekom-header`.
+ * It renders a user icon with a label. On desktop it opens a dropdown, on mobile a full-screen flyout.
+ * When `logged-in` is not set, the menu shows a login text, a login button, a help link and a register link.
+ * When `logged-in` is set, it shows the user info, the service links, a login settings link and a logout button.
+ * Put it in a `scale-telekom-nav-list` with `variant="functions"`. The component has no shadow DOM.
+ */
 @Component({
   tag: 'scale-telekom-profile-menu',
   styleUrl: 'telekom-profile-menu.css',
@@ -55,37 +62,61 @@ export class TelekomProfileMenu {
   userMenuMobileTrigger?: HTMLButtonElement;
   userMenuMobileFlyout?: HTMLScaleTelekomNavFlyoutElement;
 
+  /** Visible text next to the user icon, for example "Login" or the user name. */
   @Prop() label: string;
+  /** (optional) Text for screen readers in place of `label`. When set, `label` is hidden from screen readers. */
   @Prop() accessibilityLabel?: string;
 
+  /** Accessible label of the close button of the mobile flyout. Change it to translate the text. */
   @Prop() closeMenuAccessibilityLabel: string;
 
+  /** App name shown in the heading of the mobile flyout. */
   @Prop() appName: string;
+  /** Heading of the login content (logged out), for example the name of the service. */
   @Prop() serviceName: string;
+  /** Text below `serviceName` in the login content (logged out). */
   @Prop() serviceDescription: string;
+  /** Set to `true` when the user is logged in. The icon gets a check mark and the menu shows the user content. */
   @Prop() loggedIn: boolean;
 
+  /** (optional) URL of the login button. Default is `https://www.telekom.de`. */
   @Prop() loginUrl?: string;
+  /** Text of the login button. */
   @Prop() loginLabel: string;
 
+  /** (optional) URL of the login help link. Default is `https://www.telekom.de`. */
   @Prop() loginHelpUrl?: string;
+  /** Text of the login help link. */
   @Prop() loginHelpLabel: string;
 
+  /** Text above the register link, for example "No account yet?". */
   @Prop() registerHeadline: string;
+  /** (optional) URL of the register link. Default is `https://www.telekom.de`. */
   @Prop() registerUrl?: string;
+  /** Text of the register link. */
   @Prop() registerLabel: string;
 
+  /** User info shown at the top of the logged-in menu. An object `{ name, email }`, or the same object as a JSON string. */
   @Prop() userInfo: any;
+  /**
+   * Links of the logged-in menu. An array, or the same array as a JSON string.
+   * Each entry: `{ name, href?, target?, icon?, iconPosition?, onClick? }`. `icon` is a Scale icon name without the `scale-icon-` prefix (for example `service-settings`). `iconPosition` is `prefix` (default) or `suffix`.
+   */
   @Prop() serviceLinks: any;
 
+  /** (optional) Text of the login settings link. Default is "Login-Settings". */
   @Prop() loginSettingsLabel?: string;
+  /** (optional) URL of the login settings link. Default is the Telekom account manager. */
   @Prop() loginSettingsUrl?: string;
+  /** Set to `true` to hide the login settings link. */
   @Prop() hideLoginSettings: boolean;
 
+  /** Text of the logout button. Default is "Logout". */
   @Prop() logoutLabel: string;
+  /** (optional) URL of the logout button. Default is the Telekom logout URL. */
   @Prop() logoutUrl?: string;
   /**
-   * Function called when the user clicks the logout button.
+   * (optional) Function called when the user clicks the logout button.
    * Set it as a property, e.g. `profileMenu.logoutHandler = () => {}`.
    * If it is not a function, the button goes to `logoutUrl`.
    */

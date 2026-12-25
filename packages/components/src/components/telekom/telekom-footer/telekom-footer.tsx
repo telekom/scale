@@ -13,6 +13,13 @@ import { Component, h, Host, Element } from '@stencil/core';
 import { HTMLStencilElement, Prop } from '@stencil/core/internal';
 import cx from 'classnames';
 
+/**
+ * The Telekom page footer. Put one `scale-telekom-footer-content` element inside it.
+ * The `standard` type has a dark background with the logo. The `minimal` type has a light background and no logo.
+ * The component has no shadow DOM. It styles the `a`, `span` and `ul[slot="navigation"]` elements in the footer content.
+ *
+ * @slot - One `scale-telekom-footer-content` element.
+ */
 @Component({
   tag: 'scale-telekom-footer',
   styleUrl: 'telekom-footer.css',
@@ -20,6 +27,7 @@ import cx from 'classnames';
 })
 export class TelekomFooter {
   @Element() hostElement: HTMLStencilElement;
+  /** (optional) Footer style: `standard` (dark background with logo) or `minimal` (light background, no logo, less space). */
   @Prop({ reflect: true }) type: 'standard' | 'minimal' = 'standard';
   render() {
     return (

@@ -12,6 +12,9 @@
 import { Component, h, Prop, State, Watch } from '@stencil/core';
 import { MenuItem } from '../app-interfaces';
 
+/**
+ * Deprecated. Internal part of `scale-app-header` (mobile sector navigation). Use `scale-telekom-header`.
+ */
 @Component({
   tag: 'app-navigation-sector-mobile',
   styleUrl: 'app-navigation-sector-mobile.css',

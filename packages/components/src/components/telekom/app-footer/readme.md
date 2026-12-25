@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. The old Telekom footer. Use `scale-telekom-footer` with `scale-telekom-footer-content`.
+
 ## Properties
 
 | Property              | Attribute                | Description                    | Type     | Default                   |

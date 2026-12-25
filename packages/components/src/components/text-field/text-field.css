@@ -10,6 +10,49 @@
  */
 
 scale-text-field {
+  /**
+   * @prop --transition: Base transition. It is the default of the other transition variables.
+   * @prop --radius: Corner radius of the input.
+   * @prop --border: Border of the input.
+   * @prop --border-error: Border of the input in the invalid state (`invalid` or `variant="danger"`).
+   * @prop --border-success: Border of the input when `variant` is `success`.
+   * @prop --border-warning: Border of the input when `variant` is `warning`.
+   * @prop --border-color-hover: Border color of the input on hover.
+   * @prop --border-color-focus: Border color of the input on focus.
+   * @prop --border-color-disabled: Border color in the disabled state.
+   * @prop --background-color-hover: Background of the input on hover.
+   * @prop --background-color-disabled: Background in the disabled state.
+   * @prop --focus-outline: Focus outline of the input.
+   * @prop --height: Height of the input.
+   * @prop --min-height: Minimum height of the input.
+   * @prop --spacing-x: Horizontal indent of the label.
+   * @prop --color-disabled: Text color in the disabled state.
+   * @prop --background-readonly: Background in the read-only state.
+   * @prop --spacing-y-meta: Space above the helper text and the counter.
+   * @prop --color-meta: Text color of the input value, the helper text area and the counter.
+   * @prop --color-meta-error: Color of the counter and the helper text in the invalid state.
+   * @prop --spacing-control: Padding of the input.
+   * @prop --transition-control: Transition of the input.
+   * @prop --background-control: Background of the input.
+   * @prop --margin-bottom-control: Space below the input when it has a helper text.
+   * @prop --transition-counter: Transition of the counter.
+   * @prop --color-counter-error: Color of the counter in the invalid state.
+   * @prop --font-size-helper-text: Font size of the helper text.
+   * @prop --line-height-helper-text: Line height of the helper text.
+   * @prop --font-weight-helper-text: Font weight of the helper text.
+   * @prop --color-helper-text: Color of the `informational` helper text.
+   * @prop --color-helper-text-error: Color of the helper text in the invalid state.
+   * @prop --color-helper-text-success: Color of the `success` helper text.
+   * @prop --color-helper-text-warning: Color of the `warning` helper text.
+   * @prop --color-helper-text-neutral: Color of the `neutral` helper text.
+   * @prop --helper-text-icon-size: Size of the helper text icon.
+   * @prop --transition-placeholder: Transition of the placeholder.
+   * @prop --color-placeholder: Color of the placeholder.
+   * @prop --color-label: Color of the label.
+   * @prop --color-label-readonly: Color of the label and value in the read-only state.
+   * @prop --z-index-label: `z-index` of the label.
+   * @prop --transition-label: Transition of the floating label.
+   */
   --transition: all var(--telekom-motion-duration-transition)
     var(--telekom-motion-easing-standard);
   --radius: var(--telekom-radius-standard);

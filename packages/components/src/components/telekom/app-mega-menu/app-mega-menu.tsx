@@ -14,6 +14,9 @@ import { MenuItem } from '../app-interfaces';
 import { HTMLStencilElement } from '@stencil/core/internal';
 import statusNote from '../../../utils/status-note';
 
+/**
+ * Deprecated. Internal part of `scale-app-header`. Use `scale-telekom-header` with `scale-telekom-mega-menu`.
+ */
 @Component({
   tag: 'app-mega-menu',
   styleUrl: 'app-mega-menu.css',
@@ -24,6 +27,7 @@ export class MegaMenu {
   @Prop() hide: () => void;
   @Prop() activeRouteId: string;
   // DEPRECATED - active should replace isActive
+  /** @deprecated Use `active`. */
   @Prop() isActive: boolean;
   @Prop() active: boolean;
   hasCustomBody: boolean;

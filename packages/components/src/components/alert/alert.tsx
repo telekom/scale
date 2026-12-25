@@ -21,6 +21,15 @@ import {
 import { HTMLStencilElement } from '@stencil/core/internal';
 import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
+
+/**
+ * Alert shows a short message box with a headline and a close control.
+ * The component is a work in progress (it logs a WIP note in the console).
+ * For production use, prefer `scale-notification`.
+ *
+ * @slot - The message text below the headline.
+ * @slot close - Content of the close control. If you do not use this slot, the close control shows the letter "x".
+ */
 @Component({
   tag: 'scale-alert',
   styleUrl: './alert.css',
@@ -28,13 +37,13 @@ import statusNote from '../../utils/status-note';
 })
 export class Alert {
   @Element() hostElement: HTMLStencilElement;
-  /** (optional) Alert size */
+  /** (optional) Size modifier. The value is added as the CSS class `alert--size-<value>`. The CSS defines no sizes at the moment. */
   @Prop() size?: string = '';
-  /** (optional) Alert variant */
+  /** (optional) Color variant of the alert: `primary`, `secondary`, `danger`, `success` or `info`. */
   @Prop() variant?: string = '';
-  /** (optional) Alert title */
+  /** (optional) Headline text of the alert. */
   @Prop({ reflect: true }) headline: string;
-  /** (optional) Alert opened */
+  /** (optional) If `true`, the alert is visible. If `false`, the alert renders nothing. Clicking the close control sets it to `false`. */
   @Prop({ reflect: true }) opened: boolean;
 
   @Watch('opened')
@@ -46,7 +55,7 @@ export class Alert {
     }
   }
 
-  /** (optional) Alert timeout in milliseconds, `true` closes the alert after 2000 ms */
+  /** (optional) Closes the alert automatically. Set a number to close after this time in milliseconds. Set `true` to close after 2000 ms. Set `false` to keep the alert open. */
   @Prop() timeout?: boolean | number = false;
 
   @Watch('timeout')
@@ -56,7 +65,7 @@ export class Alert {
     }
   }
 
-  /** (optional) Alert icon */
+  /** (optional) Text content of the icon area in front of the headline. The component writes the value as text; it does not render an icon by name. */
   @Prop() icon?: string = '';
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
@@ -90,7 +99,7 @@ export class Alert {
     this.opened = false;
   };
 
-  /** Alert method: open() */
+  /** Opens the alert (sets `opened` to `true`). */
   @Method()
   async open() {
     this.opened = true;

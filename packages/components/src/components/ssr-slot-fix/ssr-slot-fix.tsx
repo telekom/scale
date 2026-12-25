@@ -11,6 +11,9 @@
 
 import { Component, h, Host } from '@stencil/core';
 
+/**
+ * Internal. A wrapper that renders its default slot. It fixes slotted content in server-side rendering. Do not use it directly.
+ */
 @Component({
   tag: 'scale-ssr-slot-fix',
 })

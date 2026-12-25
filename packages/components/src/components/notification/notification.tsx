@@ -38,6 +38,23 @@ const iconVariantNameMap = {
   danger: 'scale-icon-alert-error',
 };
 
+/**
+ * Notification shows a short message about the state of the system, for example an error or a success.
+ * Use `type` for the form: `inline` (in the content), `banner` (at the top of the page) or `toast` (floating, temporary).
+ * Set `opened` to show it. Put the message in the `heading` prop or slot and in the `text` slot.
+ * The component has no default slot; content without a `slot` attribute is not shown.
+ *
+ * @slot heading - Heading content. Use it instead of the `heading` prop for rich content.
+ * @slot text - The message text below the heading, for example a `<p>` or a `scale-link`.
+ * @slot icon - A custom icon. Default: an icon that matches `variant`.
+ * @slot close-icon - A custom icon for the close button. Default: `scale-icon-action-circle-close`.
+ * @part base - The notification box. It also gets the part names `type-<type>`, `variant-<variant>`, `open`, and `in` or `out` during the animation.
+ * @part icon - The wrapper of the icon.
+ * @part body - The wrapper of heading and text.
+ * @part heading - The heading (`role="heading"`).
+ * @part text - The wrapper of the `text` slot. Only present when the `text` slot is used.
+ * @part close-button - The close button (`scale-button`). Only present when `dismissible` is `true`.
+ */
 @Component({
   tag: 'scale-notification',
   styleUrl: './notification.css',
@@ -46,30 +63,30 @@ const iconVariantNameMap = {
 export class Notification {
   @Element() hostElement: HTMLElement;
 
-  /** Heading */
+  /** Heading text of the notification. Keep it short. */
   @Prop() heading: string;
-  /** (optional) Type */
+  /** (optional) Form of the notification: `inline` (in the page content, next to the related element), `banner` (full width at the top of the page or section, with shadow) or `toast` (floating, temporary message with a fixed width). The component does not position itself; place a toast with your own CSS. */
   @Prop() type?: 'inline' | 'banner' | 'toast' = 'inline';
-  /** (optional) Variant */
+  /** (optional) Meaning and color of the notification: `informational`, `success`, `warning` or `danger`. It also sets the default icon. */
   @Prop() variant?: 'danger' | 'warning' | 'success' | 'informational' =
     'informational';
-  /** (optional) Visible */
+  /** (optional) If `true`, the notification is visible. Set it to show or hide the notification. The component sets it to `false` when the user closes it or the `delay` ends. */
   @Prop({ reflect: true, mutable: true }) opened?: boolean;
-  /** (optional) Show the close button */
+  /** (optional) If `true`, the notification shows a close button. */
   @Prop() dismissible?: boolean = false;
-  /** (optional) Time in milliseconds until it closes by itself */
+  /** (optional) Time in milliseconds until the notification closes by itself. Use it for toasts. Do not use it for messages that the user must read or act on. */
   @Prop() delay?: number;
-  /** @deprecated - ariaRole should replace innerAriaLive */
+  /** @deprecated Use `inner-role` instead. The value `polite` sets `inner-role` to `status`. */
   @Prop() innerAriaLive?: string = 'assertive';
-  /** (optional) string prepended to the heading */
+  /** (optional) ARIA role of the notification: `alert` (screen readers announce it at once; use it for important and urgent messages) or `status` (screen readers announce it when idle; use it for other messages). */
   @Prop() innerRole?: 'alert' | 'status' = 'alert';
-  /** (optional) Label for close button */
+  /** (optional) Accessible label of the close button icon. Translate it for your language. */
   @Prop() closeButtonLabel?: string = 'Close';
-  /** (optional) `title` for close button */
+  /** (optional) Accessibility title of the close button icon. Translate it for your language. */
   @Prop() closeButtonTitle?: string = 'Close';
-  /** Default aria-level for heading */
+  /** Heading level (`aria-level`) of the heading, from 1 to 6. Set it so the heading fits the heading structure of the page. */
   @Prop() headingLevel: number = 2;
-  /** (optional) string prepended to the heading */
+  /** (optional) Text that screen readers read before the heading, for example "Error". The accessible name of the heading is `<aria-heading> <heading>`. Set it to match `variant` and translate it for your language. */
   @Prop() ariaHeading?: string = 'Information';
 
   /** (optional) Injected styles */
@@ -81,12 +98,12 @@ export class Notification {
   @State() hasTextSlot: boolean = false;
   // @State() hasActionSlot: boolean = false; // unused for now
 
-  /** Fires after the notification has been opened  */
+  /** Fires when the notification is open and the open animation is complete. `detail` is empty. */
   @Event({ eventName: 'scale-open' }) scaleOpen: EventEmitter<void>;
-  /** Fires on every close attempt. Calling `event.preventDefault()` will prevent the modal from closing */
+  /** Fires before the notification closes. `detail.trigger` is `CLOSE_BUTTON`, `ATTRIBUTE` (you set `opened` to `false`) or `TIMEOUT` (the `delay` ended). Call `event.preventDefault()` to keep the notification open. */
   @Event({ eventName: 'scale-before-close' })
   scaleBeforeClose: EventEmitter<BeforeCloseEventDetail>;
-  /** Fires after the notification has been closed */
+  /** Fires when the notification is closed and the close animation is complete. `detail` is empty. */
   @Event({ eventName: 'scale-close' }) scaleClose: EventEmitter<void>;
 
   private lastCloseEventTrigger: CloseEventTrigger | null = null;

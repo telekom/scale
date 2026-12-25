@@ -19,6 +19,12 @@
 @import url('../../../global/custom-media.css');
 
 .scale-telekom-nav-list {
+  /**
+   * @prop --width: Width of the list.
+   * @prop --height: Height of the list.
+   * @prop --spacing-x-start: Start margin (left in left-to-right text) of the list.
+   * @prop --flex-direction: Flex direction of the items: `row` (default) or `column`.
+   */
   /* TODO is width and height really needed? */
   --width: 100%;
   --height: 100%;

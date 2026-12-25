@@ -16,6 +16,27 @@
 */
 
 :host {
+  /**
+   * @prop --font-weight: Font weight of the link text. Default: inherited.
+   * @prop --spacing-x-icon: Space between the text and the icon.
+   * @prop --line-offset: Offset of the underline, used to compute the bottom margin of the host.
+   * @prop --color: Text color of the link.
+   * @prop --line-thickness-initial: Thickness of the underline. Set `0` to remove the initial underline. The other states use it as default.
+   * @prop --color-visited: Text color of a visited link.
+   * @prop --color-line-visited: Underline color of a visited link.
+   * @prop --line-thickness-visited: Underline thickness of a visited link.
+   * @prop --color-hover: Text color on hover.
+   * @prop --color-line-hover: Underline color on hover.
+   * @prop --line-thickness-hover: Underline thickness on hover.
+   * @prop --color-focus-outline: Color of the focus outline.
+   * @prop --color-focus: Text color when the link has focus.
+   * @prop --color-line-focus: Underline color when the link has focus.
+   * @prop --line-thickness-focus: Underline thickness when the link has focus.
+   * @prop --color-active: Text color when pressed.
+   * @prop --color-line-active: Underline color when pressed.
+   * @prop --line-thickness-active: Underline thickness when pressed.
+   * @prop --color-disabled: Text color of a disabled link.
+   */
   --font-weight: ;
   --spacing-x-icon: var(--telekom-spacing-composition-space-03);
   --line-offset: 0.0625em;

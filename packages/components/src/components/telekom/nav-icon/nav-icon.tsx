@@ -14,21 +14,26 @@ import classNames from 'classnames';
 import { renderIcon } from '../../../utils/render-icon';
 import statusNote from '../../../utils/status-note';
 
+/**
+ * Deprecated. Internal part of `scale-app-header` (icon navigation item). Use `scale-telekom-header` with `scale-telekom-nav-item`.
+ */
 @Component({
   tag: 'scale-nav-icon',
   styleUrl: './nav-icon.css',
 })
 export class NavIcon {
   @Element() host: HTMLElement;
-  /** (optional) if this item is active */
   // DEPRECATED - active should replace isActive
+  /** @deprecated Use `active`. */
   @Prop() isActive: boolean;
+  /** (optional) if this item is active */
   @Prop() active: boolean;
   /** (optional) href value */
   @Prop() href?: string = 'javascript:void(0);';
   @Prop() clickLink: any;
   @Prop() icon: string;
   // DEPRECATED - mobileMenuOpen should replace isMobileMenuOpen
+  /** @deprecated Use `mobileMenuOpen`. */
   @Prop() isMobileMenuOpen?: boolean = false;
   @Prop() mobileMenuOpen?: boolean = false;
   @Prop() refMobileMenuToggle?: any;

@@ -12,6 +12,14 @@
 import { Component, h, Host, Element, State } from '@stencil/core';
 import { HTMLStencilElement } from '@stencil/core/internal';
 
+/**
+ * A mega menu shows the second and third navigation levels in a grid of columns.
+ * Put it in a `scale-telekom-nav-flyout` of a main navigation item in `scale-telekom-header`.
+ * Put up to about five `scale-telekom-mega-menu-column` elements inside it. With more than four columns, the first column starts further left.
+ * The component has no shadow DOM.
+ *
+ * @slot - The `scale-telekom-mega-menu-column` elements.
+ */
 @Component({
   tag: 'scale-telekom-mega-menu',
   styleUrl: 'telekom-mega-menu.css',

@@ -24,6 +24,9 @@ import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
 import { emitEvent } from '../../utils/utils';
 
+/**
+ * Deprecated. A floating message with a variant that hides after a set time. Use `scale-notification`.
+ */
 @Component({
   tag: 'scale-notification-toast',
   styleUrl: './notification-toast.css',
@@ -37,12 +40,12 @@ export class NotificationToast {
   @Prop({ reflect: true }) opened?: boolean;
   /** (optional) Animated toast */
   @Prop() animated?: boolean = true;
-  /** (optional) Alignment choose for top and bottom */
+  /** (optional) Corner of the viewport where the toast shows: `top-right`, `top-left`, `bottom-right` or `bottom-left`. */
   @Prop() alignment?:
     'bottom-right' | 'bottom-left' | 'top-right' | 'top-left' = 'top-right';
-  /** (optional) Toast position at the top */
+  /** (optional) Distance in pixels from the top or bottom edge of the viewport (the edge comes from `alignment`). */
   @Prop() positionVertical?: number = 12;
-  /** (optional) Toast position right */
+  /** (optional) Distance in pixels from the left or right edge of the viewport (the edge comes from `alignment`). */
   @Prop() positionHorizontal?: number = 12;
   /** (optional) Toast auto hide */
   @Prop() autoHide?: boolean = false;

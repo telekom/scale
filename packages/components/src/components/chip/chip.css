@@ -10,6 +10,13 @@
  */
 
 :host {
+  /**
+   * @prop --height: Height of the chip.
+   * @prop --color-focus: Color of the focus outline of the chip.
+   * @prop --focus-outline: Focus outline of the dismiss button.
+   * @prop --background-standard-selected: Background of a selected chip.
+   * @prop --color-standard-selected: Text color of a selected chip.
+   */
   --height: 32px;
 
   --font-size: var(--telekom-typography-font-size-body);

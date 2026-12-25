@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. Internal part of `scale-app-header` (mobile main navigation). Use `scale-telekom-header` with `scale-telekom-mobile-menu`.
+
 ## Properties
 
 | Property        | Attribute         | Description | Type         | Default     |

@@ -28,6 +28,14 @@ const buttonIconSizeMap = {
   large: 20,
 };
 
+/**
+ * Button starts an action, for example "Save" or "Send".
+ * If you set `href`, the button renders a link (`<a>`) with the look of a button.
+ * The button works in a native `<form>`: it submits or resets the form like a native button.
+ *
+ * @slot - The label of the button. You can add a `scale-icon-*` element before or after the text. For an icon-only button, put only the icon in the slot and set `icon-only` and `inner-aria-label`.
+ * @part base - The inner `<button>` or `<a>` element. It also gets the part names `variant-<variant>`, `icon-only`, `before` or `after` (icon position) and `disabled`, according to the props.
+ */
 @Component({
   tag: 'scale-button',
   styleUrl: 'button.css',
@@ -36,33 +44,33 @@ const buttonIconSizeMap = {
 export class Button {
   @Element() hostElement: HTMLElement;
 
-  /** (optional) The size of the button */
+  /** (optional) Size of the button: `large` (default) or `small`. The button also sets the size of slotted `scale-icon-*` elements that have the default size (`small`: 16, `large`: 20). */
   @Prop() size?: 'small' | 'large' = 'large';
-  /** (optional) Button variant */
+  /** (optional) Visual style of the button: `primary`, `secondary`, `secondary-white` or `ghost`. Use `primary` for the main action of the view (max. one per view) and `secondary` for other actions. Use `secondary-white` on dark or colored backgrounds. Use `ghost` for actions with low emphasis. */
   @Prop() variant?: string = 'primary';
-  /** (optional) If `true`, the button is disabled */
+  /** (optional) If `true`, the user can not use the button and click events are stopped. With `href`, the link loses its `href` and gets `aria-disabled="true"`. */
   @Prop() disabled?: boolean = false;
-  /** (optional) Button type */
+  /** (optional) The `type` of the inner `<button>`: `button`, `submit` or `reset`. Inside a form, a button without `type` submits the form (native behavior). Set `button` for buttons that must not submit. Has no effect when `href` is set. */
   @Prop() type?: 'reset' | 'submit' | 'button';
   /** (optional) The name of the button, submitted as a pair with the button's `value` as part of the form data */
   @Prop() name?: string;
   /** (optional) Defines the value associated with the button's `name` */
   @Prop() value?: string;
-  /** (optional) Set to `true` when the button contains only an icon */
+  /** (optional) Set to `true` when the button contains only an icon and no text. The button becomes square. Also set `inner-aria-label` to give the button an accessible name. */
   @Prop() iconOnly?: boolean = false;
-  /** (optional) Icon position related to the label */
+  /** (optional) Position of the icon relative to the label: `before` or `after`. It sets the spacing. If the last child is a `scale-icon-*` element, the button sets `after` automatically. */
   @Prop({ reflect: true }) iconPosition: 'before' | 'after' = 'before';
-  /** (optional) When present, an <a> tag will be used */
+  /** (optional) URL of a link. When set, the button renders an `<a>` element instead of a `<button>`. Use it for navigation that must look like a button. */
   @Prop() href?: string;
-  /** (optional) The target attribute for the <a> tag */
+  /** (optional) The `target` of the link (for example `_blank`). Used only with `href`. With `_blank`, the link gets `rel="noopener noreferrer"`. */
   @Prop() target?: string = '_self';
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** (optional) Name of a file to be downloaded */
+  /** (optional) The `download` attribute of the link: the file name for the download. Used only with `href`. */
   @Prop() download?: string;
-  /** (optional) Set `tabindex` in the inner button or link element */
+  /** (optional) The `tabindex` of the inner `<button>` or `<a>` element. Use `-1` to remove the button from the tab order. */
   @Prop() innerTabindex?: number;
-  /** (optional) Button aria-label */
+  /** (optional) The `aria-label` of the inner `<button>` or `<a>` element. Required for icon-only buttons. */
   @Prop() innerAriaLabel?: string;
 
   private focusableElement: HTMLElement;
@@ -84,6 +92,7 @@ export class Button {
     }
   }
 
+  /** Moves the keyboard focus to the inner `<button>` or `<a>` element. */
   @Method()
   async setFocus() {
     this.focusableElement.focus();

@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Internal. Renders a `scale-telekom-footer` from the data props of the deprecated `scale-app-footer` (`footer-navigation`, `copyright`). Use `scale-telekom-footer` with slotted content in new code.
+
 ## Properties
 
 | Property           | Attribute           | Description | Type                      | Default                   |

@@ -12,6 +12,14 @@
 import { Component, Element, h, Host, Prop } from '@stencil/core';
 import classNames from 'classnames';
 
+/**
+ * Notification badge shows a dot or a small number on an icon or a text, for example the number of unread messages.
+ * Put the icon or text in the default slot.
+ * For types `icon` and `text`, the component wraps the content in a focusable element (`tabindex="0"`) that calls `clickHandler` on click.
+ *
+ * @slot - The element that gets the badge: an icon (`type="icon"` or `nav-icon`) or a text (`type="text"`).
+ * @slot after-badge - Content after the badge, for example a text label next to the icon.
+ */
 @Component({
   tag: 'scale-notification-badge',
   styleUrl: './notification-badge.css',
@@ -19,13 +27,13 @@ import classNames from 'classnames';
 })
 export class NotificationBadge {
   @Element() hostElement: HTMLElement;
-  /** (optional) Text that is displayed in the badge */
+  /** (optional) Number shown in the badge. If the number has more characters than `max-characters`, it is shortened with a unit (for example `1.5k`). If not set, the badge shows a small dot. */
   @Prop() label: number;
-  /** (optional) Maximal number of characters displayed in the badge */
+  /** (optional) Maximum number of characters of `label`. Longer numbers are shortened with a unit (k, M, G, ...). */
   @Prop() maxCharacters: number = 3;
-  /** (optional) Setting/Slotcontent in which the badge is used */
+  /** (optional) Content type in the default slot. It sets the badge position: `icon` (on an icon), `text` (after a text) or `nav-icon` (on an icon in a navigation). With `nav-icon`, the component renders no focusable wrapper and no click handler. */
   @Prop() type: 'icon' | 'text' | 'nav-icon' = 'icon';
-  /** (optional) Handle click on the badge and surroundet slot elements */
+  /** (optional) Function that the component calls on a click on the badge and the slotted content. Set it as a JavaScript property, not as an HTML attribute. Not used with `type="nav-icon"`. */
   @Prop() clickHandler: any;
 
   getBadgeLabel() {

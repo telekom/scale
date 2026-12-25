@@ -10,6 +10,19 @@
  */
 
 :host {
+  /**
+   * @prop --max-width: Maximum width of the list. In the collapsible state it is `none`.
+   * @prop --spacing-indent: Left padding of the entries and the toggle button.
+   * @prop --spacing-collapsible: Horizontal padding of the component in the collapsible state.
+   * @prop --opacity-chevron: Opacity of the chevron icon of closed `scale-sidebar-nav-collapsible` children (on devices with hover). Default is 0 (hidden until hover); 1 in the collapsible state.
+   * @prop --left-current-border: Horizontal position of the vertical bar that marks the active entry.
+   * @prop --color-hover: Text color of the toggle button on hover.
+   * @prop --color-active: Text color of the toggle button while it is pressed.
+   * @prop --focus-outline: Outline of the toggle button when it has focus.
+   * @prop --color-toggle-button: Text color of the toggle button.
+   * @prop --border-y-toggle-button: Top and bottom border of the toggle button.
+   * @prop --radius-toggle-button: Corner radius of the toggle button.
+   */
   --max-width: 15rem;
   --spacing-indent: var(--telekom-spacing-composition-space-08);
   --spacing-collapsible: var(--telekom-spacing-composition-space-06);

@@ -28,6 +28,14 @@ export interface InputChangeEventDetail {
   value: string | number | boolean | undefined | null;
 }
 
+/**
+ * Deprecated: use `scale-dropdown-select` for new projects.
+ * A native `<select>` with the Scale style and a floating label. Put `<option>` elements in the default slot.
+ * The component has no shadow DOM.
+ *
+ * @slot - the `<option>` elements of the select
+ * @slot icon - icon that replaces the default arrow icon
+ */
 @Component({
   tag: 'scale-dropdown',
   styleUrl: './dropdown.css',
@@ -46,19 +54,20 @@ export class Dropdown {
   @Prop() helperText?: string = '';
   /** @deprecated - invalid should replace status */
   @Prop() status?: string = '';
-  /** @deprecated */
+  /** @deprecated - it has no effect. Use CSS overrides to change the size. */
   @Prop() size?: string;
   /** (optional) Input status */
   @Prop() invalid?: boolean = false;
   /** (optional) Variant */
   @Prop() variant?: 'informational' | 'warning' | 'danger' | 'success' =
     'informational';
+  /** (optional) If `true`, the user can not change the select. */
   @Prop() disabled?: boolean;
   /** (optional) Input required */
   @Prop() required?: boolean;
   /** (optional) Input value */
   @Prop({ mutable: true }) value?: string | number | null = '';
-  /** (optional) Input checkbox id */
+  /** (optional) `id` of the native select. If not set, the component makes a unique id. */
   @Prop() inputId?: string;
   /** (optional) select multiple options */
   @Prop() multiple?: boolean;

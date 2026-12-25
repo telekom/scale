@@ -10,6 +10,17 @@
  */
 
 :host {
+  /**
+   * @prop --width: Width of the toast.
+   * @prop --radius: Corner radius of the toast.
+   * @prop --background: Background of the toast.
+   * @prop --box-shadow: Shadow of the toast.
+   * @prop --spacing: Padding of the header and the body.
+   * @prop --border-header: Bottom border of the header.
+   * @prop --font-size-header: Font of the header.
+   * @prop --font-size-header-small: Font size of the time in the header.
+   * @prop --height-progress: Height of the progress line.
+   */
   --width: 400px;
   --radius: var(--telekom-radius-small);
   --background: var(--scl-color-background-standard);

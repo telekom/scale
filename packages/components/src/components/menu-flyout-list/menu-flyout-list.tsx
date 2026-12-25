@@ -28,6 +28,15 @@ import { emitEvent } from '../../utils/utils';
 const PAD = 10;
 const ITEM_ROLES = ['menuitem', 'menuitemcheckbox', 'menuitemradio'];
 
+/**
+ * A menu list shows the items of a `scale-menu-flyout`. It has `role="menu"`.
+ * Put it as the child of `scale-menu-flyout`, or in the `sublist` slot of a `scale-menu-flyout-item` to make a nested menu.
+ * Children are `scale-menu-flyout-item` and `scale-menu-flyout-divider` elements.
+ * The list handles keyboard navigation (arrow keys, Enter, Space, Escape) and moves to stay on screen.
+ *
+ * @slot - The menu items: `scale-menu-flyout-item` and `scale-menu-flyout-divider` elements.
+ * @part base - The visible menu container (background, shadow and scroll area).
+ */
 @Component({
   tag: 'scale-menu-flyout-list',
   styleUrl: 'menu-flyout-list.css',
@@ -39,11 +48,11 @@ export class MenuFlyoutList {
   /** Used to force a re-render */
   @State() forceRender = 0;
 
-  /** */
+  /** (optional) `true` when the list is open. The parent `scale-menu-flyout` sets it; use the `open()` and `close()` methods to change it. */
   @Prop({ mutable: true, reflect: true }) opened = false;
-  /** */
+  /** Function that returns the trigger element. The list positions itself next to this element. `scale-menu-flyout` and `scale-menu-flyout-item` set it. */
   @Prop() trigger: () => HTMLElement;
-  /** (optional) Set preference for where the menu appears, space permitting */
+  /** (optional) Preferred position of the list relative to the trigger. The list flips to the other side if there is not enough space. */
   @Prop({ mutable: true }) direction:
     | 'bottom-right'
     | 'bottom-left'
@@ -51,22 +60,22 @@ export class MenuFlyoutList {
     | 'top-left'
     | 'right'
     | 'left' = 'bottom-right';
-  /**  */
+  /** (optional) Internal state. `true` when this list (and not a nested list) has keyboard control. */
   @Prop({ reflect: true, mutable: true }) active: boolean = false;
-  /** (optional) Determines whether the flyout should close when a menu item is selected */
+  /** (optional) Set to `false` to keep the menu open when the user selects an item in this list. */
   @Prop() closeOnSelect = true;
-  /** (optional) set to true when using in telekom-brand-header */
+  /** (optional) Set to `true` when the list is a dropdown in `scale-telekom-header`. It sets a fixed width of 240px and adapts the position. */
   @Prop() brandHeaderDropdown: boolean = false;
   /** (optional) Injected styles */
   @Prop() styles?: string;
-  /** (optional) set to true to prevent flipping orientation when off the screen vertically  */
+  /** (optional) Set to `true` to stop the list from flipping up or down when it does not fit on the screen vertically. */
   @Prop() preventFlipVertical: boolean = false;
 
-  /** Event triggered when menu list opened */
+  /** Fires when the list opens. `detail`: `{ list }`, the list element. */
   @Event({ eventName: 'scale-open' }) scaleOpen: EventEmitter<{
     list: HTMLElement;
   }>;
-  /** Event triggered when menu list closed */
+  /** Fires when the active list closes. `detail`: `{ list }`, the list element. */
   @Event({ eventName: 'scale-close' }) scaleClose: EventEmitter<{
     list: HTMLElement;
   }>;
@@ -109,12 +118,14 @@ export class MenuFlyoutList {
     }
   }
 
+  /** Opens the list and moves focus to the first item. */
   @Method()
   async open() {
     this.opened = true;
     emitEvent(this, 'scale-open', { list: this.hostElement });
   }
 
+  /** Closes the list. Set `silent` to `true` to not fire the `scale-close` event. */
   @Method()
   async close(silent: boolean = false) {
     if (this.active && silent !== true) {
@@ -123,6 +134,7 @@ export class MenuFlyoutList {
     this.opened = false;
   }
 
+  /** Moves focus to the last focused item, or to the first item. */
   @Method()
   async setFocus() {
     if (this.focusedItemIndex != null) {

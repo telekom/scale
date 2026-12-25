@@ -33,6 +33,22 @@ const sizes = {
 };
 let ratingStarCount = 0;
 
+/**
+ * A row of stars to show or set a rating, for example 3 of 5 stars.
+ * The user selects a value with a click on a star or with the arrow keys (a hidden range input).
+ * A click on the first star when the rating is 1 resets the rating to 0.
+ * Set `readonly` to only show a rating.
+ *
+ * @part container - the outer wrapper
+ * @part label - the `<label>`
+ * @part content - the wrapper around the stars and the info text
+ * @part wrapper - the wrapper around the input and the stars. It has the focus outline.
+ * @part range-slider - the hidden native input (`range`, or `number` when `readonly`)
+ * @part star - one star
+ * @part placeholder-star - the outline icon of a star
+ * @part selected-star - the filled icon of a star
+ * @part infotext - the info text. It shows only when `infoText` is set.
+ */
 @Component({
   tag: 'scale-rating-stars',
   styleUrl: 'rating-stars.css',
@@ -43,32 +59,32 @@ export class RatingStars {
 
   ratingStarId = `scale-rating-star-${ratingStarCount++}`;
 
-  /** @deprecated; size should be used instead of starSize */
+  /** @deprecated - use `size` in place of `starSize`. */
   @Prop() starSize: 'small' | 'large' = 'large';
-  /** size of the stars  */
+  /** Size of the stars. Allowed values: `small` (16px) and `large` (24px, default). */
   @Prop({ reflect: true, mutable: true }) size: 'small' | 'large' = 'large';
-  /** @deprecated; The lower limit of the rating */
+  /** @deprecated - it will be removed. The lower limit of the rating. */
   @Prop() minRating = 0;
-  /** @deprecated; max should be used instead of maxRating */
+  /** @deprecated - use `max` in place of `maxRating`. */
   @Prop() maxRating = 5;
-  /** The upper limit of the rating */
+  /** The upper limit of the rating. It is also the number of stars. Default: `5`. */
   @Prop({ reflect: true, mutable: true }) max = 5;
-  /** Represents the current value of the rating */
+  /** Current rating, from `0` to `max`. The component rounds it to a whole number. It changes when the user selects a star. */
   @Prop({ mutable: true, reflect: true }) rating = 0;
-  /** makes the rating non-interactive (but still accessible)  */
+  /** If `true`, the user can not change the rating. Screen readers still read the value. Use it to only show a rating. */
   @Prop({ reflect: true }) readonly = false;
-  /** disables input  */
+  /** If `true`, the user can not change the rating and the stars show the disabled color. */
   @Prop({ reflect: true }) disabled = false;
-  /** a11y text for getting meaningful value. `$rating` and `$max` (deprecated `$maxRating`) are template variables and will be replaces by their corresponding properties.  */
+  /** Text that screen readers read for the value (`aria-valuetext`). The component replaces the template variables `$rating` and `$max` (deprecated `$maxRating`) with the values. Change it for localization. */
   @Prop() ariaLabelTranslation = '$rating out of $max stars';
-  /** (optional) rating label */
+  /** (optional) Visible label text. Default: `Rating`. */
   @Prop({ reflect: true }) label = 'Rating';
-  /** (optional) info text */
+  /** (optional) If `true`, the label is hidden visually. Screen readers still read it. */
   @Prop({ reflect: true }) hideLabel = false;
-  /** (optional) info text */
+  /** (optional) Text that shows below the stars. It is linked to the stars with `aria-describedby`. */
   @Prop() infoText?: string;
 
-  /** Emitted when the rating has changed */
+  /** Emitted when the user changes the rating. `detail`: `{ value: number }`. */
   @Event({ eventName: 'scale-change' }) scaleChange: EventEmitter;
 
   componentWillRender() {

@@ -10,6 +10,15 @@
  */
 
 :host {
+  /**
+   * @prop --opacity-chevron: Opacity of the chevron icon when the group is closed (on devices with hover). The parent `scale-sidebar-nav` can override it.
+   * @prop --border-bottom-color: Color of the bottom border.
+   * @prop --color-active: Text color of the toggle link while it is pressed.
+   * @prop --color-hover: Text color of the toggle link on hover.
+   * @prop --color-primary: Text color of the toggle link and the bar when `active` is `true`.
+   * @prop --font-weight-bold: Font weight of the label on the first nesting level.
+   * @prop --box-shadow-focus: Box shadow (focus ring) of the toggle link when it has focus.
+   */
   --opacity-chevron: 1;
   --border-bottom-color: var(--telekom-color-ui-faint);
   --border-left-color-third-nesting: var(--telekom-color-ui-strong);
@@ -67,6 +76,11 @@
   color: var(--color-active);
 }
 
+/*
+ * We tried adding ::-moz-focus-inner for the button but JSS fails to parse that selector.
+ * - https://developer.mozilla.org/en-US/docs/Web/CSS/::-moz-focus-inner
+ * - https://stackoverflow.com/a/199319
+ */
 .sidebar-nav-collapsible__button:focus {
   outline: none;
   box-shadow: var(--box-shadow-focus);

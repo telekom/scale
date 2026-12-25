@@ -10,6 +10,14 @@
  */
 
 :host {
+  /**
+   * @prop --width: Width of the divider host element.
+   * @prop --height: Height of the divider host element.
+   * @prop --spacing: Padding around the line.
+   * @prop --color: Color of the line.
+   * @prop --border-width: Thickness of the line.
+   * @prop --min-height-vertical: Minimum height of the vertical line.
+   */
   --width: 100%;
   --height: 100%;
   --spacing: var(--telekom-spacing-composition-space-05);

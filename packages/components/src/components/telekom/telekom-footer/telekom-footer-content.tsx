@@ -11,17 +11,31 @@
 
 import { Component, h, Host, Prop } from '@stencil/core';
 
+/**
+ * The content of a `scale-telekom-footer`: the logo, a notice (for example the copyright) and a list of links.
+ * Put it as the only child of `scale-telekom-footer`.
+ *
+ * @slot extended-navigation - Optional `scale-telekom-footer-extended-navigation` element above the footer.
+ * @slot notice - Short text, for example "© Deutsche Telekom AG".
+ * @slot navigation - A `ul` element with `li` and `a` elements for the footer links (for example imprint and data privacy).
+ * @part base - The container of the logo and the body.
+ * @part logo - The container of the logo.
+ * @part app-logo - The `scale-logo` element.
+ * @part body - The container of the notice and the navigation.
+ * @part notice - The container of the `notice` slot.
+ * @part navigation - The container of the `navigation` slot.
+ */
 @Component({
   tag: 'scale-telekom-footer-content',
   styleUrl: 'telekom-footer-content.css',
   shadow: true,
 })
 export class TelekomFooterContent {
-  /** (optional) Logo link */
+  /** (optional) URL of the logo link. If it is empty, the logo is not focusable. */
   @Prop() logoHref?: string = '';
-  /** (optional) set logo specific title */
+  /** (optional) Accessible name of the logo. Change it to translate the text or to describe the link target. */
   @Prop() logoTitle?: string = 'Telekom Logo';
-  /** (optional) set logo specific title */
+  /** (optional) Set to `true` to remove the title from the logo. */
   @Prop() logoHideTitle?: boolean = false;
 
   render() {

@@ -19,20 +19,27 @@ const colors = {
   white: '#ffffff',
 };
 
+/**
+ * Internal. The SVG of the Telekom logo. `scale-logo` renders it. Do not use it directly; use `scale-logo`.
+ *
+ * @part logo-svg - The `svg` element.
+ */
 @Component({
   tag: 'scale-logo-svg',
 })
 export class LogoSvg {
   @Element() hostElement: HTMLElement;
-  /** (optional) Sets the icon color via the `fill` attribute */
+  /** (optional) Fill color of the logo: `magenta` or `white`. */
   @Prop() color?: string = 'magenta';
+  /** (optional) `img` (default) gives the SVG `role="img"`. `link` removes the role and adds "- Go to Start Page" to the default title. */
   @Prop() innerRole?: 'link' | 'img' = 'img';
+  /** (optional) The component does not use this prop. */
   @Prop() focusable: boolean = true;
-  /** @deprecated (optional) When using the icon standalone, make it meaningful for accessibility */
+  /** @deprecated Use `logoTitle`. */
   @Prop() accessibilityTitle?: string;
-  /** (optional) When using the icon standalone, make it meaningful for accessibility */
+  /** (optional) Text of the SVG `title` (the accessible name). Default is "Telekom Logo". */
   @Prop() logoTitle?: string;
-  /** (optional) Hide all logo related titles */
+  /** (optional) Set to `true` to render no SVG `title`. */
   @Prop() logoHideTitle?: boolean;
 
   componentWillLoad() {

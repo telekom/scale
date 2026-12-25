@@ -10,6 +10,9 @@
  */
 
 :host {
+  /**
+   * @prop --spacing-top: Space between the tab headers and the panel content.
+   */
   --spacing-top: var(--telekom-spacing-composition-space-08);
 }
 

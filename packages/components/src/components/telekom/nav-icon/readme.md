@@ -5,22 +5,26 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. Internal part of `scale-app-header` (icon navigation item). Use `scale-telekom-header` with `scale-telekom-nav-item`.
+
 ## Properties
 
-| Property                  | Attribute                     | Description                       | Type      | Default                 |
-| ------------------------- | ----------------------------- | --------------------------------- | --------- | ----------------------- |
-| `active`                  | `active`                      |                                   | `boolean` | `undefined`             |
-| `badge`                   | `badge`                       |                                   | `boolean` | `false`                 |
-| `badgeLabel`              | `badge-label`                 |                                   | `number`  | `undefined`             |
-| `clickLink`               | `click-link`                  |                                   | `any`     | `undefined`             |
-| `href`                    | `href`                        | (optional) href value             | `string`  | `'javascript:void(0);'` |
-| `icon`                    | `icon`                        |                                   | `string`  | `undefined`             |
-| `isActive`                | `is-active`                   | (optional) if this item is active | `boolean` | `undefined`             |
-| `isMobileMenuOpen`        | `is-mobile-menu-open`         |                                   | `boolean` | `false`                 |
-| `mobileMenuOpen`          | `mobile-menu-open`            |                                   | `boolean` | `false`                 |
-| `refMobileMenuToggle`     | `ref-mobile-menu-toggle`      |                                   | `any`     | `undefined`             |
-| `refMobileUserMenuToggle` | `ref-mobile-user-menu-toggle` |                                   | `any`     | `undefined`             |
-| `refUserMenuToggle`       | `ref-user-menu-toggle`        |                                   | `any`     | `undefined`             |
+| Property                  | Attribute                     | Description                                                                     | Type      | Default                 |
+| ------------------------- | ----------------------------- | ------------------------------------------------------------------------------- | --------- | ----------------------- |
+| `active`                  | `active`                      | (optional) if this item is active                                               | `boolean` | `undefined`             |
+| `badge`                   | `badge`                       |                                                                                 | `boolean` | `false`                 |
+| `badgeLabel`              | `badge-label`                 |                                                                                 | `number`  | `undefined`             |
+| `clickLink`               | `click-link`                  |                                                                                 | `any`     | `undefined`             |
+| `href`                    | `href`                        | (optional) href value                                                           | `string`  | `'javascript:void(0);'` |
+| `icon`                    | `icon`                        |                                                                                 | `string`  | `undefined`             |
+| `isActive`                | `is-active`                   | <span style="color:red">**[DEPRECATED]**</span> Use `active`.<br/><br/>         | `boolean` | `undefined`             |
+| `isMobileMenuOpen`        | `is-mobile-menu-open`         | <span style="color:red">**[DEPRECATED]**</span> Use `mobileMenuOpen`.<br/><br/> | `boolean` | `false`                 |
+| `mobileMenuOpen`          | `mobile-menu-open`            |                                                                                 | `boolean` | `false`                 |
+| `refMobileMenuToggle`     | `ref-mobile-menu-toggle`      |                                                                                 | `any`     | `undefined`             |
+| `refMobileUserMenuToggle` | `ref-mobile-user-menu-toggle` |                                                                                 | `any`     | `undefined`             |
+| `refUserMenuToggle`       | `ref-user-menu-toggle`        |                                                                                 | `any`     | `undefined`             |
 
 
 ## Slots

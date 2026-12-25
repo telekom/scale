@@ -5,6 +5,13 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+A table wrapper that applies the Scale styles to a native HTML `table` element inside it.
+Put one `table` element (with `thead`, `tbody` and optional `tfoot`) as the child. The component has no shadow DOM.
+The component does not sort the data. With `show-sort`, set `aria-sort` on each `th` and sort the rows yourself.
+For interactive data (sort, select, edit, pagination) use `scale-data-grid`.
+
 ## Usage
 
 ### Table
@@ -264,19 +271,43 @@
 
 ## Properties
 
-| Property   | Attribute   | Description                                                                                   | Type      | Default     |
-| ---------- | ----------- | --------------------------------------------------------------------------------------------- | --------- | ----------- |
-| `showSort` | `show-sort` | (optional) Display sort arrows on/off                                                         | `boolean` | `false`     |
-| `size`     | `size`      | <span style="color:red">**[DEPRECATED]**</span> - css overwrite should replace size<br/><br/> | `string`  | `undefined` |
-| `striped`  | `striped`   | (optional) Striped Table                                                                      | `boolean` | `false`     |
-| `styles`   | `styles`    | (optional) Injected CSS styles                                                                | `string`  | `undefined` |
+| Property   | Attribute   | Description                                                                                                                                                                                            | Type      | Default     |
+| ---------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ----------- |
+| `showSort` | `show-sort` | (optional) Set to `true` to add sort arrows to each `th`. The arrows show the `aria-sort` value of the `th` (`ascending`, `descending` or `none`). Add `aria-disabled` to a `th` that is not sortable. | `boolean` | `false`     |
+| `size`     | `size`      | <span style="color:red">**[DEPRECATED]**</span> Use CSS custom properties (for example `--padding`) for a smaller table.<br/><br/>                                                                     | `string`  | `undefined` |
+| `striped`  | `striped`   | (optional) Set to `true` to give every second row a different background.                                                                                                                              | `boolean` | `false`     |
+| `styles`   | `styles`    | (optional) Injected CSS styles                                                                                                                                                                         | `string`  | `undefined` |
 
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description                 |
+| ---- | --------------------------- |
+|      | One native `table` element. |
+
+
+## CSS Custom Properties
+
+| Name                              | Description                                                       |
+| --------------------------------- | ----------------------------------------------------------------- |
+| `--background`                    | Background of the table.                                          |
+| `--background-tbody`              | Background of the `tbody`.                                        |
+| `--background-tbody-tr-hover`     | Background of a body row on hover.                                |
+| `--background-tfoot`              | Background of the `tfoot`.                                        |
+| `--background-th-sortable-active` | Background of a sortable header cell while it is pressed.         |
+| `--background-th-sortable-hover`  | Background of a sortable header cell on hover.                    |
+| `--background-tr-striped`         | Background of every second row when `striped` is `true`.          |
+| `--border-bottom-tbody-td`        | Bottom border of the body cells.                                  |
+| `--border-bottom-tfoot-td`        | Bottom border of the footer cells.                                |
+| `--box-shadow-th-sortable-focus`  | Box shadow (focus ring) of a sortable header cell that has focus. |
+| `--color`                         | Text color of the table and of the active sort arrow.             |
+| `--color-active`                  | Color of the sort arrow while the header cell is pressed.         |
+| `--color-hover`                   | Color of the sort arrow on hover.                                 |
+| `--font-size`                     | Font size of the header cells.                                    |
+| `--font-weight`                   | Font weight of the footer cells.                                  |
+| `--padding`                       | Padding of the header cells.                                      |
+| `--radius`                        | Corner radius of the table.                                       |
+| `--spacing-th-sortable`           | Padding of sortable header cells (with `show-sort`).              |
 
 
 ----------------------------------------------

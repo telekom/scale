@@ -16,6 +16,7 @@
   "types": "dist/types/components.d.ts",
   "collection": "dist/collection/collection-manifest.json",
   "collection:main": "dist/collection/index.js",
+  "customElements": "dist/custom-elements.json",
   "files": [
     "assets/",
     "dist/",
@@ -23,7 +24,7 @@
     "hydrate/"
   ],
   "scripts": {
-    "build": "stencil build --docs-readme && node scripts/patch-custom-elements-types.js",
+    "build": "stencil build --docs-readme && node scripts/patch-custom-elements-types.js && node scripts/generate-agent-skills.js",
     "build:whitelabel": "WHITELABEL=1 stencil build --docs-readme",
     "build:watch": "stencil build --watch --serve --config stencil-dev.config.ts",
     "build:staging": "stencil build --config stencil-staging.config.ts",
@@ -37,7 +38,8 @@
     "lint:fix": "yarn lint:style --fix",
     "lint": "tslint -c tslint.json -p . \"src/**/*.{tsx,ts,css,json}\" \"!src/**/*.d.ts\"",
     "generate": "node ./scripts/generate-icons.js",
-    "optimize-icons": "svgo -r -f src/telekom/icons"
+    "optimize-icons": "svgo -r -f src/telekom/icons",
+    "generate:agent-skills": "node scripts/generate-agent-skills.js"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

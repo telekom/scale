@@ -10,6 +10,13 @@
  */
 
 :host {
+  /**
+   * @prop --background-color: Background of the group.
+   * @prop --radius: Corner radius of the group.
+   * @prop --height: Height of the group when `size` is `small`.
+   * @prop --height-medium: Height of the group when `size` is `medium`.
+   * @prop --height-large: Height of the group when `size` is `large`.
+   */
   --background-color: var(--telekom-color-ui-faint);
   --radius: var(--telekom-radius-standard);
   --height: 32px;

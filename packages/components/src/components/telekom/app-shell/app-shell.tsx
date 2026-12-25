@@ -12,6 +12,9 @@
 import { Component, h, Prop, Host, State, Element } from '@stencil/core';
 import { HTMLStencilElement } from '@stencil/core/internal';
 
+/**
+ * Deprecated. The old page layout with `scale-app-header`. Use `scale-telekom-app-shell`.
+ */
 @Component({
   tag: 'scale-app-shell',
   styleUrl: 'app-shell.css',

@@ -21,6 +21,17 @@ import {
 import { CheckboxInterface } from '../checkbox/checkbox';
 import statusNote from '../../utils/status-note';
 
+/**
+ * A group of checkboxes with a parent checkbox that selects or clears all children.
+ * Put `scale-checkbox` children in the default slot. The parent checkbox shows the
+ * indeterminate state when only some children are checked. Disabled children do not change.
+ * The component has no shadow DOM.
+ *
+ * @part parent-checkbox - the parent `scale-checkbox` that selects or clears all children
+ * @part fieldset - the `<fieldset>` that wraps the child checkboxes
+ *
+ * @slot - the child `scale-checkbox` elements
+ */
 @Component({
   tag: 'scale-checkbox-group',
   styleUrl: './checkbox-group.css',
@@ -31,26 +42,28 @@ export class CheckboxGroup {
 
   @Element() host: HTMLElement;
 
-  /** (optional) Input name */
+  /** (optional) Name of the native input of the parent checkbox. */
   @Prop() name?: string;
-  /** (optional) Input label */
+  /** (optional) Label of the parent checkbox. It is also the hidden legend of the fieldset. */
   @Prop() label: string = '';
-  /** @deprecated - ariaLabelCheckboxGroup should replace ariaLabel */
+  /** (optional) Accessible name of the group. It is the hidden legend and the first part of the `aria-label` of the parent checkbox. If not set, `label` is used. Use it in place of the deprecated `aria-label` attribute on the host. */
   @Prop() ariaLabelCheckboxGroup?: string;
-  /** (optional) Input helper text */
+  /** (optional) Text that shows below the parent checkbox. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string;
-  /** @deprecated - invalid should replace status */
+  /** @deprecated - use `invalid` in place of `status`. */
   @Prop() status?: string = '';
-  /** (optional) Input status */
+  /** (optional) If `true`, the parent checkbox shows the invalid (error) state. */
   @Prop() invalid?: boolean = false;
-  /** (optional) Input value */
+  /** (optional) Value of the native input of the parent checkbox. */
   @Prop() value?: string = '';
-  /** (optional) Input checkbox id */
+  /** (optional) `id` of the native input of the parent checkbox. */
   @Prop({ mutable: true }) inputId?: string;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
+  /** (optional) Text added to the `aria-label` of the parent checkbox when not all children are checked. Change it for localization. */
   @Prop() selectText?: string = 'Select all';
+  /** (optional) Text added to the `aria-label` of the parent checkbox when all children are checked. Change it for localization. */
   @Prop() unselectText?: string = 'Unselect all';
 
   @State() checked;

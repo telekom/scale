@@ -130,6 +130,7 @@ export const parameters = {
           'Scale and Vue',
           'Scale and Angular',
           'Scale and React',
+          'Scale and AI Agents',
           'Accessibility',
           'Browser Support',
         ],

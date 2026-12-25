@@ -10,6 +10,17 @@
  */
 
 :host(scale-list-item) {
+  /**
+   * @prop --display: CSS `display` of the item. Default: `block`.
+   * @prop --font-size: Font size of the item.
+   * @prop --line-height: Line height of the item.
+   * @prop --spacing-left: Left padding of the item. The marker is in this space.
+   * @prop --spacing-left-nested: Left padding of an item in a nested list.
+   * @prop --font-marker-ordered: Font of the number in an ordered list.
+   * @prop --line-height-marker-ordered-nested: Line height of the number in a nested ordered list.
+   * @prop --spacing-top-marker-ordered-nested: Top padding of the number in a nested ordered list.
+   * @prop --spacing-right-no-marker: Right margin of the slotted elements when `marker` is `false`.
+   */
   --display: block;
   --font-size: var(--telekom-typography-font-size-body);
   --line-height: var(--telekom-typography-line-spacing-standard);

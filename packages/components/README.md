@@ -87,10 +87,10 @@ Please note that the use of the Telekom brand and design assets – including bu
 Install the Scale component library in your project with NPM or Yarn:
 
 ```
-npm install @telekom/scale-components@next
+npm install @telekom/scale-components@latest
 ```
 
-> To install the [version prior to dark mode](https://github.com/telekom/scale/releases/tag/v3.0.0-beta.53), do `npm install @telekom/scale-components` (without `@next`)
+> To install the [version prior to dark mode](https://github.com/telekom/scale/releases/tag/v3.0.0-beta.53), do `npm install @telekom/scale-components@3.0.0-beta.53`
 
 ### Setup with plain HTML
 
@@ -113,6 +113,16 @@ import { defineCustomElements } from '@telekom/scale-components/loader';
 
 defineCustomElements();
 ```
+
+### Setup for AI coding agents
+
+The package contains an [Agent Skill](https://agentskills.io) for AI coding agents (Claude Code, GitHub Copilot, Cursor, Codex and others). It tells the agent the components, props, events, slots, CSS custom properties, icons and design tokens of the installed version. Install it into your project after you install the package:
+
+```
+npx skills add ./node_modules/@telekom/scale-components/dist/skills/scale-components
+```
+
+The package also contains a [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest) at `dist/custom-elements.json` for IDEs and other tools. For more information, see [Scale and AI Agents](https://telekom.github.io/scale/?path=/docs/setup-info-scale-and-ai-agents--docs).
 
 ### NPM packages
 

@@ -23,6 +23,9 @@ import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
 import { emitEvent } from '../../utils/utils';
 
+/**
+ * Deprecated. A banner message with a variant, an optional link and a close control. Use `scale-notification`.
+ */
 @Component({
   tag: 'scale-notification-banner',
   styleUrl: 'notification-banner.css',

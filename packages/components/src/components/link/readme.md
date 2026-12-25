@@ -7,7 +7,9 @@
 
 ## Overview
 
-This is a superset of the default anchor `<a>` element.
+Link is a text link. It renders a native `<a>` element and supports its main attributes.
+Use it for navigation to another page or section. For actions, use `scale-button`.
+Put the link text in the default slot. Put an optional icon in the `icon` slot.
 
 ## Usage
 
@@ -59,28 +61,28 @@ This is a superset of the default anchor `<a>` element.
 
 ## Properties
 
-| Property         | Attribute        | Description                                                                                                                                                          | Type                                                                                                                                                                                     | Default     |
-| ---------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `disabled`       | `disabled`       | (optional) Disabled link                                                                                                                                             | `boolean`                                                                                                                                                                                | `false`     |
-| `download`       | `download`       | (optional) Download declaration                                                                                                                                      | `string`                                                                                                                                                                                 | `undefined` |
-| `href`           | `href`           | (optional) Link href                                                                                                                                                 | `string`                                                                                                                                                                                 | `undefined` |
-| `hreflang`       | `hreflang`       | (optional)                                                                                                                                                           | `string`                                                                                                                                                                                 | `undefined` |
-| `iconPosition`   | `icon-position`  | (optional) Chnage icon/content slot order                                                                                                                            | `"after" \| "before"`                                                                                                                                                                    | `'after'`   |
-| `innerTabindex`  | `inner-tabindex` | (optional) Set `tabindex` in the inner button or link element                                                                                                        | `number`                                                                                                                                                                                 | `undefined` |
-| `omitUnderline`  | `omit-underline` | (optional) Remove the initial line from the text (can also be achieved via `--line-thickness-initial: 0`) Remove the line for every state with `--line-thickness: 0` | `boolean`                                                                                                                                                                                | `false`     |
-| `ping`           | `ping`           | (optional)                                                                                                                                                           | `string`                                                                                                                                                                                 | `undefined` |
-| `referrerpolicy` | `referrerpolicy` | (optional)                                                                                                                                                           | `"" \| "no-referrer" \| "no-referrer-when-downgrade" \| "origin" \| "origin-when-cross-origin" \| "same-origin" \| "strict-origin" \| "strict-origin-when-cross-origin" \| "unsafe-url"` | `undefined` |
-| `rel`            | `rel`            | (optional)                                                                                                                                                           | `string`                                                                                                                                                                                 | `undefined` |
-| `styles`         | `styles`         | (optional) Injected CSS styles                                                                                                                                       | `string`                                                                                                                                                                                 | `undefined` |
-| `target`         | `target`         | (optional)                                                                                                                                                           | `"_blank" \| "_parent" \| "_self" \| "_top"`                                                                                                                                             | `undefined` |
-| `type`           | `type`           | (optional)                                                                                                                                                           | `string`                                                                                                                                                                                 | `undefined` |
+| Property         | Attribute        | Description                                                                                                                                                                                  | Type                                                                                                                                                                                     | Default     |
+| ---------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `disabled`       | `disabled`       | (optional) If `true`, the link looks disabled, the user can not click it, and it is removed from the tab order. The anchor gets `aria-disabled="true"`.                                      | `boolean`                                                                                                                                                                                | `false`     |
+| `download`       | `download`       | (optional) The `download` attribute of the anchor: the file name for the download.                                                                                                           | `string`                                                                                                                                                                                 | `undefined` |
+| `href`           | `href`           | (optional) URL of the link target.                                                                                                                                                           | `string`                                                                                                                                                                                 | `undefined` |
+| `hreflang`       | `hreflang`       | (optional) The `hreflang` attribute of the anchor: the language of the linked page.                                                                                                          | `string`                                                                                                                                                                                 | `undefined` |
+| `iconPosition`   | `icon-position`  | (optional) Position of the `icon` slot relative to the text: `before` or `after`.                                                                                                            | `"after" \| "before"`                                                                                                                                                                    | `'after'`   |
+| `innerTabindex`  | `inner-tabindex` | (optional) The `tabindex` of the inner anchor element. When `disabled` is `true`, the anchor always gets `-1`.                                                                               | `number`                                                                                                                                                                                 | `undefined` |
+| `omitUnderline`  | `omit-underline` | (optional) Remove the initial line from the text (can also be achieved via `--line-thickness-initial: 0`) Remove the line for every state with `--line-thickness: 0`                         | `boolean`                                                                                                                                                                                | `false`     |
+| `ping`           | `ping`           | (optional) The `ping` attribute of the anchor: a space-separated list of URLs that the browser notifies when the user follows the link.                                                      | `string`                                                                                                                                                                                 | `undefined` |
+| `referrerpolicy` | `referrerpolicy` | (optional) The `referrerpolicy` attribute of the anchor, for example `no-referrer`.                                                                                                          | `"" \| "no-referrer" \| "no-referrer-when-downgrade" \| "origin" \| "origin-when-cross-origin" \| "same-origin" \| "strict-origin" \| "strict-origin-when-cross-origin" \| "unsafe-url"` | `undefined` |
+| `rel`            | `rel`            | (optional) The `rel` attribute of the anchor. Set `noopener noreferrer` with `target="_blank"`.                                                                                              | `string`                                                                                                                                                                                 | `undefined` |
+| `styles`         | `styles`         | (optional) Injected CSS styles                                                                                                                                                               | `string`                                                                                                                                                                                 | `undefined` |
+| `target`         | `target`         | (optional) Where the browser opens the link: `_self`, `_blank`, `_parent` or `_top`. If you use `_blank`, tell the user that the link opens a new window, for example with an icon and text. | `"_blank" \| "_parent" \| "_self" \| "_top"`                                                                                                                                             | `undefined` |
+| `type`           | `type`           | (optional) The `type` attribute of the anchor: the MIME type of the linked resource.                                                                                                         | `string`                                                                                                                                                                                 | `undefined` |
 
 
 ## Methods
 
 ### `setFocus() => Promise<void>`
 
-
+Moves the keyboard focus to the inner anchor element.
 
 #### Returns
 
@@ -91,19 +93,43 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot        | Description                                                          |
-| ----------- | -------------------------------------------------------------------- |
-|             | The default slot                                                     |
-| `"default"` | here goes the actual text of the                                     |
-| `"icon"`    | a slot that will not be underlined and which position can be changed |
+| Slot     | Description                                                                                                                           |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+|          | The text of the link.                                                                                                                 |
+| `"icon"` | An icon next to the text, for example `scale-icon-navigation-external-link`. It is not underlined. Set its side with `icon-position`. |
 
 
 ## Shadow Parts
 
-| Part        | Description                                          |
-| ----------- | ---------------------------------------------------- |
-| `"anchor"`  | the native achor element wrapping all contents       |
-| `"content"` | a wrapper around the default slot with the underline |
+| Part        | Description                                                |
+| ----------- | ---------------------------------------------------------- |
+| `"anchor"`  | The native anchor element (`<a>`) that wraps all content.  |
+| `"content"` | The wrapper around the default slot (the underlined text). |
+
+
+## CSS Custom Properties
+
+| Name                       | Description                                                                                              |
+| -------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `--color`                  | Text color of the link.                                                                                  |
+| `--color-active`           | Text color when pressed.                                                                                 |
+| `--color-disabled`         | Text color of a disabled link.                                                                           |
+| `--color-focus`            | Text color when the link has focus.                                                                      |
+| `--color-focus-outline`    | Color of the focus outline.                                                                              |
+| `--color-hover`            | Text color on hover.                                                                                     |
+| `--color-line-active`      | Underline color when pressed.                                                                            |
+| `--color-line-focus`       | Underline color when the link has focus.                                                                 |
+| `--color-line-hover`       | Underline color on hover.                                                                                |
+| `--color-line-visited`     | Underline color of a visited link.                                                                       |
+| `--color-visited`          | Text color of a visited link.                                                                            |
+| `--font-weight`            | Font weight of the link text. Default: inherited.                                                        |
+| `--line-offset`            | Offset of the underline, used to compute the bottom margin of the host.                                  |
+| `--line-thickness-active`  | Underline thickness when pressed.                                                                        |
+| `--line-thickness-focus`   | Underline thickness when the link has focus.                                                             |
+| `--line-thickness-hover`   | Underline thickness on hover.                                                                            |
+| `--line-thickness-initial` | Thickness of the underline. Set `0` to remove the initial underline. The other states use it as default. |
+| `--line-thickness-visited` | Underline thickness of a visited link.                                                                   |
+| `--spacing-x-icon`         | Space between the text and the icon.                                                                     |
 
 
 ## Dependencies

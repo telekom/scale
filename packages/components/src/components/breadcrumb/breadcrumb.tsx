@@ -15,6 +15,21 @@ import classNames from 'classnames';
     @see https://www.w3.org/TR/wai-aria-practices/examples/breadcrumb/index.html
   */
 
+/**
+ * A breadcrumb shows the path from the start page to the current page.
+ * Put `a` or `scale-link` elements (or plain text elements) as children, in order from the start page to the current page.
+ * The component renders the children as a list and marks the last item with `aria-current="page"`.
+ *
+ * @slot - The breadcrumb items, for example `a` or `scale-link` elements. The component reads their `href` and text content.
+ * @slot separator - Custom separator content. The component copies its inner HTML between the items.
+ * @part base - The `nav` element.
+ * @part list - The `ol` list element.
+ * @part list-item - Each `li` element.
+ * @part link - The link of an item that has an `href` (or is a `scale-link`).
+ * @part item - The text of an item that has no `href`.
+ * @part current - The last item (the current page). Set together with `link` or `item`.
+ * @part separator - The separator between two items.
+ */
 @Component({
   tag: 'scale-breadcrumb',
   styleUrl: 'breadcrumb.css',
@@ -24,6 +39,7 @@ export class Breadcrumb {
   mo: MutationObserver;
 
   @Element() hostElement: HTMLElement;
+  /** (optional) Text to show between the items, for example `/`. Use the `separator` slot for HTML content. Default is a right arrow icon. */
   @Prop() separator?: string;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

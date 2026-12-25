@@ -1,4 +1,10 @@
 :host {
+  /**
+   * @prop --spacing: Top and bottom padding of the navigation.
+   * @prop --background: Background of the menu.
+   * @prop --max-width: Maximum width of the menu.
+   * @prop --color: Text color of the back button.
+   */
   --spacing: var(--telekom-spacing-composition-space-06);
   --background: var(--telekom-color-background-surface);
   --max-width: 572px;

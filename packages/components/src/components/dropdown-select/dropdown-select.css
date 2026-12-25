@@ -1,4 +1,40 @@
 :host {
+  /**
+   * @prop --height: Height of the combobox.
+   * @prop --color: Text color of the combobox and the options.
+   * @prop --color-disabled: Text color in the disabled state, and of disabled options.
+   * @prop --background-disabled: Background in the disabled state.
+   * @prop --background-hover: Background of the combobox and the options on hover.
+   * @prop --border: Border of the combobox.
+   * @prop --border-color-hover: Border color of the combobox on hover.
+   * @prop --border-color-focus: Border color of the combobox on focus.
+   * @prop --border-color-disabled: Border color in the disabled state.
+   * @prop --border-color-readonly: Border color in the read-only state.
+   * @prop --background-readonly: Background in the read-only state.
+   * @prop --border-invalid: Border of the combobox in the invalid state.
+   * @prop --focus-outline: Focus outline of the combobox, the list and the current option.
+   * @prop --spacing-x: Horizontal indent of the label and the icons.
+   * @prop --transition: Base transition. It is the default of the other transition variables.
+   * @prop --radius: Corner radius of the combobox, the list and the current option.
+   * @prop --spacing-x-for-helper-text: Space between the field and the helper text.
+   * @prop --transition-combobox: Transition of the combobox.
+   * @prop --background-combobox: Background of the combobox.
+   * @prop --spacing-combobox: Padding of the combobox.
+   * @prop --height-icon: Height of the arrow and clear icons.
+   * @prop --color-icon: Color of the arrow and clear icons.
+   * @prop --color-icon-hover: Color of the arrow icon on hover.
+   * @prop --color-icon-active: Color of the arrow icon when pressed.
+   * @prop --transition-icon: Transition of the icons.
+   * @prop --color-label: Text color of the label.
+   * @prop --z-index-label: `z-index` of the label.
+   * @prop --transition-label: Transition of the floating label.
+   * @prop --transform-label: Position of the label when no value is selected.
+   * @prop --transform-label-animated: Position of the label when a value is selected.
+   * @prop --background-listbox: Background of the list.
+   * @prop --box-shadow-listbox: Shadow of the list.
+   * @prop --max-height-listbox: Maximum height of the list. The list scrolls when it is higher.
+   * @prop --z-index-listbox: `z-index` of the list.
+   */
   --font-weight: var(--telekom-typography-font-weight-bold);
   --height: var(--telekom-spacing-composition-space-13);
   --color: var(--telekom-color-text-and-icon-standard);

@@ -5,15 +5,19 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. Internal part of `scale-app-header`. Use `scale-telekom-header` with `scale-telekom-mega-menu`.
+
 ## Properties
 
-| Property        | Attribute         | Description | Type         | Default     |
-| --------------- | ----------------- | ----------- | ------------ | ----------- |
-| `active`        | `active`          |             | `boolean`    | `undefined` |
-| `activeRouteId` | `active-route-id` |             | `string`     | `undefined` |
-| `hide`          | --                |             | `() => void` | `undefined` |
-| `isActive`      | `is-active`       |             | `boolean`    | `undefined` |
-| `navigation`    | --                |             | `MenuItem[]` | `[]`        |
+| Property        | Attribute         | Description                                                             | Type         | Default     |
+| --------------- | ----------------- | ----------------------------------------------------------------------- | ------------ | ----------- |
+| `active`        | `active`          |                                                                         | `boolean`    | `undefined` |
+| `activeRouteId` | `active-route-id` |                                                                         | `string`     | `undefined` |
+| `hide`          | --                |                                                                         | `() => void` | `undefined` |
+| `isActive`      | `is-active`       | <span style="color:red">**[DEPRECATED]**</span> Use `active`.<br/><br/> | `boolean`    | `undefined` |
+| `navigation`    | --                |                                                                         | `MenuItem[]` | `[]`        |
 
 
 ## Slots

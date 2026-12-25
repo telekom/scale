@@ -10,6 +10,23 @@
  */
 
 :host {
+  /**
+   * @prop --radius: Corner radius of the tooltip.
+   * @prop --background: Background of the tooltip and the arrow.
+   * @prop --color: Text color of the tooltip.
+   * @prop --font-weight: Font weight of the tooltip text.
+   * @prop --font-size: Font size of the tooltip text.
+   * @prop --line-height: Line height of the tooltip text.
+   * @prop --spacing: Padding of the tooltip.
+   * @prop --width: Width of the tooltip. Default: `auto`.
+   * @prop --arrow-size: Size of the arrow.
+   * @prop --transition-delay-hide: Delay before the tooltip starts to hide.
+   * @prop --transition-duration-hide: Duration of the hide transition.
+   * @prop --transition-timing-function-hide: Easing of the hide transition.
+   * @prop --transition-duration-show: Duration of the show transition.
+   * @prop --transition-timing-function-show: Easing of the show transition.
+   * @prop --z-index: Stack order (`z-index`) of the tooltip.
+   */
   /* tooltip */
   --radius: var(--telekom-radius-small);
   --background: var(--telekom-color-background-surface-highlight);

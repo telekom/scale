@@ -12,6 +12,15 @@
 import { Component, h, Host, Element } from '@stencil/core';
 import { HTMLStencilElement } from '@stencil/core/internal';
 
+/**
+ * An extended navigation above the footer, with columns of links. Put it in the `extended-navigation` slot of `scale-telekom-footer-content`.
+ * Put `scale-telekom-footer-extended-navigation-column` elements inside it. On small screens the columns are collapsible.
+ * The component has no shadow DOM.
+ *
+ * @slot - The `scale-telekom-footer-extended-navigation-column` elements.
+ * @part telekom-footer-extended-navigation - The host element.
+ * @part extended-navigation-container - The container of the columns.
+ */
 @Component({
   tag: 'scale-telekom-footer-extended-navigation',
   styleUrl: 'telekom-footer-extended-navigation.css',

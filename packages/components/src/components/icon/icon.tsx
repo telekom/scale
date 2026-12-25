@@ -12,6 +12,15 @@
 import { Component, Prop, h, Host } from '@stencil/core';
 import classNames from 'classnames';
 
+/**
+ * Icon is the low-level SVG icon component. It draws a path from `path`, or references an SVG symbol by `name`.
+ * For the Scale icon set, use the ready-made `scale-icon-<category>-<name>` components (for example `scale-icon-action-close`).
+ * Set `accessibility-title` for an icon that has a meaning, or `decorative` for an icon that is only decoration.
+ * The component has no shadow DOM, so the parts are plain `part` attributes (select them with `scale-icon [part="base"]`).
+ *
+ * @part base - The `<svg>` element.
+ * @part path - The `<path>` element. Only present when `path` is set.
+ */
 @Component({
   tag: 'scale-icon',
   styleUrl: './icon.css',
@@ -35,15 +44,15 @@ export class Icon {
    * Keep in mind the `viewBox` attribute is set to "0 0 24 24".
    */
   @Prop({ reflect: true }) size?: number = 24;
-  /** The SVG `fill` attribute */
+  /** The SVG `fill` of the path. The default uses the CSS variable `--icon-color` and falls back to `currentColor`, so the icon takes the text color. */
   @Prop() fill?: string = 'var(--icon-color, currentColor)';
-  /** The SVG `stroke` attribute */
+  /** The SVG `stroke` of the path. */
   @Prop() stroke?: string = 'transparent';
-  /** (optional) If `true` the icon can receive focus */
+  /** (optional) If `true`, the icon gets `tabindex="0"` and can receive keyboard focus. Use it only when the icon has its own interaction. */
   @Prop() focusable?: boolean = false;
-  /** (optional) If `true` the svg element will get aria-hidden="true" */
+  /** (optional) If `true`, the SVG gets `aria-hidden="true"` and screen readers ignore it. Use it when the icon is only decoration or when text next to it gives the same information. */
   @Prop() decorative?: boolean = false;
-  /** (optional) When using the icon as standalone, make it meaningful for accessibility */
+  /** (optional) Accessible name of the icon. It is rendered as SVG `<title>`. Set it when the icon is the only content that gives the information (standalone icon). */
   @Prop() accessibilityTitle?: string;
 
   render() {

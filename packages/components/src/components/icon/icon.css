@@ -10,6 +10,10 @@
  */
 
 scale-icon {
+  /**
+   * @prop --display: CSS `display` of the icon host. Default: `inline-flex`.
+   * @prop --transition: Transition of the path for state changes.
+   */
   --display: inline-flex;
   --transition: all var(--telekom-motion-duration-transition)
     var(--telekom-motion-easing-standard);

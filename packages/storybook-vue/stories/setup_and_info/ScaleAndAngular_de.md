@@ -9,7 +9,7 @@ Ein Beispiel für eine Boilerplate-App findest du im [GitHub Repository](https:/
 Installiere zuerst das Package:
 
 ```bash
-npm install @telekom/scale-components@next
+npm install @telekom/scale-components@latest
 ```
 
 Lade danach die Komponenten-Bibliothek in `main.ts`:

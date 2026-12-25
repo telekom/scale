@@ -14,6 +14,9 @@ import { HTMLStencilElement, State } from '@stencil/core/internal';
 import cx from 'classnames';
 
 /**
+ * One column in a `scale-telekom-mega-menu`: an optional icon, a heading (second navigation level) and a list of links (third level).
+ * Put a link with `slot="heading"`, an optional `scale-icon-*` with `slot="icon"`, and a `ul` with links in the default slot.
+ *
  * Usage example:
  *
  * ```html
@@ -28,8 +31,17 @@ import cx from 'classnames';
  *    </ul>
  *  </scale-telekom-mega-menu-column>
  * ```
+ *
+ * @slot icon - Optional `scale-icon-*` element before the heading. It is hidden from screen readers.
+ * @slot heading - The column heading, normally an `a` element.
+ * @slot - The links of the column, normally a `ul` with `li` and `a` elements.
+ * @part base - The container of the column.
+ * @part heading-has-link - Set on the container together with `base` when the heading slot contains an `a` element.
+ * @part icon - The container of the `icon` slot.
+ * @part body - The container of the heading and the links.
+ * @part heading - The heading element (`role="heading"`).
+ * @part icon-arrow-right - The arrow icon after the heading.
  */
-
 @Component({
   tag: 'scale-telekom-mega-menu-column',
   styleUrl: 'telekom-mega-menu-column.css',
@@ -38,6 +50,7 @@ import cx from 'classnames';
 export class TelekomMegaMenuColumn {
   @Element() hostElement: HTMLStencilElement;
 
+  /** (optional) Heading level (`aria-level`) of the column heading. Default is `2`. */
   @Prop() headingLevel: number = 2;
 
   @State() headingHasLink: boolean = false;

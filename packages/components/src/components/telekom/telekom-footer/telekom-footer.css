@@ -1,6 +1,13 @@
 @import url('../../../global/custom-media.css');
 
 .scale-telekom-footer {
+  /**
+   * @prop --font-size: Font size of the links and texts in the footer.
+   * @prop --font-color: Text color of the links and texts in the `standard` footer.
+   * @prop --font-large: Font of the links and texts on large screens.
+   * @prop --background-footer: Background color of the `standard` footer.
+   * @prop --background-footer-minimal: Background color of the `minimal` footer.
+   */
   --font-size: var(--telekom-typography-font-size-caption);
   --font-color: var(--telekom-color-text-and-icon-white-standard);
 

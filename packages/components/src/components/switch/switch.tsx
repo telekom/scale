@@ -18,32 +18,36 @@ let i = 0;
 // For chrome that applies :focus upon click, and :focus-visible isn't widely supported
 const isFocusVisibleSupported = isPseudoClassSupported(':focus-visible');
 
+/**
+ * An on/off switch with a label. Use it for a setting that takes effect at once.
+ * It is a native checkbox with the switch style. The component has no shadow DOM.
+ */
 @Component({
   tag: 'scale-switch',
   styleUrl: './switch.css',
   shadow: false,
 })
 export class Switch {
-  /** (optional) Active switch */
+  /** (optional) If `true`, the switch is on. It changes when the user clicks the switch. */
   @Prop({ mutable: true, reflect: true }) checked?: boolean = false;
-  /** (optional) Disabled switch */
+  /** (optional) If `true`, the user can not change the switch. */
   @Prop() disabled?: boolean = false;
-  /** (optional) Input name */
+  /** (optional) Name of the native checkbox. The form sends `on` with this name when the switch is on. */
   @Prop() name?: string;
-  /** (optional) Input id */
+  /** (optional) `id` of the native checkbox. If not set, the component makes a unique id. */
   @Prop({ mutable: true }) inputId?: string;
-  /** (optional) switch label */
+  /** (optional) Visible label text after the switch. It is the accessible name of the checkbox. */
   @Prop() label?: string;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
-  /** (optional) Size of the switch */
+  /** (optional) Size of the switch. Allowed values: `small` (42 x 24px) and `large` (56 x 32px, default). */
   @Prop({ reflect: true }) size?: 'small' | 'large' = 'large';
 
   /** (optional) data-qa attribute for e2e testing */
   @Prop() dataQa?: string;
 
-  /** Emitted when the switch was clicked */
+  /** Emitted when the user changes the switch. `detail`: `{ value: boolean }` (the new `checked` state). */
   @Event({ eventName: 'scale-change' }) scaleChange!: EventEmitter;
 
   componentWillLoad() {

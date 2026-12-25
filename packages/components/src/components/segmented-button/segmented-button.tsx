@@ -32,6 +32,17 @@ const CHECKMARK_WIDTH_SMALL = 14;
 const CHECKMARK_WIDTH_MEDIUM = 18 + 12;
 const CHECKMARK_WIDTH_LARGE = 20 + 18;
 
+/**
+ * A row of connected buttons (segments). Use it to switch between views or to select options.
+ * Put `scale-segment` children in the default slot. By default the user can select one segment.
+ * Set `multiSelect` to allow more. All segments get the width of the widest segment,
+ * or fill the container when `fullWidth` is set.
+ *
+ * @part segmented-button - the wrapper with `role="group"` around the segments. It also gets
+ * the part names `small`, `medium` or `large`, and `full-width`.
+ *
+ * @slot - the `scale-segment` elements
+ */
 @Component({
   tag: 'scale-segmented-button',
   styleUrl: 'segmented-button.css',
@@ -44,30 +55,35 @@ export class SegmentedButton {
   slottedSegments = 0;
 
   @Element() hostElement: HTMLElement;
-  /** (optional) The size of the button */
+  /** (optional) Size of the segments. Allowed values: `small` (default), `medium`, `large`. The component sets it on all child segments. */
   @Prop() size?: 'small' | 'medium' | 'large' = 'small';
-  /** (optional) Allow more than one button to be selected */
+  /** (optional) If `true`, the user can select more than one segment, and can clear all segments. */
   @Prop() multiSelect: boolean = false;
-  /** (optional) the index of the selected segment */
+  /** (optional) Index of the selected segment. The component sets it: `-2` when no segment is selected, `-1` when `multiSelect` is true. To select a segment, set `selected` on the `scale-segment`. */
   @Prop({ mutable: true }) selectedIndex?: number;
-  /** (optional) If `true`, the button is disabled */
+  /** (optional) If `true`, the component disables all child segments. */
   @Prop({ reflect: true }) disabled?: boolean = false;
-  /** (optional) If `true`, expand to container width */
+  /** (optional) If `true`, the segments fill the width of the container. */
   @Prop() fullWidth?: boolean = false;
-  /** (optional) If `true`, show error message */
+  /** (optional) If `true` and no segment is selected, the component shows `helperText` as an error message. */
   @Prop() invalid?: boolean = false;
-  /** (optional) If `true`, show error message */
+  /** (optional) Error message that shows when `invalid` is true and no segment is selected. */
   @Prop() helperText?: string = 'Please select an option';
-  /** (optional) Button label */
+  /** (optional) Visible label above the segments. */
   @Prop() label?: string;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** (optional) aria-label attribute needed for icon-only buttons */
+  /** (optional) `aria-label` of the group. The component replaces the template variable `$slottedSegments` with the number of segments. Change it for localization. */
   @Prop()
   ariaLabelTranslation = `segment button with $slottedSegments`;
+  /** (optional) Not used by the component. */
   @Prop({ mutable: true })
   longestButtonWidth: string;
-  /** Emitted when button is clicked. Not emitted in case of programmatic state changes (e.g. the `selected` state is set by the skript). */
+  /**
+   * Emitted when the user changes the selection. Not emitted for changes by a script (for example when a script sets `selected`).
+   * Without `multiSelect`, it is emitted only when a segment becomes selected.
+   * `detail`: `{ segments }`, the array of child `scale-segment` elements.
+   */
   @Event({ eventName: 'scale-change' }) scaleChange: EventEmitter;
 
   container: HTMLElement;

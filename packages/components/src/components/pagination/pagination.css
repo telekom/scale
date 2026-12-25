@@ -10,6 +10,27 @@
  */
 
 :host {
+  /**
+   * @prop --color: Text color of the range text.
+   * @prop --radius: Corner radius of the outer corners.
+   * @prop --font-size: Font size of the range text.
+   * @prop --border: Border of the range text and the buttons.
+   * @prop --color-hover: Icon color of a button on hover.
+   * @prop --color-active: Icon and border color of a button while it is pressed.
+   * @prop --color-button: Text color of the buttons.
+   * @prop --border-button: Border of the buttons.
+   * @prop --focus-outline: Outline of a button that has focus.
+   * @prop --radius-first-prompt: Corner radius of the "first page" button.
+   * @prop --radius-last-prompt: Corner radius of the "last page" button.
+   * @prop --radius-first-prompt-stack: Corner radius of the "first page" button on small screens.
+   * @prop --radius-last-prompt-stack: Corner radius of the "last page" button on small screens.
+   * @prop --stroke-svg: Icon color of the enabled buttons.
+   * @prop --stroke-svg-high-contrast: Icon color of the buttons in forced colors (high contrast) mode.
+   * @prop --width-button: Width of the buttons.
+   * @prop --padding-info: Horizontal padding of the range text.
+   * @prop --height-button: Height of the buttons.
+   * @prop --line-height-info: Line height of the range text.
+   */
   --color: var(--telekom-color-text-and-icon-standard);
   --radius: var(--telekom-radius-standard);
   --font-size: var(--telekom-typography-font-size-small);

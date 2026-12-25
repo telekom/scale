@@ -28,6 +28,13 @@ function toggleAriaCurrent(
   }
 }
 
+/**
+ * One item in a `scale-telekom-nav-list` of `scale-telekom-header`. Put one `a` or `button` element inside it.
+ * To open a flyout, put a `scale-telekom-nav-flyout` directly after the `a` or `button`.
+ * The component has no shadow DOM. The parent `scale-telekom-nav-list` sets `variant`.
+ *
+ * @slot - One `a` or `button` element, and an optional `scale-telekom-nav-flyout` after it.
+ */
 @Component({
   tag: 'scale-telekom-nav-item',
   styleUrl: 'telekom-nav-item.css',
@@ -36,7 +43,9 @@ function toggleAriaCurrent(
 export class TelekomNavItem {
   @Element() hostElement: HTMLStencilElement;
 
+  /** (optional) Set to `true` to mark the item as the current page or section. In the `main-nav` and `lang-switcher` variants, the component sets `aria-current` on the child link. */
   @Prop({ reflect: true }) active?: boolean = false;
+  /** (optional) Style of the item. The parent `scale-telekom-nav-list` sets it to its own `variant`. Do not set it yourself. */
   @Prop({ reflect: true }) variant?:
     | 'meta-nav-external'
     | 'meta-nav'
@@ -48,7 +57,9 @@ export class TelekomNavItem {
    * and to `none` otherwise. The default is set on the first render.
    */
   @Prop() role?: string | null;
+  /** (optional) Set to `true` to hide the item below the `lg` breakpoint. */
   @Prop({ reflect: true }) hideOnMobile?: boolean = false;
+  /** (optional) Set to `true` to hide the item at the `lg` breakpoint and above. Use it for the mobile menu button. */
   @Prop({ reflect: true }) hideOnDesktop?: boolean = false;
 
   @Watch('active')

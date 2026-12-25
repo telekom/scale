@@ -30,6 +30,17 @@ function elementDepth(el) {
   return depth;
 }
 
+/**
+ * The main navigation in the mobile menu. It shows one navigation level at a time, with a back button on the lower levels.
+ * Put it in the `mobile-main-nav` slot of `scale-telekom-mobile-flyout-canvas`.
+ * Put `scale-telekom-mobile-menu-item` elements inside it. Nest items with `slot="children"` for the lower levels.
+ * Set `active` on the item of the current page; the menu opens at its level.
+ *
+ * @slot - The first level `scale-telekom-mobile-menu-item` elements.
+ * @part base - The container of the component.
+ * @part nav - The `nav` element.
+ * @part back-button - The button that goes back one level. Shown only below the first level.
+ */
 @Component({
   tag: 'scale-telekom-mobile-menu',
   styleUrl: 'telekom-mobile-menu.css',
@@ -38,14 +49,19 @@ function elementDepth(el) {
 export class TelekomMobileMenu {
   @Element() hostElement: HTMLStencilElement;
 
+  /** (optional) Text of the back button. Change it to translate the text. */
   @Prop() backButtonTitle: string = 'Back';
 
+  /** (optional) The component does not use this prop. Set the app name on `scale-telekom-mobile-flyout-canvas`. */
   @Prop() appName?: string;
+  /** (optional) The component does not use this prop. Set the app name link on `scale-telekom-mobile-flyout-canvas`. */
   @Prop() appNameLink?: string;
+  /** (optional) The component does not use this prop. Set the app name click handler on `scale-telekom-mobile-flyout-canvas`. */
   @Prop() appNameClick?: any;
 
   @State() currentLevel?: string;
 
+  /** Declared, but this component does not fire it. `scale-telekom-mobile-menu-item` fires `scale-close-nav-flyout`. */
   @Event({ eventName: 'scale-close-nav-flyout' }) scaleCloseNavFlyout;
 
   @Listen('scale-set-menu-item-active')

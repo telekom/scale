@@ -16,6 +16,13 @@
 @import url('../../../global/custom-media.css');
 
 .scale-telekom-mega-menu {
+  /**
+   * @prop --spacing-y: Top and bottom padding of the columns.
+   * @prop --column-gap: Space between the columns.
+   * @prop --max-width-container: Maximum width of the mega menu.
+   * @prop --spacing-x: Left and right padding of the mega menu.
+   * @prop --grid-template-columns: Grid columns of the layout. Default is 16 equal columns; each `scale-telekom-mega-menu-column` spans 3.
+   */
   --spacing-y: var(--telekom-spacing-composition-space-18);
   /* matches grid.css */
   --column-gap: var(--telekom-spacing-composition-space-10);

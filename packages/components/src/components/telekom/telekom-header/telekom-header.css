@@ -14,6 +14,16 @@
 /* TODO use spacing tokens where possible to replace hard-coded pixel values */
 
 :host {
+  /**
+   * @prop --shadow: Box shadow of the header.
+   * @prop --background: Background of the header.
+   * @prop --background-logo: Background of the logo area.
+   * @prop --transition-common-scrolled: Transition of size changes when the user scrolls.
+   * @prop --font-size-app-name: Font size of the app name.
+   * @prop --line-height-app-name: Line height of the app name.
+   * @prop --font-weight-app-name: Font weight of the app name.
+   * @prop --scl-telekom-header-height: Read-only. The current height of the header. It changes when the user scrolls. Slotted content can read it. Do not set it.
+   */
   --shadow: 0px 2px 9px rgba(0, 0, 0, 0.15);
   --background: var(--telekom-color-background-surface);
   --background-logo: var(--telekom-color-primary-standard);

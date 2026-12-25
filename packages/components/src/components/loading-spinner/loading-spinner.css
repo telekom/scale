@@ -1,4 +1,19 @@
 :host {
+  /**
+   * @prop --size-outer-small: Size of the background circle and the container for `size="small"`.
+   * @prop --size-outer-large: Size of the background circle and the container for `size="large"`.
+   * @prop --size-inner-small: Size of the animated circle for `size="small"`.
+   * @prop --size-inner-large: Size of the animated circle for `size="large"`.
+   * @prop --line-height-size-small: Line height of the text for `size="small"` and horizontal alignment.
+   * @prop --line-height-size-large: Line height of the text for `size="large"` and horizontal alignment.
+   * @prop --color-circle-primary: Color of the animated circle for the `primary` variant.
+   * @prop --color-circle-primary-inner: Color of the background circle for the `primary` variant.
+   * @prop --color-text-primary: Color of the text for the `primary` variant.
+   * @prop --color-circle-white-inner: Color of the background circle for the `white` variant.
+   * @prop --color-text-white: Color of the text for the `white` variant.
+   * @prop --spacing-vertical: Space between the circle and the text for vertical alignment.
+   * @prop --spacing-horizontal: Space between the circle and the text for horizontal alignment.
+   */
   display: inline-flex;
   --size-outer-small: 24px;
   --size-outer-large: 48px;

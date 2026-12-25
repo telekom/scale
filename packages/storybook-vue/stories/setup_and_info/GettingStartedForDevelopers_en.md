@@ -9,10 +9,10 @@ Adopting the Scale design system enables developers to use consistent markup, st
 Install the component library in your project with `npm` or `yarn`:
 
 ```bash
-npm install @telekom/scale-components@next
+npm install @telekom/scale-components@latest
 ```
 
-> To install the <a href="https://github.com/telekom/scale/releases/tag/v3.0.0-beta.53" target="_blank" rel="noopener noreferrer">version prior to dark mode</a>, do `npm install @telekom/scale-components` (without `@next`)
+> To install the <a href="https://github.com/telekom/scale/releases/tag/v3.0.0-beta.53" target="_blank" rel="noopener noreferrer">version prior to dark mode</a>, do `npm install @telekom/scale-components@3.0.0-beta.53`
 
 To use the components, you need to load a CSS file and some JavaScript. The CSS file includes the fonts and the design tokens.
 
@@ -42,10 +42,12 @@ Alternatively, if you wish to only load the component you need, for example, the
 
 ```js
 import '@telekom/scale-components/dist/scale-components/scale-components.css';
-import { defineCustomElementScaleButton } from '@telekom/scale-components';
+import { defineCustomElement as defineScaleButton } from '@telekom/scale-components/dist/components/scale-button.js';
 
-defineCustomElementScaleButton();
+defineScaleButton();
 ```
+
+Each component (and each icon) has its own file in `dist/components/`, named after its tag. `defineCustomElement` also registers the Scale components that the component uses inside, for example the icons of `scale-text-field`.
 
 ### NPM Packages
 

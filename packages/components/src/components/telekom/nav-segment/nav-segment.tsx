@@ -13,15 +13,19 @@ import { Component, Prop, Element, h } from '@stencil/core';
 import classNames from 'classnames';
 import statusNote from '../../../utils/status-note';
 
+/**
+ * Deprecated. Internal part of `scale-app-header` (sector navigation item). Use `scale-telekom-header`.
+ */
 @Component({
   tag: 'scale-nav-segment',
   styleUrl: './nav-segment.css',
 })
 export class NavSegment {
   @Element() host: HTMLElement;
-  /** (optional) if this item is active */
   // DEPRECATED - active should replace isActive
+  /** @deprecated Use `active`. */
   @Prop() isActive: boolean;
+  /** (optional) if this item is active */
   @Prop() active: boolean;
   /** (optional) href value */
   @Prop() href?: string = 'javascript:void(0);';

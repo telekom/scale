@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. The old logo. Use `scale-logo`.
+
 ## Properties
 
 | Property    | Attribute    | Description | Type      | Default                 |

@@ -12,6 +12,9 @@
 @import url('../../../global/custom-media.css');
 
 :host {
+  /**
+   * @prop --spacing-x-icon: Space between the icon and the heading.
+   */
   --spacing-x-icon: 1ch;
 
   grid-column: auto / span 3;

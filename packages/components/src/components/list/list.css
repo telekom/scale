@@ -10,6 +10,10 @@
  */
 
 :host {
+  /**
+   * @prop --spacing-left: Left padding of the list.
+   * @prop --spacing-left-nested: Left padding of a nested list.
+   */
   --spacing-left: 0;
   --spacing-left-nested: var(--telekom-spacing-composition-space-04);
 }

@@ -10,6 +10,62 @@
  */
 
 :host {
+  /**
+   * @prop --width: Width of the button. Default: `auto`.
+   * @prop --spacing-x-right: Right padding of the button.
+   * @prop --spacing-x-left: Left padding of the button.
+   * @prop --spacing-x-icon-only: Horizontal padding of an icon-only button.
+   * @prop --min-height: Minimum height of the button.
+   * @prop --min-width: Minimum width of the button.
+   * @prop --radius: Corner radius of the button. The variant radius variables use it as default.
+   * @prop --transition: Transition of the button for state changes.
+   * @prop --color-focus: Color of the focus outline.
+   * @prop --font-weight: Font weight of the label.
+   * @prop --font-size: Font size of the label.
+   * @prop --line-height: Line height of the label.
+   * @prop --spacing-icon-x: Space between the icon and the label.
+   * @prop --vertical-align: Vertical alignment of the inner button. Default: `middle`.
+   * @prop --font-size-small: Font size of the label for `size="small"`.
+   * @prop --line-height-small: Line height of the label for `size="small"`.
+   * @prop --min-height-small: Minimum height for `size="small"`.
+   * @prop --spacing-x-right-small: Right padding for `size="small"`.
+   * @prop --spacing-x-left-small: Left padding for `size="small"`.
+   * @prop --spacing-x-icon-only-small: Horizontal padding of an icon-only button for `size="small"`.
+   * @prop --spacing-icon-x-small: Space between the icon and the label for `size="small"`.
+   * @prop --background-primary: Background of the `primary` variant.
+   * @prop --background-primary-hover: Background of the `primary` variant on hover.
+   * @prop --background-primary-active: Background of the `primary` variant when pressed.
+   * @prop --background-primary-disabled: Background of the `primary` variant when disabled.
+   * @prop --color-primary: Text color of the `primary` variant.
+   * @prop --color-primary-disabled: Text color of the `primary` variant when disabled.
+   * @prop --radius-secondary: Corner radius of the `secondary` and `secondary-white` variants.
+   * @prop --border-width-secondary: Border width of the `secondary` and `secondary-white` variants.
+   * @prop --color-secondary: Text color of the `secondary` variant.
+   * @prop --color-secondary-hover: Text color of the `secondary` variant on hover.
+   * @prop --color-secondary-active: Text color of the `secondary` variant when pressed.
+   * @prop --color-secondary-disabled: Text color of the `secondary` variant when disabled.
+   * @prop --background-secondary: Background of the `secondary` variant.
+   * @prop --background-secondary-hover: Background of the `secondary` variant on hover.
+   * @prop --background-secondary-active: Background of the `secondary` variant when pressed.
+   * @prop --background-secondary-disabled: Background of the `secondary` variant when disabled.
+   * @prop --border-secondary: Border color of the `secondary` variant.
+   * @prop --border-secondary-hover: Border color of the `secondary` variant on hover.
+   * @prop --border-secondary-active: Border color of the `secondary` variant when pressed.
+   * @prop --border-secondary-white: Border color of the `secondary-white` variant.
+   * @prop --color-secondary-white: Text color of the `secondary-white` variant.
+   * @prop --background-secondary-white-hover: Background of the `secondary-white` variant on hover.
+   * @prop --background-secondary-white-active: Background of the `secondary-white` variant when pressed.
+   * @prop --secondary-white-opacity: Opacity of the `secondary-white` variant when disabled.
+   * @prop --radius-ghost: Corner radius of the `ghost` variant.
+   * @prop --border-width-ghost: Border width of the `ghost` variant.
+   * @prop --spacing-x-ghost: Horizontal padding of the `ghost` variant.
+   * @prop --color-ghost: Text color of the `ghost` variant.
+   * @prop --color-ghost-hover: Text color of the `ghost` variant on hover.
+   * @prop --color-ghost-active: Text color of the `ghost` variant when pressed.
+   * @prop --color-ghost-disabled: Text color of the `ghost` variant when disabled.
+   * @prop --background-ghost-hover: Background of the `ghost` variant on hover.
+   * @prop --background-ghost-active: Background of the `ghost` variant when pressed.
+   */
   --width: auto;
   --spacing-x-right: var(--telekom-spacing-composition-space-07);
   --spacing-x-left: var(--telekom-spacing-composition-space-07);

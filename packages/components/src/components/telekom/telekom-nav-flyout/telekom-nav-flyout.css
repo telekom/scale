@@ -10,6 +10,24 @@
  */
 
 :host {
+  /**
+   * @prop --top: Top position of the panel and the backdrop. Default is the header height.
+   * @prop --left: Left position of the panel and the backdrop.
+   * @prop --width: Width of the panel and the backdrop.
+   * @prop --height: Height of the panel.
+   * @prop --min-height: Minimum height of the panel.
+   * @prop --position: CSS `position` of the panel and the backdrop.
+   * @prop --background: Background of the panel.
+   * @prop --background-variant-mobile: Background of the panel when `variant` is `mobile`.
+   * @prop --shadow: Box shadow of the panel.
+   * @prop --z-index: Z-index of the panel.
+   * @prop --duration: Duration of the open and close animation of the panel.
+   * @prop --duration-backdrop-in: Duration of the open animation of the backdrop.
+   * @prop --duration-backdrop-out: Duration of the close animation of the backdrop.
+   * @prop --translate-x: Horizontal start offset of the open animation.
+   * @prop --translate-y: Vertical start offset of the open animation.
+   * @prop --translate-z: Z start offset of the open animation.
+   */
   --top: var(--scl-telekom-header-height, 0);
   --left: 0;
   --width: 100vw;

@@ -23,6 +23,9 @@ import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
 import { emitEvent } from '../../utils/utils';
 
+/**
+ * Deprecated. An inline message with a variant, an optional link and a close control. Use `scale-notification`.
+ */
 @Component({
   tag: 'scale-notification-message',
   styleUrl: 'notification-message.css',

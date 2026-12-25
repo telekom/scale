@@ -10,6 +10,29 @@
  */
 
 :host {
+  /**
+   * @prop --background: Background of the tag for `type="standard"` and `color="standard"`.
+   * @prop --color: Text color of the tag for `type="standard"` and `color="standard"`.
+   * @prop --font: Font of the tag.
+   * @prop --radius: Corner radius of the dismiss button.
+   * @prop --focus-outline: Focus outline of a link tag and of the dismiss button.
+   * @prop --icon-color: Color of the close icon.
+   * @prop --icon-color-hover: Color of the close icon on hover.
+   * @prop --color-disabled: Text and icon color of a disabled tag.
+   * @prop --spacing-dismissable: Margin of the dismiss button.
+   * @prop --spacing-dismissable-small: Margin of the dismiss button for `size="small"`.
+   * @prop --height: Height of the tag.
+   * @prop --height-small: Height of the tag for `size="small"`.
+   * @prop --background-button-dismissable-hover: Background of the dismiss button on hover.
+   * @prop --background-button-standard-strong-dismissible-hover: Background of the dismiss button on hover and when pressed, for `type="strong"` and `color="standard"`.
+   * @prop --background-button-standard-dismissible-hover: Background of the dismiss button on hover and when pressed, for `color="standard"`.
+   * @prop --background-button-dismissable-active: Background of the dismiss button when pressed.
+   * @prop --height-button-dismissable: Height of the dismiss button.
+   * @prop --width-button-dismissable: Width of the dismiss button.
+   * @prop --height-button-dismissable-small: Height of the dismiss button for `size="small"`.
+   * @prop --width-button-dismissable-small: Width of the dismiss button for `size="small"`.
+   * @prop --font-size-small: Font size of the tag for `size="small"`.
+   */
   --background: var(--telekom-color-ui-faint);
   --color: var(--telekom-color-text-and-icon-standard);
   --font: var(--telekom-text-style-caption-bold);

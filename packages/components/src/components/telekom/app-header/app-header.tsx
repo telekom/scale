@@ -36,6 +36,9 @@ const readData = (data) => {
   return parsedData;
 };
 
+/**
+ * Deprecated. The old Telekom header, configured with navigation data arrays. Use `scale-telekom-header`.
+ */
 @Component({
   tag: 'scale-app-header',
   styleUrl: 'app-header.css',
@@ -62,9 +65,11 @@ export class Header {
   @Prop() sticky?: boolean = false;
   @Prop() userMenuAriaLabel?: string;
   // DEPRECATED - megaMenuVisible should replace isMegaMenuVisible
+  /** @deprecated Use `megaMenuVisible`. */
   @Prop() isMegaMenuVisible?: boolean = false;
   @Prop() megaMenuVisible?: boolean = false;
   // DEPRECATED - mobileMenuVisible should replace isMobileMenuVisible
+  /** @deprecated Use `mobileMenuVisible`. */
   @Prop() isMobileMenuVisible?: boolean = false;
   @Prop() mobileMenuVisible?: boolean = false;
   @State() activeSegment: any =
