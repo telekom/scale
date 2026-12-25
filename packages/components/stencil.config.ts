@@ -79,6 +79,11 @@ export const config: Config = {
       type: 'docs-json',
       file: './dist/scale-components.json',
     },
+    {
+      // Custom Elements Manifest for editors, tools and AI agents
+      type: 'docs-custom-elements-manifest',
+      file: './dist/custom-elements.json',
+    },
     { type: 'dist-hydrate-script' },
   ],
   extras: {
