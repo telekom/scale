@@ -68,6 +68,7 @@ const errors = [];
 const cell = (text) =>
   String(text == null ? '' : text)
     .replace(/\r?\n+/g, ' ')
+    .replace(/\\/g, '\\\\')
     .replace(/\|/g, '\\|')
     .trim();
 
