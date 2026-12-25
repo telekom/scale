@@ -122,6 +122,8 @@ The package contains an [Agent Skill](https://agentskills.io) for AI coding agen
 npx skills add ./node_modules/@telekom/scale-components/dist/skills/scale-components
 ```
 
+Without npm: each [GitHub release](https://github.com/telekom/scale/releases) has the skill as `telekom-scale-components-skill-<version>.zip`. The zip contains the folder `scale-components/`. Unzip it into the skill folder of your agent, for example into `.claude/skills/`. Releases before this change do not have the zip.
+
 The package also contains a [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest) at `dist/custom-elements.json` for IDEs and other tools. For more information, see [Scale and AI Agents](https://telekom.github.io/scale/?path=/docs/setup-info-scale-and-ai-agents--docs).
 
 ### NPM packages

@@ -29,6 +29,7 @@
     "build:watch": "stencil build --watch --serve --config stencil-dev.config.ts",
     "build:staging": "stencil build --config stencil-staging.config.ts",
     "zip": "zip -vr telekom-scale-components-$npm_package_version.zip dist/ -x '*.DS_Store' 'dist/collection/**'",
+    "zip:skill": "rm -f telekom-scale-components-skill-$npm_package_version.zip && cd dist/skills && zip -vr ../../telekom-scale-components-skill-$npm_package_version.zip scale-components -x '*.DS_Store'",
     "start": "stencil build --dev --docs --watch --serve --config stencil-dev.config.ts",
     "dev": "yarn start",
     "test": "yarn test:spec && yarn test:e2e",
