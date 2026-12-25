@@ -12,12 +12,14 @@
 import { Component, h, Prop, Host } from '@stencil/core';
 
 /**
- * This is a superset of the default anchor `<a>` element.
- * @part anchor - the native achor element wrapping all contents
- * @part content - a wrapper around the default slot with the underline
+ * A short text that shows below a form field. Use it for help text or for status
+ * messages (for example an error message). The `variant` sets the color and the icon.
+ * Form components such as `scale-text-field` use it internally.
  *
- * @slot default - here goes the actual text of the
- * @slot icon - a slot that will not be underlined and which position can be changed
+ * @part base - the wrapper around the text and the icon. It has the variant class.
+ * @part text - the wrapper around the text
+ *
+ * @slot - the helper text. It shows only when the `helperText` property is not set.
  */
 @Component({
   tag: 'scale-helper-text',
@@ -25,11 +27,15 @@ import { Component, h, Prop, Host } from '@stencil/core';
   shadow: true,
 })
 export class HelperText {
-  /** (optional) Helper text */
+  /** (optional) Text to show. When you set it, it replaces the content of the default slot. */
   @Prop() helperText?: string;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** (optional) Injected CSS styles */
+  /**
+   * (optional) Color and icon of the text. Allowed values: `neutral` (no icon),
+   * `informational` (default, info icon), `warning` (info icon), `danger` (error icon),
+   * `success` (success icon).
+   */
   @Prop() variant?:
     'neutral' | 'informational' | 'warning' | 'danger' | 'success' =
     'informational';

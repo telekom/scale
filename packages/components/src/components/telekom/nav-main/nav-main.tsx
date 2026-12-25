@@ -14,18 +14,23 @@ import classNames from 'classnames';
 import { HTMLStencilElement } from '@stencil/core/internal';
 import statusNote from '../../../utils/status-note';
 
+/**
+ * Deprecated. Internal part of `scale-app-header` (main navigation item). Use `scale-telekom-header` with `scale-telekom-nav-item`.
+ */
 @Component({
   tag: 'scale-nav-main',
   styleUrl: './nav-main.css',
 })
 export class NavMain {
   @Element() hostElement: HTMLStencilElement;
-  // DEPRECATED - megaMenuVisible should replace isActive
+  // DEPRECATED - active should replace isActive
+  /** @deprecated Use `active`. */
   @Prop() isActive: boolean;
   /** (optional) if this item is active */
   @Prop() active: boolean;
   @Prop() popup: boolean;
   // DEPRECATED - megaMenuVisible should replace isMegaMenuVisible
+  /** @deprecated Use `megaMenuVisible`. */
   @Prop() isMegaMenuVisible?: boolean = false;
   /** (optional) if this mega-menu is visible */
   @Prop() megaMenuVisible?: boolean = false;

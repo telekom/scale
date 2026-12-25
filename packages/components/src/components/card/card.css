@@ -10,6 +10,19 @@
  */
 
 :host {
+  /**
+   * @prop --background: Background of the card.
+   * @prop --transition: Transition of the card for state changes.
+   * @prop --radius: Corner radius of the card.
+   * @prop --box-shadow: Shadow of the card.
+   * @prop --box-shadow-hover: Shadow of a link card on hover.
+   * @prop --box-shadow-focus: Focus ring of a link card. It is added to the hover shadow.
+   * @prop --box-shadow-active: Shadow of a link card when pressed.
+   * @prop --spacing-body: Inner padding of the card body.
+   * @prop --spacing-body-slotted: Margin of the slotted elements.
+   * @prop --spacing-body-slotted-interactive: Margin of the slotted elements in a link card.
+   * @prop --font-body-slotted: Font of the slotted elements.
+   */
   --background: var(--telekom-color-background-surface);
   --transition: all var(--telekom-motion-duration-transition)
     var(--telekom-motion-easing-standard);

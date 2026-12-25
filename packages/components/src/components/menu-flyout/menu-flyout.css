@@ -10,6 +10,10 @@
  */
 
 :host {
+  /**
+   * @prop --spacing-y-list: Vertical margin between the trigger and the menu list.
+   * @prop --spacing-x-list: Horizontal margin between the trigger and the menu list.
+   */
   --spacing-y-list: 0;
   --spacing-x-list: 0;
 }

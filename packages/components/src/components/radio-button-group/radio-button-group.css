@@ -1,4 +1,17 @@
 :host {
+  /**
+   * @prop --font-size-label: Font size of the group label. It is the default of `--font-size-title`.
+   * @prop --font-size-helper-text: Font size of the helper text.
+   * @prop --color-helper-text: Color of the helper text.
+   * @prop --font-weight-helper-text: Font weight of the helper text.
+   * @prop --font-size-error-helper-text: Font size of the helper text in the invalid state.
+   * @prop --color-error-helper-text: Color of the helper text in the invalid state.
+   * @prop --font-weight-error-helper-text: Font weight of the helper text in the invalid state.
+   * @prop --color-error-helper-text-hcm: Color of the helper text in the invalid state in high contrast mode.
+   * @prop --line-height-helper-text: Line height of the helper text.
+   * @prop --font-size-title: Font size of the group label.
+   * @prop --margin-top-slotted-item: Space above the group and above each radio button.
+   */
   /*label*/
   --font-weight-label: var(--telekom-typography-font-weight-medium);
   --font-size-label: var(--telekom-typography-font-size-body);

@@ -31,6 +31,14 @@ export interface InputChangeEventDetail {
 const SELECT_ICON =
   'M20.65 7.4c-.3-.3-.75-.3-1.05 0L12 15 4.4 7.4c-.3-.3-.75-.3-1.05 0s-.3.75 0 1.05L12 17.1l8.65-8.65c.3-.25.3-.75 0-1.05z';
 
+/**
+ * Deprecated: use the specific component for new projects: `scale-text-field`, `scale-textarea`,
+ * `scale-checkbox`, `scale-radio-button` or `scale-dropdown-select`.
+ * A generic form control. The `type` sets which native control it renders.
+ * The component has no shadow DOM.
+ *
+ * @slot - the `<option>` elements when `type` is `select`
+ */
 @Component({
   tag: 'scale-input',
   styleUrl: './input.css',
@@ -84,15 +92,15 @@ export class Input {
   @Prop() required?: boolean;
   /** (optional) Input counter */
   @Prop() counter?: boolean;
-  /** (optional) Active switch */
+  /** (optional) If `true`, the checkbox or radio is checked (types `checkbox` and `radio`). */
   @Prop({ reflect: true }) checked?: boolean = false;
   /** (optional) textarea resize */
   @Prop() resize?: 'unset' | 'none' | 'vertical' | 'horizontal';
   /** (optional) Input value */
   @Prop({ mutable: true }) value?: string | number | null = '';
-  /** (optional) Input checkbox id */
+  /** (optional) `id` of the native control. If not set, the component makes a unique id. */
   @Prop() inputId?: string;
-  /** (optional) Input checkbox checked icon */
+  /** (optional) SVG path data of the icon: the checkmark of a checked `checkbox`, or the arrow of a `select` (default arrow for `select`). */
   @Prop() icon?: string;
   /** (optional) select multiple options */
   @Prop() multiple?: boolean;

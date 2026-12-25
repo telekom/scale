@@ -13,9 +13,13 @@ import { Component, h, Prop, Host, Element, Watch } from '@stencil/core';
 import classNames from 'classnames';
 
 /**
+ * List shows items as a bulleted (unordered) or numbered (ordered) list. Put `scale-list-item` elements as children.
+ * To nest a list, put a `scale-list` inside a `scale-list-item`; it moves to the `nested` slot of the item automatically.
+ *
+ * @slot - The `scale-list-item` children.
+ * @part base - The `<ul>` or `<ol>` element. It also gets the part names `ordered` and `nested`, according to its state.
  * @see https://github.com/carbon-design-system/carbon-web-components/tree/master/src/components/list
  */
-
 @Component({
   tag: 'scale-list',
   styleUrl: './list.css',
@@ -26,7 +30,7 @@ export class List {
 
   @Element() el: HTMLElement;
 
-  /** (optional) Make the list ordered (ol) */
+  /** (optional) If `true`, the list is an ordered list (`<ol>`) and the items show numbers. The list sets `ordered` and `index` on its direct `scale-list-item` children. */
   @Prop() ordered?: boolean = false;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

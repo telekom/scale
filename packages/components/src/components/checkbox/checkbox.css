@@ -13,6 +13,31 @@
 
 :host,
 scale-checkbox {
+  /**
+   * @prop --spacing-x: Space between the box and the label. Also part of the left indent of the helper text.
+   * @prop --transition: Transition of the box, icon, label and helper text.
+   * @prop --color-text: Text color of the component.
+   * @prop --color-error: Color of the box border in the invalid state.
+   * @prop --color-disabled: Text color of the label and helper text in the disabled state.
+   * @prop --color-focus: Color of the focus outline around the box.
+   * @prop --color-primary-hover: Label color on hover.
+   * @prop --color-primary-active: Label color when the user presses a checked checkbox.
+   * @prop --width-control: Width of the box.
+   * @prop --height-control: Height of the box.
+   * @prop --spacing-control: Part of the left indent of the helper text.
+   * @prop --radius-control: Corner radius of the box.
+   * @prop --border-width-control: Border width of the box.
+   * @prop --font-size-helper-text: Font size of the helper text.
+   * @prop --font-weight-helper-text: Font weight of the helper text.
+   * @prop --line-height-helper-text: Line height of the helper text.
+   * @prop --color-helper-text: Color of the helper text and its icon (not in the invalid state).
+   * @prop --font-weight-label: Font weight of the label.
+   * @prop --color-icon-checked-disabled: Color of the icon when the checkbox is checked and disabled.
+   * @prop --color-icon-checked-active: Color of the checkmark and minus icon.
+   * @prop --width-icon: Width of the icon.
+   * @prop --height-icon: Height of the icon.
+   * @prop --stroke-width: Stroke width of the icon. You can also set `--stroke-width-checkbox`.
+   */
   --spacing-x: var(--telekom-spacing-composition-space-04);
   --transition: all var(--telekom-motion-duration-transition)
     var(--telekom-motion-easing-standard);

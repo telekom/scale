@@ -1,4 +1,13 @@
 :host {
+  /**
+   * @prop --height: Height of the item row.
+   * @prop --max-width: Maximum width of the item.
+   * @prop --font-bold: Font of the items on the first level and of the open parent item.
+   * @prop --font-thin: Font of the items on the lower levels.
+   * @prop --color: Text color of the item.
+   * @prop --color-active: Text color and bar color of the active item.
+   * @prop --border-color: Color of the border lines between the items.
+   */
   --height: 72px;
   --max-width: 572px;
   --font-bold: var(--telekom-text-style-heading-5);

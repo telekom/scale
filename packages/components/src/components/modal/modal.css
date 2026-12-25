@@ -10,6 +10,37 @@
  */
 
 :host {
+  /**
+   * @prop --spacing-x: Minimum horizontal space between the window and the viewport edge.
+   * @prop --background-overlay: Color of the backdrop.
+   * @prop --max-height-window: Maximum height of the window.
+   * @prop --min-height-window: Minimum height of the window. Not set by default.
+   * @prop --radius-window: Corner radius of the window.
+   * @prop --box-shadow-window: Shadow of the window.
+   * @prop --background-window: Background of the window.
+   * @prop --color-window: Text color of the window.
+   * @prop --size-window-small: Maximum width of the window for `size="small"`.
+   * @prop --size-window-default: Maximum width of the window for `size="default"`.
+   * @prop --size-window-large: Maximum width of the window for `size="large"`.
+   * @prop --spacing-x-header: Horizontal padding of the header.
+   * @prop --spacing-y-header: Vertical padding of the header.
+   * @prop --border-bottom-header-has-scroll: Bottom border of the header when the body scrolls.
+   * @prop --font-family-heading: Font family of the heading.
+   * @prop --font-size-heading: Font size of the heading.
+   * @prop --font-weight-heading: Font weight of the heading.
+   * @prop --spacing-close-button: Padding of the close button.
+   * @prop --radius-close-button: Corner radius of the close button.
+   * @prop --transition-close-button: Transition of the close button for state changes.
+   * @prop --box-shadow-close-button-focus: Focus ring of the close button.
+   * @prop --color-close-button: Color of the close button.
+   * @prop --color-close-button-hover: Color of the close button on hover.
+   * @prop --color-close-button-active: Color of the close button when pressed.
+   * @prop --spacing-x-body-wrapper: Horizontal padding of the body.
+   * @prop --spacing-y-body: Vertical margin of the body content.
+   * @prop --spacing-actions: Padding of the action footer.
+   * @prop --spacing-x-actions-slotted: Space between the action buttons.
+   * @prop --background-actions-has-scroll: Background of the action footer when the body scrolls.
+   */
   --spacing-x: var(--telekom-spacing-composition-space-06);
   --background-overlay: var(
     --telekom-color-background-backdrop,

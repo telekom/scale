@@ -10,6 +10,19 @@
  */
 
 scale-switch {
+  /**
+   * @prop --width: Width of the switch. The `large` size sets its own value, so this override works only for `size="small"`.
+   * @prop --height: Height of the switch. The `large` size sets its own value, so this override works only for `size="small"`.
+   * @prop --offset: Space between the thumb and the edge of the track.
+   * @prop --radius: Corner radius of the track.
+   * @prop --transition-duration: Duration of the transition of the track and the thumb.
+   * @prop --transition-easing: Easing of the transition of the track and the thumb.
+   * @prop --shadow-thumb: Shadow of the thumb.
+   * @prop --spacing-x-label: Space between the switch and the label.
+   * @prop --font-label: Font of the label.
+   * @prop --font-io-text: Font of the I/0 text in the track (`small` size).
+   * @prop --color-label: Color of the label.
+   */
   --width: 42px;
   --height: 24px;
   --offset: 2px;

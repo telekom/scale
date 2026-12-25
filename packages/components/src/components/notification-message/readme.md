@@ -3,6 +3,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. An inline message with a variant, an optional link and a close control. Use `scale-notification`.
+
 ## Properties
 
 | Property           | Attribute            | Description                       | Type                                                   | Default           |

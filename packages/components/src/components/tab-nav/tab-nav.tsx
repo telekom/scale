@@ -22,6 +22,16 @@ const ARROW_RIGHT = 'ArrowRight';
 const HOME = 'Home';
 const END = 'End';
 
+/**
+ * A tab navigation shows a row of tabs. Each tab shows one panel of content; the other panels are hidden.
+ * Put `scale-tab-header` children with `slot="tab"` and `scale-tab-panel` children with `slot="panel"`.
+ * Put each panel directly after its header: the component links each header to its next sibling.
+ * The component has `role="tablist"`, links the `aria-controls` and `aria-labelledby` attributes, and supports the arrow keys, Home and End.
+ *
+ * @slot tab - The `scale-tab-header` elements.
+ * @slot panel - The `scale-tab-panel` elements.
+ * @part tab-nav - The container of the two slots.
+ */
 @Component({
   tag: 'scale-tab-nav',
   styleUrl: './tab-nav.css',
@@ -30,10 +40,9 @@ const END = 'End';
 export class TabNav {
   @Element() el: HTMLElement;
 
-  /** True for smaller height and font size in tab headers. */
-  /** @deprecated - size should replace small */
+  /** @deprecated Use `size`. */
   @Prop() small?: boolean = false;
-  /** (optional) size  */
+  /** (optional) Size of the tabs: `small` (default) or `large`. The component sets the size on all `scale-tab-header` and `scale-tab-panel` children. */
   @Prop() size: 'small' | 'large' = 'small';
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

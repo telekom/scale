@@ -10,6 +10,24 @@
  */
 
 :host {
+  /**
+   * @prop --track-color: Color of the track (the empty part of the bar).
+   * @prop --bar-color: Color of the filled part of the bar.
+   * @prop --icon-color-error: Color of the error icon.
+   * @prop --track-color-error: Color of the track in the error state.
+   * @prop --bar-color-error: Color of the filled part in the error state.
+   * @prop --icon-color-success: Color of the success icon.
+   * @prop --track-color-success: Color of the track in the success state (100%).
+   * @prop --bar-color-success: Color of the filled part in the success state (100%).
+   * @prop --bar-color-disabled: Color of the bar in the disabled state.
+   * @prop --color-disabled: Text color in the disabled state.
+   * @prop --progress-bar-outer-size: Height of the track.
+   * @prop --progress-bar-inner-size: Height of the filled part.
+   * @prop --font-label: Font of the label and the percentage text.
+   * @prop --color-label: Color of the label.
+   * @prop --color-status-description: Color of the status description.
+   * @prop --font-status-description: Font of the status description.
+   */
   --track-color: var(--telekom-color-ui-faint);
   --bar-color: var(--telekom-color-primary-standard);
 

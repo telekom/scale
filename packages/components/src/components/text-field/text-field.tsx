@@ -27,6 +27,11 @@ export interface InputChangeEventDetail {
   value: string | number | boolean | undefined | null;
 }
 
+/**
+ * A single-line text input with a floating label, helper text and an optional character counter.
+ * Use it for short text, email, password, numbers and other native input types (see `type`).
+ * For multi-line text, use `scale-textarea`. The component has no shadow DOM.
+ */
 @Component({
   tag: 'scale-text-field',
   styleUrl: './text-field.css',
@@ -34,7 +39,7 @@ export interface InputChangeEventDetail {
 })
 export class TextField {
   @Element() hostElement: HTMLElement;
-  /** (optional) Input type */
+  /** (optional) Type of the native input. Allowed values: `text` (default), `email`, `hidden`, `number`, `password`, `tel`, `date`, `month`, `week`, `time`, `datetime-local`, `url`. */
   @Prop() type?:
     | 'email'
     | 'hidden'
@@ -48,7 +53,7 @@ export class TextField {
     | 'time' // example hh:mm
     | 'datetime-local' // example yyyy-mm-ddThh:mm
     | 'url' = 'text';
-  /** (optional) Input mode */
+  /** (optional) `inputmode` of the native input. It tells mobile devices which virtual keyboard to show. */
   @Prop() inputModeType?:
     | 'none'
     | 'text'
@@ -58,75 +63,75 @@ export class TextField {
     | 'search'
     | 'email'
     | 'url' = 'text';
-  /** (optional) Input name */
+  /** (optional) Name of the native input. The form sends the value with this name. */
   @Prop() name?: string = '';
-  /** Input label */
+  /** Visible label text. The label floats above the value when the input has focus or a value. */
   @Prop() label: string = '';
-  /** @deprecated - css overwrite should replace size */
+  /** @deprecated - it has no effect. Use CSS overrides (for example `--height`) for a small version. */
   @Prop() size?: string;
-  /** (optional) Input helper text */
+  /** (optional) Text that shows below the input. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string = '';
-  /** @deprecated - invalid should replace status */
+  /** @deprecated - use `invalid` in place of `status`. The value `error` shows the invalid state. */
   @Prop() status?: string = '';
-  /** (optional) Input status */
+  /** (optional) If `true`, the input shows the invalid (error) state and sets `aria-invalid`. The helper text uses the `danger` variant. */
   @Prop() invalid?: boolean = false;
-  /** (optional) Variant */
+  /** (optional) Variant of the border and helper text when `invalid` is not set. Allowed values: `informational` (default), `warning`, `danger`, `success`. */
   @Prop() variant?: 'informational' | 'warning' | 'danger' | 'success' =
     'informational';
-  /** (optional) Input text string max length */
+  /** (optional) Maximum number of characters (`maxlength`). The counter shows it. */
   @Prop() maxLength?: number;
-  /** (optional) Input text string min length */
+  /** (optional) Minimum number of characters (`minlength`) for form validation. */
   @Prop() minLength?: number;
   /** (optional) define the numeric maximum value of input types such as month, date, time */
   @Prop() max?: number;
   /** (optional) defines the numeric minimum value of input types such as month, date, time */
   @Prop() min?: number;
-  /** (optional) Input placeHolder */
+  /** (optional) Placeholder text. It does not show when `readonly` is true. */
   @Prop() placeholder?: string = '';
-  /** (optional) Input disabled */
+  /** (optional) If `true`, the user can not focus or change the input. */
   @Prop() disabled?: boolean;
-  /** (optional) Input readonly */
+  /** (optional) If `true`, the user can focus and copy the value, but can not change it. */
   @Prop() readonly?: boolean;
-  /** (optional) Input required */
+  /** (optional) If `true`, the input is required for form validation. */
   @Prop() required?: boolean;
-  /** (optional) Input counter */
+  /** (optional) If `true`, a counter below the input shows the number of characters and `maxLength`. */
   @Prop() counter?: boolean;
-  /** (optional) Input value */
+  /** (optional) Value of the input. It changes when the user types. */
   @Prop({ mutable: true }) value?: string | number | null = '';
-  /** (optional) Input checkbox id */
+  /** (optional) `id` of the native input. If not set, the component makes a unique id. */
   @Prop() inputId?: string;
-  /** (optional) input background transparent */
+  /** (optional) If `true`, the input has a transparent background. */
   @Prop() transparent?: boolean;
-  /** (optional) the step attribute specifies the interval between legal numbers in an <input type="number"> element. */
+  /** (optional) Interval between valid values (`step`). It is used only for the types `number`, `date`, `month`, `week`, `time` and `datetime-local`. */
   @Prop() step?: string = '1';
-  /** (optional) input list */
+  /** (optional) `id` of a `<datalist>` with suggestions (`list` attribute). */
   @Prop() list?: string;
-  /** (optional) the input should automatically get focus when the page loads. */
+  /** (optional) If `true`, the input gets focus when the page loads (`autofocus`). */
   @Prop() inputAutofocus?: boolean;
-  /** (optional) custom value for autocomplete HTML attribute */
+  /** (optional) Value of the `autocomplete` attribute, for example `email` or `off`. */
   @Prop() inputAutocomplete?: string;
   /** (optional) id or space separated list of ids of elements that provide or link to additional related information. */
   @Prop() ariaDetailedId?: string;
-  /** (optional) to avoid displaying the label */
+  /** (optional) If `true`, the label is hidden visually. Screen readers still read it. */
   @Prop() hideLabelVisually?: boolean = false;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** (optional)) Makes type `input` behave as a controlled component in React */
+  /** (optional) If `true`, the input shows only the `value` property, not the user's typing. Use it for controlled components in React: update `value` in the `scale-input` or `scale-change` handler. */
   @Prop() experimentalControlled?: boolean = false;
 
   /** (optional) data-qa attribute for e2e testing */
   @Prop() dataQa?: string;
 
-  /** Emitted when a keyboard input occurred. */
+  /** Emitted on each input (each typed character). `detail` is the native input event. */
   @Event({ eventName: 'scale-input' }) scaleInput!: EventEmitter<KeyboardEvent>;
-  /** Emitted when the value has changed. */
+  /** Emitted on each input and on the native `change` event. `detail`: `{ value }` (the value as a string). */
   @Event({ eventName: 'scale-change' })
   scaleChange!: EventEmitter<InputChangeEventDetail>;
   /** Emitted when the input has focus. */
   @Event({ eventName: 'scale-focus' }) scaleFocus!: EventEmitter<void>;
   /** Emitted when the input loses focus. */
   @Event({ eventName: 'scale-blur' }) scaleBlur!: EventEmitter<void>;
-  /** Emitted on keydown. */
+  /** Emitted on keydown in the input. `detail` is the `KeyboardEvent`. */
   @Event({ eventName: 'scale-keydown' })
   scaleKeydown!: EventEmitter<KeyboardEvent>;
 

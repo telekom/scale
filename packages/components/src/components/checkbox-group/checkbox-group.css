@@ -1,5 +1,9 @@
 :host,
 .checkbox-group {
+  /**
+   * @prop --spacing-left-container: Left indent of the child checkboxes.
+   * @prop --spacing-top-slotted-item: Space above each checkbox in the group.
+   */
   /* checkbox-group container */
   --spacing-left-container: var(--telekom-spacing-composition-space-10);
 

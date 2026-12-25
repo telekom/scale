@@ -9,7 +9,9 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/* Set --scl-chart-stack-card-color on the host (or an ancestor) to change the color */
+/**
+ * @prop --scl-chart-stack-card-color: Color of the bar segments and the legend dots. Set it on the host or on an ancestor. Default: `--telekom-color-additional-blue-600`.
+ */
 .chart-stack-card {
   color: var(--color-text);
 }

@@ -30,6 +30,21 @@ export interface CheckboxInterface extends HTMLElement {
   ariaLabelCheckbox?: string;
 }
 
+/**
+ * A checkbox with a label. Use it to select or clear one option, or to agree to a statement.
+ * It supports a checked, an indeterminate (mixed) and an invalid state.
+ * To group many checkboxes, put them in a `scale-checkbox-group`.
+ * The component has no shadow DOM.
+ *
+ * @part input - the native `<input type="checkbox">`. It is visually hidden.
+ * @part container - the `<label>` that wraps the box and the label text
+ * @part checkbox - the visible box
+ * @part icon - the checkmark or minus icon. It shows only when the checkbox is checked or indeterminate.
+ * @part label - the wrapper around the label text
+ * @part helper-text - the wrapper around the helper text and its icon
+ *
+ * @slot - label content. It shows only when the `label` property is empty.
+ */
 @Component({
   tag: 'scale-checkbox',
   styleUrl: './checkbox.css',
@@ -37,33 +52,33 @@ export interface CheckboxInterface extends HTMLElement {
 })
 export class Checkbox {
   @Element() host: HTMLElement;
-  /** (optional) Input name */
+  /** (optional) Name of the native input. The form sends the value with this name. */
   @Prop() name?: string;
-  /** (optional) Input label */
+  /** (optional) Visible label text. If empty, the content of the default slot is the label. */
   @Prop() label: string = '';
-  /** (optional) Input label output */
+  /** (optional) Accessible name of the input (`aria-label`). Use it when the visible label is not sufficient. Use it in place of the deprecated `aria-label` attribute on the host. */
   @Prop() ariaLabelCheckbox?: string;
-  /** (optional) Hides the specified label visually */
+  /** (optional) If `true`, the label is hidden visually. Screen readers still read it. */
   @Prop() hideLabel?: boolean = false;
-  /** (optional) Input helper text */
+  /** (optional) Text that shows below the checkbox. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string;
-  /** @deprecated - invalid should replace status */
+  /** @deprecated - use `invalid` in place of `status`. The value `error` shows the invalid state. */
   @Prop() status?: string = '';
-  /** (optional) Input status */
+  /** (optional) If `true`, the checkbox shows the invalid (error) state and sets `aria-invalid`. Use `helperText` to tell the user why. */
   @Prop() invalid?: boolean = false;
-  /** (optional) Input disabled */
+  /** (optional) If `true`, the user can not change the checkbox. */
   @Prop({ reflect: true }) disabled?: boolean = false;
-  /** (optional) Active switch */
+  /** (optional) If `true`, the checkbox is checked. It changes when the user clicks it. */
   @Prop({ mutable: true, reflect: true }) checked?: boolean = false;
-  /** (optional) indeterminate */
+  /** (optional) If `true`, the checkbox shows the mixed state (minus icon, `aria-checked="mixed"`). A click sets `checked` to `true` and `indeterminate` to `false`. */
   @Prop({ mutable: true, reflect: true }) indeterminate?: boolean = false;
-  /** (optional) Input value */
+  /** (optional) Value that the form sends when the checkbox is checked. Default: `on`. */
   @Prop() value?: string = 'on';
-  /** (optional) Input checkbox id */
+  /** (optional) `id` of the native input. If not set, the component makes a unique id. */
   @Prop({ mutable: true }) inputId?: string;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** (optional) Input required */
+  /** (optional) If `true`, the native input is required for form validation. */
   @Prop() required?: boolean;
   /** (optional) id or space separated list of ids of elements that provide or link to additional related information. */
   @Prop() ariaDetailsId?: string;
@@ -71,7 +86,7 @@ export class Checkbox {
   /** (optional) data-qa attribute for e2e testing */
   @Prop() dataQa?: string;
 
-  /** Emitted when the value has changed. */
+  /** Emitted when the user changes the checkbox. `detail`: `{ checked, indeterminate, value, disabled }`. */
   @Event({ eventName: 'scale-change' }) scaleChange: EventEmitter;
 
   private readonly internalId = generateUniqueId();

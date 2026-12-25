@@ -12,6 +12,11 @@
 }
 
 [part~='telekom-footer-extended-navigation'] {
+  /**
+   * @prop --extended-navigation-background: Background color of the extended navigation.
+   * @prop --column-gap: Space between the columns on medium and larger screens.
+   * @prop --link-color: Text color of the links.
+   */
   --extended-navigation-background: var(
     --telekom-color-background-surface-subtle
   );

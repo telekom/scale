@@ -10,6 +10,16 @@
  */
 
 :host {
+  /**
+   * @prop --border-bottom-color: Color of the bottom border.
+   * @prop --border-left-color-third-nesting: Color of the left border on the third nesting level.
+   * @prop --color-active: Color of the link text and the bar while the entry is pressed.
+   * @prop --color-hover: Color of the link text and the bar on hover.
+   * @prop --color-primary: Text color of the entry when `active` is `true`.
+   * @prop --background-color-before-active: Color of the vertical bar when `active` is `true`.
+   * @prop --font-bold: Font of the entry when `bold` is `true` or on the first nesting level.
+   * @prop --box-shadow-focus: Box shadow (focus ring) of the link when it has focus.
+   */
   --border-bottom-color: var(--telekom-color-ui-faint);
   --border-left-color-third-nesting: var(--telekom-color-ui-strong);
   --color-active: var(--telekom-color-text-and-icon-primary-pressed);

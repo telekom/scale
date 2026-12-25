@@ -10,6 +10,20 @@
  */
 
 :host {
+  /**
+   * @prop --padding-type-text-after-badge-slot: Padding of the `after-badge` slot for `type="text"`.
+   * @prop --padding-type-icon-after-badge-slot: Padding of the `after-badge` slot for types `icon` and `nav-icon`.
+   * @prop --background-color-circle: Background color of the badge.
+   * @prop --color-circle: Text color of the number in the badge.
+   * @prop --font-size-circle: Font size of the number in the badge.
+   * @prop --font-weight-circle: Font weight of the number in the badge.
+   * @prop --border-radius-circle: Corner radius of the badge.
+   * @prop --color-notification-badge-border-focus: Color of the focus border of the clickable wrapper.
+   * @prop --color-notification-badge-border-hover: Text color of the clickable wrapper on hover.
+   * @prop --line-width-notification-badge-border-focus: Width of the focus border of the clickable wrapper.
+   * @prop --padding-notification-badge-border: Padding of the clickable wrapper.
+   * @prop --margin-notification-badge-border: Margin of the clickable wrapper. It compensates the padding.
+   */
   /*after-badge-slot*/
   --padding-type-text-after-badge-slot: 0 0 0 12px;
   --padding-type-icon-after-badge-slot: 0 0 0 7px;

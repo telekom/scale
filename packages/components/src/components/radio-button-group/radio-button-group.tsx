@@ -3,6 +3,16 @@ import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
 import { generateUniqueId } from '../../utils/utils';
 
+/**
+ * A group of radio buttons with a common label and helper text. It renders a `<fieldset>`
+ * with the label in the `<legend>`. Put `scale-radio-button` children with the same `name`
+ * in the default slot.
+ *
+ * @part base - the `<fieldset>`
+ * @part container - the wrapper around the slotted radio buttons
+ *
+ * @slot - the `scale-radio-button` elements
+ */
 @Component({
   tag: 'scale-radio-button-group',
   styleUrl: './radio-button-group.css',
@@ -10,13 +20,13 @@ import { generateUniqueId } from '../../utils/utils';
 })
 export class RadioButtonGroup {
   @Element() hostElement: HTMLElement;
-  /** (optional) Input label */
+  /** (optional) Label of the group. It shows in the `<legend>` of the fieldset. */
   @Prop() label: string = '';
-  /** (optional) Input helper text */
+  /** (optional) Text that shows below the group label. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string = '';
-  /** @deprecated - invalid should replace status */
+  /** @deprecated - use `invalid` in place of `status`. The value `error` shows the invalid state. */
   @Prop() status?: string = '';
-  /** (optional) Input status */
+  /** (optional) If `true`, the helper text shows the error style and icon. Set `invalid` on the child radio buttons too, so that they get `aria-invalid`. */
   @Prop() invalid?: boolean = false;
 
   private readonly internalId = generateUniqueId();

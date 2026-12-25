@@ -32,6 +32,12 @@ enum iconSizes {
 
 let i = 0;
 
+/**
+ * Deprecated: use `scale-segmented-button` with `scale-segment` children for new projects.
+ * A button that the user can switch between selected and not selected. Use it inside a `scale-toggle-group`.
+ *
+ * @slot - the text of the button and an optional `scale-icon-*` element (the component sets its size)
+ */
 @Component({
   tag: 'scale-toggle-button',
   styleUrl: 'toggle-button.css',
@@ -43,7 +49,7 @@ export class ToggleButton {
   @Prop() size?: 'large' | 'regular' | 'small' | 'xs' = 'regular';
   /** (optional) Button background */
   @Prop() background?: 'grey' | 'white' = 'white';
-  /** @deprecated - variant should replace colorScheme */
+  /** @deprecated - use `variant` in place of `colorScheme`. */
   @Prop() colorScheme?: 'monochrome' | 'color' = 'color';
   /** (optional) background variant of a selected toggle-button */
   @Prop() variant?: 'monochrome' | 'color' = 'color';
@@ -51,14 +57,14 @@ export class ToggleButton {
   @Prop() disabled?: boolean = false;
   /** (optional) If `true`, the button is selected */
   @Prop({ mutable: true }) selected?: boolean = false;
-  /** (optional) Button type */
+  /** (optional) If `true`, the button shows only an icon. Set `ariaLabelToggleButton` for the accessible name. */
   @Prop() iconOnly?: boolean = false;
   /** (optional) Icon position related to the label */
   @Prop({ reflect: true, mutable: true }) iconPosition: 'before' | 'after' =
     'before';
-  /** (optional) set the border-radius left, right or both */
+  /** (optional) If `true`, the button has no border. The parent `scale-toggle-group` sets it. */
   @Prop() hideBorder: false;
-  /** (optional) set the border-radius left, right or both */
+  /** (optional) Sides with rounded corners: `left`, `right`, `both` or `neither`. The parent `scale-toggle-group` sets it. */
   @Prop() radius: 'left' | 'right' | 'both' | 'neither' | null = null;
   /** (optional) toggle button's id */
   @Prop({ reflect: true }) toggleButtonId?: string;
@@ -72,9 +78,9 @@ export class ToggleButton {
   @Prop() ariaLangSelected? = 'selected';
   /** (optional) translation of 'deselected */
   @Prop() ariaLangDeselected? = 'deselected';
-  /** a11y text for getting meaningful value. `$buttonNumber` and `$selected` are template variables and will be replaces by their corresponding properties.  */
+  /** Text of the `aria-description` of the button. The component replaces the template variables `$position` and `$selected` (`ariaLangSelected` or `ariaLangDeselected`). */
   @Prop() ariaDescriptionTranslation = '$selected';
-  /** Emitted when button is clicked */
+  /** Emitted when the user clicks the button. `detail`: `{ id, selected }`. */
   @Event({ eventName: 'scale-click' }) scaleClick!: EventEmitter<{
     id: string;
     selected: boolean;
@@ -84,6 +90,7 @@ export class ToggleButton {
 
   private focusableElement: HTMLElement;
 
+  /** Moves the focus to the inner button. */
   @Method()
   async setFocus() {
     this.focusableElement.focus();

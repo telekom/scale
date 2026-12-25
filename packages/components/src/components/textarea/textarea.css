@@ -10,6 +10,36 @@
  */
 
 scale-textarea {
+  /**
+   * @prop --transition: Base transition. It is the default of the other transition variables.
+   * @prop --radius: Corner radius of the textarea.
+   * @prop --border: Border of the textarea.
+   * @prop --border-error: Border of the textarea in the invalid state.
+   * @prop --border-color-hover: Border color on hover.
+   * @prop --border-color-focus: Border color on focus.
+   * @prop --border-color-disabled: Border color in the disabled state.
+   * @prop --background-color-hover: Background on hover.
+   * @prop --background-color-disabled: Background in the disabled state.
+   * @prop --focus-outline: Focus outline of the textarea.
+   * @prop --spacing-x-control: Horizontal indent of the label.
+   * @prop --spacing-top-control: Space above the text, below the label.
+   * @prop --color-disabled: Text color in the disabled state.
+   * @prop --border-color-readonly: Border color in the read-only state.
+   * @prop --background-readonly: Background in the read-only state.
+   * @prop --spacing-y-meta: Space above the helper text and the counter.
+   * @prop --color-meta: Text color of the value, the helper text area and the counter.
+   * @prop --color-meta-error: Color of the counter in the invalid state.
+   * @prop --spacing-control: Padding of the textarea.
+   * @prop --transition-control: Transition of the textarea.
+   * @prop --transition-counter: Transition of the counter.
+   * @prop --color-counter-error: Color of the counter in the invalid state.
+   * @prop --transition-placeholder: Transition of the placeholder.
+   * @prop --color-placeholder: Color of the placeholder.
+   * @prop --color-label: Color of the label.
+   * @prop --color-label-readonly: Color of the label and text in the read-only state.
+   * @prop --z-index-label: `z-index` of the label.
+   * @prop --transition-label: Transition of the floating label.
+   */
   --transition: all var(--telekom-motion-duration-transition)
     var(--telekom-motion-easing-standard);
   --radius: var(--telekom-radius-standard);

@@ -15,6 +15,14 @@ import { HTMLStencilElement } from '@stencil/core/internal';
 const isDirectChild = (parent: HTMLElement, child: HTMLElement) =>
   [...parent.children].includes(child);
 
+/**
+ * A list of navigation items for a slot of `scale-telekom-header` (or of `scale-telekom-mobile-flyout-canvas`).
+ * Put `scale-telekom-nav-item` elements inside it. Set `variant` to the name of the header slot you use.
+ * The component sets its `variant` on each child. When one flyout opens, it closes the flyouts of the other items.
+ * The component has no shadow DOM.
+ *
+ * @slot - The `scale-telekom-nav-item` elements. A wrapper such as `scale-menu-flyout` around an item is allowed.
+ */
 @Component({
   tag: 'scale-telekom-nav-list',
   styleUrl: 'telekom-nav-list.css',
@@ -29,7 +37,9 @@ export class TelekomNavList {
    * is set on the first render, so changing `variant` later does not change it.
    */
   @Prop() role?: string | null;
+  /** (optional) Horizontal alignment of the items: `left` (default), `center` or `right`. Use `right` for the `functions` and `lang-switcher` lists. */
   @Prop({ reflect: true }) alignment: 'left' | 'center' | 'right' = 'left';
+  /** (optional) Type of the list. Use the name of the header slot: `main-nav` (default), `meta-nav`, `meta-nav-external`, `lang-switcher` or `functions`. It sets the spacing, the item styles and the default `role`. */
   @Prop({ reflect: true }) variant:
     | 'meta-nav-external'
     | 'meta-nav'

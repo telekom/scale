@@ -229,6 +229,28 @@ function isInView(element: HTMLElement) {
 
 let activeDropdown = null;
 
+/**
+ * A select field that opens a list of options. Use it to select one value from a list.
+ * Put `scale-dropdown-select-item` elements as direct children. The component reads the
+ * children and copies them into its list (the children are not slotted).
+ * It adds a hidden `<input>` with the `name` to the light DOM, so a native form sends the value.
+ * Keyboard: Arrow keys, Home, End, PageUp and PageDown move in the list, Enter or Space selects,
+ * Escape closes, and typed characters jump to a matching option.
+ *
+ * @part select - the outer wrapper. It also gets the part names `open`, `disabled`, `readonly`,
+ * `transparent`, `invalid`, `animated`, `has-helper-text`, `hide-label`, `steal-focus`
+ * and `strategy-absolute` or `strategy-fixed` for the current state.
+ * @part combobox-container - the wrapper around the label, the combobox and the list
+ * @part label - the label
+ * @part combobox - the element with `role="combobox"` that shows the selected value
+ * @part combobox-value - the selected value inside the combobox
+ * @part listbox-pad - the positioned wrapper of the list
+ * @part listbox-scroll-container - the scroll container of the list
+ * @part listbox - the list with `role="listbox"`
+ * @part option - one option. It also gets the part names `current` (highlighted) and `disabled`.
+ * @part icon - the wrapper of the arrow icon
+ * @part clear - the clear icon. It shows only when `allowClear` is true and a value is selected.
+ */
 @Component({
   tag: 'scale-dropdown-select',
   styleUrl: 'dropdown-select.css',
@@ -237,33 +259,54 @@ let activeDropdown = null;
 export class DropdownSelect {
   @Element() hostElement: HTMLElement;
 
+  /** (optional) `id` of the combobox element inside the shadow DOM. It is also the prefix of the label and listbox `id`s. */
   @Prop() comboboxId?: string = 'combobox';
+  /** Visible label text. The label floats above the value when a value is selected. */
   @Prop() label: string;
+  /** (optional) Name of the hidden input. The form sends the value with this name. */
   @Prop() name?: string;
+  /** (optional) Text that shows below the field. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string = '';
+  /** (optional) If `true`, the user can not focus or open the field. */
   @Prop() disabled?: boolean;
+  /** (optional) If `true`, the user can focus the field but can not open it or change the value. */
   @Prop() readonly?: boolean;
+  /** (optional) If `true`, the field has a transparent background. */
   @Prop() transparent?: boolean;
+  /** (optional) If `true`, the field shows the invalid (error) state and sets `aria-invalid`. The helper text uses the `danger` variant. */
   @Prop() invalid?: boolean = false;
+  /**
+   * (optional) Variant of the helper text when `invalid` is not set.
+   * Allowed values: `informational` (default), `warning`, `danger`, `success`.
+   */
   @Prop() variant?: 'informational' | 'warning' | 'danger' | 'success' =
     'informational';
+  /** Selected value. It is the `value` of the selected child item. It changes when the user selects or clears an option. */
   @Prop({ mutable: true, reflect: true }) value: any;
-  /** @see {@url https://floating-ui.com/docs/computePosition#strategy} */
+  /**
+   * (optional) CSS position strategy of the list: `absolute` (default) or `fixed`.
+   * Use `fixed` when a parent with `overflow: hidden` cuts off the list.
+   * @see {@url https://floating-ui.com/docs/computePosition#strategy}
+   */
   @Prop() floatingStrategy: 'absolute' | 'fixed' = 'absolute';
-  /** (optional) to hide the label */
+  /** (optional) If `true`, the label is hidden visually. */
   @Prop() hideLabelVisually?: boolean = false;
-  /** (optional) Screen reader text appended to the selected element */
+  /** (optional) Screen reader text after the selected option in the list. Change it for localization. */
   @Prop() ariaLabelSelected?: string = 'selected';
-  /** (optional) Text displayed in high contrast mode only to indicate disabled state */
+  /** (optional) Text that shows only in high contrast mode when the field is disabled. Change it for localization. */
   @Prop() hcmLabelDisabled?: string = 'this field is disabled';
   /** (optional) id or space separated list of ids of elements that provide or link to additional related information. */
   @Prop() ariaDetailsId?: string;
+  /** (optional) If `true`, a clear icon shows when a value is selected. A click on it sets `value` to an empty string. */
   @Prop() allowClear?: boolean = false;
-  /** (optional) clear button inside the dropdown, that clears all iputs and resets the dropdown */
 
+  /** Emitted when the user selects an option or clears the value. `detail`: `{ value }`. */
   @Event({ eventName: 'scale-change' }) scaleChange!: EventEmitter<void>;
+  /** Emitted when the combobox gets focus. */
   @Event({ eventName: 'scale-focus' }) scaleFocus!: EventEmitter<void>;
+  /** Emitted when the combobox loses focus. The list closes. */
   @Event({ eventName: 'scale-blur' }) scaleBlur!: EventEmitter<void>;
+  /** Emitted on each keydown on the combobox. `detail` is the `KeyboardEvent`. */
   @Event({ eventName: 'scale-keydown' }) scaleKeydown!: EventEmitter<void>;
   @State() options?: string | { label: string; value: any }[] = '';
   @State() open: boolean = false;

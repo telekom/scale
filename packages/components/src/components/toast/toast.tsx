@@ -25,17 +25,29 @@ import statusNote from '../../utils/status-note';
 
 const DEFAULT_AUTO_HIDE = 3000;
 
+/**
+ * Toast is a floating message box in the top right corner of the viewport, with a header and a body.
+ * The component is a work in progress (it logs a WIP note in the console).
+ * For production use, prefer `scale-notification` with `type="toast"`.
+ *
+ * @slot header - The header text of the toast.
+ * @slot - The body content of the toast.
+ * @part base - The toast box. It also gets the part names `--size-<size>`, `--variant-<variant>`, `--opened`, and `--show` or `--hide`, according to the state.
+ * @part header - The header with the `header` slot, the time and the close control.
+ * @part progress - The progress line that shows the remaining time. Only present when `auto-hide` is set.
+ * @part body - The wrapper of the default slot.
+ */
 @Component({
   tag: 'scale-toast',
   styleUrl: './toast.css',
   shadow: true,
 })
 export class Toast {
-  /** (optional) Toast size */
+  /** (optional) Size modifier. The value is added as the CSS class `toast--size-<value>`. The CSS defines no sizes at the moment. */
   @Prop() size?: string = '';
-  /** (optional) Toast variant */
+  /** (optional) Variant modifier. The value is added as the CSS class `toast--variant-<value>`. The CSS defines no variants at the moment. */
   @Prop() variant?: string = '';
-  /** (optional) Toast opened */
+  /** (optional) If `true`, the toast is visible. The component sets it to `false` when the toast closes. */
   @Prop({ reflect: true }) opened?: boolean;
 
   @Watch('opened')
@@ -45,7 +57,7 @@ export class Toast {
     }
   }
 
-  /** (optional) Toast autohide time in milliseconds, `true` hides the toast after 3000 ms */
+  /** (optional) Closes the toast by itself. Set a number for the time in milliseconds, or `true` for 3000 ms. A progress line shows the remaining time. Set `false` to keep the toast open. */
   @Prop() autoHide?: boolean | number = false;
 
   @Watch('autoHide')
@@ -58,15 +70,15 @@ export class Toast {
     }
   }
 
-  /** (optional) Animated toast */
+  /** (optional) Not used by the component at the moment. */
   @Prop() animated?: boolean = true;
-  /** (optional) Toast time */
+  /** (optional) Timestamp in milliseconds (for example `Date.now()`). The header shows it as relative time, for example "less than a minute ago" (English only). */
   @Prop() time?: number;
-  /** (optional) Toast position at the top */
+  /** (optional) Distance in pixels from the top edge of the viewport. */
   @Prop() positionTop?: number = 12;
-  /** (optional) Toast position right */
+  /** (optional) Distance in pixels from the right edge of the viewport. */
   @Prop() positionRight?: number = 12;
-  /** (optional) Toast fade duration */
+  /** (optional) Duration of the fade animation, in milliseconds. */
   @Prop() fadeDuration?: number = 500;
   /** (optional) Injected CSS styles */
   @Prop({ reflect: true }) styles?: string;
@@ -138,7 +150,7 @@ export class Toast {
     this.hideToast = false;
   }
 
-  /** Toast method: open() */
+  /** Opens the toast (sets `opened` to `true`). */
   @Method()
   async open() {
     // While the toast fades out, `opened` is still true, so the watcher does not run

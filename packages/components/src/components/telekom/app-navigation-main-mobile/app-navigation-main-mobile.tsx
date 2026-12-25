@@ -24,6 +24,9 @@ import { findSelected, findRootNode } from '../../../utils/menu-utils';
 const hasChildren = (item: any) =>
   Array.isArray(item.children) && item.children.length > 0;
 
+/**
+ * Deprecated. Internal part of `scale-app-header` (mobile main navigation). Use `scale-telekom-header` with `scale-telekom-mobile-menu`.
+ */
 @Component({
   tag: 'app-navigation-main-mobile',
   styleUrl: 'app-navigation-main-mobile.css',

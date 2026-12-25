@@ -1,4 +1,30 @@
 :host {
+  /**
+   * @prop --height: Height of the input.
+   * @prop --color: Text color of the input and the options.
+   * @prop --color-disabled: Text color of the disabled input.
+   * @prop --background-disabled: Background of the disabled input.
+   * @prop --background-hover: Background of the input on hover.
+   * @prop --border: Border of the input and the option list.
+   * @prop --border-color-hover: Border color of the input on hover.
+   * @prop --border-color-focus: Border color of the input on focus.
+   * @prop --border-color-disabled: Border color of the disabled input.
+   * @prop --border-invalid: Border of the input in the invalid state.
+   * @prop --focus-outline: Focus outline of the input.
+   * @prop --spacing-x: Left indent of the label, and horizontal padding of the options.
+   * @prop --transition: Transition of the input, placeholder and options.
+   * @prop --radius: Corner radius of the input and the option list.
+   * @prop --spacing-control: Padding of the input.
+   * @prop --color-label: Text color of the label.
+   * @prop --z-index-label: `z-index` of the label.
+   * @prop --transition-label: Transition of the floating label.
+   * @prop --background-listbox: Background of the option list.
+   * @prop --box-shadow-listbox: Shadow of the option list.
+   * @prop --max-height-listbox: Maximum height of the option list. The list scrolls when it is higher.
+   * @prop --z-index-listbox: `z-index` of the option list.
+   * @prop --background-option-highlighted: Background of the highlighted or hovered option.
+   * @prop --color-option-highlighted: Text color of the highlighted or hovered option.
+   */
   --font-weight: var(--telekom-typography-font-weight-bold);
   --height: var(--telekom-spacing-composition-space-13);
   --color: var(--telekom-color-text-and-icon-standard);

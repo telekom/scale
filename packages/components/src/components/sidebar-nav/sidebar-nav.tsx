@@ -13,6 +13,19 @@ import { Component, h, Prop, Host, Element, State } from '@stencil/core';
 import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
 
+/**
+ * A sidebar navigation shows a vertical list of links, for example the pages of a section.
+ * Put `scale-sidebar-nav-item` (with an `a` inside) and `scale-sidebar-nav-collapsible` elements as children. You can nest them up to three levels.
+ * The component sets `nesting-level` and `condensed` on the children. On small screens it collapses into a toggle button.
+ *
+ * @slot - The navigation entries: `scale-sidebar-nav-item` and `scale-sidebar-nav-collapsible` elements.
+ * @part sidebar-nav - The container of the component.
+ * @part collapsible - Set on the container together with `sidebar-nav` when `collapsible` is `true`.
+ * @part toggle-button - The button that shows and hides the list. Only rendered when `collapsible` is `true`.
+ * @part icon - The chevron icon in the toggle button.
+ * @part nav - The `nav` element.
+ * @part list - The `ul` element that contains the slot.
+ */
 @Component({
   tag: 'scale-sidebar-nav',
   styleUrl: 'sidebar-nav.css',
@@ -23,18 +36,18 @@ export class SidebarNav {
 
   @Element() el: HTMLElement;
   /**
-   * From mdn: A brief description of the purpose of the navigation,
-   * omitting the term "navigation", as the screen reader will read
-   * both the role and the contents of the label.
+   * (optional) Accessible label of the `nav` element (`aria-label`). Describe the purpose of the navigation, for example "Products".
+   * Do not use the word "navigation": screen readers read the role and the label.
+   * Use this prop and not the `aria-label` attribute (deprecated).
    */
   @Prop() ariaLabelSidebarNav?: string;
-  /** Set to `true` to make the sidebar toggleable (useful for small screens) */
+  /** (optional) Set to `true` to hide the list behind a toggle button. The component sets it from `collapsibleMediaQuery`; set `collapsibleMediaQuery` to an empty string to control it yourself. */
   @Prop({ mutable: true, reflect: true }) collapsible?: boolean = false;
-  /** Automatically set `collapsible` based on this media query */
+  /** (optional) Media query that sets `collapsible`. When the query matches, the sidebar collapses. */
   @Prop() collapsibleMediaQuery?: string = '(max-width: 30em)';
-  /** Label for toggle button */
+  /** (optional) Text of the toggle button in the collapsible state. */
   @Prop() collapsibleLabel?: string = 'Menu';
-  /** (optional) Extra styles */
+  /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
   @State() collapsed: boolean = true;

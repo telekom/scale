@@ -10,6 +10,23 @@
  */
 
 :host {
+  /**
+   * @prop --stars-color: Color of the selected stars.
+   * @prop --stars-hover-color: Color of the selected stars on hover.
+   * @prop --stars-active-color: Color of the selected stars when pressed.
+   * @prop --stars-inactive-color: Fill color of the stars that are not selected. Default: transparent.
+   * @prop --stars-placeholder-color: Outline color of the stars.
+   * @prop --stars-placeholder-hover-color: Outline color of the stars after the hovered star.
+   * @prop --stars-disabled-color: Color of the stars, label and info text in the disabled state. Also the outline color in the read-only state.
+   * @prop --stars-spacing: Padding around each star.
+   * @prop --stars-transition: Transition of the star colors.
+   * @prop --stars-size: Height of the hidden range input and its thumb. Used on touch devices.
+   * @prop --label-font: Font of the label.
+   * @prop --infotext-font: Font of the info text.
+   * @prop --infotext-font-small: Font of the info text when `size` is `small`.
+   * @prop --infotext-color: Color of the info text.
+   * @prop --focus-outline: Focus outline around the stars.
+   */
   --stars-color: var(--telekom-color-text-and-icon-primary-standard);
   --stars-hover-color: var(--telekom-color-text-and-icon-primary-hovered);
   --stars-active-color: var(--telekom-color-text-and-icon-primary-pressed);

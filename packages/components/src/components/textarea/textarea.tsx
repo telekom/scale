@@ -27,6 +27,11 @@ export interface InputChangeEventDetail {
   value: string | number | boolean | undefined | null;
 }
 
+/**
+ * A multi-line text input with a floating label, helper text and an optional character counter.
+ * Use it for long text, for example comments or messages. For one line, use `scale-text-field`.
+ * The component has no shadow DOM.
+ */
 @Component({
   tag: 'scale-textarea',
   styleUrl: './textarea.css',
@@ -35,48 +40,48 @@ export interface InputChangeEventDetail {
 export class Textarea {
   @Element() hostElement: HTMLElement;
 
-  /** (optional) Input name */
+  /** (optional) Name of the native textarea. The form sends the value with this name. */
   @Prop() name?: string = '';
-  /** (optional) Input label */
+  /** (optional) Visible label text. The label floats above the text when the textarea has focus or a value. */
   @Prop() label: string = '';
-  /** (optional) Visually hide the label */
+  /** (optional) If `true`, the label is hidden visually. Screen readers still read it. */
   @Prop() hideLabelVisually?: boolean;
-  /** (optional) textarea row */
+  /** (optional) Visible number of text lines (`rows`). */
   @Prop() rows?: number;
-  /** (optional) textarea column */
+  /** (optional) Visible width in characters (`cols`). */
   @Prop() cols?: number;
-  /** (optional) Input helper text */
+  /** (optional) Text that shows below the textarea. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string = '';
-  /** @deprecated - invalid should replace status */
+  /** @deprecated - use `invalid` in place of `status`. The value `error` shows the invalid state. */
   @Prop() status?: string = '';
-  /** (optional) Input status */
+  /** (optional) If `true`, the textarea shows the invalid (error) state and sets `aria-invalid`. The helper text uses the `danger` variant. */
   @Prop() invalid?: boolean = false;
-  /** (optional) Variant */
+  /** (optional) Variant of the helper text when `invalid` is not set. Allowed values: `informational` (default), `warning`, `danger`, `success`. */
   @Prop() variant?: 'informational' | 'warning' | 'danger' | 'success' =
     'informational';
-  /** (optional) Input max length */
+  /** (optional) Maximum number of characters (`maxlength`). The counter shows it. */
   @Prop() maxLength?: number;
-  /** (optional) Input min length */
+  /** (optional) Minimum number of characters (`minlength`) for form validation. */
   @Prop() minLength?: number;
-  /** (optional) Input placeHolder */
+  /** (optional) Placeholder text. */
   @Prop() placeholder?: string = '';
-  /** (optional) Input disabled */
+  /** (optional) If `true`, the user can not focus or change the textarea. */
   @Prop() disabled?: boolean;
-  /** (optional) Input readonly */
+  /** (optional) If `true`, the user can focus and copy the text, but can not change it. */
   @Prop() readonly?: boolean;
-  /** (optional) Input required */
+  /** (optional) If `true`, the textarea is required for form validation. */
   @Prop() required?: boolean;
-  /** (optional) Input counter */
+  /** (optional) If `true`, a counter below the textarea shows the number of characters and `maxLength`. */
   @Prop() counter?: boolean;
-  /** (optional) textarea resize */
+  /** (optional) CSS `resize` of the textarea. Allowed values: `unset`, `none`, `vertical`, `horizontal`. */
   @Prop() resize?: 'unset' | 'none' | 'vertical' | 'horizontal';
-  /** (optional) Input value */
+  /** (optional) Value of the textarea. It changes when the user types. */
   @Prop({ mutable: true }) value?: string | number | null = '';
-  /** (optional) Input checkbox id */
+  /** (optional) `id` of the native textarea. If not set, the component makes a unique id. */
   @Prop() inputId?: string;
-  /** (optional) input background transparent */
+  /** (optional) If `true`, the textarea has a transparent background. */
   @Prop() transparent?: boolean;
-  /** (optional) the input should automatically get focus when the page loads. */
+  /** (optional) If `true`, the textarea gets focus when the page loads (`autofocus`). */
   @Prop() inputAutofocus?: boolean;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
@@ -86,16 +91,16 @@ export class Textarea {
   /** (optional) data-qa attribute for e2e testing */
   @Prop() dataQa?: string;
 
-  /** Emitted when a keyboard input occurred. */
+  /** Emitted on each input (each typed character). `detail` is the native input event. */
   @Event({ eventName: 'scale-input' }) scaleInput!: EventEmitter<KeyboardEvent>;
-  /** Emitted when the value has changed. */
+  /** Emitted on each input and on the native `change` event. `detail`: `{ value }` (the value as a string). */
   @Event({ eventName: 'scale-change' })
   scaleChange!: EventEmitter<InputChangeEventDetail>;
   /** Emitted when the input has focus. */
   @Event({ eventName: 'scale-focus' }) scaleFocus!: EventEmitter<void>;
   /** Emitted when the input loses focus. */
   @Event({ eventName: 'scale-blur' }) scaleBlur!: EventEmitter<void>;
-  /** Emitted on keydown. */
+  /** Emitted on keydown in the textarea. `detail` is the `KeyboardEvent`. */
   @Event({ eventName: 'scale-keydown' })
   scaleKeydown!: EventEmitter<KeyboardEvent>;
 

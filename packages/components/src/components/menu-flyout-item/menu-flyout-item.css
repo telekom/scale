@@ -10,6 +10,9 @@
  */
 
 :host {
+  /**
+   * @prop --focus-outline: Outline of the item when it has focus.
+   */
   --focus-outline: var(--telekom-line-weight-highlight) solid
     var(--telekom-color-functional-focus-standard);
   display: block;

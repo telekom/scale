@@ -10,6 +10,20 @@
  */
 
 :host {
+  /**
+   * @prop --spacing-left: Left margin of the breadcrumb. Default is negative so the first item text aligns with the content.
+   * @prop --font-size-list-item: Font size of the items.
+   * @prop --color-separator: Color of the separator.
+   * @prop --spacing-y-item: Vertical padding of each item.
+   * @prop --spacing-x-item: Horizontal padding of each item.
+   * @prop --color-link: Text color of the links.
+   * @prop --radius-link: Corner radius of the links (visible on the focus outline).
+   * @prop --color-link-hover: Text color of a link on hover.
+   * @prop --color-link-active: Text color of a link while it is pressed.
+   * @prop --focus-outline: Outline of a link that has focus.
+   * @prop --font-current: Font of the current (last) item.
+   * @prop --color-current: Text color of the current (last) item.
+   */
   --spacing-left: calc(-1 * var(--telekom-spacing-composition-space-04));
 
   --font-size-list-item: var(--telekom-typography-font-size-caption);

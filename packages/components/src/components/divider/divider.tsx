@@ -12,13 +12,22 @@
 import { Component, Prop, h, Host } from '@stencil/core';
 import classNames from 'classnames';
 
+/**
+ * Divider is a thin line that separates content visually.
+ * It is horizontal by default; set `vertical` for a vertical line, for example between items in a row.
+ * The divider is decorative (`aria-hidden="true"`), so screen readers ignore it.
+ *
+ * @part base - The wrapper of the line. It sets the padding. It also gets the part name `vertical` when `vertical` is set.
+ * @part rule-horizontal - The horizontal line (`<hr>`).
+ * @part rule-vertical - The vertical line.
+ */
 @Component({
   tag: 'scale-divider',
   styleUrl: './divider.css',
   shadow: true,
 })
 export class Divider {
-  /** (optional) Divider vertical */
+  /** (optional) If `true`, the divider is a vertical line. The line takes the height of its container (min. height from `--min-height-vertical`). */
   @Prop() vertical?: boolean = false;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

@@ -10,6 +10,33 @@
  */
 
 scale-radio-button {
+  /**
+   * @prop --color-disabled: Color of the label, helper text and border in the disabled state.
+   * @prop --background-disabled: Background of the checked control in the disabled state.
+   * @prop --transition: Base transition. It is the default of the other transition variables.
+   * @prop --color-primary-hover: Label color on hover.
+   * @prop --color-primary-active: Label color when pressed.
+   * @prop --color-focus: Color of the focus outline of the control.
+   * @prop --color-text: Default label color.
+   * @prop --transition-helper-text: Transition of the helper text.
+   * @prop --font-size-helper-text: Font size of the helper text.
+   * @prop --font-weight-helper-text: Font weight of the helper text.
+   * @prop --line-height-helper-text: Line height of the helper text.
+   * @prop --color-helper-text: Color of the helper text and its icon.
+   * @prop --spacing-left-helper-text: Left indent of the helper text.
+   * @prop --color-helper-text-error: Color of the helper text and its icon in the invalid state.
+   * @prop --transition-label: Transition of the label.
+   * @prop --font-weight-label: Font weight of the label.
+   * @prop --color-label: Color of the label.
+   * @prop --spacing-label: Space between the control and the label.
+   * @prop --width-control: Width of the round control.
+   * @prop --height-control: Height of the round control.
+   * @prop --transition-control: Transition of the control.
+   * @prop --border-control: Border of the control.
+   * @prop --border-control-checked: Border of the checked control.
+   * @prop --border-control-disabled: Border of the control in the disabled state.
+   * @prop --border-control-error: Border of the control in the invalid state.
+   */
   --color-disabled: var(--telekom-color-text-and-icon-disabled);
   --background-disabled: var(--telekom-color-ui-disabled);
   --color-error: var(--telekom-color-text-and-icon-functional-danger);

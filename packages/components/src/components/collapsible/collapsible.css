@@ -10,6 +10,22 @@
  */
 
 :host {
+  /**
+   * @prop --spacing-y: Vertical margin of the collapsible.
+   * @prop --font: Font of the heading button.
+   * @prop --border-width-button: Border width of the heading button.
+   * @prop --radius-button: Corner radius of the heading button.
+   * @prop --spacing-left-button: Left padding of the heading button.
+   * @prop --spacing-left-button-text: Space between the icon and the heading text.
+   * @prop --color-button-hover: Text color of the heading button on hover.
+   * @prop --color-button-active: Text color of the heading button when pressed.
+   * @prop --background-button-hover: Background of the heading button on hover.
+   * @prop --focus-outline: Focus outline of the heading button.
+   * @prop --spacing-right-content: Right padding of the content.
+   * @prop --spacing-left-content: Left padding of the content.
+   * @prop --spacing-top-content: Top margin of the content.
+   * @prop --spacing-bottom-content: Bottom margin of the content.
+   */
   --spacing-y: var(--telekom-spacing-composition-space-06);
 
   /* button */

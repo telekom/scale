@@ -13,6 +13,14 @@ import { Component, Prop, h, Element, Host, State } from '@stencil/core';
 import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
 
+/**
+ * A table wrapper that applies the Scale styles to a native HTML `table` element inside it.
+ * Put one `table` element (with `thead`, `tbody` and optional `tfoot`) as the child. The component has no shadow DOM.
+ * The component does not sort the data. With `show-sort`, set `aria-sort` on each `th` and sort the rows yourself.
+ * For interactive data (sort, select, edit, pagination) use `scale-data-grid`.
+ *
+ * @slot - One native `table` element.
+ */
 @Component({
   tag: 'scale-table',
   styleUrl: './table.css',
@@ -22,11 +30,11 @@ export class Table {
   mutationObserver: MutationObserver;
 
   @Element() hostElement: HTMLElement;
-  /** (optional) Display sort arrows on/off */
+  /** (optional) Set to `true` to add sort arrows to each `th`. The arrows show the `aria-sort` value of the `th` (`ascending`, `descending` or `none`). Add `aria-disabled` to a `th` that is not sortable. */
   @Prop() showSort?: boolean = false;
-  /** @deprecated - css overwrite should replace size */
+  /** @deprecated Use CSS custom properties (for example `--padding`) for a smaller table. */
   @Prop() size?: string;
-  /** (optional) Striped Table */
+  /** (optional) Set to `true` to give every second row a different background. */
   @Prop() striped?: boolean = false;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

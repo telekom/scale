@@ -24,6 +24,16 @@ const isButtonOrLink = (el: HTMLElement) => {
   }
 };
 
+/**
+ * A menu flyout opens a menu when the user activates a trigger element.
+ * Put the trigger (for example a `scale-button`) in the `trigger` slot and one `scale-menu-flyout-list` as the default child.
+ * Put `scale-menu-flyout-item` and `scale-menu-flyout-divider` elements in the list.
+ * The component sets `aria-haspopup` and `aria-expanded` on the trigger and closes the menu on outside click, scroll, Tab and selection.
+ *
+ * @slot trigger - The element that opens and closes the menu, for example a `scale-button`.
+ * @slot - One `scale-menu-flyout-list` element.
+ * @part trigger - The wrapper around the `trigger` slot. It handles the click that opens the menu.
+ */
 @Component({
   tag: 'scale-menu-flyout',
   styleUrl: 'menu-flyout.css',
@@ -32,11 +42,11 @@ const isButtonOrLink = (el: HTMLElement) => {
 export class MenuFlyout {
   @Element() hostElement: HTMLElement;
 
-  /** (optional) Determines whether the flyout should close when a menu item is selected */
+  /** (optional) Set to `false` to keep the menu open when the user selects an item. Use it for menus with checkable items. */
   @Prop() closeOnSelect = true;
-  /** (optional) Determines whether the flyout trigger should get the aria-haspopup attribute */
+  /** (optional) Set to `false` to not add `aria-haspopup="true"` to the trigger and to items with a sublist. */
   @Prop() triggerHasPopup = true;
-  /** (optional) Set preference for where the menu appears, space permitting */
+  /** (optional) Preferred position of the menu relative to the trigger. The menu flips to the other side if there is not enough space. This value overrides `direction` on the child list. */
   @Prop() direction:
     | 'bottom-right'
     | 'bottom-left'

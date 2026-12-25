@@ -10,6 +10,16 @@
  */
 
 :host {
+  /**
+   * @prop --tab-height: Height of the tab headers.
+   * @prop --tab-spacing-horizontal: Horizontal padding of the tab headers.
+   * @prop --tab-spacing-vertical: Vertical padding of the tab headers.
+   * @prop --tab-radius: Corner radius of the tab headers (visible on the focus outline).
+   * @prop --tab-border-size: Height of the bottom line of a tab header that is not selected.
+   * @prop --tab-border-size-selected: Height of the bottom line of the selected tab header.
+   * @prop --tab-border-color: Color of the bottom line of a tab header that is not selected.
+   * @prop --tab-height-large: Height of the tab headers when `size` is `large`.
+   */
   --tab-height: 3rem;
   --tab-spacing-horizontal: var(--telekom-spacing-composition-space-05);
   --tab-spacing-vertical: var(--telekom-spacing-composition-space-06);

@@ -26,6 +26,13 @@ export interface InputChangeEventDetail {
   value: string | number | boolean | undefined | null;
 }
 
+/**
+ * A radio button with a label. Use it when the user must select exactly one option from a small set.
+ * Give all radio buttons of a set the same `name`. When the user checks one, the component unchecks
+ * the other `scale-radio-button` elements with the same `name` on the page.
+ * To group them with a common label, put them in a `scale-radio-button-group`.
+ * The component has no shadow DOM.
+ */
 @Component({
   tag: 'scale-radio-button',
   styleUrl: './radio-button.css',
@@ -33,23 +40,23 @@ export interface InputChangeEventDetail {
 })
 export class RadioButton {
   @Element() hostElement: HTMLElement;
-  /** (optional) Input name */
+  /** (optional) Name of the native input. Use the same name for all radio buttons of a set. */
   @Prop() name?: string = '';
-  /** (optional) Input label */
+  /** (optional) Visible label text. */
   @Prop() label: string = '';
-  /** (optional) Input helper text */
+  /** (optional) Text that shows below the radio button. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string = '';
-  /** @deprecated - invalid should replace status */
+  /** @deprecated - use `invalid` in place of `status`. The value `error` shows the invalid state. */
   @Prop() status?: string = '';
-  /** (optional) Input status */
+  /** (optional) If `true`, the radio button shows the invalid (error) state and sets `aria-invalid`. */
   @Prop() invalid?: boolean = false;
-  /** (optional) Input disabled */
+  /** (optional) If `true`, the user can not select the radio button. */
   @Prop() disabled?: boolean;
-  /** (optional) Input checked */
+  /** (optional) If `true`, the radio button is selected. It changes when the user selects it or another radio button with the same `name`. */
   @Prop({ reflect: true }) checked?: boolean = false;
-  /** (optional) Input value */
+  /** (optional) Value that the form sends when this radio button is selected. */
   @Prop({ mutable: true }) value?: string | number | null = '';
-  /** (optional) Input checkbox id */
+  /** (optional) `id` of the native input. If not set, the component makes a unique id. */
   @Prop() inputId?: string;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
@@ -59,6 +66,7 @@ export class RadioButton {
   /** (optional) data-qa attribute for e2e testing */
   @Prop() dataQa?: string;
 
+  /** Emitted when the user selects the radio button. `detail`: `{ value }` (the value as a string). */
   @Event({ eventName: 'scale-change' })
   scaleChange!: EventEmitter<InputChangeEventDetail>;
 

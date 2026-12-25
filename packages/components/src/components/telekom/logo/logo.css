@@ -9,6 +9,11 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 :host {
+  /**
+   * @prop --focus-outline: Outline of the logo link when it has focus.
+   * @prop --background-magenta: Background color behind the logo when `variant` is `magenta`.
+   * @prop --background-white: Background color behind the logo when `variant` is `white`.
+   */
   --focus-outline: var(--telekom-line-weight-highlight) solid
     var(--telekom-color-functional-focus-standard);
   --background-magenta: var(--telekom-color-background-canvas);

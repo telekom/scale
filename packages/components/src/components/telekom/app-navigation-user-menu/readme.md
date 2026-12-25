@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Internal. Renders the user menu content of `scale-telekom-profile-menu` (and of the deprecated `scale-app-header`). Do not use it directly; use `scale-telekom-profile-menu`.
+
 ## Properties
 
 | Property     | Attribute    | Description | Type         | Default     |

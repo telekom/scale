@@ -10,6 +10,21 @@
  */
 
 :host {
+  /**
+   * @prop --width: Width of the notification (types `inline` and `banner`).
+   * @prop --width-toast: Width of the notification for `type="toast"`.
+   * @prop --radius: Corner radius of the notification.
+   * @prop --spacing-y: Vertical padding of the icon and vertical margin of the body.
+   * @prop --spacing-y-inner: Space between the heading and the text.
+   * @prop --spacing-x-aside: Width of the icon column and right padding of the notification.
+   * @prop --duration-in: Duration of the open animation.
+   * @prop --duration-out: Duration of the close animation.
+   * @prop --easing-in: Easing of the open animation.
+   * @prop --easing-out: Easing of the close animation.
+   * @prop --translate-x: Horizontal start offset of the open animation. Toasts set their own value.
+   * @prop --translate-y: Vertical start offset of the open animation.
+   * @prop --translate-z: Z start offset of the open animation.
+   */
   --width: 100%;
   --width-toast: 25rem;
   --radius: var(--telekom-radius-standard);

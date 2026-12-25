@@ -72,6 +72,17 @@ let resizeObserver: any;
 
 const name = 'data-grid';
 /* Component Declaration */
+/**
+ * A data grid shows tabular data from JavaScript arrays.
+ * Set the column configuration with `fields` and the data with `rows`.
+ * The grid can sort, resize and hide columns, select rows, paginate, and edit cells of some types.
+ * Use it for large or interactive data sets. Use `scale-table` to style a static HTML `table`.
+ *
+ * @slot - Content to show in the title block next to the heading, for example action buttons.
+ * @slot menu - Extra `scale-menu-flyout-item` elements to add to the settings menu.
+ * @part title - The title block that contains the heading, the default slot and the settings menu.
+ * @part scrollable - The scroll container around the `table` element.
+ */
 @Component({
   tag: 'scale-data-grid',
   styleUrl: 'data-grid.css',
@@ -90,42 +101,80 @@ export class DataGrid {
   @State() scrollY: number = 0;
 
   /* 3. Public Properties (alphabetical) */
-  /** Input fields config array */
+  /**
+   * Column configuration. An array with one object per column, or the same array as a JSON string.
+   * The order of the objects must be the same as the order of the values in each row of `rows`.
+   *
+   * Keys for all column types:
+   * - `type`: cell type. One of `text` (default), `number`, `date`, `checkbox`, `select`, `graph`, `tags`, `link`, `email`, `telephone`, `html`, `actions`.
+   * - `label`: column heading text. Also used as the accessible label of editable cells.
+   * - `visible`: `false` hides the column. Users can show it again in the settings menu.
+   * - `sortable`: `true` lets users sort by this column.
+   * - `presort`: `true` sorts by this column on load (needs `sortable`). `presortDirection`: `ascending` (default) or `descending`.
+   * - `width`: column width in pixels, or `auto` (default) to fit the longest content. `minWidth` (default 20) and `maxWidth` limit the resize.
+   * - `resizable`: `false` stops users from resizing the column. Default is `true`.
+   * - `stretchWeight`: number from 0 to 1. Share of free horizontal space that the column gets.
+   * - `textAlign`: `left` (default; `right` for `number`), `center` or `right`.
+   * - `mobileTitle`: `true` uses the value of this column as the title of each row on small screens.
+   *
+   * Keys for some column types:
+   * - `text`: `editable` (shows a `scale-text-field`), `textFieldProps` (props for the text field), `variant` (text style, for example `body` or `h5`), `iconPrefix` and `iconSuffix` (icon name without the `scale-icon-` prefix, for example `action-download`), `iconPrefixAccessibilityTitle`, `iconSuffixAccessibilityTitle`.
+   * - `number`: `precision` (number of decimals), `decimalSymbol` (default `.`), `groupSymbol` (thousands separator), `prefix`, `suffix`.
+   * - `date`: `format` (date-fns format string, for example `dd.MM.yyyy`). Needed to sort dates correctly.
+   * - `checkbox`: `style` (`checkbox` (default) or `switch`), `editable`.
+   * - `select`: `options` (array of strings), `editable`.
+   * - `graph`: `style` (`progress` (default) or `bar`), `min` (default 0), `max` (default 100).
+   * - `html`: `display`. `inline` shows the element in the cell. Without it, the cell shows a toggle button that expands the element in a row below.
+   */
   @Prop() fields: any;
-  /** (optional) Freeze header row from scrolling */
+  /** (optional) Set to `true` to keep the header row visible while the user scrolls the table. Use it together with `height`. */
   @Prop() freezeHeader?: boolean = false;
-  /** (optional) Heading string */
+  /** (optional) Heading text shown above the table. */
   @Prop() heading?: string = '';
-  /** (optional) Set static table height, by default will auto-resize */
+  /** (optional) Fixed height of the scroll area, as a CSS value (for example `400px`). If not set, the table grows with its content. */
   @Prop() height?: string;
-  /** (optional) Set to true to remove border */
+  /** (optional) Set to `true` to remove the border around the table. */
   @Prop() hideBorder?: boolean = false;
-  /** (optional) Set to true to hide header row */
+  /** (optional) Set to `true` to hide the header row visually. Screen readers still read it. */
   @Prop() hideHeader?: boolean = false;
-  /** (optional) Set to true to remove info footer block including pagination and selection status */
+  /** (optional) Set to `true` to remove the info block below the table (pagination and selection status). */
   @Prop() hideInfo?: boolean = false;
-  /** (optional) Set to true to hide settings menu */
+  /** (optional) Set to `true` to hide the settings menu (sort, column visibility, select all). */
   @Prop() hideMenu?: boolean = false;
-  /** (optional) Set to true to add numbers column */
+  /** (optional) Set to `true` to add a first column with the row numbers. */
   @Prop() numbered?: boolean = false;
-  /** (optional) Set number of rows to display per pagination page */
+  /** (optional) Number of rows on each page. If there are more rows, the grid shows a `scale-pagination`. Default is all rows on one page. */
   @Prop() pageSize?: number = Infinity;
-  /** Input data array */
+  /**
+   * Table data. An array of rows, or the same array as a JSON string. Each row is an array with one value per column, in the order of `fields`.
+   * Value types per column type:
+   * - `text`, `date`, `select`: string.
+   * - `number`, `graph`: number (or numeric string for `number`).
+   * - `checkbox`: boolean.
+   * - `tags`: comma-separated string (for example `'one,two'`), or an array of objects `{ content, color?, type?, size? }` with the props of `scale-tag`.
+   * - `link`: URL string, or an object `{ text, ...props }` where the props go to `scale-link` (for example `href`, `target`).
+   * - `email`: string that starts with `mailto:`. `telephone`: string that starts with `tel:`.
+   * - `html`: an `HTMLElement`.
+   * - `actions`: array of objects `{ label, iconName?, tooltip?, ...props }`. Each object renders a small `scale-button`; the props go to the button (for example `onClick`, `variant`). `iconName` is `edit` or `delete`. `label` can be `{ __html: string }`.
+   *
+   * The grid adds the keys `initialIndex` and `selected` to each row array. It sorts the array in place.
+   */
   @Prop() rows: any;
-  /** (optional) Set to true to add selection column */
+  /** (optional) Set to `true` to add a first column with checkboxes to select rows. Read the selected rows from `selection` or the `scale-selection` event. */
   @Prop() selectable?: boolean = false;
-  /** Read-only selection array - populated with raw data from selected rows */
+  /** Read-only. The selected rows (the original row arrays from `rows`). Use it together with `selectable`. */
   @Prop({ mutable: true }) selection: any[] = [];
-  /** (optional) Shade every second row darker */
+  /** (optional) Set to `false` to give all rows the same background. By default, every second row has a darker background. */
   @Prop() shadeAlternate?: boolean = true;
-  /** (optional) Injected css styles */
+  /** (optional) Injected CSS styles */
   @Prop() styles: any;
-  /** (optional) Set to false to hide table, used for nested tables to re-render upon toggle */
+  /** (optional) Set to `false` to hide the grid (`display: none`). Use it for nested grids in `html` cells, so that the grid renders again when it becomes visible. */
   @Prop() visible?: boolean = true;
-  /** (optional) Title for sortable columns */
+  /** (optional) Tooltip (`title`) of the header cell of sortable columns. Change it to translate the text. */
   @Prop() sortableColumnTitle?: string = 'Activate to sort column';
   /**
-   * (optional) set localization for sort, toggle, select/deselect, table options, expand/collapse (html cell)
+   * (optional) Translated texts for the settings menu and the `html` cell buttons.
+   * Keys: `sortBy` ("Sort By"), `toggle` ("Toggle Visibility"), `select` ("Select / Deselect All"), `tableOptions` ("Table options"), `expand` and `collapse` (labels of the `html` cell toggle button; set both).
    * Default is English.
    */
   @Prop() localization?: {
@@ -137,15 +186,21 @@ export class DataGrid {
     collapse?: string;
   };
   /* 4. Events (alphabetical) */
-  /** Event triggered every time the editable cells are changed, updating the original rows data */
+  /**
+   * Fires when the user changes the value of an editable cell. The grid updates `rows` before the event.
+   * `detail`: `{ rows, rowIndex, columnIndex, value }`. `rows` is the full data array; `value` is the new cell value.
+   */
   @Event({ eventName: 'scale-edit' })
   scaleEdit: EventEmitter<DataGridEditEventDetail>;
 
-  /** Event triggered every time the data is sorted, changing original rows data */
+  /**
+   * Fires when the user sorts a column. The grid sorts `rows` in place before the event.
+   * `detail`: `{ rows, type, sortDirection, columnIndex }`. `sortDirection` is `ascending`, `descending` or `none`; `type` is the column type.
+   */
   @Event({ eventName: 'scale-sort' })
   scaleSort: EventEmitter<DataGridSortedEventDetail>;
 
-  /** Event triggered every time the selection list updates  */
+  /** Fires when the user selects or deselects rows. `detail`: array of the selected rows (the original row arrays). */
   @Event({ eventName: 'scale-selection' })
   scaleSelection: EventEmitter<any[]>;
   /* 5. Private Properties (alphabetical) */

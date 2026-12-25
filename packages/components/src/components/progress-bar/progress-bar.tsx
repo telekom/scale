@@ -15,6 +15,21 @@ import statusNote from '../../utils/status-note';
 
 const ICON_SIZE = 16;
 let i = 0;
+
+/**
+ * Progress bar shows the progress of a process in percent, for example an upload.
+ * It shows a label, the percentage, and a success or error icon. It has `role="progressbar"`.
+ * Set `label` so the progress bar has an accessible name.
+ *
+ * @slot icon - An icon on the right side of the bar.
+ * @part progress-bar - The wrapper of the label row and the bar. It also gets the part names `has-error`, `disabled` and `completed`, according to the state.
+ * @part label - The label. Only present when `label` is set.
+ * @part status - The percentage text. Not shown when `show-status` is `false`, on error, or at 100%.
+ * @part wrapper - The wrapper of the bar and the `icon` slot.
+ * @part outer - The track of the bar (`role="progressbar"`).
+ * @part inner - The filled part of the bar. Only present when `percentage` is greater than 0.
+ * @part status-description - The status description text. Only present when `status-description` is set.
+ */
 @Component({
   tag: 'scale-progress-bar',
   styleUrl: './progress-bar.css',
@@ -23,29 +38,29 @@ let i = 0;
 export class ProgressBar {
   /* Host HTML Element */
   @Element() hostElement: HTMLElement;
-  /** (optional) Progress bar busy switch */
+  /** (optional) If `true`, the bar gets `aria-busy="true"`. Set it while the process runs. */
   @Prop() busy?: boolean = false;
-  /** (required) Progress bar percentage */
+  /** (required) Progress in percent, from 0 to 100. At 100 or more, the bar shows the success state. */
   @Prop() percentage: number = 0;
-  /** (optional) Progress bar percentage to start the animation from (default: 0) */
+  /** (optional) Percentage from which the fill animation starts. Default: 0. */
   @Prop() percentageStart: number = 0;
-  /** @deprecated - (optional) Progress bar customColor */
+  /** @deprecated Use the CSS variable `--bar-color` to set the color of the bar. */
   @Prop() customColor?: string;
-  /** (optional) Progress bar percentage text */
+  /** (optional) If `true`, the percentage shows as text above the bar. It is hidden on error, at 100%, and when `disabled` is `true`. */
   @Prop() showStatus?: boolean = true;
-  /** (optional) Progress bar icon indicator */
+  /** (optional) Not used by the component at the moment. Use the `icon` slot for a custom icon. */
   @Prop() icon?: string;
-  /** (optional) Progress bar status description text */
+  /** (optional) Text below the bar that describes the status, for example an error message. It has `role="alert"`, so screen readers announce it at once. */
   @Prop() statusDescription?: string;
-  /** (optional) Progress bar error */
+  /** (optional) If `true`, the bar shows the error state (red color and error icon) and hides the percentage. Use `status-description` to tell the user what went wrong. */
   @Prop() hasError?: boolean;
-  /** (optional) Progress bar disabled */
+  /** (optional) If `true`, the bar shows the disabled state (gray, full width) and hides the percentage. */
   @Prop() disabled?: boolean;
-  /** (optional) Progress bar id */
+  /** (optional) `id` of the progress bar element. The label references it. If not set, the component generates one. */
   @Prop() progressBarId?: string;
-  /** (optional) Progress bar label */
+  /** (optional) Label text above the bar. It is also the accessible name (`aria-label`) of the progress bar. */
   @Prop() label?: string;
-  /** (optional) disables aria-live */
+  /** (optional) If `true`, the component does not render its `aria-live` region, so screen readers do not announce progress changes. Use it when many progress bars are on the page. */
   @Prop() mute?: boolean;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

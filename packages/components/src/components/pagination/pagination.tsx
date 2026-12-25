@@ -48,6 +48,20 @@ export interface PaginationEventDetail {
 const DEFAULT_ICON_SIZE = 20;
 
 const name = 'pagination';
+/**
+ * A pagination lets users move through a list of elements page by page.
+ * It shows the range of the current page (for example `11-20 / 95`) and buttons for the first, previous, next and last page.
+ * The component does not show the data. Listen to `scale-pagination` and show the elements from `detail.startElement`.
+ *
+ * @part pagination - The container of the component.
+ * @part hide-borders - Set on the container together with `pagination` when `hide-border` is set.
+ * @part info - The range text (`start-end / total`) on wide screens.
+ * @part info-responsive - The range text on small screens (below 640px).
+ * @part first-prompt - The "first page" button.
+ * @part prev-prompt - The "previous page" button.
+ * @part next-prompt - The "next page" button.
+ * @part last-prompt - The "last page" button.
+ */
 @Component({
   tag: 'scale-pagination',
   styleUrl: 'pagination.css',
@@ -60,34 +74,36 @@ export class Pagination {
   /* 2. State Variables (alphabetical) */
 
   /* 3. Public Properties (alphabetical) */
-  /** (optional) Deprecated; hideBorder should replace hideBorders */
+  /** @deprecated Use `hideBorder`. */
   @Prop() hideBorders?: boolean = false;
-  /** (optional) Set to true to hide top and bottom borders */
+  /** (optional) Set to `true` to hide the top and bottom borders, for example when the pagination is in a card or below a table. */
   @Prop() hideBorder?: boolean = false;
-  /** (optional) Set number of rows/elements to show per page */
+  /** (optional) Number of elements on each page. The buttons move `startElement` by this number. */
   @Prop() pageSize?: number = 10;
-  /** (optional) Index of first element to display */
+  /** (optional) Zero-based index of the first element on the current page. The component changes it when the user clicks a button. Set it to show a specific page. */
   @Prop() startElement?: number = 0;
-  /** (optional) Total number of rows/elements used to calculate page displays */
+  /** (optional) Total number of elements in all pages. The component uses it for the range text and to disable the next and last buttons. */
   @Prop() totalElements?: number = 1;
   /** (optional) Injected styles */
   @Prop() styles?: string;
-  /** @deprecated - size should replace small */
+  /** @deprecated Use CSS custom properties (for example `--height-button`) to change the size. */
   @Prop() small: boolean = false;
-  /** (optional) size  */
-  /** @deprecated - size should replace small */
+  /** @deprecated Use CSS custom properties (for example `--height-button`) to change the size. */
   @Prop() size: 'small' | 'large';
-  /** (optional) translation to 'Go to first page'  */
+  /** (optional) Accessible label of the "first page" button. Change it to translate the text. */
   @Prop() ariaLabelFirstPage = 'Go to first page';
-  /** (optional) translation to 'Go to next page'  */
+  /** (optional) Accessible label of the "next page" button. Change it to translate the text. */
   @Prop() ariaLabelNextPage = 'Go to next page';
-  /** (optional) translation to 'Go to previous page'  */
+  /** (optional) Accessible label of the "previous page" button. Change it to translate the text. */
   @Prop() ariaLabelPreviousPage = 'Go to previous page';
-  /** (optional) translation to 'Go to last page'  */
+  /** (optional) Accessible label of the "last page" button. Change it to translate the text. */
   @Prop() ariaLabelLastPage = 'Go to last page';
 
   /* 4. Events (alphabetical) */
-  /** Event triggered every time the data is edited, changing original rows data */
+  /**
+   * Fires when the user clicks a page button.
+   * `detail`: `{ startElement, direction }`. `startElement` is the new zero-based index of the first element on the page. `direction` is `FIRST`, `PREVIOUS`, `NEXT` or `LAST`.
+   */
   @Event({ eventName: 'scale-pagination' })
   scalePagination: EventEmitter<PaginationEventDetail>;
   /* 5. Private Properties (alphabetical) */

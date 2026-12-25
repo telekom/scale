@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Internal. Renders a `scale-telekom-header` from the navigation data props of the deprecated `scale-app-header`. Use `scale-telekom-header` with slotted navigation in new code.
+
 ## Properties
 
 | Property           | Attribute           | Description | Type      | Default     |

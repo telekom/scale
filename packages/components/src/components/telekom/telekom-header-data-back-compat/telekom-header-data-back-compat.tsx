@@ -25,6 +25,9 @@ const readData = (data) => {
   return parsedData;
 };
 
+/**
+ * Internal. Renders a `scale-telekom-header` from the navigation data props of the deprecated `scale-app-header`. Use `scale-telekom-header` with slotted navigation in new code.
+ */
 @Component({
   tag: 'scale-telekom-header-data-back-compat',
   styleUrl: './telekom-header-data-back-compat.css',

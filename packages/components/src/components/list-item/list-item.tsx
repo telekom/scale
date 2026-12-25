@@ -13,10 +13,17 @@ import { Component, h, Prop, Host, Element, State } from '@stencil/core';
 import classNames from 'classnames';
 
 /**
+ * List item is one item of a `scale-list`. Use it only as a child of `scale-list`.
+ * To nest a list, put a `scale-list` inside the item.
+ * The item sets `role="listitem"` on itself if it has no role.
+ *
+ * @slot - The content of the item.
+ * @slot nested - A nested `scale-list`. A `scale-list` inside the item moves to this slot automatically.
+ * @part base - The wrapper of the item. It shows the marker. It also gets the part names `ordered` or `unordered`, `nested` and `no-marker`, according to its state.
+ * @part nested-list - The wrapper of the `nested` slot. It is hidden when the slot is empty.
  * @todo styles for custom icon (no-marker prop?)
  * @see https://github.com/carbon-design-system/carbon-web-components/tree/master/src/components/list
  */
-
 @Component({
   tag: 'scale-list-item',
   styleUrl: './list-item.css',
@@ -25,11 +32,11 @@ import classNames from 'classnames';
 export class ListItem {
   @Element() el: HTMLElement;
 
-  /** Whether this is a child of an ordered scale-list, gets set automatically by its parent */
+  /** If `true`, the item shows a number instead of a bullet. The parent `scale-list` sets it automatically; do not set it yourself. */
   @Prop() ordered?: boolean = false;
-  /** Index number, useful only for styling the `ordered` type */
+  /** Number shown as marker in an ordered list. The parent `scale-list` sets it automatically (1, 2, 3, ...). */
   @Prop({ mutable: true }) index?: number;
-  /** If `false`, no marker or left padding will be visible */
+  /** If `false`, the item shows no marker (bullet or number) and no left padding. Use it for items with a custom icon. */
   @Prop() marker: boolean = true;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

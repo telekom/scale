@@ -30,6 +30,12 @@ interface ButtonStatus {
   selected: boolean;
 }
 
+/**
+ * Deprecated: use `scale-segmented-button` for new projects.
+ * A group of `scale-toggle-button` elements. Put them in the default slot.
+ *
+ * @slot - the `scale-toggle-button` elements
+ */
 @Component({
   tag: 'scale-toggle-group',
   styleUrl: 'toggle-group.css',
@@ -50,22 +56,22 @@ export class ToggleGroup {
   @Prop() background?: 'grey' | 'white' = 'white';
   /** (optional) 100% width */
   @Prop() fullWidth? = false;
-  /** (optional) If `true`, the button is disabled */
+  /** (optional) If `true`, all buttons of the group are disabled. */
   @Prop() disabled?: boolean = false;
-  /** (optional) If `true`, the group has a border */
+  /** (optional) If `true`, the buttons of the group have no border. */
   @Prop() hideBorder?: boolean = false;
-  /** (optional) more than one button selected possible */
+  /** (optional) If `true`, the user can select only one button at a time. */
   @Prop() singleSelect: boolean = false;
-  /** (optional) aria-label attribute needed for icon-only buttons */
+  /** (optional) `aria-label` of the group. The component replaces the template variable `$slottedButtons` with the number of buttons. */
   @Prop()
   ariaLabelTranslation = `toggle button group with $slottedButtons buttons`;
-  /** @deprecated - variant should replace colorScheme */
+  /** @deprecated - use `variant` in place of `colorScheme`. */
   @Prop() colorScheme?: 'monochrome' | 'color' = 'color';
   /** (optional) background variant of a selected toggle-button */
   @Prop() variant?: 'monochrome' | 'color' = 'color';
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** Emitted when button is clicked */
+  /** Emitted when the user clicks a button. `detail` is an array of `{ id, selected }`, one entry per button. */
   @Event({ eventName: 'scale-change' }) scaleChange: EventEmitter;
 
   @Listen('scale-click')

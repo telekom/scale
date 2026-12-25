@@ -10,6 +10,17 @@
  */
 
 :host {
+  /**
+   * @prop --font: Font of the label.
+   * @prop --color: Text color of the label.
+   * @prop --color-hover: Color of the label and the bottom line on hover.
+   * @prop --color-active: Color of the label and the bottom line while the tab is pressed.
+   * @prop --color-selected: Color of the label and the bottom line when the tab is selected.
+   * @prop --focus-outline: Outline of the tab when it has focus.
+   * @prop --spacing-right-slotted: Right margin of each slotted element (for example the space between icon and text).
+   * @prop --color-disabled: Text color of a disabled tab.
+   * @prop --font-size-large: Font size of the label when `size` is `large`.
+   */
   outline: none;
   --font: var(--telekom-text-style-ui-bold);
   --color: var(--telekom-color-text-and-icon-standard);

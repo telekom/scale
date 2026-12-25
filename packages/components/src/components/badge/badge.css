@@ -10,6 +10,14 @@
  */
 
 :host {
+  /**
+   * @prop --background-color-circle: Background color of the dot and count circle.
+   * @prop --color-circle: Text color of the count.
+   * @prop --font-size-circle: Font size of the count.
+   * @prop --font-weight-circle: Font weight of the count.
+   * @prop --border-radius-circle: Corner radius of the dot and count circle.
+   * @prop --font-color-label: Text color of the label.
+   */
   --background-color-circle: var(--telekom-color-primary-standard);
   --color-circle: var(--telekom-color-text-and-icon-inverted-standard);
   --font-size-circle: var(--telekom-typography-font-size-badge);

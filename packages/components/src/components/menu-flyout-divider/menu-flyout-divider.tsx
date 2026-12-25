@@ -12,6 +12,11 @@
 import { Component, Prop, h, Host } from '@stencil/core';
 import classNames from 'classnames';
 
+/**
+ * A divider is a horizontal line between groups of items in a `scale-menu-flyout-list`. It has `role="separator"`.
+ *
+ * @part base - The line element.
+ */
 @Component({
   tag: 'scale-menu-flyout-divider',
   styleUrl: 'menu-flyout-divider.css',

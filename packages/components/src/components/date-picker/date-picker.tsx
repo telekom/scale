@@ -44,6 +44,13 @@ if (
 
 const DEFAULT_ICON_SIZE = 20;
 
+/**
+ * A text input with a calendar popup to select a date. It wraps the Duet date picker
+ * (`duet-date-picker`). The value uses the ISO-8601 format `YYYY-MM-DD`.
+ * Use `localization` to translate the texts and `dateAdapter` to change the date format in the input.
+ * The component has no shadow DOM. Its CSS custom properties are declared on the inner
+ * `duet-date-picker` element. To override them, use the selector `scale-date-picker duet-date-picker`.
+ */
 @Component({
   tag: 'scale-date-picker',
   shadow: false,
@@ -54,11 +61,11 @@ export class DatePicker {
 
   @Element() hostElement: HTMLElement;
   /**
-   * Name of the date picker input.
+   * Name of the date picker input. The form sends the value with this name.
    */
   @Prop() name: string = 'date';
 
-  /** @deprecated in v3 in favor of localization.calendarHeading */
+  /** @deprecated in v3 in favor of `localization.calendarHeading`. Heading of the calendar popup. */
   @Prop() popupTitle: string = 'Pick a date';
 
   /**
@@ -85,23 +92,24 @@ export class DatePicker {
   @Prop() direction: DuetDatePickerDirection = 'right';
 
   /**
-   * Should the input be marked as required?
+   * If `true`, the input is required for form validation.
    */
   @Prop() required: boolean = false;
 
   /**
-   * Date value. Must be in IS0-8601 format: YYYY-MM-DD.
+   * Date value. Must be in ISO-8601 format: YYYY-MM-DD.
+   * It changes when the user selects or types a date.
    */
   @Prop({ reflect: true, mutable: true }) value: string = '';
 
   /**
-   * Minimum date allowed to be picked. Must be in IS0-8601 format: YYYY-MM-DD.
+   * Minimum date allowed to be picked. Must be in ISO-8601 format: YYYY-MM-DD.
    * This setting can be used alone or together with the max property.
    */
   @Prop() min: string = '';
 
   /**
-   * Maximum date allowed to be picked. Must be in IS0-8601 format: YYYY-MM-DD.
+   * Maximum date allowed to be picked. Must be in ISO-8601 format: YYYY-MM-DD.
    * This setting can be used alone or together with the min property.
    */
   @Prop() max: string = '';
@@ -114,7 +122,9 @@ export class DatePicker {
 
   /**
    * Button labels, day names, month names, etc, used for localization.
-   * Default is English.
+   * Default is English. It is the Duet `DuetLocalizedText` object plus `today`
+   * (text that screen readers read after the current day) and optional `calendarHeading`
+   * (heading of the calendar popup). Set it as a JavaScript property.
    */
   @Prop() localization?: DuetLocalizedText & {
     today: string;
@@ -124,34 +134,38 @@ export class DatePicker {
    * Date adapter, for custom parsing/formatting.
    * Must be object with a `parse` function which accepts a `string` and returns a `Date`,
    * and a `format` function which accepts a `Date` and returns a `string`.
-   * Default is IS0-8601 parsing and formatting.
+   * Default is ISO-8601 parsing and formatting. Set it as a JavaScript property.
    */
   @Prop() dateAdapter?: any;
 
-  /** (optional) Helper text */
+  /** (optional) Text that shows below the input. Use it for help or for the error message when `invalid` is true. */
   @Prop() helperText?: string = '';
 
-  /** @deprecated - invalid should replace status */
+  /** @deprecated - use `invalid` in place of `status`. The value `error` shows the invalid state. */
   @Prop() status?: string = '';
 
-  /** (optional) invalid status */
+  /** (optional) If `true`, the date picker shows the invalid (error) state and the input gets `aria-invalid`. The helper text uses the `danger` variant. */
   @Prop() invalid?: boolean;
 
-  /** (optional) Label */
+  /** (optional) Visible label text. The label floats above the value when the input has focus or a value. */
   @Prop() label: string = '';
 
-  /** (optional) Visually hide the label */
+  /** (optional) If `true`, the label is hidden visually. Screen readers still read it. */
   @Prop() hideLabelVisually?: boolean;
 
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
-  /** (optional) Input place holder */
+  /** (optional) Placeholder text of the input. */
   @Prop() placeholder?: string = '';
 
-  /** @deprecated */
+  /** @deprecated - it has no effect. Use CSS overrides to change the size. */
   @Prop() size?: string;
 
+  /**
+   * (optional) Variant of the helper text when `invalid` is not set.
+   * Allowed values: `informational` (default), `warning`, `danger`, `success`.
+   */
   @Prop() variant?: 'informational' | 'warning' | 'danger' | 'success' =
     'informational';
 
@@ -169,19 +183,22 @@ export class DatePicker {
    */
 
   /**
-   * Event emitted when a date is selected.
+   * Event emitted when a date is selected or typed.
+   * `detail`: `{ component: 'duet-date-picker', value: string, valueAsDate: Date }`.
    */
   @Event({ eventName: 'scale-change' })
   scaleChange: EventEmitter<DuetDatePickerChangeEvent>;
 
   /**
-   * Event emitted the date picker input is blurred.
+   * Event emitted when the date picker input loses focus.
+   * `detail`: `{ component: 'duet-date-picker' }`.
    */
   @Event({ eventName: 'scale-blur' })
   scaleBlur: EventEmitter<DuetDatePickerFocusEvent>;
 
   /**
-   * Event emitted the date picker input is focused.
+   * Event emitted when the date picker input gets focus.
+   * `detail`: `{ component: 'duet-date-picker' }`.
    */
   @Event({ eventName: 'scale-focus' })
   scaleFocus: EventEmitter<DuetDatePickerFocusEvent>;

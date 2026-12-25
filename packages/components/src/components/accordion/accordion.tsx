@@ -19,6 +19,15 @@ import {
   Watch,
 } from '@stencil/core';
 import classnames from 'classnames';
+
+/**
+ * Accordion groups several `scale-collapsible` panels.
+ * Use it to show a list of sections that the user can expand and collapse.
+ * Put `scale-collapsible` elements as direct children.
+ *
+ * @slot - The `scale-collapsible` children of the accordion.
+ * @part base - The wrapper element around the slotted collapsibles.
+ */
 @Component({
   tag: 'scale-accordion',
   shadow: true,
@@ -27,12 +36,13 @@ export class Accordion {
   @Element() el: HTMLElement;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** If `true`, only one scale-collapsible within the accordion can be open at a time */
+  /** If `true`, only one `scale-collapsible` child can be open at a time. When the user opens one, the accordion closes the others. */
   @Prop() dependent: boolean = false;
-  /** If `true`, scale-collapsibles within the accordion will all be open initially, unless this is dependant */
+  /** If `true`, all `scale-collapsible` children are open when the accordion loads. Has no effect when `dependent` is `true`. */
   @Prop() expanded: boolean = false;
-  /** Heading level for scale-collapsible descendants */
+  /** Heading level (`aria-level`) that the accordion sets on all `scale-collapsible` children. Set it so the headings fit the heading structure of the page. If `null`, each child keeps its own `heading-level`. */
   @Prop() headingLevel: number | null = null;
+  /** (optional) Position of the expand/collapse icon in the heading of each `scale-collapsible` child: `left` or `right`. The accordion sets this value on all children. */
   @Prop() iconLocation?: 'left' | 'right' = 'left';
 
   /**

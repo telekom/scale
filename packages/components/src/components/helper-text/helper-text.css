@@ -1,4 +1,15 @@
 :host {
+  /**
+   * @prop --color-informational: Text color of the `informational` variant.
+   * @prop --color-warning: Text color of the `warning` variant.
+   * @prop --color-danger: Text color of the `danger` variant.
+   * @prop --color-success: Text color of the `success` variant.
+   * @prop --color-neutral: Text color of the `neutral` variant.
+   * @prop --font-size: Font size of the text.
+   * @prop --font-weight: Font weight of the text.
+   * @prop --line-height: Line height of the text.
+   * @prop --icon-size-helper-text: Width and height of the icon.
+   */
   --color-informational: var(
     --telekom-color-text-and-icon-functional-informational
   );

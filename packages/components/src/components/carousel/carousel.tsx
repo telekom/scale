@@ -12,6 +12,16 @@
 import { Component, Prop, h, State, Element, Host } from '@stencil/core';
 import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
+
+/**
+ * Carousel shows a set of slides one at a time, with arrows and indicators to change the slide.
+ * The component is a work in progress (it logs a WIP note in the console). Do not use it in production.
+ * Put one wrapper element (without `slot` attribute) in the carousel. Each child of the wrapper becomes one slide.
+ * The carousel copies the slide HTML when it loads; later changes and event listeners on the slides are lost.
+ *
+ * @slot arrow-left - Content of the "previous slide" control, for example an icon.
+ * @slot arrow-right - Content of the "next slide" control, for example an icon.
+ */
 @Component({
   tag: 'scale-carousel',
   styleUrl: './carousel.css',
@@ -20,7 +30,7 @@ import statusNote from '../../utils/status-note';
 export class Carousel {
   @Element() hostElement: HTMLElement;
 
-  /** (optional) carousel display direction */
+  /** (optional) If `true`, the slides move vertically and the indicators show on the right side. The arrows are hidden in this mode. */
   @Prop() vertical?: boolean = false;
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;

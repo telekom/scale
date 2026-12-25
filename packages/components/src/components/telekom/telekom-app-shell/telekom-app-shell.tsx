@@ -12,6 +12,17 @@
 import { Component, h, Prop, Host, Element } from '@stencil/core';
 import { HTMLStencilElement } from '@stencil/core/internal';
 
+/**
+ * The page layout for Telekom applications: a header, the main content and a footer.
+ * Put a `scale-telekom-header` in the `header` slot, the page content in the default slot, and a `scale-telekom-footer` in the `footer` slot.
+ * The content goes in a `main` element; the shell is at least as high as the viewport.
+ *
+ * @slot header - The page header, normally `scale-telekom-header`.
+ * @slot - The page content. It is rendered in a `main` element.
+ * @slot footer - The page footer, normally `scale-telekom-footer`.
+ * @part base - The container of header, content and footer.
+ * @part content - The `main` element around the default slot.
+ */
 @Component({
   tag: 'scale-telekom-app-shell',
   styleUrl: 'telekom-app-shell.css',

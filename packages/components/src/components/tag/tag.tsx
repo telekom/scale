@@ -21,6 +21,16 @@ import {
 import classNames from 'classnames';
 import { emitEvent } from '../../utils/utils';
 
+/**
+ * Tag is a small label that shows a category, a status or a keyword.
+ * A tag can be a link (`href`) or dismissable (`dismissable`); otherwise it is static text.
+ * A static tag sets its text as `aria-label` on the host, if you do not set one.
+ *
+ * @slot - The text of the tag.
+ * @part base - The tag element (`<a>` with `href`, else `<span>`). It also gets the part names `size-<size>`, `type-<type>`, `color-<color>`, `link`, `dismissable` and `disabled`, according to the props.
+ * @part button-dismissable - The dismiss button. Only present when `dismissable` is `true`.
+ * @part icon-dismissable - The close icon in the dismiss button.
+ */
 @Component({
   tag: 'scale-tag',
   styleUrl: './tag.css',
@@ -29,11 +39,11 @@ import { emitEvent } from '../../utils/utils';
 export class Tag {
   @Element() hostElement!: HTMLElement;
 
-  /** (optional) Tag size */
+  /** (optional) Set `small` for a smaller tag. If not set, the tag has the default size. */
   @Prop() size?: 'small';
-  /** (optional) Tag type */
+  /** (optional) Color intensity: `standard` (light background) or `strong` (saturated background). */
   @Prop() type?: 'standard' | 'strong' = 'standard';
-  /** (optional) Tag color */
+  /** (optional) Color of the tag: `standard`, `cyan`, `yellow`, `green`, `orange`, `red`, `violet`, `brown`, `olive` or `teal`. The values `black` and `dismissable` exist in the type but have no styles. Do not use color as the only way to give information. */
   @Prop() color?:
     | 'cyan'
     | 'yellow'
@@ -47,20 +57,20 @@ export class Tag {
     | 'black'
     | 'dismissable'
     | 'standard' = 'standard';
-  /** (optional) Tag href */
+  /** (optional) URL of a link. When set (and the tag is not disabled), the tag renders an `<a>` element. */
   @Prop() href?: string = '';
-  /** (optional) Tag target */
+  /** (optional) The `target` of the link (for example `_blank`). Used only with `href`. */
   @Prop() target?: string = '_self';
-  /** (optional) Tag dismissable */
+  /** (optional) If `true`, the tag shows a dismiss button that fires `scale-close`. */
   @Prop() dismissable?: boolean = false;
-  /** (optional) Tag disabled */
+  /** (optional) If `true`, the tag looks disabled. A link tag renders as plain text, and the dismiss button is disabled. The host gets `aria-disabled="true"`. */
   @Prop() disabled?: boolean = false;
-  /** (optional) Dismiss label */
+  /** (optional) Accessible name (`aria-label`) of the dismiss button. Translate it for your language, for example "Remove filter". */
   @Prop() dismissText?: string = 'dismiss';
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
 
-  /** (optional) Close icon click event */
+  /** Fires when the user clicks the dismiss button. It does not fire when the tag is disabled. `detail` is the original mouse event. The component does not remove itself; remove the tag in your handler. */
   @Event({ eventName: 'scale-close' }) scaleClose: EventEmitter<MouseEvent>;
 
   private generatedAriaLabel?: string;

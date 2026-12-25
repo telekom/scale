@@ -5,24 +5,28 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Deprecated. A floating message with a variant that hides after a set time. Use `scale-notification`.
+
 ## Properties
 
-| Property             | Attribute             | Description                                    | Type                                                           | Default           |
-| -------------------- | --------------------- | ---------------------------------------------- | -------------------------------------------------------------- | ----------------- |
-| `alignment`          | `alignment`           | (optional) Alignment choose for top and bottom | `"bottom-left" \| "bottom-right" \| "top-left" \| "top-right"` | `'top-right'`     |
-| `animated`           | `animated`            | (optional) Animated toast                      | `boolean`                                                      | `true`            |
-| `autoHide`           | `auto-hide`           | (optional) Toast auto hide                     | `boolean`                                                      | `false`           |
-| `autoHideDuration`   | `auto-hide-duration`  | (optional) Toast auto hide duration            | `number`                                                       | `3000`            |
-| `closeButtonLabel`   | `close-button-label`  | (optional) Label for close button              | `string`                                                       | `'close'`         |
-| `closeButtonTitle`   | `close-button-title`  | (optional) Title for close button              | `string`                                                       | `'close'`         |
-| `fadeDuration`       | `fade-duration`       | (optional) Toast fade duration                 | `number`                                                       | `500`             |
-| `href`               | `href`                |                                                | `string`                                                       | `undefined`       |
-| `opened`             | `opened`              | (optional) Toast opened                        | `boolean`                                                      | `undefined`       |
-| `positionHorizontal` | `position-horizontal` | (optional) Toast position right                | `number`                                                       | `12`              |
-| `positionVertical`   | `position-vertical`   | (optional) Toast position at the top           | `number`                                                       | `12`              |
-| `story`              | `story`               | (do not use) it is a helper prop for storybook | `boolean`                                                      | `undefined`       |
-| `styles`             | `styles`              | (optional) Injected CSS styles                 | `string`                                                       | `undefined`       |
-| `variant`            | `variant`             | (optional) Toast variant                       | `"error" \| "informational" \| "success" \| "warning"`         | `'informational'` |
+| Property             | Attribute             | Description                                                                                                        | Type                                                           | Default           |
+| -------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ----------------- |
+| `alignment`          | `alignment`           | (optional) Corner of the viewport where the toast shows: `top-right`, `top-left`, `bottom-right` or `bottom-left`. | `"bottom-left" \| "bottom-right" \| "top-left" \| "top-right"` | `'top-right'`     |
+| `animated`           | `animated`            | (optional) Animated toast                                                                                          | `boolean`                                                      | `true`            |
+| `autoHide`           | `auto-hide`           | (optional) Toast auto hide                                                                                         | `boolean`                                                      | `false`           |
+| `autoHideDuration`   | `auto-hide-duration`  | (optional) Toast auto hide duration                                                                                | `number`                                                       | `3000`            |
+| `closeButtonLabel`   | `close-button-label`  | (optional) Label for close button                                                                                  | `string`                                                       | `'close'`         |
+| `closeButtonTitle`   | `close-button-title`  | (optional) Title for close button                                                                                  | `string`                                                       | `'close'`         |
+| `fadeDuration`       | `fade-duration`       | (optional) Toast fade duration                                                                                     | `number`                                                       | `500`             |
+| `href`               | `href`                |                                                                                                                    | `string`                                                       | `undefined`       |
+| `opened`             | `opened`              | (optional) Toast opened                                                                                            | `boolean`                                                      | `undefined`       |
+| `positionHorizontal` | `position-horizontal` | (optional) Distance in pixels from the left or right edge of the viewport (the edge comes from `alignment`).       | `number`                                                       | `12`              |
+| `positionVertical`   | `position-vertical`   | (optional) Distance in pixels from the top or bottom edge of the viewport (the edge comes from `alignment`).       | `number`                                                       | `12`              |
+| `story`              | `story`               | (do not use) it is a helper prop for storybook                                                                     | `boolean`                                                      | `undefined`       |
+| `styles`             | `styles`              | (optional) Injected CSS styles                                                                                     | `string`                                                       | `undefined`       |
+| `variant`            | `variant`             | (optional) Toast variant                                                                                           | `"error" \| "informational" \| "success" \| "warning"`         | `'informational'` |
 
 
 ## Events

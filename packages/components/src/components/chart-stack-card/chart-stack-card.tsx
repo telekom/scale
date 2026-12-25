@@ -14,15 +14,20 @@ import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
 import type { ChartStackCardDataItem } from './chart-stack-card.interfaces';
 
+/**
+ * Chart stack card shows a heading, one horizontal stacked bar and a legend inside a `scale-card`.
+ * Use it to show how a total splits into parts, in percent.
+ * The component is a work in progress (it logs a WIP note in the console). It has no shadow DOM.
+ */
 @Component({
   tag: 'scale-chart-stack-card',
   styleUrl: 'chart-stack-card.css',
 })
 export class ChartStackCard {
   @Element() hostElement: HTMLElement;
-  /** Chart Data (`[{ type: string, value: string, percentage: string }]`) */
+  /** Data of the chart: an array of `{ type: string, value: string, percentage: string }`, or the same array as JSON string (for HTML attributes). `type` is the legend label, `value` is the text next to it, and `percentage` (0-100) sets the bar width and the opacity. The component sorts the items by `percentage`, largest first. Items with `percentage` 0 are not in the bar. */
   @Prop() data: string | ChartStackCardDataItem[];
-  /** Chart Title */
+  /** Heading text above the chart. */
   @Prop() heading: string;
 
   readData = (data) => {

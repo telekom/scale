@@ -35,6 +35,21 @@ if (this.allowInjectingStyleToBody) {
 }
 */
 
+/**
+ * A flyout panel that opens below the header when the user activates a trigger element.
+ * Put it in a `scale-telekom-nav-item` directly after the trigger (`a` or `button`), or set `trigger-selector`.
+ * Put a `scale-telekom-mega-menu`, a `scale-telekom-profile-menu` content or a `scale-telekom-mobile-flyout-canvas` (with `variant="mobile"`) inside it.
+ * The component sets `aria-haspopup` and `aria-expanded` on the trigger. It closes on Escape (and moves focus back to the trigger), on a click outside, on a click on the backdrop and on the `scale-close-nav-flyout` event.
+ *
+ * @slot - The flyout content.
+ * @part base - The flyout panel.
+ * @part backdrop - The backdrop behind the panel. Not shown for `variant="mobile"`.
+ * @part expanded - Set on `base` and `backdrop` while the flyout is open.
+ * @part in - Set on `base` and `backdrop` during the open animation.
+ * @part out - Set on `base` and `backdrop` during the close animation.
+ * @part variant-mobile - Set on `base` and `backdrop` when `variant` is `mobile`.
+ * @part variant-null - Set on `base` and `backdrop` when `variant` is not set.
+ */
 @Component({
   tag: 'scale-telekom-nav-flyout',
   styleUrl: 'telekom-nav-flyout.css',
@@ -43,18 +58,19 @@ if (this.allowInjectingStyleToBody) {
 export class TelekomNavItem {
   @Element() hostElement: HTMLStencilElement;
 
-  /** Open the flyout menu */
+  /** (optional) Set to `true` to open the flyout. The component changes it when the user opens or closes the flyout. */
   @Prop({ reflect: true, mutable: true }) expanded?: boolean = false;
-  /** (optional) Selector to query the trigger element in case it's not the previous sibling */
+  /** (optional) CSS selector of the trigger element, queried in the document. Use it when the trigger is not the previous sibling of the flyout. */
   @Prop() triggerSelector?: string;
-  /** (optional) Variant ("mobile" gives it a fixed height of `100vh`) */
+  /** (optional) Set to `mobile` for the mobile menu: the flyout covers the full viewport height (`100vh`), starts at the top and has no backdrop. Use it with `scale-telekom-mobile-flyout-canvas`. */
   @Prop() variant?: null | 'mobile' = null;
-  /** (optinal) Whether the flyout should open on hover (needs better name!) */
+  /** (optional) Set to `true` to open the flyout when the pointer moves over the trigger, and to close it when the pointer leaves. Enter and Space also open it. Use it for main navigation items with a mega menu. */
   @Prop() hover?: boolean = false;
 
   @State() isExpanded: boolean = this.expanded;
   @State() animationState: 'in' | 'out' | undefined;
 
+  /** Fires after the open or close animation ends. `detail`: `{ expanded }`, `true` when the flyout is open. It bubbles; the parent `scale-telekom-nav-list` uses it to close other flyouts. */
   @Event({ eventName: 'scale-expanded', bubbles: true }) scaleExpanded;
 
   private hostParentElement: HTMLElement;
@@ -199,6 +215,7 @@ export class TelekomNavItem {
     }
   };
 
+  /** Opens the flyout with the open animation. Prefer setting `expanded` to `true`. */
   @Method()
   async show() {
     this.suppressKeyboardTriggerClick = false;
@@ -212,6 +229,7 @@ export class TelekomNavItem {
     });
   }
 
+  /** Closes the flyout with the close animation. Prefer setting `expanded` to `false`. */
   @Method()
   async hide() {
     this.animationState = 'out';

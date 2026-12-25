@@ -10,6 +10,24 @@
  */
 
 :host {
+  /**
+   * @prop --background-color-selected: Background of a selected segment.
+   * @prop --button-radius: Corner radius of the segment.
+   * @prop --padding-top-bottom: Top and bottom padding of the segment.
+   * @prop --height: Height of a `small` segment.
+   * @prop --font: Font of a `small` segment.
+   * @prop --background-disabled: Background of a selected and disabled segment.
+   * @prop --label-disabled: Text color of a disabled segment.
+   * @prop --transition: Transition of the segment.
+   * @prop --color: Text color of the segment.
+   * @prop --color-selected: Text and icon color of a selected segment.
+   * @prop --font-medium: Font of a `medium` segment.
+   * @prop --height-medium: Height of a `medium` segment.
+   * @prop --font-large: Font of a `large` segment.
+   * @prop --height-large: Height of a `large` segment.
+   * @prop --background-color-hover: Background of the segment on hover.
+   * @prop --background-color-active: Background of the segment when pressed.
+   */
   /* not selected */
   --background-color-selected: var(--telekom-color-primary-standard);
   --button-radius: 6px;

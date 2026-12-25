@@ -25,6 +25,27 @@ import classNames from 'classnames';
 import statusNote from '../../utils/status-note';
 import { emitEvent, generateUniqueId } from '../../utils/utils';
 
+/**
+ * A slider to select a number from a range by drag or by keyboard. Set `range` to show two thumbs
+ * and select a "from" and a "to" value. Arrow Left and Right change the value by `step`,
+ * Arrow Up and Down by 10 times `step`.
+ *
+ * @part base - the outer wrapper. It also gets the part name `disabled` when disabled.
+ * @part label-wrapper - the wrapper around the label and the value text
+ * @part label - the `<label>`. It shows only when `label` is set.
+ * @part value-text - the formatted value. It shows only when `showValue` is true.
+ * @part track-wrapper - the wrapper around the track
+ * @part track - the full track
+ * @part bar - the filled part of the track
+ * @part step-marks - the wrapper of the step marks. It shows only when `showStepMarks` is true.
+ * @part step-mark - one step mark
+ * @part step-mark-gap - the space between two step marks
+ * @part inner-track - the area in which the thumbs move
+ * @part thumb-wrapper - the positioned wrapper of a thumb. With `range`, it also gets `from` or `to`.
+ * @part thumb - the thumb with `role="slider"`. With `range`, it also gets `from` or `to`.
+ * @part meta - the wrapper of the helper text
+ * @part helper-text - the helper text
+ */
 @Component({
   tag: 'scale-slider',
   styleUrl: './slider.css',
@@ -36,35 +57,35 @@ export class Slider {
   /* Host HTML Element */
   @Element() hostElement: HTMLElement;
 
-  /** (optional) the name of the slider */
+  /** (optional) Name of the hidden input. The form sends the formatted value text (with unit) with this name. */
   @Prop() name?: string;
-  /** (optional) the value of the slider */
+  /** (optional) Value of the slider when `range` is false. It changes when the user moves the thumb. */
   @Prop({ mutable: true, reflect: true }) value?: number = 0;
-  /** (optional) multi-thumb */
+  /** (optional) If `true`, the slider has two thumbs. Use `valueFrom` and `valueTo` in place of `value`. */
   @Prop() range?: boolean = false;
-  /** (optional) when `range` is true, the "from" value */
+  /** (optional) Lower value when `range` is true. It can not be higher than `valueTo`. */
   @Prop({ mutable: true, reflect: true }) valueFrom?: number = 0;
-  /** (optional) when `range` is true, the "to" value */
+  /** (optional) Upper value when `range` is true. It can not be lower than `valueFrom`. */
   @Prop({ mutable: true, reflect: true }) valueTo?: number = 0;
-  /** t(optional) he minimal value of the slider */
+  /** (optional) Minimum value of the slider. Default: `0`. */
   @Prop() min?: number = 0;
-  /** (optional) the maximal value of the slider */
+  /** (optional) Maximum value of the slider. Default: `100`. */
   @Prop() max?: number = 100;
-  /** (optional) the step size to increase or decrease when dragging slider */
+  /** (optional) Step size. The value snaps to steps from `min`. Arrow keys change the value by one step (Arrow Up and Down by 10 steps). Default: `1`. */
   @Prop() step?: number = 1;
-  /** (optional) show a mark for each step */
+  /** (optional) If `true`, the track shows a mark for each step. */
   @Prop() showStepMarks?: boolean = false;
-  /** (optional) slider label */
+  /** (optional) Visible label text above the slider. */
   @Prop() label?: string;
-  /** (optional) helper text */
+  /** (optional) Text that shows below the slider. It is linked to the thumbs with `aria-describedby`. */
   @Prop() helperText?: string;
-  /** (optional) slider display value */
+  /** (optional) If `true` (default), the formatted value shows next to the label. */
   @Prop() showValue?: boolean = true;
-  /** (optional) slider value unit */
+  /** (optional) Unit text added to the shown value, for example `%` or `€`. */
   @Prop() unit?: string = '';
-  /** (optional) unit position */
+  /** (optional) Position of `unit`: `before` or `after` (default) the value. */
   @Prop() unitPosition?: 'before' | 'after' = 'after';
-  /** (optional) number of decimal places */
+  /** (optional) Number of decimal places in the shown value: `0` (default), `1` or `2`. */
   @Prop() decimals?: 0 | 1 | 2 = 0;
   /**
    * (optional) adapt styles for a specific platform.
@@ -74,17 +95,17 @@ export class Slider {
    * @see @url(https://caniuse.com/mdn-css_selectors_host-context)
    */
   @Prop({ reflect: true }) platform?: 'ios' | 'android';
-  /** @deprecated (optional) slider custom color */
+  /** @deprecated - use the CSS custom property `--background-bar` to set the bar color. */
   @Prop() customColor?: string;
-  /** (optional) disabled  */
+  /** (optional) If `true`, the user can not drag the thumbs. */
   @Prop() disabled?: boolean = false;
-  /** @deprecated (optional) smaller track */
+  /** @deprecated - it has no effect. */
   @Prop() trackSmall?: boolean;
-  /** @deprecated (optional) larger thumb */
+  /** @deprecated - it has no effect. */
   @Prop() thumbLarge?: boolean;
-  /** (optional) Slider id */
+  /** (optional) `id` of the thumb. With `range`, the thumbs get `<sliderId>-from` and `<sliderId>-to`. If not set, the component makes a unique id. */
   @Prop({ mutable: true }) sliderId?: string;
-  /** (optional) Aria label for range slider */
+  /** (optional) `aria-valuetext` of the "to" thumb when `range` is true. The component replaces the template variables `$from` and `$to` with the values. Change it for localization. */
   @Prop() innerAriaValueText = '$from to $to';
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
@@ -97,8 +118,16 @@ export class Slider {
   @State() positionFrom: number = 25;
   @State() positionTo: number = 75;
 
+  /**
+   * Emitted when the user ends a drag, and on each keydown on a thumb.
+   * `detail` is the value (number), or `[valueFrom, valueTo]` when `range` is true.
+   */
   @Event({ eventName: 'scale-change' }) scaleChange: EventEmitter<number>;
 
+  /**
+   * Emitted each time the value changes while the user drags or uses the keyboard.
+   * `detail` is the value (number), or `[valueFrom, valueTo]` when `range` is true.
+   */
   @Event({ eventName: 'scale-input' }) scaleInput: EventEmitter<number>;
 
   private dragging: boolean;

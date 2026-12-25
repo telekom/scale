@@ -10,6 +10,10 @@
  */
 
 :host {
+  /**
+   * @prop --max-width: Maximum width of the content.
+   * @prop --spacing: Padding of the content.
+   */
   display: block;
   height: 100%;
   overflow-y: auto;
