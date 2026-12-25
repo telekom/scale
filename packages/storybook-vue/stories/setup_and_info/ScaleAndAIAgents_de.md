@@ -22,6 +22,8 @@ npx skills add ./node_modules/@telekom/scale-components/dist/skills/scale-compon
 
 Der Befehl fragt, welche Agenten du nutzt, und kopiert den Skill in deren Skill-Ordner in deinem Projekt (zum Beispiel `.claude/skills/` für Claude Code). Die Kopie aktualisiert sich nicht selbst. Führe den Befehl nach einem Scale-Update erneut aus.
 
+Ohne npm (zum Beispiel mit dem CDN): Lade `telekom-scale-components-skill-<version>.zip` aus dem [GitHub-Release](https://github.com/telekom/scale/releases) deiner Scale-Version herunter. Entpacke die Datei in den Skill-Ordner deines Agenten, zum Beispiel nach `.claude/skills/scale-components/`. Verwende die ZIP-Datei der Version, die deine App lädt.
+
 Der Skill lädt nur, was die Aufgabe braucht: zuerst die Regeln und den Komponenten-Index, dann die Framework-Anleitung und die Seiten der Komponenten, die der Agent verwendet.
 
 ## Regeln für deine Agenten-Anweisungen

@@ -39,6 +39,7 @@ jobs:
         run: |
           yarn workspace @telekom/scale-components build
           yarn workspace @telekom/scale-components zip
+          yarn workspace @telekom/scale-components zip:skill
     
       - name: Build React Proxy
         run: |
@@ -61,4 +62,5 @@ jobs:
           files: |
             LICENSE
             packages/components/telekom-scale-components-${{ steps.package-version.outputs.current-version }}.zip
+            packages/components/telekom-scale-components-skill-${{ steps.package-version.outputs.current-version }}.zip
             packages/components-react/telekom-scale-components-react-${{ steps.package-version.outputs.current-version }}.zip
