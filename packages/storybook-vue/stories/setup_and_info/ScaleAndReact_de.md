@@ -1,6 +1,6 @@
 # Scale und React
 
-React unterstützt Web Components. Bestehende Einschränkungen und wie du sie umgehen kannst, listen wir im Folgenden auf.
+React 19 und neuer unterstützen Web Components vollständig: Nutze die `scale-*`-Tags direkt (siehe Abschnitt "React 19 und neuer"). Für React 18 und älter gibt es Einschränkungen. Diese und wie du sie umgehen kannst, listen wir im Folgenden auf.
 
 Ein Beispiel für eine Boilerplate App findest du im Ordner _Examples_ in unserem [GitHub Repository](https://github.com/telekom/scale/tree/main/examples).
 
@@ -9,7 +9,7 @@ Ein Beispiel für eine Boilerplate App findest du im Ordner _Examples_ in unsere
 Installiere zuerst das Package:
 
 ```bash
-npm install @telekom/scale-components@next
+npm install @telekom/scale-components@latest
 ```
 
 Lade danach die Komponenten und das CSS in `index.js`:
@@ -37,7 +37,7 @@ const App = () => (
 export default App;
 ```
 
-Wenn du unser automatisch generiertes Proxy Package `@telekom/scale-components-react` nutzt (vergiss nicht, es zu installieren `npm install @telekom/scale-components-react@next`):
+Wenn du unser automatisch generiertes Proxy Package `@telekom/scale-components-react` nutzt (vergiss nicht, es zu installieren `npm install @telekom/scale-components-react@latest`):
 
 ```jsx
 import React from 'react';
@@ -54,7 +54,30 @@ export default App;
 
 > Das erste Beispiel nutzt die Web Component `<scale-button>` direkt, das zweite ruft sie innerhalb der React-Komponente `ScaleButton` auf. Die zweite Variante ist besonders nützlich, um Einschränkungen des Frameworks zu umgehen.
 
-## Einschränkungen
+## React 19 und neuer
+
+React 19 [unterstützt Custom Elements](https://react.dev/reference/react-dom/components#custom-html-elements). Du brauchst das Proxy Package nicht.
+
+- **Properties:** React setzt eine JavaScript-Property, wenn das Element eine Property mit diesem Namen hat. Sonst setzt es ein Attribut. Objekte und Arrays (zum Beispiel `rows` und `fields` von `scale-data-grid`) funktionieren.
+- **Events:** Schreibe `on` und den exakten Event-Namen mit Bindestrichen: `onscale-change`. `onScaleChange` funktioniert am Tag nicht.
+- Rufe `defineCustomElements()` vor dem ersten Render auf, damit React die Properties findet.
+
+```jsx
+import { useState } from 'react';
+
+const NameField = () => {
+  const [name, setName] = useState('');
+  return (
+    <scale-text-field
+      label="Name"
+      value={name}
+      onscale-change={(event) => setName(event.target.value)}
+    />
+  );
+};
+```
+
+## Einschränkungen in React 18 und älter
 
 ### Data Binding
 
@@ -96,7 +119,7 @@ Bitte beachten Sie, dass es wichtig ist, das Wort "on" vor dem Ereignisnamen zu 
 
 Um Konflikte mit Standard-Events zu vermeiden und für bessere Kompatibilität mit anderen Libraries und Frameworks, sind Custom Events mit dem Prefix `scale` gekennzeichnet. Event-Namen werden in kebab-case-Syntax geschrieben (z.B. `scale-change`). Beachte, dass die Events vor v3 im сamelCase geschrieben wurden (z.B. `scaleChange`). Diese sind mittlerweile veraltet und auch in der neuesten Version von Scale nicht mehr verfügbar. Für die neuesten Komponenten gelten nur noch Events im kebab-case. Die Dokumentation zu Custom Events findest du auf den entsprechenden Komponentenseiten im Abschnitt "Docs".
 
-Aufgrund von Reacts [Synthetic Events](https://reactjs.org/docs/handling-events.html), bedarf das Binding von Custom Events etwas Mehraufwand. Nutze wie oben beschrieben einen Interop Layer oder alternativ [`ref`](https://reactjs.org/docs/refs-and-the-dom.html), um `addEventListener` imperativ anzuwenden.
+In React 19 und neuer nutzt du `onscale-change` am Tag (siehe oben). In React 18 und älter bedarf das Binding von Custom Events aufgrund von Reacts [Synthetic Events](https://reactjs.org/docs/handling-events.html) etwas Mehraufwand. Nutze wie oben beschrieben einen Interop Layer oder alternativ [`ref`](https://reactjs.org/docs/refs-and-the-dom.html), um `addEventListener` imperativ anzuwenden.
 
 ## Styles
 
@@ -126,4 +149,4 @@ Die automatisch generierten Proxy Packages könnten in v4 auslaufen:
 - `@telekom/scale-components-react`
 - `@telekom/scale-components-react-neutral`
 
-React bietet nun Support für Custom Elements in der `@experimental` Distribution. Probiere es aus! Wir freuen uns auf jegliches Feedback. Siehe https://github.com/facebook/react/issues/11347#issuecomment-988970952
+React 19 unterstützt Custom Elements im stabilen Release. Nutze ab React 19 die `scale-*`-Tags direkt. Nutze das Proxy Package nur für React 18 und älter.

@@ -7,10 +7,10 @@ Mit Scale erhältst du wiederverwendbare Web-Komponenten zur Produktion von Webs
 Installiere die Komponenten-Library mit `npm` oder `yarn` in dein Projekt:
 
 ```bash
-npm install @telekom/scale-components@next
+npm install @telekom/scale-components@latest
 ```
 
-> To install the <a href="https://github.com/telekom/scale/releases/tag/v3.0.0-beta.53" target="_blank" rel="noopener noreferrer">version prior to dark mode</a>, do `npm install @telekom/scale-components` (without `@next`)
+> To install the <a href="https://github.com/telekom/scale/releases/tag/v3.0.0-beta.53" target="_blank" rel="noopener noreferrer">version prior to dark mode</a>, do `npm install @telekom/scale-components@3.0.0-beta.53`
 
 Um die Komponenten zu verwenden, lade die CSS-Datei sowie JavaScript. Die CSS-Datei enthält die Schriftarten und die Design-Tokens.
 
@@ -40,10 +40,12 @@ Falls Sie nur eine spezifische Komponente laden möchten, z.B. die Komponente Bu
 
 ```js
 import '@telekom/scale-components/dist/scale-components/scale-components.css';
-import { defineCustomElementScaleButton } from '@telekom/scale-components';
+import { defineCustomElement as defineScaleButton } from '@telekom/scale-components/dist/components/scale-button.js';
 
-defineCustomElementScaleButton();
+defineScaleButton();
 ```
+
+Jede Komponente (und jedes Icon) hat eine eigene Datei in `dist/components/`, benannt nach ihrem Tag. `defineCustomElement` registriert auch die Scale-Komponenten, die die Komponente intern verwendet, z.B. die Icons von `scale-text-field`.
 
 ### NPM Packages
 

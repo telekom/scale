@@ -87,10 +87,10 @@ Please note that the use of the Telekom brand and design assets – including bu
 Install the Scale component library in your project with NPM or Yarn:
 
 ```
-npm install @telekom/scale-components@next
+npm install @telekom/scale-components@latest
 ```
 
-> To install the [version prior to dark mode](https://github.com/telekom/scale/releases/tag/v3.0.0-beta.53), do `npm install @telekom/scale-components` (without `@next`)
+> To install the [version prior to dark mode](https://github.com/telekom/scale/releases/tag/v3.0.0-beta.53), do `npm install @telekom/scale-components@3.0.0-beta.53`
 
 ### Setup with plain HTML
 
