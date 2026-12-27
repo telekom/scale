@@ -39,4 +39,58 @@ test.describe('scale-button', () => {
     await page.locator('input[name="a"]').press('Enter');
     await expect(spy).toHaveReceivedEvent();
   });
+
+  test('should not submit forms with the Enter key when the submit button is disabled', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <form>
+        <input type="text" name="a" />
+        <input type="text" name="b" />
+        <scale-button type="button">Cancel</scale-button>
+        <scale-button type="submit" disabled>Submit</scale-button>
+      </form>
+    `);
+    const spy = await page.spyOnEvent('submit');
+    const input = page.locator('input[name="a"]');
+    await input.press('Enter');
+    expect(spy).toHaveReceivedEventTimes(0);
+
+    await page
+      .locator('scale-button[type="submit"]')
+      .evaluate((button: HTMLScaleButtonElement) => {
+        button.disabled = false;
+      });
+    await input.press('Enter');
+    await expect(spy).toHaveReceivedEventTimes(1);
+  });
+
+  test('should follow the first submit button that is added after a button without submit', async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <form>
+        <input type="text" name="a" />
+        <input type="text" name="b" />
+        <scale-button type="button">Cancel</scale-button>
+      </form>
+    `);
+    const spy = await page.spyOnEvent('submit');
+    const input = page.locator('input[name="a"]');
+    const submit = page.locator('scale-button[disabled]');
+    await page.locator('form').evaluate((form) => {
+      form.insertAdjacentHTML(
+        'beforeend',
+        '<scale-button disabled>Submit</scale-button>'
+      );
+    });
+    await input.press('Enter');
+    expect(spy).toHaveReceivedEventTimes(0);
+
+    await submit.evaluate((button) => {
+      button.insertAdjacentHTML('beforebegin', '<button>Save</button>');
+    });
+    await input.press('Enter');
+    await expect(spy).toHaveReceivedEventTimes(1);
+  });
 });

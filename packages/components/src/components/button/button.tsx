@@ -164,9 +164,31 @@ export class Button {
       this.fallbackSubmitInputElement = document.createElement('input');
       this.fallbackSubmitInputElement.type = 'submit';
       this.fallbackSubmitInputElement.hidden = true;
+      this.fallbackSubmitInputElement.addEventListener(
+        'click',
+        this.handleFallbackSubmitClick
+      );
       parentForm.appendChild(this.fallbackSubmitInputElement);
     }
   }
+
+  /**
+   * With the Enter key, browsers click the first submit button of the form,
+   * and nothing happens when that button is disabled. The fallback stands in
+   * for that button, so it must not submit when the button is disabled.
+   */
+  handleFallbackSubmitClick = (event: Event) => {
+    const { form } = event.target as HTMLInputElement;
+    const buttons = form.querySelectorAll<HTMLScaleButtonElement>(
+      'scale-button, button, input[type="submit"]:not([hidden])'
+    );
+    const submitButton = Array.from(buttons).find(
+      ({ href, type }) => !href && type !== 'button' && type !== 'reset'
+    );
+    if (submitButton?.disabled) {
+      event.preventDefault();
+    }
+  };
 
   cleanUpEnterKeySubmitFallback() {
     if (this.fallbackSubmitInputElement != null) {
