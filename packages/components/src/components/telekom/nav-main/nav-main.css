@@ -31,7 +31,21 @@ scale-nav-main {
   cursor: pointer;
 }
 .main-navigation__item-link-text {
+  position: relative;
   white-space: nowrap;
+}
+/* The line under the text is drawn here and not with `border-bottom`, so that
+   it doesn't change the layout. Browsers round border widths to whole device
+   pixels (2px becomes 1.6px at a scale of 1.25), which a -2px margin can't
+   balance, so hovering an item shifted the neighbours and the content below. */
+.main-navigation__item-link-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  pointer-events: none;
 }
 
 .main-navigation__item.mega-menu--visible .mega-menu {
@@ -57,12 +71,13 @@ scale-nav-main {
   color: var(--color-hover);
 }
 .main-navigation__item:hover .main-navigation__item-link-text {
-  border-bottom: 2px solid var(--color-hover);
   color: var(--color-hover);
-  margin-bottom: -2px;
   height: calc(100% - 4px);
   display: flex;
   align-items: center;
+}
+.main-navigation__item:hover .main-navigation__item-link-text::after {
+  background-color: var(--color-hover);
 }
 
 .main-navigation__item-link:focus {
@@ -73,11 +88,12 @@ scale-nav-main {
   color: var(--color-active);
 }
 .main-navigation__item:active .main-navigation__item-link-text {
-  border-bottom: 2px solid var(--color-active);
-  margin-bottom: -2px;
   height: calc(100% - 4px);
   display: flex;
   align-items: center;
+}
+.main-navigation__item:active .main-navigation__item-link-text::after {
+  background-color: var(--color-active);
 }
 .main-navigation__item.selected .main-navigation__item-link {
   color: var(--color-selected);
@@ -87,22 +103,27 @@ scale-nav-main {
   color: var(--color-hover);
 }
 .main-navigation__item.selected .main-navigation__item-link-text {
-  border-bottom: 2px solid var(--color-selected);
-  margin-bottom: -2px;
   height: calc(100% - 4px);
   display: flex;
   align-items: center;
+}
+.main-navigation__item.selected .main-navigation__item-link-text::after {
+  background-color: var(--color-selected);
 }
 .main-navigation__item.selected:hover .main-navigation__item-link-text {
   color: var(--color-hover);
-  border-bottom: 2px solid var(--color-hover);
+}
+.main-navigation__item.selected:hover .main-navigation__item-link-text::after {
+  background-color: var(--color-hover);
 }
 .main-navigation__item.mega-menu--visible .main-navigation__item-link-text {
-  border-bottom: 2px solid var(--color-hover);
-  margin-bottom: -2px;
   height: calc(100% - 4px);
   display: flex;
   align-items: center;
+}
+.main-navigation__item.mega-menu--visible
+  .main-navigation__item-link-text::after {
+  background-color: var(--color-hover);
 }
 .sr-only {
   position: absolute;
