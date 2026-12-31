@@ -65,7 +65,7 @@ export const TextCell: Cell = {
 
       // TODO: use blur to reduce number of changes - but doesn't pass value
       // TODO: apply variant and iconPrefix/Suffix to editable text
-      props.onScaleChange = ({ detail }) => {
+      props['onScale-change'] = ({ detail }) => {
         const { value } = detail;
         // Update rows data
         component.rows[rowIndex][columnIndex] = value;

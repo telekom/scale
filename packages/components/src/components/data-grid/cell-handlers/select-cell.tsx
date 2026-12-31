@@ -48,7 +48,7 @@ export const SelectCell: Cell = {
     } as any;
 
     if (editable) {
-      props.onScaleChange = ({ detail }) => {
+      props['onScale-change'] = ({ detail }) => {
         const { value } = detail;
         // Update rows data
         component.rows[rowIndex][columnIndex] = value;
