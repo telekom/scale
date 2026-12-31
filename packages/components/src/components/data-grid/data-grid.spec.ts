@@ -12,6 +12,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render } from '@stencil/vitest';
 import './data-grid';
+import '../checkbox/checkbox';
+import '../dropdown-select/dropdown-select';
+import '../switch/switch';
+import '../text-field/text-field';
 import { HTMLCell } from './cell-handlers/html-cell';
 
 class ResizeObserverMock {
@@ -358,5 +362,81 @@ describe('DataGrid sort event', () => {
       sortDirection: 'ascending',
       columnIndex: 0,
     });
+  });
+});
+
+describe('DataGrid editable cells', () => {
+  beforeEach(() => {
+    (globalThis as any).ResizeObserver = ResizeObserverMock;
+  });
+
+  // Renders one editable cell and returns the inner component of the cell
+  const renderCell = async (field: any, content: any, selector: string) => {
+    const page = await render<any>('<scale-data-grid></scale-data-grid>');
+    page.root.fields = [
+      { label: 'Label', width: 200, editable: true, ...field },
+    ];
+    page.root.rows = [[content]];
+    await page.waitForChanges();
+    const editEvent = vi.fn();
+    page.root.addEventListener('scale-edit', editEvent);
+    const cell = page.root.shadowRoot.querySelector(`tbody ${selector}`);
+    return { page, cell, editEvent };
+  };
+
+  const expectEdit = (page: any, editEvent: any, value: any) => {
+    expect(editEvent).toHaveBeenCalledTimes(1);
+    expect(editEvent.mock.calls[0][0].detail).toMatchObject({
+      rowIndex: 0,
+      columnIndex: 0,
+      value,
+    });
+    expect(page.root.rows[0][0]).toBe(value);
+    editEvent.mockClear();
+  };
+
+  it('updates the row when the user edits a text cell', async () => {
+    const { page, cell, editEvent } = await renderCell(
+      { type: 'text' },
+      'old',
+      'scale-text-field'
+    );
+    const input = cell.querySelector('input');
+    input.value = 'new';
+    input.dispatchEvent(new Event('input'));
+    await page.waitForChanges();
+    expectEdit(page, editEvent, 'new');
+  });
+
+  it.each([
+    ['checkbox', 'scale-checkbox'],
+    ['switch', 'scale-switch'],
+  ])(
+    'updates the row when the user toggles a %s cell',
+    async (style, selector) => {
+      const { page, cell, editEvent } = await renderCell(
+        { type: 'checkbox', style },
+        false,
+        selector
+      );
+      const input = (cell.shadowRoot || cell).querySelector('input');
+      for (const checked of [true, false]) {
+        input.checked = checked;
+        input.dispatchEvent(new Event('change'));
+        await page.waitForChanges();
+        expectEdit(page, editEvent, checked);
+      }
+    }
+  );
+
+  it('updates the row when the user selects an option in a select cell', async () => {
+    const { page, cell, editEvent } = await renderCell(
+      { type: 'select', options: ['A', 'B'] },
+      'A',
+      'scale-dropdown-select'
+    );
+    cell.shadowRoot.querySelectorAll('[role="option"]')[1].click();
+    await page.waitForChanges();
+    expectEdit(page, editEvent, 'B');
   });
 });

@@ -36,8 +36,9 @@ export const CheckboxCell: Cell = {
     } as any;
 
     if (editable) {
-      props.onScaleChange = (ev) => {
-        const { value } = ev.detail;
+      props['onScale-change'] = ({ detail }) => {
+        // scale-switch sends its state as `value`, scale-checkbox as `checked`
+        const value = style === 'switch' ? detail.value : detail.checked;
         // Update rows data
         component.rows[rowIndex][columnIndex] = value;
         // Trigger event
