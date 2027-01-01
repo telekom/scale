@@ -179,13 +179,19 @@ export class Button {
    */
   handleFallbackSubmitClick = (event: Event) => {
     const { form } = event.target as HTMLInputElement;
-    const buttons = form.querySelectorAll<HTMLScaleButtonElement>(
-      'scale-button, button, input[type="submit"]:not([hidden])'
-    );
+    const buttons = form.querySelectorAll<
+      HTMLScaleButtonElement & HTMLButtonElement
+    >('scale-button, button, input[type="submit"], input[type="image"]');
     const submitButton = Array.from(buttons).find(
-      ({ href, type }) => !href && type !== 'button' && type !== 'reset'
+      (button) =>
+        button !== event.target &&
+        // scale-button has no `form`, a native button can belong to another one
+        (button.form === undefined || button.form === form) &&
+        !button.href &&
+        button.type !== 'button' &&
+        button.type !== 'reset'
     );
-    if (submitButton?.disabled) {
+    if (submitButton?.disabled || submitButton?.matches(':disabled')) {
       event.preventDefault();
     }
   };
